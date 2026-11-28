@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spark: How Electricity Works, from Amber to the Grid — lrn</title>
+<meta name="description" content="How electricity works, from the most basic level up: charge, current, voltage, magnetism, AC and DC, the grid and the transistor, told through the people who discovered it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="volt.css">
+<script src="volt.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="wirebar" aria-hidden="true"><span id="progress"></span><i id="pulse"></i></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">The Spark</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<nav class="trace" id="trace" aria-label="Chapters"></nav>
+
+<div class="meter" id="meter" aria-hidden="true"><span class="m-lab">Now in</span><b id="year-num">Today</b><span class="m-place" id="year-place">Your room</span></div>
+
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="spark" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 23 · Science &amp; History</p>
+    <h1 id="title"><span class="t1">The</span> <span class="t2">Spark</span></h1>
+    <p class="deck">How electricity works, starting from a single electron and building up to the grid that powers your room. Charge, current, voltage, magnetism, AC and DC, told through the people who worked it out over 2,600 years.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-29">November 2026</time> · 65 min · 18 interactives</p>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Move your cursor: the arc follows you</p>
+  <a class="hero-cue" href="#story">Flip the switch ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═══════ PROLOGUE ═══════ -->
+<section class="sheet" id="ch-switch" data-ch="Flip a switch" data-year="Today" data-place="Your room">
+  <div class="prose">
+    <p class="dropcap">Reach over and flip a light switch. The room fills with light before your finger has finished moving.</p>
+    <p>That is one of the strangest things you'll do today, and you've done it so often that it feels like nothing. In that instant a power station, perhaps hundreds of kilometres away, is spinning a giant magnet. Copper cables stretched across the country are humming at hundreds of thousands of volts. Inside the wire in your wall, countless trillions of particles too small to see have all shuffled forward together. And a thin filament or a tiny chip in your bulb is turning that shuffle into light.</p>
+    <p>Ask most people how it works and you'll get a shrug, or a word: <em>electricity</em>. But what is it? Is it a substance? Energy? A flow of something? Why does a balloon stick to the wall after you rub it on your hair? Why does the socket give one kind of current and your phone battery another? Why can a bird sit on a power line, but a kite string can kill you?</p>
+    <p>Nobody worked this out in one go. It took about 2,600 years, from a Greek philosopher rubbing a piece of amber to a team at Bell Labs building the first transistor. The people involved included a Queen's doctor, a man who hung schoolboys from the ceiling, a priest who electrocuted 200 monks at once (they survived), a bookbinder's apprentice who never learned algebra, and two inventors who fought a vicious public war over which kind of current would light the world.</p>
+    <p>We'll follow them in order. At each step we'll learn exactly as much as they did, so the science builds up as the story does. By the end you'll know what really happens when you flip that switch, all the way down. Let's start at the bottom: what is a wire actually made of?</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-zoom">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> Zoom into a wire</figcaption>
+    <p class="fig-intro">Drag the slider to shrink yourself, one step at a time, from a copper wire down to a single atom.</p>
+    <canvas id="zoom" class="cv" width="1000" height="520"></canvas>
+    <div class="ctrl"><label for="r-zoom">Magnification</label><input type="range" id="r-zoom" min="0" max="3" step="0.01" value="0"><output id="o-zoom">×1</output></div>
+    <p class="read" id="zoom-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Everything is made of atoms, and every atom has the same basic layout: a tiny, heavy <b>nucleus</b> in the middle, made of protons and neutrons, surrounded by a cloud of much lighter <b>electrons</b>. Protons and electrons carry something called <b>electric charge</b>. Protons carry a positive charge and electrons carry exactly the same amount of negative charge. Neutrons, as the name suggests, carry none.</p>
+    <p>Here is the whole of electricity in two rules:</p>
+  </div>
+  <div class="rules">
+    <div><b>Rule 1</b><p>Opposite charges pull on each other. Like charges push each other away.</p></div>
+    <div><b>Rule 2</b><p>Charge is never created or destroyed. It can only be moved from place to place.</p></div>
+  </div>
+  <div class="prose">
+    <p>An ordinary atom has the same number of protons and electrons, so the charges cancel and the atom is neutral. That's why you don't feel these forces all day. But electrons, especially the outermost ones, can be knocked loose or shoved around. Move some electrons from one place to another and you get an imbalance: one place has extra negative charge, the other is missing some. The two places now pull toward each other, and the electrons want to rush back.</p>
+    <p>That's it. Static shocks, lightning, batteries, motors, radio, computers and the national grid are all just ways of moving electrons around and using their urge to get back. It took humanity two and a half thousand years to understand those two rules, so let's see how it happened.</p>
+  </div>
+</section>
+
+<!-- ═══════ PART ONE ═══════ -->
+<section class="part" id="part-1" data-year="600 BC" data-place="Miletus">
+  <div class="part-bg" style="background-image:url(img/lightning.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Attraction</h2><p>Static electricity, 600 BC to 1785</p></div>
+</section>
+
+<section class="sheet" id="ch-amber" data-ch="The stone that pulls" data-year="1600" data-place="London">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>The stone that pulls</h2>
+    <p class="dropcap">The story begins, as so many do, with the ancient Greeks and a piece of jewellery.</p>
+    <p>Amber is fossilised tree resin, golden and warm to the touch, and people have prized it for thousands of years. Around 600 BC, the story goes, the philosopher <b>Thales of Miletus</b> noticed something odd about it. Rub a piece of amber with fur or wool, and it starts to attract light things: bits of straw, feathers, dust. Thales left no writings, so we only know this through later authors, and he may not have been the first to notice. But the Greek word for amber was <em>ēlektron</em>. Every time you say "electricity" or "electron," you are saying "amber."</p>
+    <p>For the next two thousand years, almost nothing happened. The amber trick was a curiosity, mentioned now and then alongside the lodestone, a naturally magnetic rock that also seemed to pull things from a distance. Most people assumed the two were the same mysterious force.</p>
+  </div>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/gilbert.jpg" alt="Portrait of William Gilbert in an Elizabethan ruff" loading="lazy" width="711" height="944"><figcaption><b>William Gilbert</b> 1544–1603 · Physician to Elizabeth I, and the first person to study electricity properly.</figcaption></figure>
+    <div class="prose">
+      <p>The first person to take it seriously was <b>William Gilbert</b>, physician to Queen Elizabeth I. In 1600 he published <em>De Magnete</em> ("On the Magnet"), the result of seventeen years of patient experiments. Most of the book is about magnets: Gilbert worked out that the Earth itself is a giant magnet, which is why compasses point north. But one chapter dealt with amber, and in it he made a crucial break. Electricity and magnetism, he said, were <em>different things</em>.</p>
+      <p>To prove it, he built the first electrical instrument, the <b>versorium</b>: a light metal needle balanced on a point, like a compass needle that isn't magnetised. Bring a rubbed object near it and the needle swings toward it. Using it, Gilbert tested everything he could find and showed that amber wasn't special. Glass, sulphur, sealing wax, resin and many gemstones all attract when rubbed. He called them <em>electrica</em>, "amber-like." A few decades later the English writer Thomas Browne turned that into a new English word: <b>electricity</b>.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>What rubbing actually does</h3>
+    <p>Gilbert didn't know about electrons; nobody would for another three centuries. But we can now say exactly what happens when you rub a balloon on a wool jumper.</p>
+    <p>Different materials hold on to their outer electrons with different strengths. Rubber grips them more tightly than wool does. When you rub the two together, you bring millions of atoms into close contact, and some electrons hop from the wool to the rubber. Rubbing doesn't <em>create</em> any charge (remember Rule 2). It just moves electrons. The balloon ends up with a few extra electrons, so it is negatively charged. The jumper is missing the same number, so it is positively charged.</p>
+    <p>Now hold the balloon near a scrap of paper. The paper is neutral overall, but its electrons are free to shift a little within each atom. The balloon's negative charge pushes them slightly away, leaving the near side of the paper a touch positive. That near side is closer to the balloon than the far side, so the pull wins and the paper jumps up. Try it below.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-rub">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Rub a balloon</figcaption>
+    <p class="fig-intro">Drag the balloon back and forth across the wool (or hold the button). Watch electrons hop across, then bring the charged balloon over the paper scraps.</p>
+    <canvas id="rub" class="cv" width="1000" height="460"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="rub-btn">Rub</button><button type="button" class="btn ghost" id="rub-reset">Reset</button></div>
+    <p class="read" id="rub-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>That winter shock from a door handle is the same thing on a bigger scale. Walking across a carpet in rubber-soled shoes, you scrape up electrons with every step. You become charged, perhaps to several thousand volts, though with so little charge that it's harmless. When your finger gets close to a metal handle, the extra electrons jump the last few millimetres all at once. The crack you hear and the tiny spark you sometimes see are a miniature lightning bolt. It's worse in winter because dry air lets the charge build up; humid air slowly bleeds it away.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-gray" data-ch="The flying boy" data-year="1729" data-place="London">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>The flying boy</h2>
+    <p class="dropcap">Rubbing amber by hand only gets you so far. To study electricity you needed more of it, and in the 1660s a German politician and inventor gave people a way to make it.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/guericke.jpg" alt="An engraving of Otto von Guericke's sulphur globe machine on a wooden stand" loading="lazy" width="1100" height="767"><figcaption>Otto von Guericke's sulphur globe, from his 1672 book. Spin it, press a dry hand against it, and it charges up. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p><b>Otto von Guericke</b>, the mayor of Magdeburg, is better known for his vacuum experiments, in which teams of horses failed to pull apart two metal hemispheres with the air sucked out. Around 1663 he also cast a ball of sulphur about the size of a child's head, mounted it on an axle, and spun it while pressing his dry palm against it. The ball became strongly charged: it attracted feathers, made crackling noises and gave off a faint glow in the dark. It was the first <b>electrostatic generator</b>, a machine for rubbing on an industrial scale.</p>
+      <p>Over the next century these machines got bigger and better, with glass globes and cylinders instead of sulphur, cranked by servants or assistants. Electricity became a fashionable entertainment. Lecturers toured Europe making sparks jump from noses and setting brandy alight with a fingertip.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Then came a quiet man with a very unglamorous life. <b>Stephen Gray</b> was a cloth-dyer from Canterbury who, in old age and poverty, lived as a pensioner at the Charterhouse, a charitable home in London. In 1729 he noticed something no one had properly explored. He had a glass tube that he charged by rubbing, with cork stoppers in its ends to keep out dust. The <em>cork</em>, which nobody had touched, also attracted feathers. The electricity had travelled from the glass into it.</p>
+    <p>Gray got curious about how far it could go. He stuck a stick into the cork, then a longer one, then hung a long piece of string from it, and it kept working. With his friend Granville Wheler he strung a thread through Wheler's house and garden, and found that the electrical "virtue" would run along hundreds of feet of it, as long as the thread was held up by silk. When they supported it with brass wire instead, the effect vanished: the electricity leaked away down the wire.</p>
+    <p>Gray had discovered the difference between <b>conductors</b>, materials that let electricity flow through them, and <b>insulators</b>, which don't. Metals, damp thread and the human body are conductors. Silk, glass, resin and hair are insulators. That's why a rubbed glass rod holds its charge (it's an insulator, so the charge stays put) while a metal rod held in your hand never seems to charge at all (the charge flows straight through you into the ground).</p>
+    <p>To show off the human body as a conductor, Gray devised his most famous demonstration. He hung a boy from the ceiling with silk cords, face down, as if flying. He touched the charged glass tube to the boy's feet, and the boy's face and hands began to attract bits of paper and brass leaf. Charge had flowed through his whole body, and the silk stopped it escaping. The "flying boy" became a sensation, and the boys, so the accounts say, came from the charity school at the Charterhouse.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-cond">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> Conductor or insulator?</figcaption>
+    <p class="fig-intro">Pick a material for Gray's thread and charge one end. In a conductor, some electrons are free to roam and the charge spreads in a flash. In an insulator, every electron is tied to its own atom.</p>
+    <div class="segs" role="group" aria-label="Material">
+      <button type="button" class="seg on" data-m="copper">Copper wire</button>
+      <button type="button" class="seg" data-m="water">Damp thread</button>
+      <button type="button" class="seg" data-m="body">Human body</button>
+      <button type="button" class="seg" data-m="silk">Silk</button>
+      <button type="button" class="seg" data-m="glass">Glass</button>
+    </div>
+    <canvas id="cond" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="cond-go">Touch the charged tube to the left end</button></div>
+    <p class="read" id="cond-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Why the difference? It comes down to those outer electrons. In a metal like copper, each atom gives up one or two of its outermost electrons to a shared pool. These <b>free electrons</b> aren't attached to any particular atom; they drift through the metal like a gas, bouncing around among the fixed atoms. Push on them at one end and the push passes along the whole sea instantly. In glass or rubber, every electron is held firmly by its own atom. Nothing can flow.</p>
+    <p>A few years later, in 1733, the French chemist <b>Charles du Fay</b> found the next piece. Rubbed glass and rubbed resin both attract scraps of paper, but they don't behave the same toward each other. Two objects charged from glass push each other apart. Two charged from resin also push apart. But an object charged from glass and one charged from resin pull together. There were, he concluded, two kinds of electricity, which he called "vitreous" (glassy) and "resinous." That was Rule 1, discovered at last: like charges repel, opposites attract.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-jar" data-ch="Lightning in a bottle" data-year="1746" data-place="Leiden &amp; Paris">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Lightning in a bottle</h2>
+    <p class="dropcap">Electricity had a frustrating habit: it wouldn't stay put. Charge up an object and the charge slowly leaked away into the air. Experimenters wondered whether you could store it, perhaps in water, which seemed to conduct.</p>
+    <p>In 1745 a German cleric, <b>Ewald von Kleist</b>, tried it. A few months later, apparently independently, so did <b>Pieter van Musschenbroek</b>, a professor at the University of Leiden in the Netherlands. The Leiden version became the famous one. Musschenbroek's setup was a glass jar of water with a metal rod dipped into it, connected to an electrostatic machine. One experimenter held the jar in one hand while the machine charged it. Then he reached for the rod with his other hand.</p>
+    <p>The shock was unlike anything anyone had felt from electricity before. Musschenbroek, who tried it himself, wrote to a French colleague that his arm and whole body were struck so terribly that he thought it was all over for him, and that he would not take a second shock even for the whole kingdom of France. Naturally, everybody in Europe immediately wanted to try it.</p>
+  </div>
+
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/leydenexp.jpg" alt="An eighteenth-century engraving of a man holding a Leyden jar near a spinning glass globe" loading="lazy" width="1100" height="800"><figcaption>Charging a Leyden jar from a spinning glass globe, from a book of the period. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>The <b>Leyden jar</b> was soon improved by coating the glass with metal foil inside and out. It was the first <b>capacitor</b>, a device for storing charge, and every phone and computer you own contains billions of tiny descendants of it.</p>
+      <p>Here is how it works. The inner foil is connected to the machine, which pumps electrons onto it. Those electrons repel the electrons in the outer foil, pushing them away to the ground through the hand holding the jar. So the inside fills with extra electrons, the outside is left short of them, and the glass between them stops the two sides from evening out. The opposite charges hold each other in place across the glass, so the jar can store far more charge than a lone metal ball. Give the electrons a path from inside to outside, such as your two hands, and they rush across all at once.</p>
+    </div>
+  </div>
+
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/nollet.jpg" alt="Engraved portrait of the Abbé Nollet in clerical dress and a wig" loading="lazy" width="1100" height="1229"><figcaption><b>Abbé Jean-Antoine Nollet</b> 1700–1770 · Priest, showman and tutor in physics to the French royal family.</figcaption></figure>
+    <div class="prose">
+    <p>The most spectacular demonstrator was the <b>Abbé Jean-Antoine Nollet</b>, a priest and the most celebrated science lecturer in France. In 1746, at Versailles, in front of King Louis XV, he had 180 soldiers of the royal guard hold hands in a line and discharged a Leyden jar through them. All 180 leapt into the air at the same instant. The king was delighted.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Nollet then went bigger. At a Carthusian monastery in Paris he lined up around 200 monks in a circle about a mile round, each holding an iron wire linking him to his neighbours. When Nollet discharged the jar, the whole line of monks jumped together, as one. Nollet couldn't detect any delay at all between the first monk and the last. Whatever electricity was, it travelled faster than the eye could follow.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-jar">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> Nollet's monks</figcaption>
+    <p class="fig-intro">Crank the machine to charge the jar. The meter shows the charge piling up on the inner foil. Then let the monks complete the circuit.</p>
+    <div class="jar-grid">
+      <svg id="jar" viewBox="0 -12 220 330" role="img" aria-label="A Leyden jar with inner and outer foil and charges building up"></svg>
+      <div><div class="monks" id="monks" aria-hidden="true"></div></div>
+    </div>
+    <div class="ctrl"><button type="button" class="btn" id="jar-charge">Crank the machine</button><button type="button" class="btn hot" id="jar-zap" disabled>Discharge through the monks</button><span class="jar-meter"><i id="jar-meter"></i></span></div>
+    <p class="read" id="jar-read">The jar is empty.</p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-franklin" data-ch="The kite" data-year="1752" data-place="Philadelphia">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>The kite</h2>
+    <p class="dropcap">Across the Atlantic, a retired printer in Philadelphia had bought some electrical apparatus and become utterly hooked.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/franklinwest.jpg" alt="Painting of Benjamin Franklin seated with a key, lightning in the sky, surrounded by cherubs" loading="lazy" width="920" height="1230"><figcaption><b>Benjamin Franklin</b> 1706–1790 · Benjamin West's romantic painting of the kite experiment, about 1816. The real event involved fewer cherubs.</figcaption></figure>
+    <div class="prose">
+      <p><b>Benjamin Franklin</b> had made his fortune printing newspapers and almanacs, and in the late 1740s he threw himself into electrical experiments. His great contribution was an idea. Du Fay thought there were two different electrical fluids. Franklin thought there was only <em>one</em>. Every object normally has its natural amount of this fluid. Rubbing moves some of it from one object to another, so one ends up with too much and the other too little.</p>
+      <p>He called the overfilled state <b>positive</b> (+) and the drained state <b>negative</b> (−), and those labels stuck. In his telling, charge flowed from positive to negative, from the too-full to the too-empty. It was a brilliant guess, and almost exactly right. There really is one thing that moves (electrons), and it really is conserved. Franklin's only bad luck was picking the wrong label. It's the electrons that move, and they are what he would have called negative. So in reality the movers flow from <em>negative</em> to positive. We'll come back to this mistake later, because engineers still live with it today.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Franklin also coined a word we use every day. He linked several Leyden jars together to store a bigger charge, and called the arrangement a <b>battery</b>, after a battery of cannons. He also noticed that the spark from a big jar looked and sounded like a tiny bolt of lightning: the same zigzag, the same crack, the same smell. Was lightning just electricity on a gigantic scale?</p>
+    <p>He proposed a test. Put a tall iron rod on top of a high building during a storm, with a man standing in an insulated sentry box, and see whether the rod draws sparks from the clouds. In May 1752, at Marly near Paris, French experimenters carried out his plan, and it worked. Sparks crackled from the rod. Lightning was electricity.</p>
+    <p>Franklin, apparently not yet aware of the French success, tried his own version that June with a kite. He flew a silk kite with a pointed wire at its tip into a storm cloud, holding the string by a silk ribbon to insulate himself, with a metal key tied near the bottom. As the hemp string got wet and began to conduct, its loose fibres stood on end, repelling each other. When Franklin brought his knuckle near the key, a spark jumped. He even charged a Leyden jar from the sky.</p>
+  </div>
+  <div class="callout warn">
+    <b>He was not struck by lightning.</b> A popular myth says lightning hit the kite. If it had, Franklin would almost certainly have died. The kite simply collected charge from the electrified air beneath the storm. A year later, in St Petersburg, the scientist Georg Wilhelm Richmann was killed by ball lightning while repeating a similar experiment, the first person known to die doing electrical research.
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/richmann.jpg" alt="An engraving showing Georg Richmann collapsing as a ball of lightning strikes him in his laboratory" loading="lazy" width="821" height="1151"><figcaption>The death of Georg Richmann in St Petersburg, 1753, in a later engraving. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Franklin turned his discovery into a life-saving invention: the <b>lightning rod</b>. A pointed iron rod on the roof, connected by a thick wire to a metal stake in the ground, gives lightning an easy path down so that it doesn't blast its way through the building. Churches had been especially at risk, because their bell towers were the tallest things in town, and the old practice of ringing the bells during storms got many bell-ringers killed. Within a few decades lightning rods were everywhere.</p>
+      <p>What is lightning, in modern terms? Inside a storm cloud, ice crystals and soft hail pellets collide in violent updrafts and swap electrons, much like the balloon and the jumper. The light crystals carry positive charge to the top of the cloud, while the heavier pellets carry negative charge to the bottom. When the imbalance becomes big enough, about a hundred million volts or more, the air itself breaks down. A channel thinner than your wrist briefly carries a current of around 30,000 amps and heats to some 30,000°C, about five times hotter than the surface of the Sun. The air explodes outward, and that's the thunder.</p>
+    </div>
+  </div>
+
+  <div class="prose"><h3>Measuring the pull</h3></div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/coulomb.jpg" alt="An engraved plate of Coulomb's torsion balance: a glass cylinder with a thin wire and a scale" loading="lazy" width="1100" height="1378"><figcaption>Coulomb's torsion balance, from his 1785 paper. The twist of a fine silver wire measured forces smaller than the weight of a grain of sand. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+    <p>By now everyone knew that charges attract and repel. The next question was: how strongly? In 1785 the French engineer <b>Charles-Augustin de Coulomb</b> answered it with an exquisitely sensitive instrument, the <b>torsion balance</b>. A light rod hung from a thin silver wire inside a glass case, with a small charged ball on one end. When he brought another charged ball near, the rod swung and twisted the wire, and the angle of twist told him the force.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>He found that the force follows an <b>inverse-square law</b>, just like Newton's gravity. Double the distance between two charges and the force drops to a quarter. Triple it, and it drops to a ninth. Double one of the charges and the force doubles. This is Coulomb's law, and the unit of charge, the <b>coulomb</b>, is named after him. (One coulomb is the charge of about 6.24 billion billion electrons.)</p>
+  </div>
+
+  <figure class="fig wide" id="fig-coul">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> Coulomb's law</figcaption>
+    <p class="fig-intro">Drag either charge. Flip their signs. The arrows show the force on each, and they always point in opposite directions with equal strength.</p>
+    <canvas id="coul" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl">
+      <div class="segs sm" role="group" aria-label="Left charge"><span class="lbl">Left</span><button type="button" class="seg on" data-a="1">+</button><button type="button" class="seg" data-a="-1">−</button></div>
+      <div class="segs sm" role="group" aria-label="Right charge"><span class="lbl">Right</span><button type="button" class="seg" data-b="1">+</button><button type="button" class="seg on" data-b="-1">−</button></div>
+    </div>
+    <p class="read" id="coul-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>And here's something astonishing hidden in that law. The electric force is enormously stronger than gravity: between two electrons it is about 10<sup>42</sup> times stronger, a one with forty-two zeros. The only reason you don't feel it everywhere is that positive and negative charges are almost perfectly balanced in ordinary matter. When you push on a wall, it's electric repulsion between the electrons in your hand and those in the wall that stops your hand going through. Every touch you've ever felt has been electrical.</p>
+    <p>But everything so far had been <b>static</b> electricity: charge sitting still, or leaping across in a single violent spark. Nobody could make it <em>flow</em> steadily. That breakthrough came from a dead frog.</p>
+  </div>
+</section>
+
+<!-- ═══════ PART TWO ═══════ -->
+<section class="part" id="part-2" data-year="1791" data-place="Bologna">
+  <div class="part-bg" style="background-image:url(img/galvaniplate.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>The Current</h2><p>Electricity that flows, 1791 to 1827</p></div>
+</section>
+
+<section class="sheet" id="ch-frog" data-ch="Frogs and the pile" data-year="1800" data-place="Como">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>Frogs and the pile</h2>
+    <p class="dropcap">In the 1780s, in his laboratory in Bologna, the anatomist <b>Luigi Galvani</b> was dissecting frogs. One day, the story goes, an assistant touched a scalpel to a nerve in a frog's leg while an electrostatic machine was crackling nearby. The dead leg kicked violently.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/galvaniplate.jpg" alt="An engraved plate from Galvani's 1791 book showing frog legs hung from wires near electrical apparatus" loading="lazy" width="1800" height="1294"><figcaption>A plate from Galvani's 1791 book on "animal electricity," with frog legs hung on brass hooks. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Galvani spent years investigating. He found the legs twitched during thunderstorms when connected to a wire on the roof. Then he found they twitched with no storm and no machine at all, when he hung them by brass hooks on an iron railing. He concluded, and published in 1791, that animals contain their own <b>"animal electricity,"</b> a vital fluid stored in the muscles and released through the nerves. The idea caused a sensation. (It also helped inspire Mary Shelley's <em>Frankenstein</em>, and Galvani's nephew toured Europe making the corpses of executed criminals grimace and kick.)</p>
+    </div>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/volta.jpg" alt="Engraved portrait of Alessandro Volta in a high collar" loading="lazy" width="1100" height="1477"><figcaption><b>Alessandro Volta</b> 1745–1827 · Physics professor at Pavia. The volt is named after him.</figcaption></figure>
+    <div class="prose">
+      <p><b>Alessandro Volta</b>, a physics professor at Pavia, read Galvani's work, repeated it, and became convinced Galvani had it backwards. The frog wasn't the source of the electricity, Volta argued. It was just a very sensitive detector. The real source was the <em>two different metals</em>, brass and iron, touching each other through the wet frog.</p>
+      <p>To test this, Volta tried the experiment on himself. He put a silver coin on top of his tongue and a tin one under it, and touched their edges together. He tasted a sharp, sour tang every time they touched, the same as you might feel touching a 9-volt battery to your tongue. No frog needed. Two different metals and something wet in between were enough.</p>
+      <p>The two men argued for years, and in a sense both were partly right: nerves really do work electrically, as we'll see. But Volta's idea led somewhere world-changing. If one pair of metals made a tiny effect, what would happen if you stacked many pairs?</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/voltapile.jpg" alt="An original voltaic pile: a column of metal discs held between glass rods on a wooden base" loading="lazy" width="1100" height="1467"><figcaption>One of Volta's own piles, kept at the Tempio Voltiano museum in Como. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+    <p>On 20 March 1800, Volta wrote a letter to Joseph Banks, president of the Royal Society in London, describing a new device. He had piled up discs of zinc and copper (or silver), one on top of the other, with a disc of cardboard or cloth soaked in salt water between each pair: zinc, copper, wet card, zinc, copper, wet card, and so on, dozens of times. Touch the top and bottom of the stack, and you felt a shock. Not a single spark like a Leyden jar, but a continuous tingle that went on and on. Connect a wire across it, and electricity flowed through the wire steadily, for as long as the pile lasted.</p>
+    <p>It was called the <b>voltaic pile</b>, and it was the first <b>battery</b> in the modern sense. For the first time in history, humans had a steady electric <b>current</b>.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-pile">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Build a voltaic pile</figcaption>
+    <p class="fig-intro">Each zinc–copper pair with salty card between them adds roughly one volt. Stack more pairs and see what the pile can do.</p>
+    <div class="pile-grid">
+      <svg id="pile" viewBox="0 0 260 420" role="img" aria-label="A stack of zinc and copper discs separated by wet card"></svg>
+      <div>
+        <div class="ctrl col"><label for="r-pile">Pairs in the stack</label><input type="range" id="r-pile" min="1" max="60" step="1" value="1"><output id="o-pile">1 pair</output></div>
+        <div class="volt-big"><b id="pile-v">≈1</b><span>volts</span></div>
+        <div class="pile-scale" id="pile-scale"></div>
+        <p class="read" id="pile-read"></p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>How a battery really works</h3>
+    <p>A battery is a chemical pump for electrons. Zinc atoms give up electrons much more easily than copper does. In the pile, the salt water allows a chemical reaction in which zinc atoms dissolve, each leaving two electrons behind on the zinc plate. That builds up a crowd of electrons on the zinc, while the copper side runs short. The salt water stops the electrons from crossing back directly: only charged atoms (<b>ions</b>) can move through it, not free electrons. So the electrons are stuck, eager to get to the copper side, with no way through.</p>
+    <p>Until you connect a wire from one side to the other. Then electrons stream through the wire from zinc to copper, and the chemical reaction keeps replacing them. The current keeps flowing until the zinc is used up. Every battery since, from the AA in your remote to the lithium cell in your phone, works on this same principle: two different materials, a chemical reaction that wants to push electrons from one to the other, and a barrier that forces them to take the long way round, through your circuit.</p>
+    <p>The "push" a battery gives is measured in <b>volts</b>, in Volta's honour. One zinc–copper pair gives roughly one volt. An AA cell gives 1.5 volts. A car battery is six cells in a row, giving 12 volts.</p>
+  </div>
+
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/voltanap.jpg" alt="A painting of Volta demonstrating his pile to Napoleon and members of the French Institute around a green table" loading="lazy" width="1800" height="1460"><figcaption>Volta demonstrates his pile to Napoleon Bonaparte at the Institut de France, Paris, 1801. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>The news spread across Europe within weeks. Napoleon himself watched Volta demonstrate the pile in Paris in 1801, gave him a medal and later made him a count. Within months, chemists discovered that a current could do something no fire or acid could: it could pull compounds apart. Pass a current through water and bubbles of hydrogen rise from one wire and oxygen from the other. This process is called <b>electrolysis</b>.</p>
+      <p>In London, the brilliant and showy chemist <b>Humphry Davy</b> built enormous batteries at the Royal Institution and used them to rip apart substances no one had been able to break down. In 1807 he passed a current through molten potash and saw tiny silvery globules form, burst into flame and skate across the surface. He had discovered a new element, <b>potassium</b>. His assistant said Davy danced around the room in delight. Within days he had sodium as well, and soon calcium, magnesium, barium and more.</p>
+      <p>Davy also showed that if you connect a huge battery to two carbon rods and pull them slightly apart, the current leaps across the gap in a blinding, continuous arc of white light. The <b>arc lamp</b> was far too bright and hungry for homes, but it was the first electric light.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-ohm" data-ch="Pressure, flow, resistance" data-year="1827" data-place="Cologne">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Pressure, flow and resistance</h2>
+    <p class="dropcap">With batteries in every lab, the question became: how does current actually behave in a wire? Why do some wires get hot while others don't? Why does a long thin wire let less current through than a short thick one?</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/ohm.jpg" alt="Portrait of Georg Simon Ohm with dark hair and a high collar" loading="lazy" width="1100" height="1425"><figcaption><b>Georg Simon Ohm</b> 1789–1854 · A schoolteacher whose law is now the first thing every electrician learns.</figcaption></figure>
+    <div class="prose">
+      <p>The answer came from a schoolteacher. <b>Georg Simon Ohm</b> taught mathematics at a high school in Cologne and did his experiments in his spare time. Because the batteries of the day were unreliable, he switched to a <em>thermocouple</em>, a junction of two metals that gives a very steady voltage when one end is heated. He made his own wires of different lengths and thicknesses and measured how much current each let through.</p>
+      <p>In 1827 he published his results. The current through a wire is proportional to the voltage pushing it, and inversely proportional to something he called the wire's <b>resistance</b>. Double the push, double the current. Double the resistance, halve the current. Long, thin wires have more resistance than short, thick ones.</p>
+      <p>The German scientific establishment was not impressed. Ohm's approach was mathematical at a time when German physics distrusted theory, and his work was largely dismissed. He resigned his teaching post and spent years in near-poverty. Recognition finally came from abroad: in 1841 the Royal Society in London awarded him its Copley Medal. Today the unit of resistance is the <b>ohm</b>, written Ω.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Ohm's law is usually written <b>V = I × R</b>: voltage equals current times resistance. To get a feel for it, picture water in pipes. It's a rough analogy, but a very useful one.</p>
+  </div>
+  <div class="trio">
+    <div><span class="sym" style="--c:#c4632b">V</span><h4>Voltage</h4><p>The <b>push</b>. Like water pressure, set by how high the tank is. Measured in volts. Strictly, it's the energy each bit of charge gets: 1 volt means 1 joule for every coulomb.</p></div>
+    <div><span class="sym" style="--c:#2b7fc4">I</span><h4>Current</h4><p>The <b>flow</b>: how much charge passes a point each second, like litres per second through a pipe. Measured in amperes (amps). 1 amp means 1 coulomb, about 6 billion billion electrons, every second.</p></div>
+    <div><span class="sym" style="--c:#7a5bc4">R</span><h4>Resistance</h4><p>How hard it is to push the flow through, like a narrow or clogged pipe. Measured in ohms. Electrons collide with the vibrating atoms of the wire, and that friction heats it up.</p></div>
+  </div>
+  <div class="prose">
+    <p>There's a fourth quantity that matters most of all, because it's what you pay for: <b>power</b>, the rate at which energy is delivered, measured in <b>watts</b> after the steam-engine pioneer James Watt. Power is simply voltage times current: <b>P = V × I</b>. A 230-volt supply pushing 0.4 amps through a light bulb delivers about 92 watts. Your electricity bill counts <b>kilowatt-hours</b>: one kilowatt delivered for one hour, the energy a 1,000-watt heater uses in an hour.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-ohm">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Ohm's law, live</figcaption>
+    <p class="fig-intro">Turn up the push (voltage) or the resistance and watch the current change. The glowing dots are charge moving round the circuit; the bulb glows with the power delivered. Switch views to see the same circuit as water.</p>
+    <div class="segs" role="group" aria-label="View"><button type="button" class="seg on" data-view="wire">Circuit</button><button type="button" class="seg" data-view="water">Water pipes</button></div>
+    <canvas id="ohm" class="cv" width="1000" height="440"></canvas>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-v">Voltage (push)</label><input type="range" id="r-v" min="1" max="24" step="0.5" value="6"><output id="o-v">6 V</output></div>
+      <div class="ctrl col"><label for="r-r">Resistance</label><input type="range" id="r-r" min="1" max="24" step="0.5" value="6"><output id="o-r">6 Ω</output></div>
+    </div>
+    <p class="read" id="ohm-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>The surprisingly slow electron</h3>
+    <p>Remember Nollet's monks, all jumping at the same instant? It's natural to imagine electrons racing through a wire at the speed of light. They don't. They <em>crawl</em>.</p>
+    <p>A copper wire is packed with free electrons: about 85 billion billion billion of them in every cubic metre. When you switch on a circuit, the whole crowd starts drifting forward at once, but because there are so many of them, each one only needs to move very slowly to make up a big current. In an ordinary house wire carrying a few amps, the average electron drifts along at a fraction of a millimetre per second, slower than a snail. Meanwhile it is jostling randomly at over a thousand kilometres per second, bouncing off atoms in every direction, and making only that tiny net progress.</p>
+    <p>So why does the light come on instantly? Because the wire is already full. Think of a garden hose that is already full of water: the moment you turn the tap, water comes out of the far end, even though the water entering at the tap won't get there for a while. Or think of a long line of marbles in a tube: push one in at one end and one pops out at the other immediately. In a wire, the push travels as a wave of electric field at a large fraction of the speed of light, and every electron along the way starts moving almost at once.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-drift">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> The race: signal vs electron</figcaption>
+    <p class="fig-intro">Three metres of ordinary house wire (1.5 mm² copper) from the switch to the bulb. Choose a current, flip the switch, and race an electron against the signal.</p>
+    <canvas id="drift" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><label for="r-amp">Current</label><input type="range" id="r-amp" min="0.1" max="16" step="0.1" value="0.4"><output id="o-amp">0.4 A</output><button type="button" class="btn" id="drift-go">Flip the switch</button></div>
+    <p class="read" id="drift-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>This also clears up a common confusion. A battery or power station doesn't supply electrons; the electrons were in the wire all along. What it supplies is the <em>push</em>, the energy. The electrons go round and round the circuit, and none are used up. In fact, as we'll see later, the energy doesn't even travel inside the wire. But that discovery was still decades away, and it would come from an entirely different direction: magnetism.</p>
+  </div>
+</section>
+
+<!-- ═══════ PART THREE ═══════ -->
+<section class="part" id="part-3" data-year="1820" data-place="Copenhagen">
+  <div class="part-bg" style="background-image:url(img/faradaylect.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>The Hidden Twin</h2><p>Electricity and magnetism, 1820 to 1888</p></div>
+</section>
+
+<section class="sheet" id="ch-needle" data-ch="The twitching needle" data-year="1820" data-place="Copenhagen">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>The twitching needle</h2>
+    <p class="dropcap">Ever since Gilbert, scientists had been sure that electricity and magnetism were separate. They looked alike in some ways, both pulling things from a distance, but nobody had ever seen one affect the other.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/oersted.jpg" alt="Engraved portrait of Hans Christian Ørsted" loading="lazy" width="1100" height="1318"><figcaption><b>Hans Christian Ørsted</b> 1777–1851 · Danish physicist who noticed the needle move, in front of a class.</figcaption></figure>
+    <div class="prose">
+      <p>In April 1820, the Danish physicist <b>Hans Christian Ørsted</b> was giving an evening lecture in Copenhagen. On the table was a battery, a wire and, nearby, a compass. When he connected the circuit, the compass needle twitched. It swung away from north and settled at an angle to the wire. Disconnect the current and it swung back.</p>
+      <p>It was a small movement, and the audience reportedly wasn't impressed. But Ørsted spent the next three months investigating, and in July 1820 he published a four-page paper in Latin that set the scientific world on fire. <b>An electric current creates a magnetic field.</b> Strangely, the needle didn't point toward the wire or away from it, but <em>around</em> it, as if the magnetism circled the wire in rings.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-oersted">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> Ørsted's compasses</figcaption>
+    <p class="fig-intro">We're looking straight down a wire that runs into the screen, with compasses all around it. Switch the current on, then reverse it.</p>
+    <canvas id="oer" class="cv" width="1000" height="460"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="oer-btn">Switch current on</button><button type="button" class="btn ghost" id="oer-rev">Reverse direction</button></div>
+    <p class="read" id="oer-read">No current: every compass points north, toward the Earth's magnetic pole.</p>
+  </figure>
+
+  <div class="prose">
+    <p>Within weeks of hearing the news, the French mathematician <b>André-Marie Ampère</b> showed that two parallel wires carrying current pull toward each other if the currents run the same way, and push apart if they run opposite ways. Currents behave like magnets. He went further: maybe all magnetism is caused by tiny currents circulating inside matter. (He was essentially right: the magnetism of an iron bar comes from the spinning and orbiting of electrons in its atoms.) The unit of current, the <b>amp</b>, is named after him.</p>
+    <p>Wrap a current-carrying wire into a coil and the rings of magnetism add together into a strong field through the middle. Put an iron bar inside the coil and it becomes a powerful magnet that you can switch on and off. This is the <b>electromagnet</b>. In America, a schoolteacher named <b>Joseph Henry</b> wound coils with hundreds of turns of insulated wire (he reputedly insulated it with silk from his wife's petticoats) and built electromagnets that could lift more than a tonne.</p>
+    <p>Henry also realised what a switchable magnet could do at the end of a long wire: it could pull a lever far away. Send a current down a mile of wire, and a magnet clicks at the other end. That idea became the <b>telegraph</b>.</p>
+  </div>
+  <div class="duo">
+    <figure class="pcard zoomable"><img src="img/ampere.jpg" alt="Engraved portrait of André-Marie Ampère" loading="lazy" width="1100" height="1737"><figcaption><b>André-Marie Ampère</b> 1775–1836 · Worked out the forces between currents within weeks of hearing Ørsted's news.</figcaption></figure>
+    <figure class="pcard zoomable"><img src="img/henry.jpg" alt="Photograph of an elderly Joseph Henry" loading="lazy" width="1100" height="1255"><figcaption><b>Joseph Henry</b> 1797–1878 · Built giant electromagnets, and later became the first head of the Smithsonian Institution.</figcaption></figure>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/morse.jpg" alt="A line drawing of Samuel Morse's telegraph register, with a clockwork paper tape and electromagnet" loading="lazy" width="541" height="653"><figcaption>Morse's telegraph register: an electromagnet presses a stylus onto a moving paper tape, writing dots and dashes. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Several people built telegraphs in the 1830s, but the American painter <b>Samuel Morse</b>, with his partner Alfred Vail, built the system that conquered the world, along with a code of short and long pulses: dots and dashes. Morse had a painful reason to care about fast messages. In 1825, while he was away painting a portrait in Washington, his wife died at home in New Haven. By the time the letter reached him, she had already been buried.</p>
+      <p>On 24 May 1844, Morse sent the first message along a line from Washington to Baltimore: "What hath God wrought." Within a generation, telegraph wires ran beside every railway. News that once took weeks to cross a continent took minutes.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/cable.jpg" alt="A painting of the deck of the steamship Great Eastern laying the Atlantic telegraph cable, with crew and machinery" loading="lazy" width="1800" height="1243"><figcaption>On the deck of the <em>Great Eastern</em>, the giant steamship that finally laid a working transatlantic cable in 1866. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>The boldest project was a cable under the Atlantic. The first, in 1858, worked for about three weeks. Queen Victoria's 98-word greeting to the American president took around sixteen hours to get through. Then the cable died, partly because an engineer, frustrated by the weak signal, cranked the voltage up to some 2,000 volts and burnt out the insulation. In 1866 the giant steamship <em>Great Eastern</em> laid a cable that worked, and Europe and America were in direct, near-instant contact for the first time. It was the start of the wired world.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-faraday" data-ch="The bookbinder" data-year="1831" data-place="London">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>The bookbinder</h2>
+    <p class="dropcap">If one person deserves to be called the father of the electrical age, it is a blacksmith's son from south London who left school at thirteen.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/faraday.jpg" alt="Photograph of Michael Faraday holding a bar magnet" loading="lazy" width="640" height="782"><figcaption><b>Michael Faraday</b> 1791–1867 · Photographed holding a bar magnet. He never learned higher mathematics, and saw everything in pictures.</figcaption></figure>
+    <div class="prose">
+      <p><b>Michael Faraday</b> was born in 1791 into a poor family and apprenticed to a bookbinder at fourteen. It turned out to be the perfect job for him. He read the books he bound, especially the scientific ones, and did the experiments from them in the back of the shop. In 1812 a customer gave him tickets to hear Humphry Davy lecture at the Royal Institution. Faraday wrote up careful notes, illustrated them, bound them into a beautiful book, and sent it to Davy asking for a job.</p>
+      <p>In 1813 Davy hired him as a laboratory assistant, partly to wash bottles. Faraday went on to become one of the greatest experimental scientists who ever lived. He never mastered mathematics beyond basic arithmetic. Instead he thought in pictures, and his pictures turned out to be deeper than other people's equations.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>When news of Ørsted's discovery reached London in 1821, Faraday asked himself a question nobody else had. If a current pushes a magnet around in circles, could the current be made to go round and round a magnet, continuously? He fixed a bar magnet upright in a bowl of mercury, a liquid metal that conducts, and dangled a wire into it from above. When he connected a battery, the wire swept round and round the magnet without stopping. It was the world's first <b>electric motor</b>, turning electricity into continuous motion.</p>
+    <p>Then he asked the bigger question. If electricity can make magnetism, can magnetism make electricity? It took him ten years to find the answer, partly because he kept looking for the wrong thing: he expected a steady magnet to cause a steady current.</p>
+    <p>On 29 August 1831, he wound two separate coils of insulated wire around opposite sides of a soft iron ring. One coil was connected to a battery through a switch. The other went to a galvanometer, a sensitive current detector. When he closed the switch, the galvanometer needle jumped, then fell back to zero, even though current was still flowing in the first coil. When he opened the switch, the needle jumped again, the other way.</p>
+    <p>A current appeared in the second coil only at the moment the magnetism was <em>changing</em>: switching on, or switching off. A steady magnet does nothing. A changing one makes electricity flow.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/faradayring.jpg" alt="An engraving of Faraday's iron ring wound with two coils of wire" loading="lazy" width="1100" height="1162"><figcaption>Faraday's induction ring of 1831, the ancestor of every transformer on Earth. The original is still at the Royal Institution. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Weeks later he showed it even more simply: plunge a bar magnet into a coil of wire and a current flows; pull it out and the current flows the other way; hold it still and nothing happens. Move it faster and the current is bigger. This is <b>electromagnetic induction</b>, and it is how almost all the world's electricity is made today.</p>
+      <p>Faraday imagined the space around a magnet filled with invisible <b>lines of force</b>, like the patterns iron filings make on a sheet of paper over a magnet. When a wire cuts across those lines, or the lines sweep across a wire, a current is pushed along it. Other scientists thought this was a crude picture for people who couldn't do mathematics. It turned out to be the key idea of modern physics: the <b>field</b>.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-ind">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> Faraday's magnet and coil</figcaption>
+    <p class="fig-intro">Drag the magnet in and out of the coil. The meter only moves while the magnet is moving. Move it faster, or add more turns of wire.</p>
+    <canvas id="ind" class="cv" width="1000" height="460"></canvas>
+    <div class="ctrl"><label for="r-turns">Turns of wire</label><input type="range" id="r-turns" min="3" max="14" step="1" value="6"><output id="o-turns">6</output><button type="button" class="btn ghost" id="ind-auto">Wiggle it for me</button></div>
+    <p class="read" id="ind-read">Hold the magnet still and nothing happens.</p>
+  </figure>
+
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/faradaydisk.jpg" alt="An engraving of a copper disc spinning between the poles of a magnet, with sliding contacts" loading="lazy" width="1100" height="859"><figcaption>The Faraday disc: a copper disc spun between magnet poles produces a steady current. It was the first generator. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>To get a continuous current instead of a blip, Faraday spun a copper disc between the poles of a large magnet, with one sliding contact at the rim and one at the axle. As long as the disc turned, current flowed. He had built the first <b>generator</b>: turn something mechanically, and electricity comes out.</p>
+      <p>A famous story says that a politician, possibly William Gladstone, asked Faraday what use his discovery was, and Faraday replied, "Why, sir, there is every probability that you will soon be able to tax it." The story is almost certainly made up. But within fifty years, the generator and the motor (the same machine run in reverse) would rebuild the world.</p>
+      <p>Faraday also loved explaining science to the public. In 1825 he started the Royal Institution's Christmas Lectures for young people, which still run every year and are broadcast on television. He turned down a knighthood and the presidency of the Royal Society, preferring, he said, to remain plain Michael Faraday to the last.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="ch-maxwell" data-ch="Light is electricity" data-year="1865" data-place="London">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Light is electricity</h2>
+    <p class="dropcap">Faraday's lines of force needed someone who could do the mathematics. That person turned out to be a young Scottish physicist who admired Faraday enormously.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/maxwell.jpg" alt="Photograph of James Clerk Maxwell with a full beard" loading="lazy" width="936" height="1410"><figcaption><b>James Clerk Maxwell</b> 1831–1879 · Turned Faraday's pictures into equations, and found light hiding inside them.</figcaption></figure>
+    <div class="prose">
+      <p><b>James Clerk Maxwell</b> took Faraday's pictures and turned them into a set of equations describing how electric and magnetic fields behave. The equations say four things in plain English. Electric charges create electric fields. There are no magnetic "charges," so magnetic field lines always loop back on themselves. A changing magnetic field creates an electric field (that's Faraday's induction). And a current, or a changing electric field, creates a magnetic field (that's Ørsted, plus something new Maxwell added).</p>
+      <p>That last addition had a startling consequence. A changing electric field makes a magnetic field. A changing magnetic field makes an electric field. So the two can keep making each other, leapfrogging through empty space as a <b>wave</b>, with no wire needed. Maxwell calculated how fast such a wave would travel, using only numbers measured in electrical experiments. The answer came out at about 300,000 kilometres per second.</p>
+      <p>That was the speed of light, which astronomers had already measured. Maxwell wrote in 1862 that it was hard to avoid the conclusion that light <em>is</em> one of these waves. Light, the oldest mystery in physics, was electricity and magnetism, rippling through space.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Maxwell also predicted something else: there should be electromagnetic waves of other lengths, far longer and far shorter than visible light. He died of cancer in 1879, aged 48, before anyone found them.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/hertz.jpg" alt="Photograph of Heinrich Hertz with a beard" loading="lazy" width="742" height="960"><figcaption><b>Heinrich Hertz</b> 1857–1894 · First to make and detect radio waves. The unit of frequency carries his name.</figcaption></figure>
+    <div class="prose">
+      <p>In 1887 a young German physicist, <b>Heinrich Hertz</b>, made sparks jump across a small gap in a circuit. Across the room, a simple loop of wire with its own tiny gap began to spark too, with nothing connecting them. Invisible waves were carrying energy through the air. Hertz measured them and showed that they reflect, bend and travel at the speed of light, just as Maxwell had said. They were what we now call <b>radio waves</b>.</p>
+      <p>Asked what his discovery might be good for, Hertz reportedly said it had no practical use at all. Within a decade Guglielmo Marconi was sending wireless telegraph messages, and in 1901 across the Atlantic. Radio, television, radar, Wi-Fi, mobile phones, GPS and microwave ovens all followed. The unit of frequency, the number of waves per second, is the <b>hertz</b>.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-wave">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> One family of waves</figcaption>
+    <p class="fig-intro">A charge shaking up and down sends out ripples of electric and magnetic field. Change how fast it shakes and you move through the whole spectrum: it's all the same thing.</p>
+    <canvas id="wave" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-freq">Shake rate</label><input type="range" id="r-freq" min="0" max="6" step="0.01" value="1"><output id="o-freq"></output></div>
+    <div class="spectrum" id="spectrum" aria-hidden="true"></div>
+    <p class="read" id="wave-read"></p>
+  </figure>
+</section>
+
+<!-- ═══════ PART FOUR ═══════ -->
+<section class="part" id="part-4" data-year="1879" data-place="Menlo Park">
+  <div class="part-bg" style="background-image:url(img/pearldynamo.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Power</h2><p>Lighting the world, 1879 to today</p></div>
+</section>
+
+<section class="sheet" id="ch-edison" data-ch="Let there be light" data-year="1882" data-place="New York">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>Let there be light</h2>
+    <p class="dropcap">By the 1870s, the pieces were all on the table. Faraday's generator could turn motion into electricity. Steam engines could provide the motion. What was missing was a reason for ordinary people to want electricity in their homes.</p>
+    <p>First, generators had to grow up. Faraday's disc was a toy. In 1871 the Belgian inventor <b>Zénobe Gramme</b> built a <b>dynamo</b> that produced a smooth, powerful current, and it was quickly put to work running arc lamps in factories, lighthouses and city squares. Arc lamps were dazzling but harsh, needed constant adjustment and were far too bright for a living room. The real prize was a small, soft, safe light that could replace the gas lamp.</p>
+    <p>The idea of an <b>incandescent</b> lamp was simple: run a current through a thin filament until it glows white-hot, inside a glass bulb with the air pumped out so the filament can't burn. The difficulty was finding a filament that wouldn't melt or burn through within minutes. Dozens of inventors had tried for decades.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/edison.jpg" alt="Photograph of a young Thomas Edison seated beside his phonograph" loading="lazy" width="1100" height="1386"><figcaption><b>Thomas Edison</b> 1847–1931 · In 1878, beside his phonograph, a year before the light bulb.</figcaption></figure>
+    <div class="prose">
+      <p>In England, the chemist <b>Joseph Swan</b> had been working on the problem since the 1850s and demonstrated a working carbon-filament lamp in Newcastle in 1878–79. In America, <b>Thomas Edison</b>, already famous for the phonograph, set his team at Menlo Park, New Jersey, to work on the same problem. Edison's "invention factory" tested thousands of materials. In October 1879 a filament of carbonised cotton thread glowed for over thirteen hours. Later, carbonised bamboo lasted over a thousand.</p>
+      <p>Swan and Edison have both been called the inventor of the light bulb, and they sued each other before merging their British companies in 1883. But Edison's real genius was seeing that a bulb on its own is useless. He invented the whole <em>system</em>: power stations, cables, meters to charge customers, fuses, switches, sockets and lamp holders. He was building an industry.</p>
+    </div>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/menlo.jpg" alt="The interior of Edison's Menlo Park laboratory, with long tables of glassware and shelves of bottles" loading="lazy" width="1800" height="1350"><figcaption>Edison's Menlo Park laboratory, preserved at the Henry Ford Museum in Michigan. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/bulb.jpg" alt="An early carbon-filament light bulb glowing orange" loading="lazy" width="1100" height="825"><figcaption>A carbon-filament bulb of the Edison type, glowing. Hot carbon gives a warm, dim, orange light. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/pearlwires.jpg" alt="An engraving of workers laying Edison's underground electric tubes in a New York street" loading="lazy" width="981" height="698"><figcaption>Workers lay Edison's underground cables in the streets of lower Manhattan, 1882. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>On 4 September 1882, Edison's <b>Pearl Street Station</b> in lower Manhattan started supplying electricity to paying customers. Six huge steam-driven dynamos, nicknamed "Jumbos" after a famous circus elephant, fed copper cables laid under the streets. On the first day it lit about 400 lamps for a few dozen customers, among them the offices of the banker J. P. Morgan and <em>The New York Times</em>. Within two years it was serving over 500 customers and around 10,000 lamps.</p>
+      <p>Edison's system used <b>direct current</b>, or <b>DC</b>, at about 110 volts. Direct current flows steadily in one direction, from one terminal round the circuit to the other, exactly like the current from Volta's pile. And it had one huge problem.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Two ways to spin a generator</h3>
+    <p>Spin a coil of wire between the poles of a magnet. As it turns, each side of the coil sweeps up past the north pole, then down past the south pole, then up again. By Faraday's law, the current it makes flows one way for half a turn and the opposite way for the next half. Left to itself, a generator naturally makes <b>alternating current</b>, or <b>AC</b>: current that sloshes back and forth.</p>
+    <p>To get DC out of it, early dynamos used a clever rotating switch called a <b>commutator</b>, which flips the connections every half turn so that the output always pushes the same way. Edison's dynamos did this. Try both below.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-gen">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> The generator: AC or DC</figcaption>
+    <p class="fig-intro">A coil spins between two magnets. The trace on the right shows the voltage it produces. Add a commutator to get DC, and watch what the electrons in the wire do in each case.</p>
+    <div class="segs" role="group" aria-label="Output"><button type="button" class="seg on" data-g="ac">Slip rings: AC</button><button type="button" class="seg" data-g="dc">Commutator: DC</button></div>
+    <canvas id="gen" class="cv" width="1000" height="460"></canvas>
+    <div class="ctrl"><label for="r-rpm">Spin speed</label><input type="range" id="r-rpm" min="0.05" max="1" step="0.01" value="0.25"><output id="o-rpm"></output></div>
+    <p class="read" id="gen-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>With AC, the electrons in your wires never actually go anywhere. They jiggle back and forth a tiny distance, 50 times a second in India and Europe, 60 times in the Americas. That's fine: the energy is delivered by the push, not by the electrons arriving somewhere. A bulb filament heats up whichever way the electrons are shoved through it.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-war" data-ch="The war of the currents" data-year="1888" data-place="New York">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>The war of the currents</h2>
+    <p class="dropcap">Edison's DC had a fatal flaw: it couldn't travel. Every wire has some resistance, so as current flows along it, some energy is lost as heat. At 110 volts, a Pearl Street–style station could only serve customers within about a mile. Beyond that, too much power was lost in the cables. To light a whole city you'd need a power station every couple of kilometres.</p>
+    <p>The losses in a wire depend on the <em>square</em> of the current (P<sub>loss</sub> = I² × R). So if you could deliver the same power using less current, the losses would shrink dramatically. And since power is voltage times current, the same power can be sent as a high voltage with a small current. Ten times the voltage means one tenth the current, and one <em>hundredth</em> of the losses.</p>
+    <p>The catch is that high voltage is dangerous: you don't want 10,000 volts in your kitchen. You want to send power at a high voltage, then turn it down to a safe level near the customer. With DC, in the 1880s, there was no good way to do that. With AC, there was a beautifully simple one, and it was Faraday's ring.</p>
+  </div>
+
+  <div class="prose">
+    <h3>The transformer</h3>
+    <p>Wind two coils on one iron core. Feed AC into the first coil. Its constantly changing current makes a constantly changing magnetic field in the iron, and by Faraday's law that changing field induces a current in the second coil. If the second coil has ten times as many turns, it puts out ten times the voltage (at a tenth of the current). Fewer turns: lower voltage. A <b>transformer</b> has no moving parts, can be over 99% efficient, and only works with AC, because only a changing current makes a changing field. Feed it DC and nothing comes out.</p>
+    <p>Practical transformers were developed in Europe in the early 1880s by Lucien Gaulard and John Gibbs, and in Hungary by engineers at the Ganz works. In America the entrepreneur <b>George Westinghouse</b> bought the rights, and his engineer <b>William Stanley</b> improved the design. In March 1886, Stanley lit the main street of Great Barrington, Massachusetts, with AC stepped up for transmission and stepped down again near the shops.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-loss">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> Why power lines use huge voltages</figcaption>
+    <p class="fig-intro">Send 100 megawatts, enough for a small city, down a 100 km line with a total resistance of 10 ohms. Choose the transmission voltage and see how much power arrives.</p>
+    <svg id="loss" class="loss" viewBox="0 0 900 260" role="img" aria-label="A power station sending electricity along a line to a city, with losses shown"></svg>
+    <div class="ctrl"><label for="r-kv">Line voltage</label><input type="range" id="r-kv" min="0" max="6" step="1" value="0"><output id="o-kv">230 V</output></div>
+    <div class="loss-nums" id="loss-nums"></div>
+    <p class="read" id="loss-read"></p>
+  </figure>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/tesla.jpg" alt="Photograph of Nikola Tesla in his thirties with a moustache and centre parting" loading="lazy" width="752" height="1008"><figcaption><b>Nikola Tesla</b> 1856–1943 · Arrived in New York in 1884 with, he later said, four cents in his pocket.</figcaption></figure>
+    <div class="prose">
+      <p>There was still one gap. Lamps work fine on AC, but in the 1880s nobody had a good AC motor, and factories wanted motors. That gap was filled by one of the strangest geniuses in history.</p>
+      <p><b>Nikola Tesla</b> was a Serbian engineer born in what is now Croatia. As a student, he later said, he saw a vision while walking in a park in Budapest: a magnetic field that <em>rotates</em>, made by feeding several AC currents, slightly out of step, into a ring of coils. A rotating field would drag a metal rotor round with it, with no brushes or sparking contacts at all. He sketched it in the dust with a stick.</p>
+      <p>Tesla emigrated to New York in 1884 and briefly worked for Edison, fixing dynamos. They clashed (Tesla later claimed Edison had promised him a $50,000 bonus and then called it a joke, though the story can't be confirmed), and Tesla left. In 1888 he patented his AC <b>induction motor</b> and lectured on it to the American Institute of Electrical Engineers. Westinghouse bought the patents. Now AC had everything: efficient long-distance transmission, transformers, lamps and motors.</p>
+    </div>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/westinghouse.jpg" alt="Portrait photograph of George Westinghouse with a white moustache" loading="lazy" width="1013" height="1494"><figcaption><b>George Westinghouse</b> 1846–1914, inventor of the railway air brake, who bet his company on AC. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/teslalab.jpg" alt="Tesla seated in his Colorado Springs laboratory while huge sparks arc from a giant coil above him" loading="lazy" width="537" height="553"><figcaption>Tesla in his Colorado Springs laboratory, 1899. A publicity photo made with a double exposure: he wasn't actually sitting there while the sparks flew. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <p>Edison had built his business on DC and refused to budge. He argued, with some justice, that high-voltage AC was deadly: in the 1880s New York's streets were a tangle of overhead wires, and linemen were electrocuted in full view of the public. But his campaign turned ugly. An electrical engineer named <b>Harold Brown</b>, with help from Edison's laboratory, toured with public demonstrations in which he killed dogs, calves and horses with AC to show how dangerous it was.</p>
+    <p>The grimmest chapter involved the new electric chair. New York State wanted a "humane" alternative to hanging, and Brown, quietly assisted by Edison's camp, made sure it used a Westinghouse AC generator, hoping the public would link AC with death. Edison even suggested that being executed should be called being "Westinghoused." On 6 August 1890, the murderer William Kemmler became the first person executed by electric chair. It was botched horribly: the first jolt didn't kill him, and the second burned him. Westinghouse remarked that they would have done better using an axe.</p>
+  </div>
+  <div class="callout">
+    <b>A myth to retire:</b> You may have heard that Edison electrocuted an elephant named Topsy to discredit AC. Topsy was killed at Coney Island in 1903, and the film of it was made by the Edison Manufacturing Company. But Edison himself had no known part in it, and the war of the currents had been over for years.
+  </div>
+
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/niagara.jpg" alt="Black and white photograph of the Adams power plant at Niagara Falls, a long stone building with arched windows" loading="lazy" width="1280" height="929"><figcaption>The Adams power station at Niagara Falls, 1890s: AC generators driven by falling water, sending power 40 km to Buffalo. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>In the end, physics won. In 1893 Westinghouse won the contract to light the World's Columbian Exposition in Chicago, and millions of visitors walked through a "White City" glowing with AC-powered lamps at night. Then came the big prize. Engineers had long dreamed of harnessing Niagara Falls, and after an international competition the project chose AC, with Westinghouse building the generators on Tesla's system. At midnight on 16 November 1896, power from Niagara began flowing to Buffalo, about 40 kilometres away.</p>
+      <p>Even Edison's own company gave up. In 1892 it merged with a rival to form General Electric, which went on to build AC systems too. Tesla, meanwhile, drifted into ever more visionary projects, such as wireless power transmission, and died poor and alone in a New York hotel room in 1943.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>One odd legacy of the war is that the world never agreed on a standard. Westinghouse chose 60 cycles per second; the German firm AEG chose 50. Britain eventually standardised on 50 hertz and 240 volts (now 230), and passed those standards on to India and much of its empire. The Americas mostly use 60 hertz and 120 volts. That's why a travel adapter is never quite enough.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-grid" data-ch="The biggest machine on Earth" data-year="Today" data-place="India">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>The biggest machine on Earth</h2>
+    <p class="dropcap">The grid that grew out of Niagara is sometimes called the largest machine ever built. That's not just a figure of speech. Every generator connected to it, in every power station across a country, spins in perfect lockstep.</p>
+    <p>In India, the national grid runs at 50 hertz. That means every turbine-driven generator from Rajasthan to Assam turns its magnets in step, completing 50 cycles every second. If people suddenly switch on more appliances than the stations are supplying, the extra load acts like a brake, and the frequency dips slightly, to 49.9 hertz. Grid operators watch it second by second, and power stations add or cut output to hold it steady. Let the frequency fall too far and protective systems start disconnecting stations to save them from damage, which can cascade.</p>
+    <p>That's what happened on 30 and 31 July 2012, when India's northern grids collapsed in one of the largest blackouts in history, affecting regions home to some 600 million people. Trains stopped and traffic lights went dark. The following year, on 31 December 2013, India completed a single national grid running at one frequency, "One Nation, One Grid, One Frequency," letting power flow from regions with a surplus to those with a shortage.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/genhall.jpg" alt="The generator hall of a large hydroelectric power station, with a row of round generator covers" loading="lazy" width="1280" height="852"><figcaption>Each round cover hides a generator weighing hundreds of tonnes, spinning in step with the whole grid. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/substation.jpg" alt="A high-voltage electrical substation with steel gantries, insulators and transformers" loading="lazy" width="1800" height="1350"><figcaption>A substation, where transformers step the voltage down for local distribution. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>Follow the electricity from the power station to your room and you'll see Faraday's two great inventions at every step: the generator at the start and the transformer all along the way.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-grid">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> From power station to plug</figcaption>
+    <p class="fig-intro">Step through the journey. Watch the voltage climb for the long trip and fall again as it nears your home. These are typical Indian values.</p>
+    <svg id="grid" class="grid" viewBox="0 0 1000 300" role="img" aria-label="The path of electricity from a power station through transformers and power lines to a house"></svg>
+    <div class="steps" id="grid-steps" role="group" aria-label="Stages"></div>
+    <p class="read" id="grid-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Why electricity hurts, and why birds don't care</h3>
+    <p>Here's a puzzle. A bird can perch happily on a bare power line carrying 11,000 volts. But touch the live wire in a 230-volt socket and you could die. Why?</p>
+    <p>Because voltage isn't something an object <em>has</em>: it's a difference between two points. Current only flows if there's a path between two points at different voltages. The bird's two feet are on the same wire, at the same voltage, so there's no difference to push current through its body. If its wing touched a second wire, or the pole, the current would rush through it and kill it instantly, and that's a common way for large birds to die.</p>
+    <p>You, standing on the floor, are connected to the ground, which the grid treats as zero volts. Touch the live wire and there's a 230-volt difference across your body. What harms you is the current that flows through you, and that depends on your resistance, most of which is in your skin. Dry, thick skin resists strongly; wet skin hardly at all. That's why water and electricity are such a lethal mix.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-shock">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> What a shock does</figcaption>
+    <p class="fig-intro">Touch a voltage with one hand while standing on the ground. Change the voltage and the state of your skin, and see how much current flows through your body. (Rough, typical figures for alternating current; real bodies vary a lot.)</p>
+    <div class="shock-grid">
+      <svg id="shock" viewBox="0 0 240 360" role="img" aria-label="A person touching a live wire with current flowing through the body to the ground"></svg>
+      <div>
+        <div class="segs" role="group" aria-label="Skin"><button type="button" class="seg on" data-skin="dry">Dry skin</button><button type="button" class="seg" data-skin="damp">Sweaty</button><button type="button" class="seg" data-skin="wet">Wet, bare feet</button></div>
+        <div class="ctrl col"><label for="r-volt">Voltage touched</label><input type="range" id="r-volt" min="0" max="5" step="1" value="2"><output id="o-volt"></output></div>
+        <div class="mA" id="mA"></div>
+        <div class="dose" id="dose"></div>
+        <p class="read" id="shock-read"></p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>This is why your home has protective devices. A <b>fuse</b> or <b>circuit breaker</b> cuts the power if the current gets dangerously high, protecting the wiring from overheating and catching fire. An <b>earth</b> wire connects the metal case of an appliance to the ground, so if a live wire comes loose inside, the current rushes away down the earth wire and trips the breaker instead of waiting for you to touch it. And a <b>residual-current device</b> (RCD or RCCB) compares the current going out on the live wire with the current coming back on the neutral. If even 30 milliamps goes missing, probably leaking through a human, it cuts the power in a few hundredths of a second.</p>
+  </div>
+</section>
+
+<!-- ═══════ PART FIVE ═══════ -->
+<section class="part" id="part-5" data-year="1897" data-place="Cambridge">
+  <div class="part-bg" style="background-image:url(img/die.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>The Electron</h2><p>What it really is, 1897 to 1971</p></div>
+</section>
+
+<section class="sheet alt" id="ch-electron" data-ch="Finding the electron" data-year="1897" data-place="Cambridge">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Finding the electron</h2>
+    <p class="dropcap">Here's an extraordinary fact. By 1890 the world had telegraphs, telephones, electric light, power stations and electric trams. And nobody knew what electricity actually <em>was</em>.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/thomson.jpg" alt="Portrait of J. J. Thomson with moustache and spectacles" loading="lazy" width="1100" height="1545"><figcaption><b>J. J. Thomson</b> 1856–1940 · Discovered the electron in 1897, the first particle smaller than an atom.</figcaption></figure>
+    <div class="prose">
+      <p>The clue came from glass tubes with most of the air pumped out. Seal a metal plate into each end, connect a high voltage, and a strange glow appears, coming from the negative plate (the cathode). These "cathode rays" travelled in straight lines, cast shadows and made the glass glow where they hit. Were they a kind of light, or a stream of particles?</p>
+      <p>At the Cavendish Laboratory in Cambridge, <b>J. J. Thomson</b> settled it in 1897. He showed that the rays were bent by both electric and magnetic fields, in the direction you'd expect for negatively charged particles. By balancing the two effects, he measured how much the particles were deflected for their mass. The answer was startling: whatever these particles were, they were more than a thousand times lighter than a hydrogen atom, the lightest thing known. And they were the same whatever metal the cathode was made of.</p>
+      <p>Thomson had found a piece of the atom: the <b>electron</b>. Atoms weren't indivisible after all. Every atom contained these tiny negative particles, and electric current was simply electrons on the move.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/crt.jpg" alt="One of J. J. Thomson's original glass cathode ray tubes" loading="lazy" width="1100" height="732"><figcaption>One of Thomson's cathode ray tubes. A descendant of this tube sat inside every television set until the 2000s. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>In 1909 the American physicist <b>Robert Millikan</b> measured the electron's charge directly. He sprayed a fine mist of oil droplets between two metal plates and watched individual drops through a microscope, adjusting the voltage until a charged droplet hovered in mid-air, held up by the electric force against gravity. Every droplet's charge turned out to be a whole-number multiple of one tiny amount: about 1.6 × 10<sup>−19</sup> coulombs. Charge comes in lumps, and the electron carries one lump.</p>
+      <p>And here Franklin's guess came back to bite. The particles that actually move in a wire are electrons, which carry the charge Franklin had labelled negative. So electrons flow from the negative terminal of a battery to the positive one, the opposite way to Franklin's "flow." But by 1897 every textbook, diagram and formula had been written with current flowing from + to −. Rather than rewrite everything, engineers kept Franklin's direction and called it <b>conventional current</b>. It makes no difference to any calculation, because a negative charge moving left is electrically identical to a positive charge moving right. But it has confused students ever since.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Where the energy really goes</h3>
+    <p>Now for the most mind-bending idea in this whole story. If the electrons in a wire crawl at a snail's pace and, in AC, just jiggle on the spot, how does the energy get from the power station to your bulb?</p>
+    <p>The answer, worked out by the English physicist <b>John Henry Poynting</b> in 1884 using Maxwell's equations, is that the energy doesn't travel inside the wire at all. It travels through the <em>space around</em> the wire, in the electric and magnetic fields. The wire acts as a guide that steers the fields, the way rails guide a train. The electrons inside the wire are like the rails' grip: necessary, but they aren't what's carrying the cargo. When you flip the switch, an electromagnetic wave races along the outside of the wire at close to the speed of light, and the energy pours into the bulb's filament from the field around it.</p>
+    <p>It sounds absurd, but it's how physicists understand every circuit, and it's the same physics that carries energy from the Sun to the Earth through empty space.</p>
+
+    <h3>Why some things conduct</h3>
+    <p>One mystery was left over from Stephen Gray: why exactly are metals full of free electrons while glass has none? The answer had to wait for quantum mechanics in the late 1920s and early 1930s. Electrons in a solid can only have certain allowed energies, grouped into "bands." In a metal, the highest band is only partly full, so electrons can easily shift into nearby empty states and move. In an insulator, the band is completely full and there is a big energy gap before the next empty one, so nothing can move. And in between is a third class of material with only a small gap, where a little energy, from heat, light or impurities, can set a few electrons free. These are the <b>semiconductors</b>, and they were about to change everything again.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-transistor" data-ch="Switches made of sand" data-year="1947" data-place="Murray Hill">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>Switches made of sand</h2>
+    <p class="dropcap">By the 1940s, electricity was doing more than delivering power. It was carrying information: telephone calls, radio broadcasts and, from the war years onward, the calculations of the first electronic computers.</p>
+    <p>All of that ran on <b>vacuum tubes</b>, glass bulbs descended from Thomson's cathode-ray tubes and from Edison's light bulbs. A tube could amplify a weak signal or act as a switch, turning a current on and off thousands of times a second with no moving parts. But tubes were big, fragile, power-hungry and hot, and they burned out like light bulbs. The ENIAC computer of 1945 used about 18,000 of them, weighed some 27 tonnes and needed constant repairs.</p>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/bardeen.jpg" alt="Black and white photograph of John Bardeen, William Shockley and Walter Brattain at a laboratory bench" loading="lazy" width="1100" height="871"><figcaption>John Bardeen, William Shockley and Walter Brattain at Bell Labs, 1948. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>At Bell Telephone Laboratories in Murray Hill, New Jersey, a team was trying to build a solid replacement out of semiconductor crystals. In December 1947, <b>John Bardeen</b> and <b>Walter Brattain</b>, working in the group led by <b>William Shockley</b>, pressed two gold contacts very close together onto a slab of germanium. A small current through one contact controlled a much larger current through the other. It amplified. They had made the first <b>transistor</b>.</p>
+      <p>The three shared the Nobel Prize in Physics in 1956. (Bardeen later won a second one, for explaining superconductivity, the only person to win the physics prize twice.)</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/transistor.jpg" alt="A replica of the first point-contact transistor: a wedge of plastic with gold foil pressed onto a germanium crystal" loading="lazy" width="380" height="441"><figcaption>A replica of the first transistor of 1947: a plastic wedge pressing gold foil onto germanium. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+    <p>A transistor is, at heart, a switch with no moving parts that is flipped by electricity instead of a finger. In a modern transistor, a small voltage on a terminal called the <b>gate</b> pulls electrons into a thin layer of silicon underneath it, opening a conducting channel between two other terminals. Remove the voltage and the channel vanishes, so current stops. On or off: 1 or 0.</p>
+    <p>And with switches you can do logic. Wire two switches in a row and current only flows if both are on: that's an <b>AND</b> gate. Wire them side by side and current flows if either is on: an <b>OR</b> gate. Combine enough of these gates and you can add numbers, compare them, store them and follow instructions. Every computer, from a calculator to the largest AI data centre, is nothing more than an enormous number of these switches.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-gate">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 16</span> Thinking with switches</figcaption>
+    <p class="fig-intro">Each transistor is a switch controlled by a voltage. Press the inputs and see when the light comes on. Then change how the two transistors are wired.</p>
+    <div class="segs" role="group" aria-label="Gate"><button type="button" class="seg on" data-gate="and">In series: AND</button><button type="button" class="seg" data-gate="or">Side by side: OR</button></div>
+    <svg id="gate" class="gate" viewBox="0 0 900 320" role="img" aria-label="Two transistors wired as a logic gate controlling a lamp"></svg>
+    <div class="ctrl"><button type="button" class="btn tog" id="in-a" aria-pressed="false">Input A: 0</button><button type="button" class="btn tog" id="in-b" aria-pressed="false">Input B: 0</button></div>
+    <p class="read" id="gate-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The next leap was making many transistors at once. In 1958 <b>Jack Kilby</b> at Texas Instruments built several components on a single piece of germanium, and in 1959 <b>Robert Noyce</b> at Fairchild Semiconductor worked out how to make whole circuits on a flat slice of silicon, connected by thin metal tracks printed on top. This was the <b>integrated circuit</b>, or chip. Silicon, refined from ordinary sand, became the most important material of the century.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/chip4004.jpg" alt="An Intel 4004 microprocessor in its white ceramic package with the lid removed, showing the silicon chip" loading="lazy" width="1280" height="593"><figcaption>The Intel 4004 of 1971, the first commercial microprocessor: a whole computer processor on one chip, with about 2,300 transistors. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Engineers then learned to make transistors smaller every year. In 1965 Gordon Moore, a co-founder of Intel, noticed that the number of transistors on a chip was doubling at a steady pace, roughly every two years, and the pattern held for half a century. The first commercial microprocessor, Intel's 4004 of 1971, had about 2,300 transistors. The largest chips today have well over a hundred billion, each one a switch only a few dozen atoms across, flipping billions of times a second.</p>
+    </div>
+  </div>
+  <div class="tcount" id="tcount"></div>
+</section>
+
+<!-- ═══════ PART SIX ═══════ -->
+<section class="part" id="part-6" data-year="Today" data-place="Everywhere">
+  <div class="part-bg" style="background-image:url(img/bhadla.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Six</span><h2>The Second Electric Age</h2><p>Sun, batteries and the return of DC</p></div>
+</section>
+
+<section class="sheet" id="ch-now" data-ch="The second electric age" data-year="2025" data-place="Everywhere">
+  <div class="prose">
+    <p class="chap-n">Chapter 15</p>
+    <h2>The second electric age</h2>
+    <p class="dropcap">For most of the twentieth century, making electricity meant one thing: spinning Faraday's generator. Burn coal or gas to boil water, let the steam spin a turbine, and the turbine turns the generator. Nuclear power stations do the same thing with heat from splitting atoms; hydroelectric dams use falling water; wind turbines use the wind. All of them are, at heart, Faraday's disc on a gigantic scale.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/threegorges.jpg" alt="The Three Gorges Dam on the Yangtze river, a long concrete wall with red gantry cranes" loading="lazy" width="1800" height="1118"><figcaption>The Three Gorges Dam in China, the largest power station on Earth: 32 giant generators driven by the Yangtze. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/wind.jpg" alt="A row of white offshore wind turbines standing in a calm grey sea" loading="lazy" width="1800" height="1311"><figcaption>Offshore wind turbines. Each one is a generator on a stick, with the wind doing the spinning. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>But one kind of electricity doesn't spin anything at all.</p>
+
+    <h3>Electricity straight from sunlight</h3>
+    <p>In 1839 a nineteen-year-old French physicist, <b>Edmond Becquerel</b>, noticed that shining light on certain materials in his father's laboratory produced a small electric current. Nobody could explain it until 1905, when <b>Albert Einstein</b> proposed that light comes in packets of energy, later called photons, and that a single photon can knock a single electron free. (This, not relativity, is what won him the Nobel Prize.)</p>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/solarcell.jpg" alt="A black and white photograph of an early Bell Labs solar battery made of silicon cells" loading="lazy" width="1280" height="1707"><figcaption>An early Bell Labs "solar battery," 1950s. Its silicon cells turned about 6% of sunlight into electricity. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>In 1954, three Bell Labs scientists, Daryl Chapin, Calvin Fuller and Gerald Pearson, built the first practical <b>silicon solar cell</b>, the same semiconductor technology as the transistor. A solar cell is a thin sandwich of two slightly different kinds of silicon. Where they meet, a built-in electric field forms. When a photon knocks an electron loose, the field sweeps it to one side, and if you connect a wire, it flows round as a current. No moving parts, no fuel, nothing burned.</p>
+      <p>For decades solar cells were too expensive for anything but satellites. Then mass production, mostly in China, made them astonishingly cheap: the cost of solar power fell by around 90% in the 2010s alone. Modern panels convert about a fifth of the sunlight that hits them into electricity, and they produce DC.</p>
+    </div>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/bhadla.jpg" alt="Rows of solar panels stretching to the horizon in the Rajasthan desert" loading="lazy" width="1800" height="1013"><figcaption>Part of the Bhadla solar park in the Thar desert, Rajasthan, one of the largest solar installations in the world. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>India has become one of the world's biggest builders of solar power. By mid-2026 more than half of the country's installed generating capacity, over 300 gigawatts, came from non-fossil sources, with solar the largest share. Worldwide, according to the energy think-tank Ember, renewables produced about 34% of the world's electricity in 2025, overtaking coal for the first time in about a century.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-mix">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 17</span> Where the world's electricity comes from</figcaption>
+    <p class="fig-intro">Share of global electricity generation by source. Tap a year.</p>
+    <div class="segs" role="group" aria-label="Year"><button type="button" class="seg" data-y="2000">2000</button><button type="button" class="seg" data-y="2015">2015</button><button type="button" class="seg on" data-y="2025">2025</button></div>
+    <div class="mix" id="mix"></div>
+    <p class="fig-note">Approximate shares, based on Ember's global electricity data. "Other" includes oil and other fossil fuels.</p>
+  </figure>
+
+  <div class="prose">
+    <h3>Volta's pile, perfected</h3>
+    <p>Sunshine and wind come and go, so the second electric age needs storage, and that means batteries. The <b>lithium-ion</b> battery in your phone works on Volta's principle with better materials. Lithium is the lightest metal and gives up its outer electron very readily. In the 1970s <b>Stanley Whittingham</b> showed that lithium ions could slot in and out of layers of another material. In 1980 <b>John Goodenough</b> found a cobalt oxide that gave much higher voltage, and in 1985 <b>Akira Yoshino</b> made a safe, rechargeable design. Sony started selling them in 1991. The three shared the 2019 Nobel Prize in Chemistry; Goodenough, at 97, was the oldest Nobel laureate ever.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/liion.jpg" alt="A cylindrical lithium-ion battery cell beside its opened casing" loading="lazy" width="1100" height="1018"><figcaption>A cylindrical lithium-ion cell. An electric car carries thousands of these, or larger versions of them. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>When you charge a lithium-ion cell, the charger pushes lithium ions out of the metal oxide side and packs them into layers of graphite on the other, like loading a spring. When you use the phone, the ions drift back through the electrolyte while their electrons, unable to follow, go the long way round, through the phone's circuits. Exactly the trick Volta found in 1800, refined for two hundred years.</p>
+      <p>Lithium-ion batteries made electric cars practical. An electric motor, descended from Faraday's spinning wire and Tesla's rotating field, turns roughly 90% of the battery's energy into motion. A petrol engine wastes most of its fuel as heat.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>The revenge of DC</h3>
+    <p>Here's the twist in the tale. Solar panels make DC. Batteries store DC. Every phone, laptop, LED bulb and computer chip runs on DC internally, which is why they need chargers and adapters: the little box converts the wall's AC to the low-voltage DC the device wants. Edison's current never went away; it just moved inside our gadgets.</p>
+    <p>And it's back on the grid too. Once transistors became powerful enough to switch huge currents, engineers could finally convert DC between voltages efficiently, the thing that was impossible in Edison's day. For very long distances and undersea cables, <b>high-voltage direct current</b> (HVDC) now loses less energy than AC. China's Changji–Guquan line carries 12 gigawatts of DC at 1.1 million volts over about 3,300 kilometres, from the coal and wind of Xinjiang to the cities of the east. India runs large HVDC links too, carrying power from the north-east and central India to distant cities.</p>
+    <p>The war of the currents, it turns out, ended in a truce. AC runs the grid, DC runs the gadgets, and transistors translate between them.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-bill">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 18</span> What does it actually cost?</figcaption>
+    <p class="fig-intro">Your bill is just watts × hours. Set how long you use each appliance a day and your price per unit (one unit = one kilowatt-hour).</p>
+    <div class="bill" id="bill"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Not everyone has a bill to worry about. According to the International Energy Agency, about 730 million people, most of them in sub-Saharan Africa, still had no electricity at home in 2024. For them, the world Faraday and Edison built hasn't arrived yet. In India, the last village to be connected to the grid, Leisang in Manipur, was electrified in April 2018, though connecting every <em>household</em> took longer.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/earthnight.jpg" alt="A NASA satellite composite of the Earth at night, with city lights glowing across the continents" loading="lazy" width="1800" height="900"><figcaption>The Earth at night, from NASA satellite images. Every point of light is electricity. The dark patches are oceans, deserts, forests, and places still waiting. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<!-- ═══════ EPILOGUE ═══════ -->
+<section class="sheet night" id="ch-end" data-ch="Flip it again" data-year="Today" data-place="Your room">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>Flip the switch again</h2>
+    <p class="dropcap">Now go back to that light switch, and see what you know.</p>
+    <p>Somewhere far away, steam or water or wind is spinning a coil inside a magnet, and by Faraday's law, the changing magnetism pushes on the electrons in the copper: alternating current, 50 times a second. A transformer, Faraday's ring grown to the size of a house, steps the voltage up to hundreds of thousands of volts, so the current is small and little energy is lost as heat on the long journey, which is the reason AC beat Edison's DC. The power crosses the country, every generator on the grid turning in lockstep. Substation after substation steps it down, until a transformer on a pole outside your building delivers it at 230 volts.</p>
+    <p>In the wire in your wall, the copper's free electrons, the ones Stephen Gray's thread was full of, are packed shoulder to shoulder. When your switch closes, the push races along at near the speed of light, carried by the fields around the wire as Maxwell and Poynting worked out, and every electron along the way starts jiggling at once, as Nollet's monks jumped together. In the bulb, electrons forced through a thin filament, or through the semiconductor of an LED, give up their energy, and out comes light, which is itself an electromagnetic wave.</p>
+    <p>Two rules: opposites attract, and charge is never created or destroyed. A Greek with a piece of amber, a Queen's doctor, a pensioner with a flying boy, a printer with a kite, an anatomist with frogs, a professor with a stack of coins, a bookbinder with a ring of iron, and two rivals fighting over which way the current should flow. It all happens in the time it takes to lift your finger.</p>
+  </div>
+
+  <div class="quiz-wrap" id="fig-quiz">
+    <h3 class="qz-h">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+  </div>
+
+  <h3 class="units-h">The units, and the people behind them</h3>
+  <div class="units" id="units"></div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>David Bodanis, <em>Electric Universe</em> (2005): a lively narrative history of electricity.</li>
+      <li>Patricia Fara, <em>An Entertainment for Angels: Electricity in the Enlightenment</em> (2002), on Gray, Nollet and Franklin.</li>
+      <li>Nancy Forbes and Basil Mahon, <em>Faraday, Maxwell, and the Electromagnetic Field</em> (2014).</li>
+      <li>Jill Jonnes, <em>Empires of Light: Edison, Tesla, Westinghouse, and the Race to Electrify the World</em> (2003).</li>
+      <li>Richard Feynman, <em>The Feynman Lectures on Physics</em>, Vol. II, especially ch. 27 on field energy and the Poynting vector.</li>
+      <li>Royal Institution archives on Davy and Faraday; Faraday's laboratory diary entry of 29 August 1831.</li>
+      <li>Engineering and Technology History Wiki (IEEE): Nollet, Pearl Street Station, Niagara Falls power milestones.</li>
+      <li>Ember, <em>Global Electricity Review 2025</em> and <em>2026</em>, for the global generation mix.</li>
+      <li>International Energy Agency, electricity access statistics (2024 data); India Ministry of New and Renewable Energy capacity figures (2026).</li>
+      <li>Hitachi Energy, Changji–Guquan UHVDC link project data.</li>
+      <li>IEC 60479 on the effects of current on the human body (thresholds shown are typical values and vary between people).</li>
+    </ul>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Blood_Vessels_(214965329).jpeg">Blood Vessels (214965329)</a> · <a href="https://commons.wikimedia.org/wiki/File:William_Gilbert_45626i.jpg">William Gilbert 45626i</a> · <a href="https://commons.wikimedia.org/wiki/File:Guericke_Schwefelkugel.jpg">Guericke Schwefelkugel</a> · <a href="https://commons.wikimedia.org/wiki/File:Andreas_Cunaeus_discovering_the_Leyden_jar.png">Andreas Cunaeus discovering the Leyden jar</a> · <a href="https://commons.wikimedia.org/wiki/File:Jean_Antoine_Nollet.jpg">Jean Antoine Nollet</a> · <a href="https://commons.wikimedia.org/wiki/File:West_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_(ca_1816).jpg">West - Benjamin Franklin Drawing Electricity from the Sky (ca 1816)</a> · <a href="https://commons.wikimedia.org/wiki/File:Richmanns_Tod_1753.jpg">Richmanns Tod 1753</a> · <a href="https://commons.wikimedia.org/wiki/File:Balance_de_Charles_Augustin_de_Coulomb.png">Balance de Charles Augustin de Coulomb</a> · <a href="https://commons.wikimedia.org/wiki/File:Luigi_Galvani_Experiment.jpeg">Luigi Galvani Experiment</a> · <a href="https://commons.wikimedia.org/wiki/File:ETH-BIB-Volta%2C_Alessandro_(1745-1827)-Portrait-Portr_02303.tif">ETH-BIB-Volta, Alessandro (1745-1827)-Portrait-Portr 02303</a> · <a href="https://commons.wikimedia.org/wiki/File:VoltaBattery.JPG">VoltaBattery</a> · <a href="https://commons.wikimedia.org/wiki/File:Volta_pr%C3%A9sente_son_invention_%C3%A0_Napol%C3%A9on_(crop_to_match).jpg">Volta présente son invention à Napoléon (crop to match)</a> · <a href="https://commons.wikimedia.org/wiki/File:ETH-BIB-Ohm%2C_Georg_Simon_(1789-1854)-Portrait-Portr_08142.tif">ETH-BIB-Ohm, Georg Simon (1789-1854)-Portrait-Portr 08142</a> · <a href="https://commons.wikimedia.org/wiki/File:Faraday_Michael_Christmas_lecture.jpg">Faraday Michael Christmas lecture</a> · <a href="https://commons.wikimedia.org/wiki/File:ETH-BIB-Oersted%2C_Hans_Christian_(1777-1851)-Portrait-Portr_08146.tif">ETH-BIB-Oersted, Hans Christian (1777-1851)-Portrait-Portr 08146</a> · <a href="https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Marie_Amp%C3%A8re._Stipple_engraving_by_A._Tardieu_after_hi_Wellcome_V0000145.jpg">André Marie Ampère. Stipple engraving by A. Tardieu after hi Wellcome V0000145</a> · <a href="https://commons.wikimedia.org/wiki/File:Joseph_Henry_-_Brady-Handy.jpg">Joseph Henry - Brady-Handy</a> · <a href="https://commons.wikimedia.org/wiki/File:Der_Apparat_im_September_1837.jpg">Der Apparat im September 1837</a> · <a href="https://commons.wikimedia.org/wiki/File:A_deck_scene_on_the_'Great_Eastern'_RMG_BHC4252.tiff">A deck scene on the 'Great Eastern' RMG BHC4252</a> · <a href="https://commons.wikimedia.org/wiki/File:Faraday_with_glass_bar_bw.jpg">Faraday with glass bar bw</a> · <a href="https://commons.wikimedia.org/wiki/File:Faradays_transformer.png">Faradays transformer</a> · <a href="https://commons.wikimedia.org/wiki/File:Faraday_disk_generator.jpg">Faraday disk generator</a> · <a href="https://commons.wikimedia.org/wiki/File:James_Clerk_Maxwell_profile.jpg">James Clerk Maxwell profile</a> · <a href="https://commons.wikimedia.org/wiki/File:Heinrich_Hertz.jpg">Heinrich Hertz</a> · <a href="https://commons.wikimedia.org/wiki/File:Edision_PowerPlant%2C_Pearl_Street_NYC.jpg">Edision PowerPlant, Pearl Street NYC</a> · <a href="https://commons.wikimedia.org/wiki/File:Edison_and_phonograph.jpg">Edison and phonograph</a> · <a href="https://commons.wikimedia.org/wiki/File:Menlo_Park_Laboratory_of_Thomas_Edison_site_of_the_Invention_of_the_light_bulb_in_Dearborn%2C_Michigan_at_Greenfield_Village_The_Henry_Ford_Museum_from_Menlo_Park%2C_New_Jersey.JPG">Menlo Park Laboratory of Thomas Edison site of the Invention of the light bulb in Dearborn, Michigan at Greenfield Village The Henry Ford Museum from Menlo Park, New Jersey</a> · <a href="https://commons.wikimedia.org/wiki/File:Electropolis_Mulhouse_189.JPG">Electropolis Mulhouse 189</a> · <a href="https://commons.wikimedia.org/wiki/File:Laying_the_electrical_Tubes_electric_lines_under_street_Edison_Pearl_Street_Utility_June_21_1882_Harpers_Weekly_-_detail.png">Laying the electrical Tubes electric lines under street Edison Pearl Street Utility June 21 1882 Harpers Weekly - detail</a> · <a href="https://commons.wikimedia.org/wiki/File:Nikola_Tesla_(1890).jpg">Nikola Tesla (1890)</a> · <a href="https://commons.wikimedia.org/wiki/File:George_Westinghouse.jpg">George Westinghouse</a> · <a href="https://commons.wikimedia.org/wiki/File:Tesla_Colorado_Springs_lab-Tesla_in_front_of_magnifying_coil.jpg">Tesla Colorado Springs lab-Tesla in front of magnifying coil</a> · <a href="https://commons.wikimedia.org/wiki/File:Edward_D._Adams_Station_Power_Plant_120720pv.jpg">Edward D. Adams Station Power Plant 120720pv</a> · <a href="https://commons.wikimedia.org/wiki/File:Sayano-Shushenskaya_HPS_-_generator_hall.jpg">Sayano-Shushenskaya HPS - generator hall</a> · <a href="https://commons.wikimedia.org/wiki/File:Switchyard_of_electric_substation_750kV.png">Switchyard of electric substation 750kV</a> · <a href="https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png">The Intel 4004 CPU</a> · <a href="https://commons.wikimedia.org/wiki/File:J._J._Thomson_(5227651).jpg">J. J. Thomson (5227651)</a> · <a href="https://commons.wikimedia.org/wiki/File:J_J_Thomsons_cathode_ray_tube_with_magnet_coils%2C_1897._(9663807404).jpg">J J Thomsons cathode ray tube with magnet coils, 1897. (9663807404)</a> · <a href="https://commons.wikimedia.org/wiki/File:Bell_telephone_magazine_(1922)_(14755881622).jpg">Bell telephone magazine (1922) (14755881622)</a> · <a href="https://commons.wikimedia.org/wiki/File:Nachbau_des_ersten_Transistors.jpg">Nachbau des ersten Transistors</a> · <a href="https://commons.wikimedia.org/wiki/File:Intel_4004_open_2.jpg">Intel 4004 open 2</a> · <a href="https://commons.wikimedia.org/wiki/File:AMP_Energy_Bhadla_Solar_Power_Plant.jpg">AMP Energy Bhadla Solar Power Plant</a> · <a href="https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg">ThreeGorgesDam-China2009</a> · <a href="https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg">Middelgrunden wind farm 2009-07-01 edit filtered</a> · <a href="https://commons.wikimedia.org/wiki/File:SolarModul_1954.jpg">SolarModul 1954</a> · <a href="https://commons.wikimedia.org/wiki/File:Lithium-Ion_Cell_cylindric.JPG">Lithium-Ion Cell cylindric</a> · <a href="https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg">The earth at night</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

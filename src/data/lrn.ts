@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'electricity',
+    title: 'The Spark: How Electricity Works, from Amber to the Grid',
+    deck: 'Charge, current, voltage, magnetism, AC and DC, the grid and the transistor, built up from a single electron and told through the people who worked it out, from Thales and Franklin to Faraday, Edison and Tesla.',
+    topic: 'Physics',
+    date: '2026-11-29',
+    minutes: 65,
+    interactives: 18,
+    cover: '/lrn/_covers/electricity.svg',
+    bg: '#0b0f1a',
+    fg: '#e7ecf7',
+    accent: '#ffd84a',
+  },
+  {
     slug: 'systems',
     title: 'Who Rules, Who Owns: Democracy, Capitalism, Socialism, Communism and More, Explained',
     deck: 'Monarchy to democracy, feudalism to capitalism, socialism, communism, fascism and empire: what the words really mean, how each one came about, from Athens to Plassey to Berlin, and why the two Koreas are history\'s cleanest experiment.',
