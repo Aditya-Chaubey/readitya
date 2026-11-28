@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121514">
+<title>Casefiles — Corrigan County</title>
+<meta name="description" content="Long, hard, fair-play crime mysteries set in Corrigan County. Play in your browser.">
+<link rel="stylesheet" href="css/engine.css">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  body{min-height:100vh}
+  .lib{max-width:1100px;margin:0 auto;padding:3rem 1.4rem 4rem}
+  .lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.2rem;margin-bottom:2rem}
+  .lib-head h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0;line-height:1}
+  .lib-head .kicker{font-family:var(--typew);letter-spacing:.3em;color:var(--accent);font-size:.8rem}
+  .lib-head p{font-family:var(--serif);font-size:1.1rem;max-width:52ch;color:var(--muted);margin:.6rem 0 0}
+  .casecard{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .2s}
+  .casecard:hover{border-color:var(--accent)}
+  .cc-img{min-height:340px;background-size:cover;background-position:center;position:relative}
+  .cc-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg2))}
+  .cc-body{padding:1.8rem 1.8rem 1.6rem;display:flex;flex-direction:column;gap:.6rem}
+  .cc-no{font-family:var(--type);color:var(--muted);font-size:.8rem;letter-spacing:.1em}
+  .cc-body h2{font-size:2.4rem;margin:0}
+  .cc-tag{font-family:var(--serif);font-style:italic;font-size:1.2rem}
+  .cc-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+  .cc-meta span{border:1px solid var(--line);border-radius:30px;padding:.15rem .7rem;font-size:.8rem;color:var(--muted)}
+  .cc-prog{margin-top:auto;font-size:.9rem;color:var(--accent2)}
+  .cc-go{align-self:flex-start;margin-top:.8rem}
+  .note{margin-top:2.5rem;color:var(--muted);font-size:.9rem;font-family:var(--serif);max-width:70ch}
+  .soon{margin-top:1.4rem;border:1px dashed var(--line);border-radius:16px;padding:1.4rem;color:var(--muted);font-family:var(--serif)}
+  @media(max-width:760px){.casecard{grid-template-columns:1fr}.cc-img{min-height:220px}.cc-img:after{background:linear-gradient(0deg,var(--bg2),transparent 50%)}}
+</style>
+</head>
+<body>
+<main class="lib">
+  <header class="lib-head">
+    <div><div class="kicker">STATE BUREAU OF INVESTIGATION · CORRIGAN COUNTY FIELD UNIT</div><h1>Casefiles</h1>
+    <p>Long, hard, fair-play mysteries. Everything you need is in the evidence. Nobody will tell you what matters.</p></div>
+    <a href="/" class="btn ghost small">readitya.com</a>
+  </header>
+  <a class="casecard" href="play.html?case=drawdown">
+    <div class="cc-img" style="background-image:url('cases/drawdown/assets/flats-wide.webp')"></div>
+    <div class="cc-body">
+      <div class="cc-no">CASE SBI-CC-26-0117 · ORIGINALS</div>
+      <h2>Drawdown</h2>
+      <div class="cc-tag">Every November they lower the lake. This year it gave something back.</div>
+      <p class="muted">The town pharmacist is found among the pilings of the old mill pond, at the spot where her brother drowned thirty-seven years ago. The sheriff says the lake took another Halvorsen. Her sister says she never went near that water.</p>
+      <div class="cc-meta"><span>2–3 hours</span><span>Hard</span><span>Adult themes: addiction, death, grief</span></div>
+      <div class="cc-prog" id="prog-drawdown"></div>
+      <span class="btn cc-go">Open the file</span>
+    </div>
+  </a>
+  <div class="soon">More cases from Corrigan County, and the first Cold File, are in preparation.</div>
+  <p class="note">Progress saves in this browser. Works best on a laptop or desktop; playable on a phone. Sound is off until you turn it on in settings. Hints are off unless you ask for them.</p>
+</main>
+<script>
+try{const s=JSON.parse(localStorage.getItem('casefiles:drawdown:v1'));if(s){const el=document.getElementById('prog-drawdown');el.textContent=s.final&&s.final.done?'Closed · '+(s.final.solved?'report accepted':'report not accepted'):'In progress · Act '+s.act+' · '+Object.keys(s.found||{}).length+' items in evidence';}}catch(e){}
+if('serviceWorker' in navigator && !/^(localhost|127.)/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Head: How to Think Clearly (and Catch Your Brain Lying) — lrn</title>
+<meta name="description" content="A playable guide to thinking clearly: the traps your brain falls into, the games that spring them on you, and the tools that get you out. 17 mini-games.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Rubik:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="think.css">
+<script src="think.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="edge-fog" id="edge-fog" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="bar" id="bar">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <div class="meter" aria-label="Clarity score">
+    <span class="m-lab">Clarity</span>
+    <div class="m-track"><i id="m-fill"></i></div>
+    <b id="m-num">0</b>
+  </div>
+  <button class="levels-btn" id="levels-btn" type="button" aria-expanded="false" aria-controls="levels">Levels <span id="lv-cur">0/14</span></button>
+</header>
+<nav class="levels" id="levels" aria-label="Levels" hidden></nav>
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <div class="hero-clear">
+    <p class="kicker"><span class="lc">lrn</span> · No. 20 · Mind</p>
+    <h1 id="title"><span class="t1">Clear</span><span class="t2">Head</span></h1>
+    <p class="deck">How to think clearly, spot the traps your brain sets for you, and get out of them. Seventeen games, all rigged against you. You will lose some. That's the point.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-28">November 2026</time> · 55 min · 17 games</p>
+  </div>
+  <canvas class="fog" id="fog" aria-hidden="true"></canvas>
+  <p class="wipe-hint" id="wipe-hint" aria-hidden="true">← wipe the fog away →</p>
+  <div class="noggin hero-nog" id="hero-nog" aria-hidden="true"></div>
+  <a class="hero-cue" href="#story">Start level 1 ↓</a>
+</section>
+
+<main id="story">
+
+<!-- PROLOGUE -->
+<section class="cream" id="lv-0" data-lv="0" data-name="The easiest person to fool">
+  <div class="prose">
+    <p class="dropcap">Here's a confession your brain will never make on its own: it is lying to you. Constantly. Cheerfully. And with total confidence.</p>
+    <p>Not big lies, mostly. Little ones. It tells you a coin is “due” to land tails. It tells you the guy who aced his first exam is a genius and the one who flopped is hopeless. It tells you that because you paid for the concert ticket you'd better go, even though it's pouring and you'd rather be asleep. It tells you that you're 99% sure of things you have no business being 60% sure of.</p>
+    <p>The physicist Richard Feynman put the whole problem in one line, in a 1974 speech to new Caltech graduates:</p>
+  </div>
+  <blockquote class="big-quote"><p>“The first principle is that you must not fool yourself — and you are the easiest person to fool.”</p><cite>Richard Feynman, “Cargo Cult Science”</cite></blockquote>
+  <div class="prose">
+    <p>Thinking clearly isn't about being a genius. Plenty of geniuses think muddily, and we'll meet some. It's about knowing where your brain cuts corners, catching it in the act, and having a few simple tools ready when it matters.</p>
+    <p>So here's how this works. Each level has a <strong>trap</strong>, a <strong>game</strong> that springs it on you before you see it coming, and an <strong>escape</strong>, the tool that gets you out. Play honestly. You'll collect <strong>clarity points</strong> as you go (top of the screen), and the fog at the edges of the page will lift as you learn.</p>
+    <p>Meet your guide. This is Noggin, your brain. Noggin means well.</p>
+  </div>
+  <div class="intro-nog"><div class="noggin" id="intro-nog"></div><p class="bubble">Hi! I'm extremely confident about everything. What could go wrong?</p></div>
+</section>
+
+<!-- 1 -->
+<section class="paper" id="lv-1" data-lv="1" data-name="Two brains">
+  <header class="lv-head"><span class="lv-badge">Level 1</span><h2>You have two brains (and the lazy one is driving)</h2><p class="lv-trap"><b>Trap:</b> answering the easy question instead of the real one</p></header>
+  <div class="prose">
+    <p>Quick. Don't think too hard. Just answer.</p>
+  </div>
+  <figure class="game" id="g-crt">
+    <figcaption class="g-head"><span class="g-n">Game 1</span> Three quick ones <span class="g-pts">+30</span></figcaption>
+    <div class="crt" id="crt"></div>
+  </figure>
+  <div class="prose">
+    <p>If you said ₹10, you're in excellent company. These three questions are the <strong>Cognitive Reflection Test</strong> (in the original, the bat and ball cost $1.10), published by the psychologist Shane Frederick in 2005. Daniel Kahneman reported that more than half the students at Harvard, MIT and Princeton gave the intuitive, wrong answer to the bat-and-ball question. These are not dim people. They just didn't check.</p>
+    <p>Kahneman, who won a Nobel Prize for this sort of work, describes the mind as having two modes. <strong>System 1</strong> is fast, automatic and effortless: it reads faces, finishes your sentences, and catches a ball without doing any physics. <strong>System 2</strong> is slow, deliberate and effortful: it does long division, fills in tax forms and checks whether ₹10 actually works.</p>
+    <p>System 1 is brilliant, and it runs most of your life. The problem is that it's a <em>substitution machine</em>. Faced with a hard question, it quietly answers an easier one and hands you the result with a warm glow of certainty. “₹110 total, ₹100 more” sounds like “₹100 and ₹10,” so out pops ₹10. System 2 could catch it. But System 2 is lazy, and it mostly signs whatever System 1 puts in front of it.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Notice the click</h3><p>The danger sign isn't difficulty, it's <em>ease</em>. When an answer arrives instantly and feels obviously right, on a question that matters, that's your cue to slow down and check it. Ask: “What question did I actually just answer?”</p></aside>
+</section>
+
+<!-- 2 -->
+<section class="cream" id="lv-2" data-lv="2" data-name="Seeing what you expect">
+  <header class="lv-head"><span class="lv-badge">Level 2</span><h2>You only look where you expect to be right</h2><p class="lv-trap"><b>Trap:</b> confirmation bias</p></header>
+  <div class="prose">
+    <p>In 1960 the psychologist Peter Wason gave people a little puzzle. Try it. I'm thinking of a rule about sequences of three numbers. The sequence <b class="mono">2, 4, 6</b> follows my rule. Your job: figure out the rule. You can test as many sequences as you like, and I'll tell you whether each one fits. When you're confident, make your guess.</p>
+  </div>
+  <figure class="game" id="g-wason">
+    <figcaption class="g-head"><span class="g-n">Game 2</span> The 2-4-6 puzzle <span class="g-pts">+40</span></figcaption>
+    <div class="wason">
+      <form class="w-form" id="w-form">
+        <input type="number" id="w-a" aria-label="First number" value="8"><input type="number" id="w-b" aria-label="Second number" value="10"><input type="number" id="w-c" aria-label="Third number" value="12">
+        <button type="submit">Test it</button>
+      </form>
+      <ul class="w-log" id="w-log"><li class="yes"><span class="mono">2, 4, 6</span><b>fits ✓</b></li></ul>
+      <div class="w-guess"><span>Think you know the rule?</span><div class="w-opts" id="w-opts"></div></div>
+      <p class="w-out" id="w-out"></p>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>Most people test sequences like 8-10-12 and 20-22-24, get a happy “fits ✓” every time, and confidently announce “numbers going up by two.” Wrong. The rule was simply <em>any three numbers in increasing order</em>. In Wason's original experiment, only 6 of his 29 participants announced the correct rule on their first try.</p>
+    <p>The trick is that “going up by two” is a perfectly good theory that fits every test you're likely to try. The only way to discover it's wrong is to test something your theory says <em>won't</em> work, like 1, 2, 3 or 5, 20, 400, and be surprised when it does. Almost nobody does that. We test to confirm, not to refute.</p>
+    <p>That's <strong>confirmation bias</strong>, and it's everywhere. You notice the news stories that fit your politics. You remember the times your hunch was right. You Google “is coffee good for you” rather than “is coffee bad for you,” and the internet, happy to oblige, agrees with whatever you asked.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Try to break your own theory</h3><p>Before you settle on a belief, ask: “What would I expect to see if I were <em>wrong</em>?” Then go and look for exactly that. Scientists call this falsification. You can call it being hard to fool.</p></aside>
+</section>
+
+<!-- 3 -->
+<section class="paper" id="lv-3" data-lv="3" data-name="The certainty trap">
+  <header class="lv-head"><span class="lv-badge">Level 3</span><h2>Feeling sure isn't the same as being right</h2><p class="lv-trap"><b>Trap:</b> overconfidence</p></header>
+  <div class="prose">
+    <p>Here's a game that humbles nearly everyone. For each question, don't give an answer. Give a <em>range</em> that you're 90% sure contains the true answer. If you're well calibrated, you should catch about nine out of ten. Make your ranges as wide as you need. Nobody's watching.</p>
+  </div>
+  <figure class="game wide" id="g-cal">
+    <figcaption class="g-head"><span class="g-n">Game 3</span> The 90% challenge <span class="g-pts">+50</span></figcaption>
+    <div class="cal" id="cal"></div>
+    <div class="cal-foot"><button type="button" class="btn" id="cal-check">Reveal the answers</button><p class="cal-out" id="cal-out"></p></div>
+  </figure>
+  <div class="prose">
+    <p>If you caught nine or ten, you're unusually well calibrated. Most people catch somewhere between three and six. In study after study since Marc Alpert and Howard Raiffa's work in the late 1960s, people's “90%” or even “98%” ranges contain the right answer only about 30% to 60% of the time. Our certainty is far tighter than our knowledge.</p>
+    <p>It isn't hopeless, though. In the 2010s the psychologist Philip Tetlock ran a huge forecasting tournament for the US intelligence community, asking thousands of ordinary volunteers questions like “Will Greece leave the euro this year?” A small group he called <strong>superforecasters</strong> consistently beat the field. By widely reported accounts, they outperformed professional analysts who had access to classified information by around 30%.</p>
+    <p>They weren't geniuses or specialists. What they had in common was a set of habits: they thought in fine-grained probabilities (not “likely” but “65%”), they changed their minds often in small steps, they kept score, and they were actively, cheerfully suspicious of their own conclusions. Tetlock's finding: good judgement is less a gift than a skill.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Put a number on it, then keep score</h3><p>Replace “definitely” and “probably” with percentages. Write important predictions down. Check them later. Your confidence will start to mean something.</p></aside>
+</section>
+
+<!-- 4 -->
+<section class="cream" id="lv-4" data-lv="4" data-name="Out of how many?">
+  <header class="lv-head"><span class="lv-badge">Level 4</span><h2>Always ask: “out of how many?”</h2><p class="lv-trap"><b>Trap:</b> ignoring base rates</p></header>
+  <div class="prose">
+    <p>Here's a question that stumps most doctors. A disease affects 1% of people. There's a test for it that catches 90% of people who have it. It also gives a false alarm to 9% of people who don't. You test positive. What's the chance you actually have the disease?</p>
+    <p>Pick a number before you look.</p>
+  </div>
+  <figure class="game wide" id="g-base">
+    <figcaption class="g-head"><span class="g-n">Game 4</span> The positive test <span class="g-pts">+30</span></figcaption>
+    <div class="base-guess" id="base-guess"><span>My guess:</span><button type="button" data-g="90">about 90%</button><button type="button" data-g="80">about 80%</button><button type="button" data-g="50">about 50%</button><button type="button" data-g="10">about 10%</button></div>
+    <div class="base-grid">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="base-side">
+        <label class="ctl">How common is it?<output id="o-prev">1%</output><input type="range" id="r-prev" min="1" max="30" value="1"></label>
+        <label class="ctl">Catches the sick<output id="o-sens">90%</output><input type="range" id="r-sens" min="50" max="100" value="90"></label>
+        <label class="ctl">False alarms in the healthy<output id="o-fp">9%</output><input type="range" id="r-fp" min="1" max="30" value="9"></label>
+        <div class="base-legend"><span><i class="tp"></i>sick, tested positive</span><span><i class="fp"></i>healthy, false alarm</span><span><i class="fn"></i>sick, missed</span><span><i class="tn"></i>healthy, negative</span></div>
+        <p class="base-out" id="base-out"></p>
+      </div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>The answer is about <strong>9%</strong>. Not 90. Look at the dots: out of 1,000 people, only 10 have the disease, and 9 of them test positive. But of the 990 healthy people, about 89 get a false alarm. So there are 98 positive tests, and only 9 of them are real. A positive result moved you from 1% to about 9%: worth taking seriously, nowhere near a diagnosis.</p>
+    <p>When the psychologist Gerd Gigerenzer put this kind of problem to gynaecologists in percentages, the most common answer was 90%. In one group of doctors, only 21% got it right before a short lesson. After he showed them how to think in counts of people instead of percentages, which he calls <strong>natural frequencies</strong>, 87% did. The maths didn't change. The picture did.</p>
+    <p>The mistake has a name: <strong>base rate neglect</strong>. We fixate on the vivid specific detail (the positive test!) and forget how rare the thing was to begin with. The same trap catches us when we fear plane crashes more than car journeys, or when a profile “sounds like” a type of person. Which brings us to Linda.</p>
+  </div>
+  <figure class="game" id="g-linda">
+    <figcaption class="g-head"><span class="g-n">Game 5</span> Linda <span class="g-pts">+20</span></figcaption>
+    <p class="linda-p">Linda is 31, single, outspoken and very bright. She studied philosophy. As a student she was deeply concerned with discrimination and social justice, and joined anti-nuclear protests. Which is more likely?</p>
+    <div class="linda-opts" id="linda-opts"><button type="button" data-l="a">Linda is a bank teller.</button><button type="button" data-l="b">Linda is a bank teller and is active in the feminist movement.</button></div>
+    <div class="linda-out" id="linda-out"></div>
+  </figure>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Turn percentages into people</h3><p>Imagine 1,000 people (or 100 days, or 10,000 flights) and count. And before you judge how likely something is from a vivid description, ask how common it is in the first place.</p></aside>
+</section>
+
+<!-- 5 -->
+<section class="paper" id="lv-5" data-lv="5" data-name="Randomness is lumpy">
+  <header class="lv-head"><span class="lv-badge">Level 5</span><h2>Randomness is lumpier than you think</h2><p class="lv-trap"><b>Trap:</b> seeing patterns in noise</p></header>
+  <div class="prose">
+    <p>Your brain is a pattern-detecting machine. That's mostly wonderful: it's how you spot a tiger in the grass. But it means you see patterns that aren't there, and you have a very wrong idea of what randomness looks like. Prove it. Be a coin. Tap heads or tails a hundred times, as randomly as you can.</p>
+  </div>
+  <figure class="game wide" id="g-coin">
+    <figcaption class="g-head"><span class="g-n">Game 6</span> Be a random coin <span class="g-pts">+30</span></figcaption>
+    <div class="coin-ui"><button type="button" class="coin-b" data-c="H">H</button><button type="button" class="coin-b" data-c="T">T</button><span class="coin-n"><b id="coin-n">0</b>/100</span><button type="button" class="link" id="coin-reset">reset</button></div>
+    <div class="coin-rows"><div><span class="cr-lab">You</span><div class="coin-seq" id="seq-you"></div></div><div><span class="cr-lab">A real coin</span><div class="coin-seq" id="seq-real"></div></div></div>
+    <p class="coin-out" id="coin-out">Keyboard works too: press H and T.</p>
+  </figure>
+  <div class="prose">
+    <p>When people fake randomness, they switch too often. A long run of the same side feels wrong, so they break it. Real coins don't care. In 100 genuine flips, there's roughly an 80% chance of a run of six or more in a row. That's why a run of heads in roulette sends people rushing to bet on black, as if the wheel owed them. It doesn't. The coin has no memory. This is the <strong>gambler's fallacy</strong>.</p>
+    <p>(A twist, for honesty's sake: for decades the “hot hand” in basketball was the textbook example of seeing streaks in noise. In 2018 the economists Joshua Miller and Adam Sanjurjo found a subtle flaw in the classic analysis, and on re-examination a modest hot hand may be real after all. Even the people who study fooling yourself get fooled.)</p>
+    <p>Here's another place randomness ambushes intuition. How many people do you need in a room before two of them probably share a birthday?</p>
+  </div>
+  <figure class="game wide" id="g-bday">
+    <figcaption class="g-head"><span class="g-n">Game 7</span> The birthday party <span class="g-pts">+20</span></figcaption>
+    <div class="bday-ui"><label class="ctl">Guests<output id="o-guests">23</output><input type="range" id="r-guests" min="2" max="80" value="23"></label><button type="button" class="btn" id="bday-go">Throw a party</button></div>
+    <div class="bday-grid"><div class="cal-year" id="cal-year" aria-hidden="true"></div><svg id="bday-plot" class="bday-plot" viewBox="0 0 360 220" role="img" aria-label="Chance of a shared birthday rising with group size"></svg></div>
+    <p class="bday-out" id="bday-out"></p>
+  </figure>
+  <div class="prose">
+    <p>Just 23 people gives you better than even odds (50.7%). With 70 it's 99.9%. It feels absurd because you imagine someone sharing <em>your</em> birthday, which really is unlikely. But with 23 people there are 253 different pairs, and any pair will do. Coincidences aren't messages from the universe. In a big enough world, freak events are guaranteed to happen to somebody, every day.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Expect streaks and coincidences</h3><p>Before you read meaning into a pattern, ask: “How surprising would this actually be by pure chance, given all the chances it had to happen?” Usually: not very.</p></aside>
+</section>
+
+<!-- 6 -->
+<section class="cream" id="lv-6" data-lv="6" data-name="Three doors">
+  <header class="lv-head"><span class="lv-badge">Level 6</span><h2>The game show that fooled the PhDs</h2><p class="lv-trap"><b>Trap:</b> trusting a gut feeling about probability</p></header>
+  <div class="prose">
+    <p>You're on a game show. Three doors: behind one is a car, behind the other two, goats. You pick a door. The host, who knows where the car is, opens one of the other doors to reveal a goat. Then he asks: do you want to switch to the remaining door?</p>
+  </div>
+  <figure class="game wide" id="g-monty">
+    <figcaption class="g-head"><span class="g-n">Game 8</span> Let's make a deal <span class="g-pts">+30</span></figcaption>
+    <div class="doors" id="doors"></div>
+    <p class="monty-msg" id="monty-msg">Pick a door.</p>
+    <div class="monty-stats"><div><b id="ms-stay">0/0</b><span>won by staying</span></div><div><b id="ms-switch">0/0</b><span>won by switching</span></div><button type="button" class="btn" id="monty-sim">Play 1,000 games for me</button></div>
+  </figure>
+  <div class="prose">
+    <p>You should switch. It doubles your chances, from 1 in 3 to 2 in 3. When the columnist Marilyn vos Savant said so in <em>Parade</em> magazine in 1990, she got around 10,000 letters, nearly a thousand of them from people with PhDs, many telling her she was wrong. One of the greatest mathematicians of the century, Paul Erdős, reportedly refused to believe it until he saw a computer simulation.</p>
+    <p>Here's the clearest way to see it. When you first pick, you have a 1 in 3 chance of being right, and a 2 in 3 chance the car is behind one of the <em>other</em> doors. The host then helpfully eliminates a goat from those other two. He never opens your door and never reveals the car, so he's giving you information. Switching is like getting to choose <em>both</em> other doors. Still not convinced? Imagine 100 doors: you pick one, the host opens 98 goats and leaves one other door closed. Would you stick?</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>When your gut and the maths disagree, run the experiment</h3><p>Simulate, count, draw it out, or exaggerate the numbers until the answer becomes obvious. Gut feelings about probability are some of the least trustworthy feelings you have.</p></aside>
+</section>
+
+<!-- 7 -->
+<section class="paper" id="lv-7" data-lv="7" data-name="What's missing?">
+  <header class="lv-head"><span class="lv-badge">Level 7</span><h2>Ask what you're not seeing</h2><p class="lv-trap"><b>Trap:</b> survivorship bias</p></header>
+  <div class="prose">
+    <p>During the Second World War, the US military wanted to add armour to its bombers. Armour is heavy, so they couldn't cover everything. They studied the planes that came back from missions and mapped where the bullet holes were. Here's roughly what they saw. You're the engineer. Where do you put the armour?</p>
+  </div>
+  <figure class="game wide" id="g-plane">
+    <figcaption class="g-head"><span class="g-n">Game 9</span> Armour the bomber <span class="g-pts">+30</span></figcaption>
+    <svg id="plane" class="plane" viewBox="0 0 700 420" role="img" aria-label="A bomber seen from above, with bullet holes on the wings, tail and fuselage; tap a zone to armour it."></svg>
+    <p class="plane-out" id="plane-out">Tap the part of the plane you'd armour.</p>
+  </figure>
+  <div class="prose">
+    <p>The statistician Abraham Wald, working with the Statistical Research Group at Columbia, saw the flaw. These were the planes that <em>came back</em>. A plane shot in the wings could still fly home, so holes in the wings were survivable. The places with no holes, around the engines and the cockpit, weren't places that never got hit. They were places where a hit meant the plane never returned. Armour goes where the holes <em>aren't</em>. (The story has been polished in the retelling, but Wald's analysis of missing data was real.)</p>
+    <p><strong>Survivorship bias</strong> is looking only at what made it through the filter. College dropouts who became billionaires. Ancient buildings that are still standing (“they built things to last back then!” No: the badly built ones fell down). The mutual funds advertised with spectacular ten-year returns, after the funds that flopped were quietly closed. Business books full of habits of successful companies, written without checking how many failed companies had exactly the same habits.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Look for the graveyard</h3><p>Whenever you see a success story, ask: “Who tried this and failed, and why don't I hear about them?” The evidence you need is usually the evidence that isn't there.</p></aside>
+</section>
+
+<!-- 8 -->
+<section class="cream" id="lv-8" data-lv="8" data-name="Moving together">
+  <header class="lv-head"><span class="lv-badge">Level 8</span><h2>Things that move together don't always push each other</h2><p class="lv-trap"><b>Trap:</b> confusing correlation with cause, and forgetting regression to the mean</p></header>
+  <div class="prose">
+    <p>Ice cream sales and drownings rise and fall together, month by month, with eerie precision. Should we ban ice cream?</p>
+  </div>
+  <figure class="game wide" id="g-corr">
+    <figcaption class="g-head"><span class="g-n">Game 10</span> Find the hidden puppeteer <span class="g-pts">+20</span></figcaption>
+    <svg id="corr" class="corr" viewBox="0 0 700 300" role="img" aria-label="Monthly ice cream sales and drownings rising and falling together; reveal temperature as the hidden cause."></svg>
+    <div class="corr-ui"><button type="button" class="btn" id="corr-reveal">Reveal the hidden variable</button></div>
+    <p class="corr-out" id="corr-out">Two lines, moving in lockstep. Coincidence? Cause? Something else?</p>
+  </figure>
+  <div class="prose">
+    <p>Obviously not. Hot weather drives both: more people buy ice cream, and more people go swimming. The weather is a <strong>confounder</strong>, a hidden third thing pulling both strings. It's easy to laugh at with ice cream. It's much harder to spot when a news story says people who drink red wine live longer (maybe wealthier people drink more wine <em>and</em> have better healthcare) or that children who eat breakfast do better at school (or families with time for breakfast differ in many other ways).</p>
+    <p>When two things go together, there are always at least four possibilities: A causes B, B causes A, something else causes both, or it's a coincidence. The only reliable way to tell is an experiment where you change A on purpose, randomly, and see if B follows. That's why randomised controlled trials are the gold standard in medicine.</p>
+    <h3>The curse of the cover star</h3>
+    <p>There's a sneakier cousin. Daniel Kahneman once told flight instructors in the Israeli Air Force that rewarding good performance works better than punishing bad performance. One instructor objected: whenever he praised a cadet for a great landing, the next one was worse, and whenever he screamed at a cadet for a terrible one, the next was better. So praise hurts and shouting helps, right?</p>
+    <p>Nope. Any performance is part skill and part luck. An unusually great landing probably had some good luck in it, so the next one will probably be closer to average, praise or no praise. The same goes for an unusually bad one. That's <strong>regression to the mean</strong>, and you can watch it happen.</p>
+  </div>
+  <figure class="game wide" id="g-reg">
+    <figcaption class="g-head"><span class="g-n">Game 11</span> The sophomore slump machine <span class="g-pts">+20</span></figcaption>
+    <div class="reg-ui"><label class="ctl">How much is luck?<output id="o-luck">50%</output><input type="range" id="r-luck" min="0" max="100" value="50"></label><button type="button" class="btn" id="reg-go">Run a new season</button></div>
+    <svg id="reg" class="reg" viewBox="0 0 700 300" role="img" aria-label="100 players' scores in two seasons. The top ten in season one mostly fall back toward average in season two."></svg>
+    <p class="reg-out" id="reg-out"></p>
+  </figure>
+  <div class="prose">
+    <p>This is the famous “<em>Sports Illustrated</em> cover jinx”: athletes who make the cover often have a worse season next. They got on the cover during a lucky peak. It's why the new medicine seems to work when you take it at your sickest moment (you were probably about to get better anyway), and why the manager who gets fired after a terrible quarter makes his replacement look like a genius.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Ask “what else?” and “compared to what?”</h3><p>For any link between two things, name at least one hidden cause that could drive both. For any dramatic change after an extreme result, ask whether it would have drifted back on its own.</p></aside>
+</section>
+
+<!-- 9 -->
+<section class="paper" id="lv-9" data-lv="9" data-name="Sticky numbers">
+  <header class="lv-head"><span class="lv-badge">Level 9</span><h2>Numbers that stick, and money that's already gone</h2><p class="lv-trap"><b>Trap:</b> anchoring and the sunk cost fallacy</p></header>
+  <div class="prose">
+    <p>Spin the wheel. It's completely random and has nothing to do with the question that follows. Then answer the question.</p>
+  </div>
+  <figure class="game wide" id="g-anchor">
+    <figcaption class="g-head"><span class="g-n">Game 12</span> Wheel of (mis)fortune <span class="g-pts">+20</span></figcaption>
+    <div class="anchor-grid">
+      <div class="wheel-wrap"><svg id="wheel" class="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="wheel-pin" aria-hidden="true"></div><button type="button" class="btn" id="spin">Spin</button></div>
+      <div class="anchor-q" id="anchor-q"><p class="dim">Spin first.</p></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>In a famous 1974 experiment, Amos Tversky and Daniel Kahneman spun a rigged wheel of fortune that landed on either 10 or 65, then asked people what percentage of African countries were in the United Nations. People who saw 10 guessed 25%, on average. People who saw 65 guessed 45%. A number they knew was random dragged their answers around.</p>
+    <p>That's <strong>anchoring</strong>. The first number you hear becomes a reference point, and you adjust from it, but not nearly enough. It's why a shop shows you the ₹9,999 “original price” crossed out, why the first offer in a salary negotiation matters so much, and why your estimate of anything is quietly shaped by whatever number you happened to see last.</p>
+    <h3>The concert in the rain</h3>
+  </div>
+  <figure class="game" id="g-sunk">
+    <figcaption class="g-head"><span class="g-n">Game 13</span> The ₹4,000 ticket <span class="g-pts">+20</span></figcaption>
+    <p class="sunk-p">You bought a ₹4,000 ticket to a concert months ago. Tonight it's pouring, you're exhausted, and you'd honestly enjoy a quiet evening at home more. The ticket can't be refunded or resold. What do you do?</p>
+    <div class="sunk-opts" id="sunk-opts"><button type="button" data-s="go">Go anyway. I paid ₹4,000!</button><button type="button" data-s="stay">Stay home.</button></div>
+    <div class="sunk-out" id="sunk-out"></div>
+  </figure>
+  <div class="prose">
+    <p>The ₹4,000 is gone either way. You can't get it back by going and you don't lose it again by staying. The only real question is: which evening do you want? But it <em>feels</em> like staying home wastes the money. That's the <strong>sunk cost fallacy</strong>: letting past costs, which can't be recovered, drive future decisions.</p>
+    <p>In a 1985 study by Hal Arkes and Catherine Blumer, people were told they'd accidentally booked two non-refundable ski trips for the same weekend: a $100 trip to Michigan they'd enjoy less and a $50 trip to Wisconsin they'd enjoy more. More than half chose the expensive trip they'd enjoy less. The sunk cost fallacy keeps people in bad relationships, failing projects, dead-end degrees and terrible films they've already sat through half of. Governments pour billions into doomed schemes because “we've already spent so much.”</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Make up your own anchor, and ignore the gone money</h3><p>Before you see someone else's number, form your own estimate. And for any decision to continue, ask: “If I were starting fresh today, knowing what I know now, would I choose this?”</p></aside>
+</section>
+
+<!-- 10 -->
+<section class="cream" id="lv-10" data-lv="10" data-name="Guess well">
+  <header class="lv-head"><span class="lv-badge">Level 10</span><h2>How to guess anything (and be roughly right)</h2><p class="lv-trap"><b>Trap:</b> “I have no idea” (you have more idea than you think)</p></header>
+  <div class="prose">
+    <p>How many cups of chai do Indians drink in a day? You don't know. Nobody “knows.” But you can work it out, roughly, in about a minute, by breaking it into pieces you <em>can</em> guess. This is called a <strong>Fermi estimate</strong>, after the physicist Enrico Fermi, who loved doing them. He reportedly estimated the strength of the first atomic bomb test by dropping scraps of paper and watching how far the blast wave pushed them.</p>
+  </div>
+  <figure class="game wide" id="g-fermi">
+    <figcaption class="g-head"><span class="g-n">Game 14</span> The great chai estimate <span class="g-pts">+20</span></figcaption>
+    <div class="fermi">
+      <div class="f-step"><label class="ctl">People in India<output id="o-f1">1.45 billion</output><input type="range" id="r-f1" min="100" max="200" value="145"></label></div>
+      <div class="f-step"><label class="ctl">Share who drink chai on a typical day<output id="o-f2">60%</output><input type="range" id="r-f2" min="10" max="100" value="60"></label></div>
+      <div class="f-step"><label class="ctl">Cups each, per day<output id="o-f3">2</output><input type="range" id="r-f3" min="1" max="8" value="2"></label></div>
+      <div class="f-result"><div class="f-cups" id="f-cups"></div><b id="f-total"></b><button type="button" class="btn" id="f-check">Check against real data</button><p id="f-out"></p></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>The magic of Fermi estimates is that your errors tend to cancel. You'll overestimate one piece and underestimate another. Getting within a factor of two or three of the truth is usually easy, and that's often all you need to make a decision: is this business idea big enough? Is this claim in the news even plausible? Could that influencer really have “made ₹10 crore in a year from a course”?</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Break it down</h3><p>Turn an impossible question into a chain of small, guessable ones. Write the numbers down. Multiply. Then sanity-check against anything you know.</p></aside>
+</section>
+
+<!-- 11 -->
+<section class="paper" id="lv-11" data-lv="11" data-name="Changing your mind">
+  <header class="lv-head"><span class="lv-badge">Level 11</span><h2>How much should you change your mind?</h2><p class="lv-trap"><b>Trap:</b> all-or-nothing beliefs</p></header>
+  <div class="prose">
+    <p>Most of us treat beliefs like light switches: on or off, true or false, my side or theirs. Clear thinkers treat them like dimmer switches. Every new piece of evidence nudges the dial a bit. Strong evidence nudges it a lot. Weak evidence barely moves it. And the dial almost never hits 0 or 100.</p>
+    <p>The maths for this is called <strong>Bayes' rule</strong>, after an 18th-century English minister, and you don't need the formula to use the idea. Here's a situation everybody knows: you're wondering whether your friend is annoyed with you. Add clues and watch the dial.</p>
+  </div>
+  <figure class="game wide" id="g-bayes">
+    <figcaption class="g-head"><span class="g-n">Game 15</span> Is Rohan annoyed with me? <span class="g-pts">+20</span></figcaption>
+    <div class="bayes">
+      <div class="b-left">
+        <label class="ctl">Before any clues, how likely?<output id="o-prior">10%</output><input type="range" id="r-prior" min="1" max="90" value="10"></label>
+        <div class="clues" id="clues"></div>
+      </div>
+      <div class="b-right"><div class="dial" id="dial"><svg viewBox="0 0 220 130" aria-hidden="true"><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#efe4cf" stroke-width="22" stroke-linecap="round"/><path id="dial-arc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#ff4f3a" stroke-width="22" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/><line id="dial-needle" x1="110" y1="115" x2="110" y2="38" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="115" r="9" fill="#1b1b2f"/></svg><b id="dial-num">10%</b><span>chance he's annoyed</span></div><p class="bayes-out" id="bayes-out"></p></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>Notice two things. First, the starting point matters: if Rohan is the cheerful type who's never been annoyed with you, a single short reply barely moves the needle. Second, a clue only counts if it's more likely in one world than the other. “He took a day to reply” isn't much evidence, because he takes a day to reply to everyone. “He made a pointed joke about you in the group chat” is real evidence, because that's much more likely if he's annoyed.</p>
+    <p>That's the whole Bayesian habit in plain words: <em>start with how likely something was before; then ask how much more likely this evidence is if it's true than if it isn't; and move your belief by that much, no more.</em></p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Think in dimmers, not switches</h3><p>Hold beliefs at a confidence level. When evidence arrives, ask “how much more likely is this if I'm right than if I'm wrong?” Update a little, often.</p></aside>
+</section>
+
+<!-- 12 -->
+<section class="cream" id="lv-12" data-lv="12" data-name="Scout or soldier">
+  <header class="lv-head"><span class="lv-badge">Level 12</span><h2>Are you a soldier or a scout?</h2><p class="lv-trap"><b>Trap:</b> thinking to win instead of thinking to know</p></header>
+  <div class="prose">
+    <p>Here's the deepest trap of all, and it isn't a glitch in your reasoning. It's about what you're reasoning <em>for</em>.</p>
+    <p>The writer Julia Galef describes two mindsets. A <strong>soldier</strong> defends a position. Evidence is either ammunition for your side or an attack to be fended off. A <strong>scout</strong>'s job is to see the territory as it really is, whether or not she likes what's there. Soldiers ask “Can I believe this?” about things they like and “Must I believe this?” about things they don't. Scouts ask “Is it true?”</p>
+    <p>That's why online arguments almost never change anyone's mind. Both sides are soldiers. Being smarter doesn't help, either: clever people are often just better at building arguments for whatever they already believed. Sort these thoughts.</p>
+  </div>
+  <figure class="game wide" id="g-scout">
+    <figcaption class="g-head"><span class="g-n">Game 16</span> Soldier or scout? <span class="g-pts">+30</span></figcaption>
+    <div class="scout" id="scout"></div>
+  </figure>
+  <div class="prose">
+    <p>One more thing that might surprise you: thinking clearly does <em>not</em> mean switching off your emotions. The neuroscientist Antonio Damasio studied a patient, known as Elliot, whose brain damage left his intelligence intact but cut him off from his feelings. He became hopeless at decisions, agonising for ages over trivial choices like which restaurant to go to. Emotions carry information: that uneasy feeling about a deal might be your experience talking. The goal isn't to ignore feelings. It's to notice them, ask what they're telling you, and check whether they're telling the truth.</p>
+    <p>And beware the cleverest trap of all. Once you've learned the names of all these biases, it's tempting to spot them everywhere in <em>other</em> people. Psychologist Emily Pronin calls this the <strong>bias blind spot</strong>: most of us rate ourselves as less biased than average. Which, as you now know, is mathematically a bit awkward.</p>
+  </div>
+  <aside class="escape"><span class="esc-tag">Escape</span><h3>Steelman, and say what would change your mind</h3><p>Before you argue against an idea, state it so well that its supporters would say “yes, exactly.” And for any belief you hold strongly, try to name the evidence that would change your mind. If you can't name any, you're not holding a belief. It's holding you.</p></aside>
+</section>
+
+<!-- 13 -->
+<section class="paper" id="lv-13" data-lv="13" data-name="Deciding well">
+  <header class="lv-head"><span class="lv-badge">Level 13</span><h2>A toolkit for big decisions</h2><p class="lv-trap"><b>Trap:</b> judging a decision by how it turned out</p></header>
+  <div class="prose">
+    <p>A last trap before the toolkit. The poker champion Annie Duke calls it <strong>resulting</strong>: judging a decision by its outcome. If you drive home drunk and arrive safely, it was still a terrible decision. If you take a sensible job offer and the company collapses, it may still have been a good one. You can't control outcomes, only decisions. Judge your decisions on what you knew and how you thought, not on how the dice landed.</p>
+    <p>With that in mind, here are five tools for the big ones (jobs, moves, relationships, money), all in one place. Write a decision you're facing and walk through them.</p>
+  </div>
+  <figure class="game wide" id="g-decide">
+    <figcaption class="g-head"><span class="g-n">Game 17</span> The decision machine <span class="g-pts">+40</span></figcaption>
+    <div class="decide" id="decide">
+      <label class="d-q" for="d-what">What are you deciding?</label>
+      <input id="d-what" class="d-input" maxlength="90" placeholder="e.g. Should I take the job offer in Bangalore?">
+      <div class="d-steps" id="d-steps"></div>
+      <button type="button" class="btn" id="d-make">Make my decision card</button>
+      <div class="d-card" id="d-card" hidden></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>Where these come from: Jeff Bezos's distinction between <strong>one-way and two-way doors</strong> (decisions you can reverse deserve speed; ones you can't deserve care), Gary Klein's <strong>pre-mortem</strong> (imagine it failed, then explain why; research suggests imagining an outcome has already happened makes people better at finding reasons for it), Charlie Munger's <strong>inversion</strong> (“invert, always invert”: ask what would guarantee failure, then avoid it), Suzy Welch's <strong>10/10/10</strong> (how will you feel in 10 minutes, 10 months, 10 years?), and the simple discipline of naming your <strong>base rate</strong>: how do things like this usually go for people like you?</p>
+  </div>
+</section>
+
+<!-- WARNING -->
+<section class="cream" id="lv-14" data-lv="14" data-name="Warning label">
+  <header class="lv-head"><span class="lv-badge">Bonus</span><h2>A warning label for this article</h2><p class="lv-trap"><b>Trap:</b> believing everything you read about believing things</p></header>
+  <div class="prose">
+    <p>Thinking clearly includes thinking clearly about psychology. Over the last fifteen years, psychology went through a painful <strong>replication crisis</strong>: big, careful attempts to repeat famous experiments found that many didn't hold up. A few casualties you might have heard of:</p>
+  </div>
+  <div class="rip" id="rip">
+    <article class="tomb"><h4>Ego depletion</h4><p>The idea that willpower is a tank that runs dry. A 23-lab replication in 2016 found an effect close to zero.</p><span>R.I.P. (probably)</span></article>
+    <article class="tomb"><h4>Power posing</h4><p>Standing like Wonder Woman to boost hormones and confidence. The hormone effects didn't replicate; one of the original authors publicly disowned them.</p><span>R.I.P.</span></article>
+    <article class="tomb"><h4>Dunning–Kruger, pop version</h4><p>The cartoon of “stupid people think they're geniuses” overstates it. Some of the classic pattern can come from statistical artefacts. The real finding is more modest.</p><span>Alive, but smaller</span></article>
+    <article class="tomb alive"><h4>Everything in this article</h4><p>The core findings here (anchoring, base-rate neglect, confirmation bias, overconfidence, regression to the mean, sunk costs) have been replicated many times. The maths ones (Monty Hall, birthdays, Bayes) aren't psychology at all: they're just true.</p><span>Alive and well</span></article>
+  </div>
+  <div class="prose">
+    <p>The lesson isn't “psychology is junk.” It's that a single surprising study is weak evidence, a finding that's been repeated many times by different people is strong evidence, and the most exciting result in a headline is the one to be most suspicious of. Which is, of course, the whole article in one sentence.</p>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" id="lv-end" data-lv="15" data-name="Your score">
+  <div class="fin-in">
+    <div class="noggin big" id="fin-nog" aria-hidden="true"></div>
+    <h2>The fog has lifted (mostly)</h2>
+    <div class="cert" id="cert"></div>
+    <h3 class="habits-h">Ten habits of a clear head</h3>
+    <ol class="habits" id="habits"></ol>
+    <p class="fin-p">You won't do all of these all the time. Nobody does. Feynman's point wasn't that you can stop fooling yourself for good. It's that you have to keep catching yourself, over and over, for the rest of your life. Every time you do, the world gets a little clearer.</p>
+  </div>
+  <section class="sources" aria-labelledby="src-h">
+    <h3 id="src-h">Sources &amp; further reading</h3>
+    <ol>
+      <li>Feynman, R. P. (1974). Cargo Cult Science (Caltech commencement address). <em>Engineering and Science</em>, 37(7).</li>
+      <li>Frederick, S. (2005). Cognitive reflection and decision making. <em>Journal of Economic Perspectives</em>, 19(4), 25–42. Kahneman, D. (2011). <em>Thinking, Fast and Slow</em>.</li>
+      <li>Wason, P. C. (1960). On the failure to eliminate hypotheses in a conceptual task. <em>Quarterly Journal of Experimental Psychology</em>, 12, 129–140.</li>
+      <li>Alpert, M., &amp; Raiffa, H. (1982). A progress report on the training of probability assessors. In Kahneman, Slovic &amp; Tversky (Eds.), <em>Judgment under Uncertainty</em>.</li>
+      <li>Tetlock, P. E., &amp; Gardner, D. (2015). <em>Superforecasting</em>; NPR (2014), “So You Think You're Smarter Than A CIA Agent.”</li>
+      <li>Gigerenzer, G., Gaissmaier, W., Kurz-Milcke, E., Schwartz, L. M., &amp; Woloshin, S. (2007). Helping doctors and patients make sense of health statistics. <em>Psychological Science in the Public Interest</em>, 8(2), 53–96.</li>
+      <li>Tversky, A., &amp; Kahneman, D. (1983). Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment. <em>Psychological Review</em>, 90(4) (Linda); (1974). Judgment under uncertainty: Heuristics and biases. <em>Science</em>, 185 (anchoring).</li>
+      <li>Miller, J. B., &amp; Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers. <em>Econometrica</em>, 86(6); Gilovich, Vallone &amp; Tversky (1985).</li>
+      <li>vos Savant, M. (1990–91), “Ask Marilyn,” <em>Parade</em>; Hoffman, P. (1998), <em>The Man Who Loved Only Numbers</em> (Erdős and the Monty Hall problem).</li>
+      <li>Wald, A. (1943). A method of estimating plane vulnerability based on damage of survivors. Statistical Research Group, Columbia University (reprinted 1980); Mangel &amp; Samaniego (1984), <em>JASA</em>.</li>
+      <li>Arkes, H. R., &amp; Blumer, C. (1985). The psychology of sunk cost. <em>Organizational Behavior and Human Decision Processes</em>, 35, 124–140.</li>
+      <li>Tea Board of India, domestic consumption statistics (roughly 1.1–1.2 billion kg a year).</li>
+      <li>Galef, J. (2021). <em>The Scout Mindset</em>; Damasio, A. (1994). <em>Descartes' Error</em>; Pronin, E., Lin, D. Y., &amp; Ross, L. (2002). The bias blind spot. <em>PSPB</em>, 28(3).</li>
+      <li>Duke, A. (2018). <em>Thinking in Bets</em>; Klein, G. (2007). Performing a project premortem. <em>Harvard Business Review</em>; Mitchell, Russo &amp; Pennington (1989) on prospective hindsight; Bezos, J. (2015) Amazon shareholder letter; Welch, S. (2009). <em>10-10-10</em>.</li>
+      <li>Hagger, M. S., et al. (2016). A multilab preregistered replication of the ego-depletion effect. <em>Perspectives on Psychological Science</em>, 11(4); Open Science Collaboration (2015), <em>Science</em>, 349.</li>
+    </ol>
+    <p class="back"><a href="/lrn/">← All lrn notes</a> · <a href="#top">Back to the top ↑</a></p>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121514">
+<title>Casefiles</title>
+<link rel="stylesheet" href="css/engine.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<noscript><p style="padding:2rem">Casefiles needs JavaScript.</p></noscript>
+<p style="padding:2rem;color:#9aa39c;font-family:sans-serif" id="boot">Opening the case file…</p>
+<script type="module" src="js/engine.js"></script>
+<script>if('serviceWorker' in navigator && !/^(localhost|127.)/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>

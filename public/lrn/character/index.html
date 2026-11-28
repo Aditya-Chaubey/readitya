@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mark: How to Become a Man of Character — lrn</title>
+<meta name="description" content="What character really is, why everyone can feel it, and how an ordinary man builds it: the research, the old codes, six marks of a man of character, and a forge to practise in.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#110e0b">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Mark: How to Become a Man of Character">
+<meta property="og:description" content="Character is the mark left on everything you touch. Here is how it is struck.">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cinzel:wght@500;600;700&family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mark.css">
+<script src="mark.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">The Mark</span>
+  <nav aria-label="Quick links"><a href="#ch-code">Your code</a><a href="#ch-trial">The trial</a><a href="#ch-forge">The forge</a></nav>
+</header>
+
+<!-- the purse: chapter navigation as coins -->
+<nav class="purse" id="purse" aria-label="Chapters"></nav>
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="lc">lrn</span> · No. 18 · Character</p>
+      <h1 id="title"><span class="t1">The</span> <span class="t2">Mark</span></h1>
+      <p class="deck">How to become a man of character: the kind of man people trust without being asked to, follow without being told to, and remember long after he has left the room.</p>
+      <p class="byline">By Aditya Chaubey · <time datetime="2026-11-28">November 2026</time> · 50 min · 15 interactives</p>
+      <a class="begin" href="#story"><span>Begin</span><i aria-hidden="true"></i></a>
+    </div>
+    <div class="hero-coin-wrap">
+      <button class="die" id="die" type="button" aria-label="Strike the coin again">
+        <svg viewBox="0 0 200 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="dieg" x1="0" x2="1"><stop offset="0" stop-color="#3a332c"/><stop offset=".45" stop-color="#8a7e70"/><stop offset=".55" stop-color="#6e6357"/><stop offset="1" stop-color="#2a241f"/></linearGradient>
+            <linearGradient id="dieh" x1="0" x2="1"><stop offset="0" stop-color="#4a2f1c"/><stop offset=".5" stop-color="#9b6a3e"/><stop offset="1" stop-color="#3a2416"/></linearGradient>
+          </defs>
+          <rect x="80" y="0" width="40" height="120" rx="6" fill="url(#dieh)"/>
+          <rect x="30" y="110" width="140" height="70" rx="10" fill="url(#dieg)"/>
+          <rect x="50" y="176" width="100" height="70" rx="6" fill="url(#dieg)"/>
+          <path d="M55 246h90l-8 12H63z" fill="#1d1915"/>
+        </svg>
+      </button>
+      <div class="coin" id="hero-coin" role="img" aria-label="A bronze coin stamped with the Greek letter chi inside a laurel wreath, and the legend Kharakter, the mark of a man">
+        <div class="coin-inner" id="coin-inner"></div>
+        <div class="coin-shine" aria-hidden="true"></div>
+      </div>
+      <div class="strike-flash" id="flash" aria-hidden="true"></div>
+      <p class="coin-hint" aria-hidden="true">tap the die to strike again</p>
+    </div>
+  </div>
+  <div class="hero-foot" aria-hidden="true"><span>χαρακτήρ</span><span>(n.) a stamping tool · the mark it leaves</span></div>
+</section>
+
+<main id="story">
+
+<!-- ═════════════ PROLOGUE ═════════════ -->
+<section class="paper prologue" id="ch-prologue" data-ch="Prologue" data-num="·">
+  <div class="prose">
+    <p class="dropcap">You know him.</p>
+    <p>Maybe he was your grandfather, or a coach, or the senior at your first job who never once raised his voice. Maybe he's the quiet one in your friend group, the one everybody calls when the car dies at 2 a.m. or when the news from the hospital is bad. He isn't always the funniest man in the room. He isn't always the richest, the best-looking or the most successful. Some men like him are popular. Some keep to themselves and seem perfectly happy about it.</p>
+    <p>But talk to anyone who has known one of them for long, and you hear the same strange testimony in different words.</p>
+    <ul class="testimony" aria-label="Things people say about him">
+      <li>“His word was good. If he said Thursday, it was Thursday.”</li>
+      <li>“I never once saw him be cruel to someone who couldn't hit back.”</li>
+      <li>“He told me the truth when nobody else would.”</li>
+      <li>“When he walked in, things got calmer.”</li>
+      <li>“He was exactly the same with the chairman as with the chai-wallah.”</li>
+    </ul>
+    <p>People are drawn to him the way you're drawn to a fire on a cold night. Not because he's trying to be warm. Because he <em>is</em>.</p>
+    <p>We have a word for what he has, and it's an old one. <strong>Character.</strong></p>
+    <p>This is a long piece about how to get it. Not a lecture, I promise, and not a list of rules (well, there's a list; we're men, we like lists). It's an honest attempt at three questions. What is character, actually? Why can the rest of us feel it from across a room? And how does an ordinary man, with ordinary flaws, a phone full of distractions and a temper he'd rather not discuss, go about building it?</p>
+    <p class="lead">Short answer: the way the Greeks made a coin. One hard strike at a time.</p>
+  </div>
+</section>
+
+<!-- ═════════════ I. THE MARK ═════════════ -->
+<section class="forge-sec" id="ch-mark" data-ch="The Mark" data-num="I">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">I</span>
+    <p class="ch-kick">Chapter one</p>
+    <h2>The mark on the metal</h2>
+  </header>
+  <div class="prose">
+    <p>In ancient Greek, a <em lang="grc-Latn">kharaktēr</em> was a tool. Specifically, it was the engraved die a moneyer placed over a blank disc of silver before he brought the hammer down. One blow, and the metal took the mark. Later, the word stretched to mean the mark itself: the owl of Athens, the face of a king, the stamp that told every merchant from Sicily to the Black Sea what this coin was and whether it could be trusted.</p>
+  </div>
+  <figure class="coins-fig">
+    <div class="coin-photos">
+      <img src="img/coin-athens.jpg" alt="An ancient Athenian silver tetradrachm showing the helmeted head of Athena in profile" loading="lazy" width="1100" height="1100">
+      <img src="img/coin-owl.jpg" alt="The reverse of an Athenian tetradrachm: Athena's owl with an olive sprig and the letters ΑΘΕ" loading="lazy" width="1100" height="1060">
+    </div>
+    <figcaption>Athenian silver tetradrachm, 5th century BC: Athena on one face, her owl on the other. For two centuries this was the most trusted coin in the Mediterranean, precisely because its mark never changed. <span class="cred">Photos: Staatliche Münzsammlung München via Wikimedia Commons (CC BY-SA 4.0); Cleveland Museum of Art (CC0).</span></figcaption>
+  </figure>
+  <div class="prose">
+    <p>That's the image to hold on to for the rest of this piece. The Athenian owl was trusted for two centuries because it was <em>consistent</em>. Traders who couldn't read Greek knew it on sight. A counterfeit or a coin shaved thin was caught by its stamp. The mark was the promise.</p>
+    <p>Your character works the same way. It's the impression you leave on everything you handle: the meeting, the marriage, the friend in trouble, the stranger at the counter. People read it long before they've heard you talk about your values. Usually, they read it before you've noticed you're being read.</p>
+    <p>Around 319 BC, Aristotle's student Theophrastus wrote a little book called <em>Characters</em>: thirty savage, funny sketches of types you'd still recognise at any office party. The Flatterer. The Chatterbox. The Boaster. The Man Who Can't Resist Telling You the News. That's when the word jumped from coins to people. A man's character was the distinctive mark he left on the world.</p>
+  </div>
+  <blockquote class="engraved"><p>“Ēthos anthrōpōi daimōn.”</p><p class="tr">A man's character is his fate.</p><cite>Heraclitus, c. 500 BC</cite></blockquote>
+  <div class="prose">
+    <h3>It's not your personality</h3>
+    <p>Here's where most of us get confused, so let's separate four things that get lumped together.</p>
+    <p><strong>Personality</strong> is the shape of the coin. Introvert or extrovert, intense or easygoing, funny or dry. Much of it is temperament you were handed. A quiet man can have great character; so can a loud one.</p>
+    <p><strong>Charisma</strong> is the shine. It catches the light and gets attention, and it can be faked with a good haircut and practised eye contact.</p>
+    <p><strong>Reputation</strong> is the price people quote for the coin. It depends on who's talking and what they've heard.</p>
+    <p><strong>Character</strong> is the metal and the stamp: what you're actually made of, and what you've chosen to impress onto it. It's the only one of the four that's entirely your responsibility.</p>
+    <p>Try it. Sort these ten things people say about a man.</p>
+  </div>
+
+  <figure class="fig card-dark" id="fig-sort">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> Shape, shine, price or metal?</figcaption>
+    <div class="sorter">
+      <div class="sort-card" id="sort-card" aria-live="polite"></div>
+      <div class="sort-bins" role="group" aria-label="Choose a category">
+        <button type="button" data-bin="personality"><b>Personality</b><small>the shape</small></button>
+        <button type="button" data-bin="charisma"><b>Charisma</b><small>the shine</small></button>
+        <button type="button" data-bin="reputation"><b>Reputation</b><small>the price</small></button>
+        <button type="button" data-bin="character"><b>Character</b><small>the metal</small></button>
+      </div>
+      <p class="sort-fb" id="sort-fb"></p>
+      <div class="sort-score"><span id="sort-prog">1 / 10</span><span id="sort-pts"></span></div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Notice what the character statements have in common. They're all about what a man does <em>when it costs him something</em>: time, money, comfort, status, the easy laugh. That's the working definition we'll use from here on:</p>
+  </div>
+  <p class="big-def"><span>Character is the set of commitments you keep when keeping them costs you, kept so reliably that people can predict you.</span></p>
+  <div class="prose">
+    <p>That last part matters more than it sounds. Predictability on the things that matter is what trust <em>is</em>. Nobody trusts a coin that's sometimes silver.</p>
+  </div>
+</section>
+
+<!-- ═════════════ II. THE PULL ═════════════ -->
+<section class="paper" id="ch-pull" data-ch="The Pull" data-num="II">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">II</span>
+    <p class="ch-kick">Chapter two</p>
+    <h2>Why everyone can feel it</h2>
+  </header>
+  <div class="prose">
+    <p>So why does this one quality act like gravity? Why does the steady man end up at the centre of a group without asking to be there? Psychologists have spent the last twenty years poking at exactly this, and the answers are surprisingly consistent.</p>
+    <h3>We check for goodness before niceness</h3>
+    <p>For decades, the textbook view was that when we size up a stranger, we look at two things: warmth (are they friendly?) and competence (are they capable?). Then, in 2014, Geoffrey Goodwin, Jared Piazza and Paul Rozin at the University of Pennsylvania split warmth into two parts. On one side were the sociable traits: funny, friendly, easygoing. On the other were moral traits: honest, fair, trustworthy, principled.</p>
+    <p>Across a series of studies, the moral traits won, and it wasn't close. They mattered more to how much people liked someone, how much they wanted to know about him, and what they decided he was really like. Charm is pleasant. But the first thing our brains want to know about a person is the oldest survival question there is: <em>will this man be good to me when it counts?</em></p>
+  </div>
+
+  <figure class="fig card-light" id="fig-first">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> You're meeting a stranger. You may learn one thing about him.</figcaption>
+    <div class="pairs" id="pairs"></div>
+    <p class="pairs-fb" id="pairs-fb">Pick one from each pair.</p>
+  </figure>
+
+  <div class="prose">
+    <h3>Character is who you <em>are</em></h3>
+    <p>Another study from the same year asked a stranger question. Nina Strohminger and Shaun Nichols described people who had changed after an accident or illness, and asked: is this still the same person? People who lost their memories were still themselves, participants said. People whose personality shifted (shy to outgoing, say) were mostly still themselves. But when someone lost their moral traits, when a kind man became cruel or an honest one began to lie, people said he had become someone else.</p>
+    <p>We all know this instinctively. “He's not the man I married.” “That's not my brother anymore.” We locate the self in character. Your memories, your jokes and your taste in music are the furniture. Your character is the house.</p>
+
+    <h3>Two ways to the top</h3>
+    <p>Anthropologist Joseph Henrich and psychologist Francisco Gil-White argued in 2001 that human beings climb social ladders in two very different ways. <strong>Dominance</strong> is status taken by force or fear: the boss who yells, the guy who intimidates, the man whose good mood everyone has to manage. <strong>Prestige</strong> is status <em>given</em>: people freely defer to you because they want to be near you, learn from you and earn your respect.</p>
+    <p>In 2013, Joey Cheng, Jessica Tracy and colleagues put strangers in small groups and watched them work. Both strategies got people influence. Dominant men did get their way. But the prestigious ones were also <em>liked</em>, and you can see the difference in how a room arranges itself around each.</p>
+  </div>
+
+  <figure class="fig card-dark wide" id="fig-room">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> The same room, two kinds of status</figcaption>
+    <div class="room-ui" role="group" aria-label="Status mode">
+      <button type="button" class="seg on" data-mode="prestige">Prestige</button>
+      <button type="button" class="seg" data-mode="dominance">Dominance</button>
+    </div>
+    <canvas id="room" class="room" width="900" height="420" aria-label="Animation: dots representing people move around a central figure. In prestige mode they drift closer and face him; in dominance mode they keep away and avoid him."></canvas>
+    <p class="room-cap" id="room-cap">People drift toward him, linger and copy what he does. Nobody has to.</p>
+  </figure>
+
+  <div class="prose">
+    <h3>Goodness is contagious</h3>
+    <p>The last piece of the puzzle has a lovely name. Psychologist Jonathan Haidt called it <strong>elevation</strong>: the warm, lifted feeling in your chest when you watch someone do something genuinely good. Haidt noticed people describing it the same way across cultures, often along with a lump in the throat, and with a strange side effect: it made them want to be better people themselves.</p>
+    <p>In 2010, Simone Schnall and colleagues tested that. They showed some people an uplifting TV clip, musicians thanking the teachers who had pulled them out of gang life, and showed others a neutral or a funny one. Afterwards, the experimenter asked for help with a dull task. The elevated group helped for <strong>about twice as long</strong>. Amusement and plain happiness didn't do it. Only elevation did.</p>
+    <p>And there it is: the mechanism behind the man everyone gravitates to. Being near him makes people feel like better versions of themselves. Of course they come back.</p>
+  </div>
+
+  <aside class="stat-band">
+    <div><b data-count="88">0</b><span>% of respondents picked <em>honest</em> as a trait they most admire in a leader, more than any other quality (Kouzes &amp; Posner, 75,000+ people surveyed)</span></div>
+    <div><b data-count="2" data-suffix="×">0</b><span>as long helping a stranger after watching an act of goodness (Schnall et al., 2010)</span></div>
+    <div><b data-count="10" data-suffix="%">0</b><span>of hurried trainee ministers stopped to help a groaning man in a doorway. Hold that thought (Darley &amp; Batson, 1973)</span></div>
+  </aside>
+</section>
+
+<!-- ═════════════ III. THE BAD NEWS ═════════════ -->
+<section class="forge-sec" id="ch-bad" data-ch="Bad News" data-num="III">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">III</span>
+    <p class="ch-kick">Chapter three</p>
+    <h2>The bad news, and the good news hiding in it</h2>
+  </header>
+  <div class="prose">
+    <p>Now for the uncomfortable part. Because if character were simply a thing some men have and others don't, like height, this would be a short article and a depressing one. The science says something more interesting.</p>
+    <p>In the late 1920s, two researchers at Columbia, Hugh Hartshorne and Mark May, ran one of the largest studies of moral behaviour ever attempted. They gave thousands of American schoolchildren clever chances to lie, cheat and steal, on tests, in games, with money, without the children knowing they were being watched. Then they looked for the honest kids.</p>
+    <p>They couldn't find them. Not cleanly. The boy who wouldn't cheat on a test might cheat at a party game. The girl who was scrupulous with money might lie to her teacher. Honesty seemed to depend heavily on the situation. Even Sunday school and character-education classes made little difference.</p>
+    <p>Forty-five years later, John Darley and Daniel Batson ran an even more brutal experiment at Princeton.</p>
+  </div>
+
+  <figure class="fig card-dark wide" id="fig-sam">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> The road to Jericho, 1973</figcaption>
+    <div class="sam">
+      <p class="sam-intro">Seminary students, future ministers, are told to walk to another building to give a short talk. Some are going to talk about the parable of the Good Samaritan. On the way, in an alley, a man is slumped in a doorway, coughing and groaning. The only thing the researchers changed was how much of a hurry the students were in.</p>
+      <div class="sam-stage">
+        <svg id="sam-svg" viewBox="0 0 800 220" aria-hidden="true"></svg>
+      </div>
+      <div class="sam-dial" role="radiogroup" aria-label="How much of a hurry">
+        <button type="button" role="radio" aria-checked="true" data-h="low">“You've got a few minutes, but head over.”</button>
+        <button type="button" role="radio" aria-checked="false" data-h="mid">“They're ready for you now.”</button>
+        <button type="button" role="radio" aria-checked="false" data-h="high">“You're late! They were expecting you a few minutes ago.”</button>
+      </div>
+      <p class="sam-out" id="sam-out" aria-live="polite"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Read that again. Men studying to become ministers, some literally on their way to preach about stopping for a stranger, stepped over a suffering man because they were running late. Their religious beliefs didn't predict who stopped. Their hurry did.</p>
+    <p>Philosophers have argued about studies like these for decades. Some concluded that character doesn't really exist and that we're all just puppets of circumstance. But look closer and a better lesson emerges, one the men you admire seem to have learned without reading any psychology.</p>
+    <p class="lead">Character isn't something you have. It's a pattern you keep.</p>
+
+    <h3>You are a curve, not a point</h3>
+    <p>Psychologist William Fleeson spent years tracking how people actually behave by pinging them several times a day and asking what they were doing right then. What he found reconciles the bad news with common sense. Everyone's behaviour varies enormously from moment to moment; the most honest man you know has his slippery days. But each person's behaviour forms a <em>distribution</em>, and that distribution is remarkably stable over time.</p>
+    <p>In other words, you're not “an honest man” or “a dishonest man.” You're a curve. And the man of character isn't someone without bad moments. His curve is shifted toward the good, and, crucially, it's <em>narrow</em>. His worst day isn't far from his best. There's a line he doesn't cross, even tired, even hurried, even angry.</p>
+  </div>
+
+  <figure class="fig card-dark" id="fig-curve">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> Shape your curve</figcaption>
+    <svg id="curve" class="curve" viewBox="0 0 640 260" role="img" aria-label="A bell curve of a man's behaviour across days, with a red line marking the worst conduct; the shaded area left of the line shows how often he crosses it."></svg>
+    <div class="ctrls">
+      <label>Typical day <output id="o-mu">good</output><input type="range" id="r-mu" min="0" max="100" value="55"></label>
+      <label>Consistency <output id="o-sd">some</output><input type="range" id="r-sd" min="0" max="100" value="35"></label>
+    </div>
+    <p class="curve-read" id="curve-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Pull the consistency slider and watch what happens. You can have a pretty good average and still cross the line every couple of weeks, which is exactly how good men end up doing things they swore they never would. Narrowing the curve matters as much as moving it.</p>
+    <h3>And now the good news</h3>
+    <p>Curves move. In 2015, Nathan Hudson and Chris Fraley asked students how they wanted their personality to change, then followed them for sixteen weeks. People who set concrete weekly goals, small specific actions, really did shift in the direction they wanted. And the behaviour came first. Act differently long enough and you start to see yourself differently; then you become it.</p>
+    <p>Aristotle had worked this out in the 4th century BC, without a single survey:</p>
+  </div>
+  <blockquote class="engraved"><p>“We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.”</p><cite>Aristotle, <em>Nicomachean Ethics</em>, Book II</cite></blockquote>
+  <div class="prose">
+    <p class="aside-note">The famous line “We are what we repeatedly do; excellence, then, is not an act but a habit” isn't Aristotle's, by the way. It's the historian Will Durant summing him up in 1926. A good summary, though.</p>
+    <p>So the bad news is that nobody is born with a fixed, situation-proof character. The good news is the same sentence. Nobody is born without one either. It is struck, blow by blow, by what you repeatedly do, and above all by what you decide <em>in advance</em> you will and won't do. Which brings us to the code.</p>
+  </div>
+</section>
+
+<!-- ═════════════ IV. THE CODE ═════════════ -->
+<section class="paper" id="ch-code" data-ch="The Code" data-num="IV">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">IV</span>
+    <p class="ch-kick">Chapter four</p>
+    <h2>Every man of character has a code</h2>
+  </header>
+  <div class="prose">
+    <p>Not all of them would call it that. Ask your grandfather about his principles and he might look at you as though you'd asked about his lungs. But watch him for a week and you'll see the code. He pays what he owes on time. He doesn't speak ill of people who aren't there. He finishes what he starts. He stands up when an older person enters the room. Some of these he could tell you; others are so deep he's forgotten they were ever decisions.</p>
+    <p>The great codes of history are surprisingly similar once you strip away the costumes:</p>
+  </div>
+
+  <div class="codes" id="codes">
+    <article class="code-card"><span class="cc-era">Athens · 4th c. BC</span><h4>Plato &amp; Aristotle</h4><p>The four cardinal virtues, the hinges on which every other good swings: <b>wisdom, courage, justice, temperance</b>.</p></article>
+    <article class="code-card"><span class="cc-era">Rome · 2nd c. AD</span><h4>Marcus Aurelius</h4><p>The most powerful man alive wrote a private notebook reminding himself to be patient, honest and unbothered by fools. He never meant anyone to read it. We call it <em>Meditations</em>.</p></article>
+    <article class="code-card"><span class="cc-era">India · c. 2nd c. BC</span><h4>The Gita</h4><p><em>Svadharma</em>: do your own duty well, act without being enslaved by the fruits of action. Work as an offering, not a transaction.</p></article>
+    <article class="code-card"><span class="cc-era">Virginia · 1740s</span><h4>Young Washington</h4><p>As a teenager, George Washington copied out 110 “Rules of Civility.” No. 110: <em>labour to keep alive in your breast that little spark of celestial fire called conscience.</em></p></article>
+    <article class="code-card"><span class="cc-era">Philadelphia · 1726</span><h4>Benjamin Franklin</h4><p>At twenty, thirteen virtues, from Temperance to Humility, each tracked daily in a little book of ruled pages. More on that later.</p></article>
+    <article class="code-card"><span class="cc-era">Everywhere · always</span><h4>Your grandfather</h4><p>Pay your debts. Keep your word. Don't hit a man when he's down. Look after your mother. Leave the place better than you found it.</p></article>
+  </div>
+
+  <div class="prose">
+    <h3>Why a code works</h3>
+    <p>Remember the seminary students. They didn't step over the man because they were bad. They stepped over him because, in the moment, they were deciding from scratch, under pressure, with their attention elsewhere. Willpower in the moment is weak. A decision made in the calm, before the moment arrives, is strong.</p>
+    <p>Psychologist Peter Gollwitzer has spent his career on this. He calls them <em>implementation intentions</em>: plans in the form <strong>“If X happens, then I will do Y.”</strong> Across nearly a hundred studies, people who make them follow through on their goals markedly more often than people who just intend to try hard. A code is a set of implementation intentions for the moments that test who you are. When the moment comes, there's nothing to decide. You already decided.</p>
+    <p>A good code is short enough to remember, specific enough to act on and personal enough to mean something. It sounds like you, not like a poster in a corporate lobby. So write yours. Pick up to seven principles below, or write your own, and strike them into bronze.</p>
+  </div>
+
+  <figure class="fig card-dark wide" id="fig-code">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Strike your code</figcaption>
+    <div class="forge-ui">
+      <div class="principles" id="principles" role="group" aria-label="Principles to choose from"></div>
+      <form class="own" id="own-form">
+        <label for="own-in" class="sr">Write your own principle</label>
+        <input id="own-in" maxlength="70" placeholder="Write your own…" autocomplete="off">
+        <button type="submit">Add</button>
+      </form>
+    </div>
+    <div class="tablet-wrap">
+      <div class="tablet" id="tablet">
+        <p class="tab-top">The code of</p>
+        <input class="tab-name" id="tab-name" maxlength="28" placeholder="your name" aria-label="Your name for the code">
+        <ol id="tab-list"></ol>
+        <p class="tab-empty" id="tab-empty">Choose principles to strike them here.</p>
+      </div>
+      <div class="tab-actions"><button type="button" id="tab-copy">Copy as text</button><button type="button" id="tab-clear" class="ghost">Clear</button></div>
+    </div>
+  </figure>
+</section>
+
+<!-- ═════════════ V. SIX MARKS ═════════════ -->
+<section class="forge-sec marks-sec" id="ch-marks" data-ch="Six Marks" data-num="V">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">V</span>
+    <p class="ch-kick">Chapter five</p>
+    <h2>The six marks</h2>
+  </header>
+  <div class="prose">
+    <p>Codes differ. But when you study the men people describe as having real character, across centuries and cultures, six marks keep showing up. Think of them as the six faces of the die. Miss one, and the stamp comes out blurred.</p>
+  </div>
+  <div class="mark-index" id="mark-index">
+    <a href="#m-word"><i>1</i>His word is good</a>
+    <a href="#m-brave"><i>2</i>He is brave in small rooms</a>
+    <a href="#m-self"><i>3</i>He governs himself</a>
+    <a href="#m-fair"><i>4</i>He is fair when it costs him</a>
+    <a href="#m-kind"><i>5</i>He is kind, not soft</a>
+    <a href="#m-humble"><i>6</i>He stays teachable</a>
+  </div>
+
+  <!-- 1 -->
+  <article class="mark" id="m-word">
+    <header class="mark-head"><span class="mark-n">1</span><h3>His word is good</h3><p class="mark-virtue">Honesty · Integrity</p></header>
+    <div class="prose">
+      <p><em>Integrity</em> comes from the Latin <em>integer</em>: whole, untouched, one number rather than a fraction. A man of integrity is the same man in every room. What he says, what he does and what he is all line up.</p>
+      <p>Cornell's Tony Simons calls this <strong>behavioural integrity</strong>: the perceived match between a person's words and deeds. In one study of more than 6,500 employees at 76 Holiday Inn hotels, the hotels where staff believed their managers kept their word were measurably more profitable. Across a larger body of research, word-deed alignment predicts trust more strongly than whether people think a leader has the “right” values. People don't follow what you believe. They follow what you do about it.</p>
+      <p>Here's what makes honesty a matter of character rather than a single choice: lies compound. In 2016, Neil Garrett, Tali Sharot and colleagues scanned people's brains while they had repeated chances to lie for profit. The first small, self-serving lie triggered a strong response in the amygdala, the brain's alarm bell. With each lie, the response faded. And as it faded, the lies got bigger.</p>
+    </div>
+    <figure class="fig card-dark" id="fig-crack">
+      <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> The slippery slope, in stone</figcaption>
+      <div class="crack-wrap">
+        <svg id="crack" viewBox="0 0 400 400" role="img" aria-label="A bronze coin that cracks further as the number of small lies increases."></svg>
+        <div class="crack-side">
+          <label>Small lies this month <output id="o-lies">0</output><input type="range" id="r-lies" min="0" max="20" value="0"></label>
+          <div class="alarm"><span>Brain's alarm</span><div class="alarm-bar"><i id="alarm-i"></i></div></div>
+          <p id="crack-note" class="crack-note">One coin. Whole.</p>
+        </div>
+      </div>
+      <p class="fig-note">Illustrative. The alarm shows the direction of the effect found by Garrett et al. (2016), not their data.</p>
+    </figure>
+    <div class="prose">
+      <p>So the man of character treats small lies like small cracks. The “I'm five minutes away” when he hasn't left. The “Great idea!” he doesn't mean. The expense claim rounded up. Not because each one matters much, but because he knows where the habit goes.</p>
+      <div class="howto">
+        <h4>How to practise</h4>
+        <ul>
+          <li><b>Promise less.</b> Every yes is a coin you're stamping. Say “Let me check and get back to you,” and then actually get back.</li>
+          <li><b>Be early.</b> Punctuality is the smallest, most visible proof that your word means something.</li>
+          <li><b>Kill the social lie.</b> Swap “I'm almost there” for “I'm leaving now, I'll be 15 minutes late. Sorry.” It feels worse for ten seconds and builds trust for ten years.</li>
+          <li><b>Close loops.</b> If you can't keep a promise, say so before the deadline, not after.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="mark" id="m-brave">
+    <header class="mark-head"><span class="mark-n">2</span><h3>He is brave in small rooms</h3><p class="mark-virtue">Courage</p></header>
+    <div class="prose">
+      <p>Most of us will never run into a burning building. That's not where modern courage lives. It lives in small rooms: the meeting where everyone nods at a bad idea, the dinner table where someone's being mocked, the conversation with your father you've been putting off for six years, the moment you have to say “I was wrong.”</p>
+      <p>C.S. Lewis put it best: courage isn't just one of the virtues but “the form of every virtue at the testing point.” Honesty that folds under pressure was never honesty. It was convenience.</p>
+      <p>And sometimes courage looks like the opposite of what you'd expect. In 1945, Branch Rickey of the Brooklyn Dodgers interviewed Jackie Robinson to become the first Black player in modern Major League Baseball. Rickey spent the meeting role-playing the abuse he knew Robinson would face: slurs, beanballs, spikes. Robinson, a proud man who'd once been court-martialled (and acquitted) for refusing to move to the back of an army bus, finally asked if Rickey wanted a player who was afraid to fight back. Rickey's answer has become famous. He wanted a player <em>with guts enough not to fight back</em>.</p>
+      <p>Robinson held his tongue through two brutal seasons and changed a country. Then, once the experiment had succeeded, he spoke his mind for the rest of his life. The courage was in choosing which battle the moment needed.</p>
+    </div>
+    <blockquote class="pull"><p>Courage is not the absence of fear. It's deciding something else matters more.</p></blockquote>
+  </article>
+
+  <!-- 3 -->
+  <article class="mark" id="m-self">
+    <header class="mark-head"><span class="mark-n">3</span><h3>He governs himself</h3><p class="mark-virtue">Temperance · Self-command</p></header>
+    <div class="prose">
+      <p>The Greeks called it <em lang="grc-Latn">sōphrosynē</em>; the Romans, <em>temperantia</em>. It's the least glamorous virtue and possibly the most important, because every other one depends on it. A man who can't govern his appetite, his anger or his attention will eventually trade his principles for whatever he wants right now.</p>
+      <p>The Stoic Epictetus, who was born a slave, opens his handbook with a sentence that could fit on a coin: <em>some things are up to us, and some are not.</em> Your opinions, your choices, your efforts: up to you. Other people, outcomes, the traffic, the weather: not. The man of character spends his energy entirely on the first list. That's why he seems calm. He isn't suppressing anything. He's simply not fighting battles that aren't his.</p>
+      <p>Abraham Lincoln had a habit that's worth stealing. When someone made him furious, he would write them a scorching letter, every bitter word he felt, and then not send it. After the Union failed to pursue Lee's army after Gettysburg in July 1863, he wrote General Meade a devastating letter. It was found in his papers, folded, endorsed “never sent or signed.” He'd felt the anger fully. He just didn't let it drive.</p>
+      <p>That's the skill. Not having no anger, but leaving a gap between the feeling and the action. Try making the gap now.</p>
+    </div>
+    <figure class="fig card-dark" id="fig-gap">
+      <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> Make the gap</figcaption>
+      <div class="gap">
+        <p class="gap-trigger" id="gap-trigger">Someone cuts in front of you in the queue.</p>
+        <button type="button" class="gap-btn" id="gap-btn" aria-describedby="gap-help"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="g-track" cx="100" cy="100" r="88"/><circle class="g-ring" id="g-ring" cx="100" cy="100" r="88"/></svg><span id="gap-word">Hold</span></button>
+        <p class="gap-help" id="gap-help">Press and hold. Breathe in for four, hold for four, out for six.</p>
+        <p class="gap-out" id="gap-out" aria-live="polite"></p>
+      </div>
+    </figure>
+    <div class="prose">
+      <p class="aside-note">You've probably seen “Between stimulus and response there is a space” credited to Viktor Frankl. There's no evidence he wrote it; it seems to have been popularised by Stephen Covey, who said he couldn't remember where he'd read it. The idea's good regardless.</p>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="mark" id="m-fair">
+    <header class="mark-head"><span class="mark-n">4</span><h3>He is fair when it costs him</h3><p class="mark-virtue">Justice</p></header>
+    <div class="prose">
+      <p>There's an old test for character, and it's brutally simple: <strong>watch how a man treats people who can do nothing for him.</strong> The waiter. The security guard. The intern. The cleaner who comes in after everyone has gone home. Being gracious upward costs nothing; anybody can charm his boss. Fairness downward is where the metal shows.</p>
+      <p>Justice also means owning what's yours. In November 1956, a train plunged off a bridge near Ariyalur in Tamil Nadu and more than a hundred people died. India's railway minister, Lal Bahadur Shastri, had nothing to do with the bridge. He resigned anyway, taking moral responsibility as the man in charge. He'd offered to resign after an earlier accident that year, and Nehru had refused. This time Shastri insisted. Nehru accepted, telling Parliament he did so not because Shastri was to blame but because it would set an example of constitutional propriety.</p>
+      <p>Nine years later, that same man was Prime Minister. The story goes that he had bought a Fiat on a bank loan and still owed money on it when he died; his widow paid it off from her pension.</p>
+      <p>Management writer Jim Collins found a version of this in the best leaders he studied. When things go well, they look out of the window and credit others. When things go badly, they look in the mirror.</p>
+    </div>
+    <figure class="fig card-dark" id="fig-mirror">
+      <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> The window and the mirror</figcaption>
+      <div class="wm">
+        <div class="wm-ctrl" role="radiogroup" aria-label="Outcome">
+          <button type="button" class="seg on" data-o="good" role="radio" aria-checked="true">The project succeeds</button>
+          <button type="button" class="seg" data-o="bad" role="radio" aria-checked="false">The project fails</button>
+        </div>
+        <div class="wm-stage" id="wm-stage">
+          <div class="wm-col" data-who="weak"><h5>The weak man</h5><div class="wm-scene" id="wm-weak"></div><p id="wm-weak-t"></p></div>
+          <div class="wm-col" data-who="strong"><h5>The man of character</h5><div class="wm-scene" id="wm-strong"></div><p id="wm-strong-t"></p></div>
+        </div>
+      </div>
+    </figure>
+  </article>
+
+  <!-- 5 -->
+  <article class="mark" id="m-kind">
+    <header class="mark-head"><span class="mark-n">5</span><h3>He is kind, not soft</h3><p class="mark-virtue">Kindness · Loyalty</p></header>
+    <div class="prose">
+      <p>Kindness from a weak man is nice. Kindness from a strong man is unforgettable, because he didn't have to.</p>
+      <p>In 1915, Ernest Shackleton's ship <em>Endurance</em> was crushed by Antarctic pack ice, stranding twenty-eight men on the frozen sea with no radio and no hope of rescue. What followed was nearly two years of starvation, cold, an open-boat voyage across some of the worst ocean on earth and a mountain crossing nobody had ever made. Every single one of the twenty-eight came home.</p>
+      <p>Years earlier, on another expedition, his companion Frank Wild was starving when Shackleton pressed his own breakfast biscuit on him, the one biscuit he had that day, and insisted he eat it. Wild wrote in his diary that night that nobody else in the world could understand the generosity of it, and that he would never forget it. He didn't. He followed Shackleton to the ends of the earth, twice more.</p>
+      <p>That's the pattern. Men of character are hard on themselves and generous with others. They're loyal: they defend you when you're not in the room. And their kindness has a spine. They'll tell you the truth even when it stings, because they care more about you than about being liked by you.</p>
+      <div class="howto">
+        <h4>How to practise</h4>
+        <ul>
+          <li><b>Defend the absent.</b> When someone's being torn apart behind their back, be the one who says, “That's not my experience of him.”</li>
+          <li><b>Do the unseen job.</b> Wash the cup nobody claims. Stack the chairs. Small, uncredited acts are the purest reps.</li>
+          <li><b>Show up for the bad news.</b> Funerals, hospitals, job losses. Fair-weather friends are everywhere. Men who come when it's awkward are rare.</li>
+          <li><b>Tell the kind truth.</b> Privately, specifically, with the aim of helping, not winning.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="mark" id="m-humble">
+    <header class="mark-head"><span class="mark-n">6</span><h3>He stays teachable</h3><p class="mark-virtue">Humility</p></header>
+    <div class="prose">
+      <p>Humility isn't thinking less of yourself. It's thinking about yourself less. And the clearest test is power, because power is when most men show you what they were holding back.</p>
+      <p>In 458 BC, according to Roman legend, Lucius Quinctius Cincinnatus was ploughing his small farm when messengers arrived: Rome was in crisis, and the Senate had named him dictator, with absolute power. He left the plough, took command, won the war, and sixteen days later resigned and went home to his fields.</p>
+      <p>Two thousand years later, George Washington did it for real. In December 1783, the victorious general of the American Revolution, with an army that would have followed him anywhere, walked into Congress and handed back his commission. Then he went home to farm. The painter Benjamin West later recalled that when King George III asked what Washington would do after the war and was told he'd return to his farm, the king said that if he did, he would be the greatest man in the world.</p>
+    </div>
+    <figure class="photo-fig">
+      <img src="img/washington.jpg" alt="John Trumbull's painting of George Washington standing before the Continental Congress, handing back his military commission" loading="lazy" width="1100" height="719">
+      <figcaption><b>Annapolis, 23 December 1783.</b> John Trumbull, <em>General George Washington Resigning His Commission</em> (1824). <span class="cred">US Capitol, public domain.</span></figcaption>
+    </figure>
+    <div class="prose">
+      <p>The everyday version is less dramatic and just as hard. Saying “I don't know.” Asking the junior colleague to explain something you should already understand. Taking criticism without building a case for the defence. Changing your mind in public when the evidence changes. Researchers call it <em>intellectual humility</em>, and it's linked to being more open to learning and better at judging evidence. Teachable men keep growing. Proud men set like concrete around the age of thirty.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ═════════════ VI. GYGES ═════════════ -->
+<section class="gyges-sec" id="ch-ring" data-ch="The Ring" data-num="VI">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">VI</span>
+    <p class="ch-kick">Chapter six</p>
+    <h2>When no one is watching</h2>
+  </header>
+  <div class="prose">
+    <p>In Book II of Plato's <em>Republic</em>, a young man named Glaucon tells a story to provoke Socrates. A shepherd called Gyges finds a gold ring in a cave. He discovers that when he turns the bezel inward, he becomes invisible. Within weeks he has used it to seduce the queen, murder the king and take the throne.</p>
+    <p>Glaucon's challenge is simple and nasty. Give that ring to the most just man alive, he says, and he'd behave exactly the same. Nobody is good because they love goodness. They're good because they're watched.</p>
+    <p>Socrates spends the rest of the <em>Republic</em>, about three hundred pages, trying to answer him. You can answer him in about a minute. Here's the ring.</p>
+  </div>
+
+  <figure class="fig ring-fig wide" id="fig-ring">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> The ring of Gyges</figcaption>
+    <div class="ring-stage" id="ring-stage">
+      <button type="button" class="ring-btn" id="ring-btn" aria-pressed="false">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".5" stop-color="#c89a3e"/><stop offset="1" stop-color="#6e4a17"/></linearGradient><radialGradient id="gem" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#d9fff2"/><stop offset=".5" stop-color="#5f9c8a"/><stop offset="1" stop-color="#1d3d35"/></radialGradient></defs>
+          <ellipse cx="100" cy="118" rx="62" ry="58" fill="none" stroke="url(#rg)" stroke-width="16"/>
+          <path d="M72 66 L100 40 L128 66 Z" fill="url(#rg)"/>
+          <circle cx="100" cy="58" r="17" fill="url(#gem)" stroke="#6e4a17" stroke-width="3"/>
+        </svg>
+        <span id="ring-label">Put on the ring</span>
+      </button>
+      <div class="ring-game" id="ring-game" hidden>
+        <p class="ring-status">You are invisible. Nobody will ever know. <span id="ring-count">1 / 5</span></p>
+        <div class="ring-q" id="ring-q"></div>
+      </div>
+      <div class="ring-end" id="ring-end" hidden></div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Here is the answer Glaucon didn't see coming: <em>you're never invisible to yourself.</em> Every choice made in the dark is still a strike on the coin. The man who pockets the extra change hasn't fooled anyone; he's just become, a little more, the kind of man who pockets the change. Then he has to live in there.</p>
+    <p>Basketball coach John Wooden kept it simple for his players: be more concerned with your character than your reputation, because your character is what you really are, while your reputation is merely what others think you are. The man people trust instinctively is the man who doesn't need the ring, because he'd do the same thing either way. That's integrity in its original sense: one man, whole, not a different person for every audience.</p>
+  </div>
+</section>
+
+<!-- ═════════════ VII. THE TRIAL ═════════════ -->
+<section class="forge-sec" id="ch-trial" data-ch="The Trial" data-num="VII">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">VII</span>
+    <p class="ch-kick">Chapter seven</p>
+    <h2>The trial</h2>
+  </header>
+  <div class="prose">
+    <p>Principles are easy on paper. Here are seven ordinary moments, the kind that actually test men in the modern world. No villains, no burning buildings. Choose what you'd really do, not what you'd like to think you'd do. Each answer strikes a little metal onto your coin.</p>
+  </div>
+  <figure class="fig card-dark wide" id="fig-trial">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> Seven moments</figcaption>
+    <div class="trial">
+      <div class="trial-top"><span id="trial-step">Moment 1 of 7</span><div class="trial-pips" id="trial-pips"></div></div>
+      <div class="trial-body" id="trial-body"></div>
+    </div>
+  </figure>
+</section>
+
+<!-- ═════════════ VIII. MEN ═════════════ -->
+<section class="paper" id="ch-men" data-ch="The Men" data-num="VIII">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">VIII</span>
+    <p class="ch-kick">Chapter eight</p>
+    <h2>Men who bore the mark</h2>
+  </header>
+  <div class="prose">
+    <p>None of these men were saints, and you could write a long book about each one's failures. That's the point. Character isn't perfection. It's what you do in the moment the coin is struck. Tap a card to see that moment.</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ═════════════ IX. THE FORGE ═════════════ -->
+<section class="forge-sec" id="ch-forge" data-ch="The Forge" data-num="IX">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">IX</span>
+    <p class="ch-kick">Chapter nine</p>
+    <h2>The forge: how character is actually built</h2>
+  </header>
+  <div class="prose">
+    <p>Right. You know what character is, why it pulls people in, and what it looks like under pressure. Now the practical part. Here is how men have built it for two and a half thousand years, updated with what the research adds.</p>
+
+    <h3><span class="step">1</span> Pick one virtue at a time</h3>
+    <p>In 1726, a twenty-year-old printer named Benjamin Franklin decided to achieve “moral perfection.” He wrote thirteen virtues, gave each a one-line rule (Silence: <em>speak not but what may benefit others or yourself; avoid trifling conversation</em>) and made a little book with a page for each. Every evening, he put a black dot beside any virtue he'd broken that day.</p>
+    <p>His trick was focus. He gave each week to a single virtue, watching the others loosely, and cycled through all thirteen four times a year. He never achieved perfection, and freely admitted it. But, in his own words, he was “by the endeavour, a better and a happier man than I otherwise should have been if I had not attempted it.” Try his book, with your own virtues.</p>
+  </div>
+
+  <figure class="fig card-light wide" id="fig-franklin">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> Franklin's little book <span class="fig-sub">Tap a square to mark a slip. Aim for a clean row under the week's virtue.</span></figcaption>
+    <div class="fk-top">
+      <div class="fk-port"><img src="img/franklin.jpg" alt="Portrait of Benjamin Franklin by Joseph Siffred Duplessis" loading="lazy" width="200" height="246"></div>
+      <div class="fk-ctrl">
+        <label for="fk-focus">This week's virtue</label>
+        <select id="fk-focus"></select>
+        <p class="fk-rule" id="fk-rule"></p>
+        <p class="fk-stat" id="fk-stat"></p>
+      </div>
+    </div>
+    <div class="fk-table-wrap"><table class="fk" id="fk"></table></div>
+    <div class="fk-foot"><button type="button" id="fk-new">Start a fresh week</button><span class="fk-saved">Saved on this device</span></div>
+  </figure>
+
+  <div class="prose">
+    <h3><span class="step">2</span> Decide the moment before it comes</h3>
+    <p>This is Gollwitzer's if-then plan, and it's the single most practical tool in this article. Identify the moments that reliably test you, and decide your response now, while you're calm. “If I'm about to send an angry message, then I'll save it as a draft until morning.” “If someone mocks a person who isn't there, then I'll say ‘come on, that's not fair.’” Build three.</p>
+  </div>
+  <figure class="fig card-dark" id="fig-ifthen">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> If… then…</figcaption>
+    <div class="it">
+      <div class="it-row">
+        <span class="it-k">If</span>
+        <select id="it-if" aria-label="The moment"></select>
+      </div>
+      <div class="it-row">
+        <span class="it-k">then I will</span>
+        <select id="it-then" aria-label="Your response"></select>
+      </div>
+      <button type="button" id="it-add" class="it-add">Strike this plan</button>
+      <ol class="it-list" id="it-list"></ol>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3><span class="step">3</span> Expect it to take months, and expect to slip</h3>
+    <p>In a well-known 2010 study at University College London, Phillippa Lally and colleagues tracked 96 people trying to build a single new daily habit. The average time for the behaviour to become automatic was <strong>66 days</strong>, ranging from 18 days to a projected 254. Two findings matter more than the number. First, the curve is steep early and flattens later: the first weeks are the hardest. Second, missing a single day didn't derail anyone. What ruined habits wasn't one slip. It was deciding the slip meant you'd failed.</p>
+  </div>
+  <figure class="fig card-dark" id="fig-habit">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> The shape of a new habit</figcaption>
+    <svg id="habit" class="habit" viewBox="0 0 640 280" role="img" aria-label="Chart: automaticity rises steeply in the first weeks and levels off, with the typical habit reaching its plateau around day 66; a single missed day barely dents the curve."></svg>
+    <div class="ctrls one"><label>Day <output id="o-day">1</output><input type="range" id="r-day" min="1" max="120" value="1"></label></div>
+    <p class="fig-note">Shape modelled on the curve form used by Lally et al. (2010); individual curves varied widely.</p>
+  </figure>
+
+  <div class="prose">
+    <h3><span class="step">4</span> Choose your company like it's your character, because it is</h3>
+    <p>Aristotle thought the highest kind of friendship was a “friendship of virtue”: two people who love each other for their goodness and make each other better. Seneca put it more bluntly in a letter to his friend Lucilius: “Associate with those who will make a better man of you. Welcome those whom you yourself can improve.” If the five men you spend the most time with laugh at cruelty, shrug at lies and cut every corner, your curve will drift toward theirs. Find men who raise the standard and spend more evenings with them.</p>
+
+    <h3><span class="step">5</span> Review the day</h3>
+    <p>Seneca described ending each day by putting himself on trial: what bad habit did I resist today? Where did I fall short? Where could I do better? Franklin asked himself every morning, “What good shall I do this day?” and every night, “What good have I done today?” Two minutes before sleep. It's the closest thing to a daily strike of the hammer.</p>
+
+    <h3><span class="step">6</span> When you crack, repair fast</h3>
+    <p>You will break your code. Probably this week. Character isn't the absence of failures; it's how quickly and cleanly you own them. A real apology names the thing (“I was late and didn't tell you”), takes it fully (no “but”), and fixes what can be fixed. Then you get back on the anvil. The worst thing a cracked coin can do is pretend it isn't.</p>
+  </div>
+</section>
+
+<!-- ═════════════ X. THE PULL ═════════════ -->
+<section class="paper finale" id="ch-end" data-ch="Your Mark" data-num="X">
+  <header class="ch-head">
+    <span class="ch-num" aria-hidden="true">X</span>
+    <p class="ch-kick">Chapter ten</p>
+    <h2>What they'll say</h2>
+  </header>
+  <div class="prose">
+    <p>David Brooks has a useful distinction in <em>The Road to Character</em>. There are <strong>résumé virtues</strong>: the skills you bring to the market, the things that get you hired and promoted. And there are <strong>eulogy virtues</strong>: the things people say about you when you're gone. Whether you were kind. Whether you were honest. Whether you were brave, and faithful, and there.</p>
+    <p>Most of us spend our twenties and thirties working almost entirely on the first list, assuming the second will take care of itself. It doesn't. Nobody at a funeral talks about the deck you presented or the promotion you got in 2027. They talk about the man who drove four hours to help them move. The man whose word was good.</p>
+    <p>So go back to the man from the beginning, the one everybody seemed drawn to. Now you know what was happening. People were reading his mark. Every kept promise, every fair call, every time he chose the harder right over the easier wrong, struck the same image a little deeper, until anyone who knew him could see it without trying. That's all charisma ever really was, when it lasted.</p>
+    <p>Write the line you'd want said about you. Then go and earn it.</p>
+  </div>
+
+  <figure class="fig card-dark wide" id="fig-eulogy">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> The reverse of your coin</figcaption>
+    <div class="eu">
+      <div class="eu-coin-wrap"><div class="eu-coin" id="eu-coin"><svg viewBox="0 0 400 400" id="eu-svg" aria-hidden="true"></svg></div></div>
+      <div class="eu-form">
+        <label for="eu-in">“He was a man who…”</label>
+        <textarea id="eu-in" maxlength="80" rows="2" placeholder="always kept his word"></textarea>
+        <div class="eu-sugg" id="eu-sugg"></div>
+        <button type="button" id="eu-strike" class="it-add">Strike it</button>
+      </div>
+    </div>
+  </figure>
+
+  <blockquote class="engraved final"><p>“Waste no more time arguing about what a good man should be. Be one.”</p><cite>Marcus Aurelius, <em>Meditations</em> 10.16</cite></blockquote>
+
+  <div class="end-mark" aria-hidden="true"><div class="mini-coin"></div></div>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h3 id="src-h">Sources &amp; further reading</h3>
+    <ol>
+      <li>Goodwin, G. P., Piazza, J., &amp; Rozin, P. (2014). Moral character predominates in person perception and evaluation. <em>Journal of Personality and Social Psychology</em>, 106(1), 148–168.</li>
+      <li>Strohminger, N., &amp; Nichols, S. (2014). The essential moral self. <em>Cognition</em>, 131(1), 159–171.</li>
+      <li>Henrich, J., &amp; Gil-White, F. J. (2001). The evolution of prestige. <em>Evolution and Human Behavior</em>, 22(3), 165–196.</li>
+      <li>Cheng, J. T., Tracy, J. L., Foulsham, T., Kingstone, A., &amp; Henrich, J. (2013). Two ways to the top: Evidence that dominance and prestige are distinct yet viable avenues to social rank and influence. <em>JPSP</em>, 104(1), 103–125.</li>
+      <li>Schnall, S., Roper, J., &amp; Fessler, D. M. T. (2010). Elevation leads to altruistic behavior. <em>Psychological Science</em>, 21(3), 315–320. See also Algoe &amp; Haidt (2009), <em>Journal of Positive Psychology</em>.</li>
+      <li>Kouzes, J. M., &amp; Posner, B. Z. <em>The Leadership Challenge</em>; honesty selected by 83–88% of respondents across survey waves.</li>
+      <li>Hartshorne, H., &amp; May, M. A. (1928). <em>Studies in the Nature of Character, Vol. I: Studies in Deceit</em>. Macmillan.</li>
+      <li>Darley, J. M., &amp; Batson, C. D. (1973). “From Jerusalem to Jericho”: A study of situational and dispositional variables in helping behavior. <em>JPSP</em>, 27(1), 100–108.</li>
+      <li>Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. <em>JPSP</em>, 80(6), 1011–1027.</li>
+      <li>Hudson, N. W., &amp; Fraley, R. C. (2015). Volitional personality trait change: Can people choose to change their personality traits? <em>JPSP</em>, 109(3), 490–507.</li>
+      <li>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <em>Advances in Experimental Social Psychology</em>, 38, 69–119.</li>
+      <li>Simons, T. (2002). Behavioral integrity: The perceived alignment between managers' words and deeds. <em>Organization Science</em>, 13(1); Simons et al. (2015) meta-analysis in <em>Journal of Business Ethics</em>, 132, 831–844.</li>
+      <li>Garrett, N., Lazzaro, S. C., Ariely, D., &amp; Sharot, T. (2016). The brain adapts to dishonesty. <em>Nature Neuroscience</em>, 19(12), 1727–1732.</li>
+      <li>Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., &amp; Wardle, J. (2010). How are habits formed. <em>European Journal of Social Psychology</em>, 40(6), 998–1009.</li>
+      <li>Aristotle, <em>Nicomachean Ethics</em>; Plato, <em>Republic</em> II; Epictetus, <em>Enchiridion</em>; Seneca, <em>Letters</em> 7 and <em>On Anger</em> III.36; Marcus Aurelius, <em>Meditations</em>; Theophrastus, <em>Characters</em>.</li>
+      <li>Franklin, B. <em>Autobiography</em> (Part II, the thirteen virtues). Brooks, D. (2015). <em>The Road to Character</em>. Collins, J. (2001). <em>Good to Great</em>. Lewis, C. S. (1942). <em>The Screwtape Letters</em>. The Art of Manliness archive on Franklin's virtues and manly honour.</li>
+      <li>History: PM India, biography of Lal Bahadur Shastri (1956 resignation); Library of Congress and Baseball Hall of Fame on the Robinson–Rickey meeting; Abraham Lincoln Papers, letter to George G. Meade, 14 July 1863 (unsent); Mount Vernon on Washington's resignation; Shackleton's <em>South</em> (1919) and Frank Wild's diary (1909).</li>
+    </ol>
+    <p class="img-cred"><b>Images</b> via Wikimedia Commons: Athenian tetradrachms (Staatliche Münzsammlung München, CC BY-SA 4.0; Cleveland Museum of Art, CC0); Marcus Aurelius, Capitoline Hill (public domain); Trumbull's <em>Washington Resigning His Commission</em> (public domain); Lincoln by Alexander Gardner (public domain); Shastri from an India Post stamp (GODL-India); Shackleton by Frank Hurley (public domain); Jackie Robinson, Kansas City Monarchs (public domain); A. P. J. Abdul Kalam (GODL-India); Franklin by Duplessis (public domain). All other art drawn in code for this page.</p>
+    <p class="back"><a href="/lrn/">← All lrn notes</a> · <a href="#top">Back to the top ↑</a></p>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

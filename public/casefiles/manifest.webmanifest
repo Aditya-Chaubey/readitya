@@ -1,0 +1,10 @@
+{
+  "name": "Casefiles",
+  "short_name": "Casefiles",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121514",
+  "theme_color": "#121514",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

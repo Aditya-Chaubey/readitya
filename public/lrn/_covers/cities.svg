@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#141b24"/>
+<g stroke="#2c3644" stroke-width="2">
+<path d="M0 60H800M0 140H800M0 220H800M0 300H800M0 380H800M0 460H800"/><path d="M60 0V500M150 0V500M240 0V500M330 0V500M420 0V500M510 0V500M600 0V500M690 0V500M780 0V500"/></g>
+<g fill="#1f2935"><rect x="64" y="64" width="82" height="72"/><rect x="154" y="64" width="82" height="72"/><rect x="244" y="144" width="82" height="72"/><rect x="64" y="304" width="82" height="72"/><rect x="154" y="384" width="82" height="72"/></g>
+<rect x="334" y="144" width="172" height="152" fill="#2d4a2a"/>
+<g stroke="#f3eee3" stroke-width="3" opacity=".9" fill="none"><circle cx="560" cy="250" r="70"/><path d="M560 250L800 250M560 250L760 110M560 250L640 0M560 250L480 0M560 250L370 120M560 250L330 250M560 250L380 420M560 250L500 500M560 250L640 500M560 250L760 400"/></g>
+<circle cx="560" cy="250" r="16" fill="#e4572e"/>
+<path d="M0 420 C120 400 200 470 330 440 S520 480 800 430" stroke="#4a8cc4" stroke-width="16" fill="none" opacity=".85"/>
+<path d="M40 40 L360 40 L360 120" stroke="#e4572e" stroke-width="7" fill="none"/>
+<circle cx="40" cy="40" r="9" fill="#e4572e"/><circle cx="360" cy="120" r="9" fill="#f2c14e" stroke="#141b24" stroke-width="3"/>
+</svg>

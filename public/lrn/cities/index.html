@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shape of a City: How Cities Are Actually Planned — lrn</title>
+<meta name="description" content="How cities are really planned (streets, zoning, density, transport, pipes, parks and power), then Paris, New York and Tokyo broken down, and a case study of Old Delhi versus Chandigarh.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3eee3">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="city.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="city.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">The Shape of a City</span>
+  <nav aria-label="Quick links"><a href="#ch-paris">Paris</a><a href="#ch-nyc">New York</a><a href="#ch-tokyo">Tokyo</a><a href="#ch-delhi">Delhi vs Chandigarh</a></nav>
+</header>
+
+<!-- metro-line navigation -->
+<nav class="metro" id="metro" aria-label="Chapters"></nav>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <div class="hero-slides" aria-hidden="true">
+    <img src="img/paris-etoile-night.jpg" alt="" class="on">
+    <img src="img/nyc-island.jpg" alt="">
+    <img src="img/tokyo-shibuya.jpg" alt="">
+    <img src="img/delhi-jama-rooftops.jpg" alt="">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <svg class="hero-lines" id="hero-lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 21 · Cities</p>
+    <h1 id="title"><span>The Shape</span><span>of a City</span></h1>
+    <p class="deck">How cities are actually planned: the streets, the rules, the pipes and the politics. Then Paris, New York and Tokyo taken apart piece by piece, and two Indian capitals, three centuries apart, that could not be more different.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-28">November 2026</time> · 65 min · 14 interactives · 5 live maps</p>
+  </div>
+  <div class="hero-cities" id="hero-cities" aria-hidden="true"><span class="on">Paris · Place de l'Étoile</span><span>New York · Manhattan</span><span>Tokyo · Shibuya</span><span>Delhi · Shahjahanabad</span></div>
+  <a class="hero-cue" href="#story">Begin the walk <i aria-hidden="true">↓</i></a>
+</section>
+
+<main id="story">
+
+<!-- ═════════════ PROLOGUE ═════════════ -->
+<section class="sheet" id="ch-intro" data-ch="Every city is an argument" data-st="Start">
+  <div class="prose">
+    <p class="dropcap">Stand in the middle of the Place de l'Étoile in Paris and turn slowly around.</p>
+    <p>Twelve avenues come at you like the spokes of a wheel, each one ruler-straight, lined with cream stone buildings of almost exactly the same height, the same balconies, the same grey-blue roofs. It looks inevitable, as if Paris simply grew that way. It didn't. Every one of those avenues was a decision. Most of them were carved through a medieval city of crooked lanes in about twenty years, by one man, with an army of demolition crews and the backing of an emperor.</p>
+    <p>Now stand on a corner in Manhattan. The streets run in a grid so relentless that you can give directions with two numbers. That was a decision too, made in 1811 by three commissioners who had never seen most of the farmland they were dividing up.</p>
+    <p>Then go to Tokyo, where the streets seem to have no plan at all, where a tiny wooden house sits next to a ten-storey office block next to a shrine, and where, somehow, millions of people get to work on time every single morning. That's a plan as well, just a very different kind.</p>
+    <p>Every city you've ever been in is the frozen record of thousands of arguments: about who gets to build what, where the roads go, who pays for the sewers, how tall things may be, and who has to move out of the way. City planning is the art of having those arguments in advance.</p>
+    <p>This is a long walk through how it's done. First, the toolkit: the handful of big decisions every city has to make, and why they matter so much. Then we'll take apart three great cities to see the toolkit at work. And finally, a story of two capitals in India, one built for an emperor in 1639 and one for a new republic in 1951, that answer every one of those questions in opposite ways.</p>
+    <p class="lead">Let's begin with a fire.</p>
+  </div>
+</section>
+
+<!-- ═════════════ PART ONE ═════════════ -->
+<section class="part" id="part-1" aria-label="Part one">
+  <div class="part-in"><span class="part-n">Part One</span><h2>The Toolkit</h2><p>Eight decisions that shape every city on Earth</p></div>
+</section>
+
+<!-- 1 WHY PLAN -->
+<section class="sheet" id="ch-why" data-ch="Why plan at all?" data-st="Why plan">
+  <header class="ch-head"><span class="ch-n">01</span><h2>Why plan at all?</h2><p class="ch-sub">Disaster has always been the first planner</p></header>
+  <div class="prose">
+    <p>For most of history, cities weren't planned so much as accumulated. People built where there was water, a crossing, a market or a fort, and then built next to whoever had built before them. Lanes followed cow paths and property lines. It worked well enough, until it went horribly wrong.</p>
+    <p>In September 1666, a fire started in a bakery on Pudding Lane in London. It burned for four days and destroyed around 13,000 houses and 87 parish churches, including the old St Paul's Cathedral. Within days, Christopher Wren presented the king with a brilliant plan for a brand-new London: broad straight avenues, grand piazzas, a riverside quay. It was never built. Thousands of property owners wanted their exact plots back, quickly, and the city was rebuilt on almost the same medieval street pattern. What did change was the rules: new buildings had to be brick or stone, streets had minimum widths, and London got some of the world's first building regulations.</p>
+  </div>
+  <figure class="photo wide-photo">
+    <img src="img/fire.jpg" alt="Painting of the Great Fire of London in 1666, with the city burning against the night sky and boats on the Thames in the foreground" width="1600" height="974" loading="lazy">
+    <figcaption><b>The Great Fire of London, 1666.</b> Lieve Verschuier. The fire destroyed most of the medieval City, yet the street plan survived it: rebuilding fast mattered more to owners than rebuilding well.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>That's the first big lesson of city planning, and it will come up again and again: <strong>plans run into property</strong>. Drawing the perfect city on paper is easy. Getting thousands of people who own the land to go along with it is the hard part.</p>
+    <p>The second lesson came from disease. In 1854, cholera tore through Soho in London, killing over 600 people. Most doctors believed it spread through “bad air.” A physician named John Snow didn't. He went door to door, marked every death on a map, and noticed they clustered around one public water pump on Broad Street. He persuaded the authorities to remove the pump's handle. Snow's map is one of the founding documents of both epidemiology and modern planning: it showed that where things are located (water, sewage, people) is a matter of life and death.</p>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/snow.jpg" alt="John Snow's 1854 map of Soho, with black bars marking cholera deaths clustered around the Broad Street pump" width="889" height="869" loading="lazy"><figcaption><b>John Snow's cholera map, 1854.</b> Each black bar is a death. The cluster sits around the Broad Street pump. <span class="tap">Tap to enlarge</span></figcaption></figure>
+    <div class="prose side">
+      <p>A few years later, after the “Great Stink” of 1858, when the Thames smelled so bad that Parliament soaked its curtains in lime to keep working, London finally paid for Joseph Bazalgette's huge network of intercepting sewers. It's still in use.</p>
+      <p>Fires, floods, plagues, traffic jams: almost every planning tool we have was invented in response to a disaster. Building codes came from fires. Sewers and zoning came from disease and overcrowding. Today's planners are working on the next disasters: heat, flooding and the price of housing.</p>
+      <p>So what do planners actually decide? It comes down to eight big questions. Let's take them one at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 STREETS -->
+<section class="sheet alt" id="ch-streets" data-ch="The skeleton: streets" data-st="Streets">
+  <header class="ch-head"><span class="ch-n">02</span><h2>The skeleton: streets</h2><p class="ch-sub">The most permanent decision a city ever makes</p></header>
+  <div class="prose">
+    <p>Buildings come and go. A typical building lasts somewhere between fifty and a hundred and fifty years. But streets last almost forever. The lanes of central London still follow Roman and medieval lines. Once you've decided where the streets go, you have decided the shape of the city for centuries.</p>
+    <p>There are really only a handful of basic street patterns, and every city is some mix of them:</p>
+  </div>
+  <div class="patterns">
+    <article><h4>The grid</h4><p>Straight streets crossing at right angles. Easy to divide into lots, easy to navigate, easy to extend. Ancient Greek colonies, Roman camps, Mohenjo-daro, Manhattan and Barcelona all used grids.</p></article>
+    <article><h4>Organic</h4><p>Streets that grew rather than being drawn, following terrain, paths and property. Twisty, intimate, hard to navigate, often wonderful on foot. Medieval Paris, Old Delhi, most of Tokyo.</p></article>
+    <article><h4>Radial</h4><p>Avenues radiating from a centre, often a palace or monument, with ring roads around. Built for grandeur and for moving troops. Haussmann's Paris, Washington D.C., New Delhi.</p></article>
+    <article><h4>Cul-de-sac</h4><p>Curving roads and dead ends, branching like a tree. Quiet and safe for kids, but every trip has to funnel out onto a few big roads. The 20th-century suburb.</p></article>
+  </div>
+  <div class="prose">
+    <p>These aren't just different looks. They behave completely differently, and the best way to feel that is to try walking through them. Pick a pattern below. The map finds the shortest walking route between the same two points. Watch how far you actually have to walk compared to the straight-line distance, and how many route choices each pattern gives you.</p>
+  </div>
+  <figure class="fig" id="fig-streets">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> The street-network lab</figcaption>
+    <div class="seg-row" role="group" aria-label="Street pattern"><button type="button" class="seg on" data-p="grid">Grid</button><button type="button" class="seg" data-p="organic">Organic</button><button type="button" class="seg" data-p="radial">Radial</button><button type="button" class="seg" data-p="culdesac">Cul-de-sac</button></div>
+    <div class="net-grid">
+      <svg id="net" class="net" viewBox="0 0 520 420" role="img" aria-label="A street network with the shortest walking route between home and the shop highlighted."></svg>
+      <div class="net-stats" id="net-stats"></div>
+    </div>
+    <p class="fig-note">Each map covers the same square of land. Route = shortest path along streets from the house to the shop. Click anywhere on the map to move the shop.</p>
+  </figure>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/bcn-eixample.jpg" alt="Aerial view of Barcelona's Eixample district: a grid of octagonal blocks with cut corners and inner courtyards" width="1600" height="2135" loading="lazy"><figcaption><b>Barcelona's Eixample.</b> Ildefons Cerdà's 1859 grid, with corners chamfered so that carts (and later cars) could turn and every corner became a little plaza.</figcaption></figure>
+    <div class="prose side">
+      <p>The grid wins on connectivity: lots of short blocks mean lots of route choices, so traffic spreads out and walking is direct. Cul-de-sacs lose badly. They feel peaceful, but that's because all the traffic has been pushed onto a few big “arterial” roads, which become miserable, and a shop 400 metres away as the crow flies can be a two-kilometre walk.</p>
+      <p>Block size matters as much as pattern. Portland's famous 61-metre (200-foot) blocks give a dense mesh of corners. Manhattan's blocks are about 61 metres by 240, which makes east–west walks long. Barcelona's Eixample blocks are 113 metres square with chamfered corners, a masterpiece of the grid.</p>
+      <p>Planners measure this with a simple number: <strong>intersection density</strong>, how many street corners there are per square kilometre. More intersections almost always means more walking, shorter car trips and livelier streets.</p>
+    </div>
+  </div>
+  <figure class="photo wide-photo"><img src="img/suburb.jpg" alt="Aerial view of a suburban neighbourhood with curving streets, cul-de-sacs and detached houses" width="1600" height="900" loading="lazy"><figcaption><b>The cul-de-sac suburb.</b> Quiet streets, few through routes, and a car needed for almost everything.</figcaption></figure>
+</section>
+
+<!-- 3 ZONING -->
+<section class="sheet" id="ch-zoning" data-ch="What goes where: zoning" data-st="Zoning">
+  <header class="ch-head"><span class="ch-n">03</span><h2>What goes where: zoning</h2><p class="ch-sub">The rulebook that quietly decides how you live</p></header>
+  <div class="prose">
+    <p>If streets are the skeleton, <strong>zoning</strong> is the DNA. It's the set of rules that says what can be built on each piece of land: homes, shops, offices, factories; how big; how tall; how far back from the street. You almost never notice it, but it decides whether you can walk to buy milk, how much your rent is, and whether your street has a café or a car park.</p>
+    <p>Zoning started as a sensible idea. In the 19th century, factories belched smoke next to tenements full of children. Keeping noxious industry away from homes saved lives. Then the idea spread. In 1916 New York passed America's first comprehensive zoning law (we'll see why in the New York chapter), and in 1926 the US Supreme Court, in a case called <em>Euclid v. Ambler</em>, upheld the right of a town to divide all its land into separate use zones. This approach became known as <strong>Euclidean zoning</strong>, after the town, not the mathematician.</p>
+    <p>The problem is what happens when you take separation too far. If homes, shops, schools and offices must all be in different zones, everything ends up far apart, and the only practical way to get between them is a car. Try it.</p>
+  </div>
+  <figure class="fig" id="fig-zone">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Separate or mixed?</figcaption>
+    <div class="seg-row" role="group" aria-label="Zoning model"><button type="button" class="seg on" data-z="sep">Strictly separated uses</button><button type="button" class="seg" data-z="mix">Mixed uses</button></div>
+    <div class="zone-grid">
+      <svg id="zone" class="zone" viewBox="0 0 480 480" role="img" aria-label="A neighbourhood map coloured by land use, with a circle showing a 15-minute walk from home."></svg>
+      <div class="zone-side">
+        <div class="zone-legend" id="zone-legend"></div>
+        <ul class="errands" id="errands"></ul>
+        <p class="zone-read" id="zone-read"></p>
+      </div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>That's the idea behind the <strong>15-minute city</strong>, popularised by the Paris-based researcher Carlos Moreno and adopted by the mayor of Paris, Anne Hidalgo, in her 2020 campaign: almost everything you need day to day should be within a 15-minute walk or bike ride. It's not really new. It's how almost every city worked before cars, and how places like Tokyo and Old Delhi still work.</p>
+    <p>Japan is the great counterexample to strict separation. It has just thirteen national zone types, and they're cumulative and permissive: even the most residential zone allows small shops and home offices, and you can build housing in almost any zone, including commercial and light-industrial ones. Most building is allowed “by right”: if your project follows the rules, nobody can vote it down. We'll see what that does to Tokyo later.</p>
+  </div>
+</section>
+
+<!-- 4 DENSITY -->
+<section class="sheet alt" id="ch-density" data-ch="How much: density" data-st="Density">
+  <header class="ch-head"><span class="ch-n">04</span><h2>How much: density</h2><p class="ch-sub">Tall isn't the same as dense</p></header>
+  <div class="prose">
+    <p>The next question is how much stuff to allow on each piece of land. Planners control this with a deceptively simple number called the <strong>floor area ratio</strong> (FAR), or, as it's called in India, the <strong>floor space index</strong> (FSI). It's the total floor area of a building divided by the area of its plot.</p>
+    <p>A FAR of 1 on a 1,000 m² plot lets you build 1,000 m² of floor space: a one-storey building covering the whole plot, or a two-storey building covering half of it, or a ten-storey tower on a tenth of it. Same amount of space, very different city. Play with it.</p>
+  </div>
+  <figure class="fig" id="fig-far">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> The FAR machine</figcaption>
+    <div class="far-grid">
+      <svg id="far" class="far" viewBox="0 0 560 380" role="img" aria-label="An isometric city block showing buildings of the chosen floor area ratio and plot coverage."></svg>
+      <div class="far-side">
+        <label class="ctl">Floor area ratio (FAR / FSI)<output id="o-far">3.0</output><input type="range" id="r-far" min="5" max="150" value="30"></label>
+        <label class="ctl">How much of the plot the building covers<output id="o-cov">50%</output><input type="range" id="r-cov" min="10" max="100" value="50"></label>
+        <div class="far-out" id="far-out"></div>
+        <div class="far-ex"><span>Try:</span><button type="button" data-f="1.33,40">Mumbai (old cap)</button><button type="button" data-f="3,70">Paris block</button><button type="button" data-f="15,35">Midtown tower</button><button type="button" data-f="0.4,30">US suburb</button></div>
+      </div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>Here's the surprising part. Paris, a city of six- and seven-storey buildings with almost no skyscrapers, is one of the densest cities in the Western world: about 20,000 people per square kilometre, more than most cities full of towers. That's because its buildings cover most of their plots, sit wall to wall, and fill every block. Towers surrounded by car parks and lawns can actually be <em>less</em> dense than a Parisian street.</p>
+    <p>India gives a stark example of the opposite. For decades, Mumbai capped FSI at between 1 and 1.33 across most of the city, far lower than most global cities of its size. With the same number of people needing homes, that pushed the city outward, crammed people into less space each, and helped drive both sky-high prices and sprawling informal settlements.</p>
+  </div>
+  <figure class="fig" id="fig-dens">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> How many people share a square kilometre?</figcaption>
+    <div class="dens" id="dens"></div>
+    <p class="fig-note">Approximate residents per km² of the city proper (Paris: city of Paris; Tokyo: 23 special wards; Mumbai: Greater Mumbai). Each figure = 1,000 people.</p>
+  </figure>
+</section>
+
+<!-- 5 TRANSPORT -->
+<section class="sheet" id="ch-move" data-ch="Moving people" data-st="Transport">
+  <header class="ch-head"><span class="ch-n">05</span><h2>Moving people</h2><p class="ch-sub">Transport shapes land, and land shapes transport</p></header>
+  <div class="prose">
+    <p>Here's a planning truth that took the 20th century a long time to learn: <strong>the way people move decides the shape of the city, not the other way round</strong>. Walking cities are compact, because nobody wants to walk more than half an hour. Railway cities grow in beads along the lines, with a dense cluster around each station. Car cities spread out in every direction, because a car can reach anywhere, and parking eats enormous amounts of space.</p>
+    <p>And street space is precious. Every city has a fixed amount of it, so the question is how many people each lane can move. The answer is not close.</p>
+  </div>
+  <figure class="fig" id="fig-lanes">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> One lane, one hour: how many people get through?</figcaption>
+    <div class="lanes" id="lanes"></div>
+    <p class="fig-note">Peak-hour capacity of one 3-metre lane, from NACTO's <em>Transit Street Design Guide</em> (based on the Transit Capacity and Quality of Service Manual). A metro line on its own track can carry far more again.</p>
+  </figure>
+  <div class="prose">
+    <p>A lane of private cars moves somewhere between 600 and 1,600 people an hour. The same lane as a dedicated bus lane can move up to 8,000. That's why traffic engineers have a grim joke: trying to cure congestion by adding car lanes is like trying to cure obesity by loosening your belt. It's called <strong>induced demand</strong>: a wider road makes driving easier, so more people drive, and within a few years the new lanes fill up again. Studies of US cities have found that vehicle miles travelled rise almost one-for-one with new road capacity.</p>
+    <p>So the best-planned modern cities do it the other way round. They build transit first and then let the city grow densely around the stations. Planners call it <strong>transit-oriented development</strong>. Tokyo is the purest example on Earth, which is exactly why it's in this article.</p>
+  </div>
+  <figure class="fig" id="fig-space">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Sixty people, three ways</figcaption>
+    <div class="seg-row" role="group" aria-label="Mode"><button type="button" class="seg on" data-m="car">By car</button><button type="button" class="seg" data-m="bus">By bus</button><button type="button" class="seg" data-m="bike">By bike</button></div>
+    <svg id="space" class="space" viewBox="0 0 760 146" role="img" aria-label="The road space needed to move sixty people by car, bus and bicycle."></svg>
+    <p class="fig-note">Inspired by the famous 1991 poster from the city of Münster, Germany, which photographed the same group of people in cars, on bikes and on one bus. Cars at about 1.2 people each.</p>
+  </figure>
+</section>
+
+<!-- 6 UNDERGROUND -->
+<section class="sheet alt" id="ch-under" data-ch="The hidden city" data-st="Underground">
+  <header class="ch-head"><span class="ch-n">06</span><h2>The hidden city under your feet</h2><p class="ch-sub">Water, sewage, power, data: the part nobody photographs</p></header>
+  <div class="prose">
+    <p>A street isn't just a surface for walking and driving. It's the roof of a second city. Beneath every road runs a tangle of pipes and cables: clean water in, dirty water out, rainwater away, gas, electricity, phone and fibre, sometimes district heating, sometimes a metro tunnel deep below all of it. Planners lay these out in a careful order, and every time a street is dug up, someone has to know exactly what's down there. Hover over the layers.</p>
+  </div>
+  <figure class="fig" id="fig-section">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Anatomy of a city street</figcaption>
+    <svg id="section" class="section" viewBox="0 0 900 480" role="img" aria-label="Cross-section of a city street showing pavement, road, trees and the utilities underground."></svg>
+    <p class="section-read" id="section-read">Hover or tap any part of the street.</p>
+  </figure>
+  <div class="split">
+    <figure class="photo"><img src="img/egouts.jpg" alt="Photograph from 1897 of a large arched sewer tunnel in Paris with water channel and workers" width="1280" height="1687" loading="lazy"><figcaption><b>The sewers of Paris, 1897.</b> Under Haussmann, the engineer Eugène Belgrand built hundreds of kilometres of walk-through tunnels. Today the network runs to about 2,400 km, and you can visit part of it.</figcaption></figure>
+    <div class="prose side">
+      <p>This invisible layer is often what decides whether a plan is possible. A city can't grow denser if its water mains, sewers and substations can't cope. One of the main reasons for informal settlements in rapidly growing cities isn't the houses at all; it's that the pipes and drains never arrived.</p>
+      <p>It's also why the order of building matters so much. Laying pipes before the buildings go up is cheap. Retrofitting them under a crowded, built-up city is fantastically expensive and disruptive. That's one big reason planned new towns and planned extensions (like Barcelona's grid, or Chandigarh) could install modern infrastructure so neatly, while old cores like Old Delhi still struggle with it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 GREEN -->
+<section class="sheet" id="ch-green" data-ch="Room to breathe" data-st="Parks">
+  <header class="ch-head"><span class="ch-n">07</span><h2>Room to breathe</h2><p class="ch-sub">Parks, squares and green belts</p></header>
+  <div class="prose">
+    <p>The densest cities need open space the most, and it's the hardest thing to add later, because every square metre is already worth a fortune. That's why the great parks of the world were almost all set aside early, often by people accused of wasting good building land at the time.</p>
+    <p>New York's Central Park was carved out of the rocky, half-empty middle of Manhattan in the 1850s, before the city reached it. Its designers, Frederick Law Olmsted and Calvert Vaux, called it the “lungs” of the city. Today the land under it would be worth hundreds of billions of dollars. No city government could afford to buy it now.</p>
+    <p>Planners think about green space at several scales: a small park or playground within a few minutes' walk of every home; a few big parks for the city; and, at the edge, a <strong>green belt</strong> of protected countryside to stop endless sprawl. London's green belt, set in the 1940s and 50s, is the famous example, and one of the most argued about, because by stopping the city spreading it also pushed up prices inside it.</p>
+    <p>Trees and parks aren't decoration. Paved, built-up areas soak up heat by day and release it at night: the <strong>urban heat island</strong> effect can leave a city centre several degrees hotter than the surrounding countryside on summer nights. Shade trees, parks and water are some of the cheapest cooling a city can buy, and in Indian summers they're a matter of health.</p>
+  </div>
+  <figure class="photo wide-photo"><img src="img/nyc-centralpark.jpg" alt="Aerial view of Central Park in Manhattan, a long green rectangle surrounded by tall buildings" width="1600" height="1068" loading="lazy"><figcaption><b>Central Park.</b> 843 acres (341 hectares) set aside in 1857 before the city arrived. Now completely surrounded.</figcaption></figure>
+</section>
+
+<!-- 8 POWER -->
+<section class="sheet alt" id="ch-power" data-ch="Who decides?" data-st="Power">
+  <header class="ch-head"><span class="ch-n">08</span><h2>Who decides?</h2><p class="ch-sub">Plans, codes, money and a famous fight</p></header>
+  <div class="prose">
+    <p>Here's how planning works in practice in most cities, in simplified form:</p>
+  </div>
+  <ol class="steps">
+    <li><b>The master plan</b> (or “development plan” in India). A big document, usually looking 20 years ahead, setting out where the city will grow, which areas will be denser, where new roads, metro lines, parks and services go. Delhi's master plans are a good example; the first came into force in 1962.</li>
+    <li><b>The zoning or development code.</b> The legally binding rulebook: what each plot can be used for, how big buildings can be (FAR), setbacks, heights, parking requirements.</li>
+    <li><b>Infrastructure budgets.</b> The plan only happens if someone pays for the roads, pipes, stations and schools. Often the real power lies here.</li>
+    <li><b>Permits and approvals.</b> Every building is checked against the code. In some systems, like Japan's, if you follow the rules you can build. In others, like much of the UK and US, projects need discretionary approval, and neighbours can object.</li>
+    <li><b>Public participation.</b> Hearings, consultations, objections, lawsuits and elections. Messy, slow and essential.</li>
+  </ol>
+  <div class="prose">
+    <p>That last step exists in large part because of one famous fight. In the middle of the 20th century, the most powerful man in New York wasn't the mayor. It was Robert Moses, an unelected official who held up to twelve government posts at once and, over four decades, built 13 bridges, 416 miles of parkways, 658 playgrounds and enormous expressways that sliced through neighbourhoods, displacing hundreds of thousands of people.</p>
+  </div>
+  <div class="duel">
+    <figure class="photo"><img src="img/moses.jpg" alt="Robert Moses standing in front of a model of a proposed bridge to Brooklyn, 1939" width="1280" height="1723" loading="lazy"><figcaption><b>Robert Moses</b> with his model for a bridge from the Battery to Brooklyn, 1939. It was never built; a tunnel was dug instead.</figcaption></figure>
+    <div class="duel-mid"><span>vs</span></div>
+    <figure class="photo"><img src="img/jacobs.jpg" alt="Black and white portrait of Jane Jacobs wearing glasses and a pearl necklace" width="960" height="1280" loading="lazy"><figcaption><b>Jane Jacobs</b> in 1961, the year she published <em>The Death and Life of Great American Cities</em>.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>His opponent was a writer with no planning qualifications at all. Jane Jacobs lived in Greenwich Village, the jumble of old, off-grid streets in lower Manhattan. In 1961 she published <em>The Death and Life of Great American Cities</em>, which argued that the planners had it backwards. The life of a city, she said, comes from short blocks, mixed uses, old buildings alongside new ones, and dense streets full of people coming and going at all hours: “eyes on the street,” keeping it safe without any police. Then she organised her neighbours and helped kill Moses's plans for a road through Washington Square Park and for the Lower Manhattan Expressway, which would have flattened much of SoHo.</p>
+    <p>Jacobs won, and modern planning has been more humble ever since. The tension she exposed hasn't gone away, though. Today it often runs the other way: neighbours using hearings to block new housing that a growing city desperately needs. Every city has to balance the power to build big things against the right of people to have a say about where they live.</p>
+  </div>
+</section>
+
+<!-- ═════════════ PART TWO ═════════════ -->
+<section class="part" id="part-2" aria-label="Part two">
+  <div class="part-in"><span class="part-n">Part Two</span><h2>Three Cities</h2><p>The toolkit at work: one city cut open, one city ruled by a grid, one city built by trains</p></div>
+</section>
+
+<!-- PARIS -->
+<section class="sheet city" id="ch-paris" data-ch="Paris: the city cut open" data-st="Paris">
+  <header class="city-head">
+    <img src="img/paris-arc-aerial.jpg" alt="" width="1600" height="851" loading="lazy">
+    <div class="city-head-in"><span class="ch-n">09</span><h2>Paris</h2><p>The city that was cut open</p></div>
+  </header>
+  <div class="facts" aria-label="Paris at a glance"><div><b>2.1 m</b><span>people in 105 km² (city proper)</span></div><div><b>~20,000</b><span>people per km²</span></div><div><b>37 m</b><span>height limit across most of the city</span></div><div><b>1853–70</b><span>Haussmann's rebuilding</span></div></div>
+  <div class="prose">
+    <p>For most of its two-thousand-year history, Paris grew the medieval way: outward from the Île de la Cité, the island in the Seine where the Romans built Lutetia, in rings of walls and lanes. By the 1840s it was one of the largest cities in Europe and one of the most miserable. More than a million people were crammed into a centre of dark, narrow streets, many barely wide enough for a cart, with open drains running down the middle. Cholera killed more than 18,000 Parisians in 1832 alone.</p>
+    <p>You can still see that city, frozen, in a remarkable map made a century earlier.</p>
+  </div>
+  <figure class="photo full zoomable"><img src="img/turgot.jpg" alt="Section of the 1739 Turgot map of Paris, a bird's-eye engraving showing every building, courtyard and narrow street around the Seine" width="2200" height="718" loading="lazy"><figcaption><b>The Turgot map, 1739.</b> Michel-Étienne Turgot commissioned an engraving of every building in Paris in bird's-eye view. This sheet shows the north-west of the old city around the map's title cartouche: a dense web of lanes, courtyards and gardens, with the faubourgs spreading beyond. <span class="tap">Tap to enlarge</span></figcaption></figure>
+  <div class="split">
+    <div class="pair-v">
+      <figure class="photo zoomable"><img src="img/marville-colombe.jpg" alt="Old photograph of a narrow, dark medieval street in Paris with tall buildings close together" width="1600" height="2003" loading="lazy"><figcaption><b>Rue Chanoinesse</b>, by Charles Marville, c. 1853–70.</figcaption></figure>
+    </div>
+    <div class="prose side">
+      <h3>Enter Haussmann</h3>
+      <p>In 1853, Emperor Napoleon III appointed a tough, ambitious administrator named Georges-Eugène Haussmann as prefect of the Seine, and gave him a mission: open Paris up. Light, air, water, traffic and, not incidentally, wide avenues that would be very hard to barricade in a revolution and easy to march troops down.</p>
+      <p>Before the demolitions, the city hired the photographer Charles Marville to document the streets that were about to disappear. His photographs are haunting: lanes like canyons, wet cobbles, walls almost touching overhead. Within a few years, many of them were gone.</p>
+      <p>Haussmann worked on an almost military scale. Over seventeen years his crews cut roughly 80 km of new avenues and boulevards through the old city, demolished thousands of buildings and put up tens of thousands of new ones. Whole neighbourhoods vanished. In 1860 Paris annexed its surrounding villages, roughly doubling in area to the twenty arrondissements it has today.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="photo"><img src="img/haussmann.jpg" alt="Photographic portrait of Baron Haussmann seated, reading papers" width="960" height="1318" loading="lazy"><figcaption><b>Baron Haussmann</b>, the prefect who rebuilt Paris and called himself an “artist of demolition.”</figcaption></figure>
+    <div class="prose side">
+      <h3>What he actually built</h3>
+      <p>Haussmann's plan worked as a system, not just a set of avenues:</p>
+      <p><b>A network of axes.</b> Long straight boulevards linking the railway stations, the main squares and the monuments, with great star-shaped junctions like the Étoile. Every avenue ended on a view: a dome, a church, an opera house.</p>
+      <p><b>Water and sewers.</b> Engineer Eugène Belgrand brought clean water from springs more than 100 km away by aqueduct and built a vast network of sewers under the new streets, big enough to walk through.</p>
+      <p><b>Parks and squares.</b> Two huge woods at the city's edges (the Bois de Boulogne and the Bois de Vincennes), new parks, and dozens of small squares, so that every Parisian could reach greenery.</p>
+      <p><b>A building code.</b> And the thing that makes Paris look like Paris: strict rules for the buildings lining the new streets.</p>
+    </div>
+  </div>
+  <figure class="photo full"><img src="img/paris-etoile-night.jpg" alt="Night aerial view of the Arc de Triomphe at Place Charles de Gaulle, with twelve lit avenues radiating like a star" width="1600" height="1199" loading="lazy"><figcaption><b>The Étoile at night.</b> Twelve avenues meet at the Arc de Triomphe. Seen from above, the plan is unmistakable.</figcaption></figure>
+  <div class="prose">
+    <h3>The Haussmann building</h3>
+    <p>Walk down almost any boulevard in central Paris and you'll see the same building over and over: cream limestone, six or seven floors, continuous balconies, a grey zinc mansard roof. That uniformity was a rule, not an accident. Building heights were tied to the width of the street, cornice lines had to align with the neighbours, and façades followed a set pattern. Here's the anatomy.</p>
+  </div>
+  <figure class="fig" id="fig-haussmann">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> Anatomy of a Haussmann building</figcaption>
+    <div class="hb-grid">
+      <svg id="hb" class="hb" viewBox="0 0 420 520" role="img" aria-label="Annotated drawing of a Haussmann apartment building floor by floor."></svg>
+      <div class="hb-side"><ul class="hb-list" id="hb-list"></ul></div>
+      <figure class="photo hb-photo"><img src="img/paris-haussmann.jpg" alt="A cream stone Haussmann building on a Paris street corner with iron balconies and a grey mansard roof" width="1600" height="2400" loading="lazy"><figcaption>The real thing.</figcaption></figure>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>The social layering is the fascinating part. Before lifts, the higher you climbed, the cheaper the rent. So in a single building you'd find shops on the ground floor, the wealthiest family on the <em>étage noble</em> (the second floor, with the grandest balcony), the middle classes above, and servants and the poor in the tiny attic rooms under the roof. Rich and poor shared the same staircase, though not the same view.</p>
+    <h3>Paris after Haussmann</h3>
+    <p>The 20th century added two more layers to the story. In 1973 the city finished the <strong>Boulevard Périphérique</strong>, a 35-km ring motorway built roughly along the line of the old city walls. It's a brutal barrier: Paris proper inside, the <em>banlieues</em> (suburbs) outside, a division that still shapes the region's politics and inequality.</p>
+    <p>And in the same year, the 210-metre Tour Montparnasse went up in the middle of the old city. Parisians hated it so much that in 1977 the city capped new buildings in most of Paris at 37 metres. Instead, skyscrapers were pushed out to <strong>La Défense</strong>, a business district just beyond the city limits, placed precisely at the end of Paris's great historical axis: the line that runs from the Louvre through the Tuileries, up the Champs-Élysées, through the Arc de Triomphe and on to La Défense's own giant arch. In 2023 the city confirmed the 37-metre limit again in its new “bioclimatic” local plan.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo"><img src="img/paris-axis.jpg" alt="View down the Champs-Élysées toward the towers of La Défense" width="1600" height="1067" loading="lazy"><figcaption><b>The historical axis</b>: the Champs-Élysées running out to the towers of La Défense.</figcaption></figure>
+    <figure class="photo"><img src="img/paris-defense.jpg" alt="Glass skyscrapers in the La Défense business district" width="1600" height="2022" loading="lazy"><figcaption><b>La Défense</b>: where Paris put its towers, just outside the city.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>Today, Paris is planning again, in the opposite direction. Under Anne Hidalgo the city has removed car lanes from the banks of the Seine, built hundreds of kilometres of bike lanes, cut speed limits to 30 km/h on most streets and is turning schoolyards into shaded green spaces. Haussmann opened Paris up for traffic; the new plan is closing it down again for people.</p>
+    <p>Explore the city yourself. Each button flies the map to a place where you can read the plan from above. Switch to satellite to see the buildings.</p>
+  </div>
+  <figure class="fig map-fig" id="map-paris" data-tour="paris">
+    <figcaption class="fig-head"><span class="fig-n">Map</span> Paris from above</figcaption>
+    <div class="map-ui"><div class="stops"></div><div class="layer-toggle" role="group" aria-label="Map layer"><button type="button" class="seg on" data-l="map">Map</button><button type="button" class="seg" data-l="sat">Satellite</button></div></div>
+    <div class="map" role="region" aria-label="Interactive map of Paris"></div>
+    <p class="stop-text"></p>
+  </figure>
+</section>
+
+<!-- NEW YORK -->
+<section class="sheet city alt" id="ch-nyc" data-ch="New York: the grid" data-st="New York">
+  <header class="city-head">
+    <img src="img/nyc-island.jpg" alt="" width="1600" height="1068" loading="lazy">
+    <div class="city-head-in"><span class="ch-n">10</span><h2>New York</h2><p>The grid, and the rules that sculpted it</p></div>
+  </header>
+  <div class="facts" aria-label="New York at a glance"><div><b>1811</b><span>the grid was drawn</span></div><div><b>~28,000</b><span>people per km² in Manhattan</span></div><div><b>1916</b><span>America's first zoning law</span></div><div><b>843 acres</b><span>Central Park, set aside in 1857</span></div></div>
+  <div class="prose">
+    <p>In 1807, New York was a small port huddled at the southern tip of Manhattan, with crooked colonial streets that are still there today, around Wall Street. North of it lay hills, marshes, farms and a few villages. The city knew it would grow, and the state appointed three commissioners to decide how.</p>
+    <p>Their answer, published in 1811, was one of the boldest plans in history: a uniform grid covering almost the entire island, regardless of hills, streams or anything else in the way. Twelve broad avenues running north to south, 100 feet wide. A hundred and fifty-five cross streets running east to west, mostly 60 feet wide. Every block a rectangle, every lot easy to measure, sell and build on. The commissioners explained that “straight-sided and right-angled houses are the most cheap to build and the most convenient to live in.” It was a plan for real estate as much as for living.</p>
+  </div>
+  <figure class="photo full zoomable"><img src="img/commissioners.jpg" alt="The Commissioners' Plan of 1811: a long map of Manhattan island covered in a regular grid of numbered streets and avenues" width="2200" height="1533" loading="lazy"><figcaption><b>The Commissioners' Plan of 1811</b>, surveyed by John Randel Jr. The grid marched up the whole island, over hills and streams, decades before the city reached them. <span class="tap">Tap to enlarge</span></figcaption></figure>
+  <div class="split">
+    <figure class="photo"><img src="img/nyc-centralpark.jpg" alt="Central Park from above with Manhattan towers on either side" width="1600" height="1068" loading="lazy"><figcaption><b>The grid's one great exception</b> (two, if you count Broadway): Central Park.</figcaption></figure>
+    <div class="prose side">
+      <p>The 1811 plan had almost no parks. As the city raced north, people realised the mistake, and in 1857 the city set aside 843 acres in the middle of the island. Olmsted and Vaux won the design competition with their “Greensward” plan: lakes, meadows, woods and sunken roads to carry cross-town traffic underneath without disturbing the park.</p>
+      <p>The other great exception is Broadway, an old Native American trail and colonial road that slices diagonally through the grid. Wherever it crosses an avenue, it creates an odd triangle, and New York turned those triangles into some of its most famous places: Times Square, Herald Square, Union Square, Madison Square and the Flatiron Building.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The building that changed every skyline</h3>
+    <p>By the early 1900s, steel frames and elevators meant buildings could rise as high as their owners liked. In 1915 the Equitable Building opened in Lower Manhattan: 40 storeys going straight up from the edge of its block, with no setback at all. It cast a shadow said to cover seven acres, plunging neighbouring streets and offices into gloom. Its neighbours were furious.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo"><img src="img/equitable.jpg" alt="Early 20th-century photograph of the Equitable Building, a massive block-shaped skyscraper in Lower Manhattan" width="1231" height="1536" loading="lazy"><figcaption><b>The Equitable Building</b>, 1915. One giant box, edge to edge, 40 storeys up.</figcaption></figure>
+    <div class="prose side">
+      <p>The response was the <strong>1916 Zoning Resolution</strong>, the first comprehensive zoning code in the United States. It did two things. It separated land uses into districts. And it controlled the shape of buildings with an imaginary sloping plane called a <em>sky exposure plane</em>: above a certain height at the street edge, buildings had to step back as they rose, so sunlight could still reach the street. Over a quarter of the plot, a tower could rise without limit.</p>
+      <p>Architects didn't fight the rule; they designed right up to it. The result was the stepped “wedding cake” skyscraper that defines New York's look: the Empire State Building, the Chrysler Building, the whole Art Deco skyline. The law literally sculpted the city. Try it.</p>
+    </div>
+  </div>
+  <figure class="fig" id="fig-setback">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> Design a 1916 skyscraper</figcaption>
+    <div class="sb-grid">
+      <svg id="setback" class="setback" viewBox="0 0 560 440" role="img" aria-label="Side view of a skyscraper shaped by the 1916 zoning envelope."></svg>
+      <div class="sb-side">
+        <div class="seg-row" role="group" aria-label="Rules"><button type="button" class="seg on" data-r="1916">1916 zoning</button><button type="button" class="seg" data-r="none">No zoning (Equitable)</button></div>
+        <label class="ctl">Street width<output id="o-sw">100 ft (avenue)</output><input type="range" id="r-sw" min="0" max="1" step="1" value="1"></label>
+        <label class="ctl">Floors you want<output id="o-fl">60</output><input type="range" id="r-fl" min="10" max="100" value="60"></label>
+        <p class="sb-read" id="sb-read"></p>
+      </div>
+    </div>
+    <p class="fig-note">Simplified from the 1916 rules for a “two-times” district on a 200-foot-deep lot: wall at the street up to twice the street width, then a sloping envelope, with an unlimited tower over a quarter of the lot.</p>
+  </figure>
+  <div class="gallery-3">
+    <figure class="photo"><img src="img/nyc-empire.jpg" alt="The Empire State Building with its stepped setbacks rising above Midtown" width="1600" height="2400" loading="lazy"><figcaption><b>Empire State Building</b>, 1931: the 1916 setbacks made famous.</figcaption></figure>
+    <figure class="photo"><img src="img/nyc-canyon.jpg" alt="A Manhattan street canyon at night with lit-up buildings on both sides" width="1600" height="2396" loading="lazy"><figcaption><b>The street canyon.</b> The setback rules were meant to keep light on streets like this.</figcaption></figure>
+    <figure class="photo"><img src="img/nyc-highline.jpg" alt="The High Line, an elevated park on an old railway viaduct, with plants and walkways between buildings" width="1600" height="1068" loading="lazy"><figcaption><b>The High Line</b>, opened 2009: a disused freight railway turned into an elevated park.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h3>Bridges, highways and a backlash</h3>
+    <p>Manhattan is an island, so its bridges have always been its arteries. The Brooklyn Bridge, finished in 1883, was the longest suspension bridge in the world when it opened, and it helped knit Brooklyn and Manhattan into a single city in 1898. In the 20th century, Robert Moses added bridge after bridge and expressway after expressway, rebuilding New York around the car, until Jane Jacobs and her neighbours stopped him at the edge of Greenwich Village, which is why that patch of crooked pre-grid streets survives today.</p>
+    <p>Modern New York planning looks very Jacobsian. The city turned Times Square into a pedestrian plaza in 2009, painted hundreds of miles of bike lanes, rezoned old industrial waterfronts for housing and parks, and turned an abandoned elevated railway into the High Line, which has inspired copies around the world. In 2025 it began charging drivers a congestion fee to enter lower Manhattan.</p>
+  </div>
+  <figure class="photo full"><img src="img/nyc-brooklyn.jpg" alt="The Brooklyn Bridge with its stone towers and cables, the Manhattan skyline behind" width="1600" height="948" loading="lazy"><figcaption><b>The Brooklyn Bridge</b>, 1883. Its stone towers were among the tallest structures in New York when it opened.</figcaption></figure>
+  <figure class="fig map-fig" id="map-nyc" data-tour="nyc">
+    <figcaption class="fig-head"><span class="fig-n">Map</span> New York from above</figcaption>
+    <div class="map-ui"><div class="stops"></div><div class="layer-toggle" role="group" aria-label="Map layer"><button type="button" class="seg on" data-l="map">Map</button><button type="button" class="seg" data-l="sat">Satellite</button></div></div>
+    <div class="map" role="region" aria-label="Interactive map of New York"></div>
+    <p class="stop-text"></p>
+  </figure>
+</section>
+
+<!-- TOKYO -->
+<section class="sheet city" id="ch-tokyo" data-ch="Tokyo: built by trains" data-st="Tokyo">
+  <header class="city-head">
+    <img src="img/tokyo-night.jpg" alt="" width="1600" height="900" loading="lazy">
+    <div class="city-head-in"><span class="ch-n">11</span><h2>Tokyo</h2><p>The city built by trains</p></div>
+  </header>
+  <div class="facts" aria-label="Tokyo at a glance"><div><b>~37 m</b><span>people in the metro area, the world's largest</span></div><div><b>~15,000</b><span>people per km² in the 23 wards</span></div><div><b>13</b><span>national zone types, all permissive</span></div><div><b>~3.5 m</b><span>daily passengers at Shinjuku before the pandemic</span></div></div>
+  <div class="prose">
+    <p>Tokyo looks, at first, like the opposite of a planned city. There's no grand grid, no star of avenues, no single centre. Streets wander. Most don't even have names; addresses go by district, block and building number. Yet it's one of the most functional, safest and, for its size, most affordable big cities in the world. How?</p>
+    <p>Part of the answer is history. Tokyo began as Edo, the castle town of the Tokugawa shoguns, founded around 1600. Edo was laid out defensively: the castle in the middle, ringed by a spiral of moats, with samurai estates on the higher ground and merchants and artisans packed into the low-lying flats near the bay. The winding streets were partly deliberate, to confuse any invading army. By the 1700s Edo had perhaps a million people, one of the largest cities on Earth.</p>
+  </div>
+  <figure class="photo full zoomable"><img src="img/edo.jpg" alt="A colourful 1849 woodblock map of Edo showing the castle, moats, rivers and districts" width="2200" height="1983" loading="lazy"><figcaption><b>Edo in 1849</b>, a woodblock map. The castle (now the Imperial Palace) sits at the centre within its moats; the city spreads around it in irregular districts down to the bay. <span class="tap">Tap to enlarge</span></figcaption></figure>
+  <div class="split">
+    <figure class="photo"><img src="img/kanto.jpg" alt="Black and white photograph of people clearing debris after the 1923 Great Kanto earthquake and fires in Tokyo" width="1600" height="1157" loading="lazy"><figcaption><b>After the Great Kantō earthquake, 1923.</b> Earthquake and fire destroyed much of Tokyo and killed over 100,000 people.</figcaption></figure>
+    <div class="prose side">
+      <h3>Destroyed twice, rebuilt twice</h3>
+      <p>Modern Tokyo has been flattened twice in a century. In 1923, the Great Kantō earthquake and the firestorms that followed destroyed nearly half the city. Gotō Shinpei, the minister in charge of reconstruction and a former mayor of Tokyo, proposed a grand Haussmann-style rebuilding with wide boulevards. Landowners and the national budget cut it down to a fraction. Then, in 1945, American firebombing destroyed much of the city again. Another ambitious plan was drawn up; again, most of it was scaled back, because Japan was poor and people needed homes immediately.</p>
+      <p>So Tokyo was rebuilt, mostly, on its old street pattern, plot by plot. But the city developed two powerful tools that were very different from Haussmann's.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p><b>The first is land readjustment</b> (<em>kukaku seiri</em>). Instead of buying land and bulldozing it, the city gets all the owners in a district to pool their irregular plots. The area is replanned with proper streets, drains and parks, and every owner gets back a slightly smaller but better-shaped, better-served plot that's now worth more. A large share of Tokyo's urban land has been reorganised this way. It's planning with property, not against it, and it's been copied across Asia.</p>
+    <p><b>The second is the railway company.</b> In Japan, private railway companies don't just run trains. They build the city. Starting in the early 20th century, companies like Tokyu and Seibu bought cheap farmland along planned lines, built the railway, and then developed housing estates, shopping streets and department stores around each station, earning their profit from rising land values as much as from fares. One of the first was <strong>Den-en-chōfu</strong>, a garden suburb laid out from 1918 by a company founded by the industrialist Shibusawa Eiichi, with streets fanning out from the station in semicircles. You can see it on the map below.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo"><img src="img/shinjukuaerial.jpg" alt="Aerial view of the tracks and buildings at the south side of Shinjuku station in Tokyo" width="1600" height="1067" loading="lazy"><figcaption><b>Shinjuku</b>, the busiest railway station in the world. A dozen lines converge here, and a city of skyscrapers has grown on top.</figcaption></figure>
+    <figure class="photo"><img src="img/tokyo-shibuya.jpg" alt="Shibuya scramble crossing from above, crowded with pedestrians crossing in all directions" width="1600" height="1068" loading="lazy"><figcaption><b>Shibuya</b>, another rail-company hub, and its famous scramble crossing.</figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>The result is the world's greatest example of transit-oriented development. Tokyo grew as a constellation of dense centres (Shinjuku, Shibuya, Ikebukuro, Shinagawa) around rail hubs, linked by the Yamanote loop line and dozens of radial lines. Millions of people ride the Yamanote line alone on a typical weekday. Most Tokyoites don't need a car, and most don't have one in the central wards.</p>
+    <h3>Zoning that lets the city change</h3>
+    <p>And then there's the zoning. Japan sets its zoning rules nationally, with thirteen zone types, and they are <em>inclusive</em>: each zone allows everything the quieter zones allow, plus a bit more. Even the strictest low-rise residential zone permits small shops and offices mixed with homes. Housing is allowed almost everywhere. And if you follow the rules, you can build, with no neighbourhood vote.</p>
+  </div>
+  <figure class="fig" id="fig-japan">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> What's allowed on a quiet residential street?</figcaption>
+    <div class="seg-row" role="group" aria-label="System"><button type="button" class="seg on" data-j="us">Typical US single-family zone</button><button type="button" class="seg" data-j="jp">Japan: Category 1 low-rise residential</button></div>
+    <div class="jp-grid" id="jp-grid"></div>
+    <p class="fig-note">Simplified. Japan's quietest zone limits buildings to 10–12 m and allows homes combined with small shops, offices or studios; schools, clinics and small apartment buildings are permitted too.</p>
+  </figure>
+  <div class="split rev">
+    <figure class="photo"><img src="img/tokyo-lane.jpg" alt="A narrow residential lane in Tokyo with small houses, power lines and potted plants" width="1600" height="2399" loading="lazy"><figcaption><b>A residential lane in Tokyo.</b> Narrow, quiet, safe, and a short walk from a station.</figcaption></figure>
+    <div class="prose side">
+      <p>Because building is easy, Tokyo keeps building. In 2014, the city started around 142,000 new homes, more than the whole of England that year. Old wooden houses are routinely replaced with new ones; buildings are treated more like cars than heirlooms. Housing in Tokyo has stayed far more affordable than in London, New York or Mumbai, relative to incomes, even though millions more people have moved in. (Japan's ageing, slowly shrinking population helps too, and researchers argue about how much credit the zoning deserves.)</p>
+      <p>Tokyo has its flaws: earthquake risk in its old wooden districts, punishing commutes from the outer suburbs, and not much green space per person. But it shows that a city can look chaotic from above and still be carefully planned in the ways that matter: transport first, flexible rules, and room to grow.</p>
+    </div>
+  </div>
+  <figure class="photo full"><img src="img/tokyo-dense.jpg" alt="Dense Tokyo cityscape with Tokyo Tower among closely packed buildings" width="1600" height="2133" loading="lazy"><figcaption><b>Tokyo's patchwork.</b> Low houses, mid-rise blocks and towers side by side: the look of flexible zoning.</figcaption></figure>
+  <figure class="fig map-fig" id="map-tokyo" data-tour="tokyo">
+    <figcaption class="fig-head"><span class="fig-n">Map</span> Tokyo from above</figcaption>
+    <div class="map-ui"><div class="stops"></div><div class="layer-toggle" role="group" aria-label="Map layer"><button type="button" class="seg on" data-l="map">Map</button><button type="button" class="seg" data-l="sat">Satellite</button></div></div>
+    <div class="map" role="region" aria-label="Interactive map of Tokyo"></div>
+    <p class="stop-text"></p>
+  </figure>
+</section>
+
+<!-- ═════════════ PART THREE ═════════════ -->
+<section class="part" id="part-3" aria-label="Part three">
+  <div class="part-in"><span class="part-n">Part Three</span><h2>Two Capitals</h2><p>A case study: an emperor's city of 1639 and a republic's city of 1951</p></div>
+</section>
+
+<section class="sheet city" id="ch-delhi" data-ch="Old Delhi vs Chandigarh" data-st="Case study">
+  <header class="ch-head"><span class="ch-n">12</span><h2>Old Delhi vs Chandigarh</h2><p class="ch-sub">Same country, same questions, opposite answers</p></header>
+  <div class="prose">
+    <p>To see how much planning philosophy matters, there's no better pair than two cities in northern India, about 250 km apart. One was planned for a Mughal emperor in the 17th century and grew organically for three hundred years. The other was planned from scratch in the 1950s by one of the most famous architects of the 20th century, as a symbol of a new nation. They are both, in their own ways, masterpieces. They could hardly be more different.</p>
+  </div>
+
+  <div class="vs-head"><div class="vs-old"><span>Old city</span><h3>Shahjahanabad</h3><p>Old Delhi · founded 1639</p></div><div class="vs-new"><span>Modern city</span><h3>Chandigarh</h3><p>Capital of Punjab &amp; Haryana · planned 1951</p></div></div>
+
+  <div class="prose">
+    <h3>Shahjahanabad: a city around an emperor</h3>
+    <p>In 1639 the Mughal emperor Shah Jahan, builder of the Taj Mahal, decided to move his capital from Agra to Delhi and build a new city on the west bank of the Yamuna. Construction ran until 1648. The plan was clear and deliberate, but it was a plan for a very different kind of society.</p>
+    <p>At its head, on the river, stood the <b>Red Fort</b>, the imperial palace. From its great Lahori Gate ran the city's grand avenue, <b>Chandni Chowk</b> (“moonlit square”), laid out under Shah Jahan's daughter Jahanara Begum. Down its middle flowed a canal, said to reflect the moonlight, lined with trees, gardens and the shops of jewellers, silk merchants and craftsmen. Nearby, on a small hill, rose the <b>Jama Masjid</b>, one of the largest mosques in India. A wall with fourteen gates wrapped the whole city.</p>
+  </div>
+  <figure class="photo full zoomable"><img src="img/delhimap.jpg" alt="1863 coloured map of Delhi showing the walled city of Shahjahanabad, the Red Fort by the Yamuna river, and the surrounding area" width="2200" height="1579" loading="lazy"><figcaption><b>Delhi in 1863.</b> The walled city of Shahjahanabad, with the Red Fort on the Yamuna. Chandni Chowk runs west from the fort. <span class="tap">Tap to enlarge</span></figcaption></figure>
+  <figure class="photo full zoomable"><img src="img/procession.jpg" alt="Long folding panorama painting from 1843 showing Emperor Bahadur Shah II's procession through Delhi with elephants, soldiers and crowds" width="2200" height="691" loading="lazy"><figcaption><b>The Emperor's procession, 1843.</b> A folding panorama of Bahadur Shah II riding through Delhi to celebrate Eid, with elephants, cavalry and courtiers. Shahjahanabad was built for spectacle like this. <span class="tap">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Behind the grand avenues, the city was organised into <b>mohallas</b>: neighbourhoods, often of people of the same craft, community or origin, reached through a gate from the main street and branching into narrower and narrower lanes, the <b>galis</b> and <b>katras</b>, some ending in tiny private courtyards. The houses, <b>havelis</b>, turned inward around shaded courtyards, with thick walls and small windows to the street. It looks chaotic from above. It was a carefully graded system from public to private, and beautifully adapted to a hot climate: narrow lanes stay shaded for most of the day, and courtyards pull cool air through the house.</p>
+  </div>
+  <div class="gallery-3">
+    <figure class="photo"><img src="img/jamamasjid.jpg" alt="Drone view of the vast courtyard of the Jama Masjid in Delhi" width="1600" height="1182" loading="lazy"><figcaption><b>Jama Masjid</b>, completed 1656. Its courtyard holds around 25,000 people.</figcaption></figure>
+    <figure class="photo"><img src="img/delhi-jama-rooftops.jpg" alt="The domes of the Jama Masjid rising over the dense rooftops of Old Delhi" width="1600" height="1047" loading="lazy"><figcaption><b>Over the rooftops.</b> Buildings packed wall to wall in every direction.</figcaption></figure>
+    <figure class="photo"><img src="img/ajmeri.jpg" alt="Ajmeri Gate, a red stone arched gateway of the old city wall of Delhi" width="1600" height="1200" loading="lazy"><figcaption><b>Ajmeri Gate</b>, one of the surviving gates of the city wall.</figcaption></figure>
+  </div>
+  <div class="split">
+    <figure class="photo"><img src="img/delhiview.jpg" alt="View from a minaret over the dense rooftops of north Old Delhi" width="1600" height="2397" loading="lazy"><figcaption><b>North from the Jama Masjid minaret.</b> The organic city, three and a half centuries on.</figcaption></figure>
+    <div class="prose side">
+      <p>Three centuries changed Old Delhi profoundly. After the uprising of 1857, the British demolished large areas around the Red Fort, garrisoned the fort, and drove a railway line through the northern part of the city. In 1911 they decided to build an entirely new capital, Lutyens's New Delhi, just to the south, with wide radial avenues and bungalows on vast plots. Old Delhi was left to fend for itself. The canal in Chandni Chowk was filled in. After Partition in 1947, refugees poured in, and havelis were subdivided into dozens of homes, workshops and warehouses.</p>
+      <p>Today the walled city is one of the densest places on Earth: a wholesale market for much of north India, with spices, paper, cloth, electronics, wedding cards and silver traded in lanes so narrow two cycle-rickshaws can barely pass. The infrastructure (water, sewers, power, fire access) is badly overstretched. But it is also, by any measure, a living city: mixed-use, walkable and full of life at every hour. It does almost everything Jane Jacobs would have wanted, and almost everything a 20th-century planner would have tried to stop.</p>
+    </div>
+  </div>
+  <figure class="photo full"><img src="img/chandnistreet.jpg" alt="A busy street in Chandni Chowk, Old Delhi, crowded with shops, signs, people and tangled wires" width="1600" height="1067" loading="lazy"><figcaption><b>Chandni Chowk today.</b> The emperor's avenue, now one of the busiest market streets in Asia. In 2021 the city pedestrianised its main stretch.</figcaption></figure>
+
+  <div class="prose">
+    <h3>Chandigarh: a city for a new nation</h3>
+    <p>When India was partitioned in 1947, the state of Punjab lost its great capital, Lahore, to Pakistan. It needed a new one, and Prime Minister Jawaharlal Nehru wanted it to be a statement: a city, as he put it, “unfettered by the traditions of the past,” a symbol of the nation's faith in the future.</p>
+    <p>The first plan was drawn by the American planner Albert Mayer with the brilliant young architect Matthew Nowicki, who died in a plane crash in 1950. The commission then went to the Swiss-French modernist Le Corbusier, working with his cousin Pierre Jeanneret and the British architects Maxwell Fry and Jane Drew. Le Corbusier kept the bones of Mayer's plan but made it stricter, more rectangular and more monumental.</p>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/chdplan.jpg" alt="A 1953 illustrated poster showing Le Corbusier's master plan of Chandigarh with its grid of sectors" width="2200" height="1568" loading="lazy"><figcaption><b>“Plan for a new capital”</b>, 1953: a poster promoting Le Corbusier's design. <span class="tap">Tap to enlarge</span></figcaption></figure>
+    <div class="prose side">
+      <p>The plan rests on three big ideas:</p>
+      <p><b>The sector.</b> The city is a grid of rectangular <em>sectors</em>, most about 800 by 1,200 metres, each meant to be a self-contained neighbourhood for several thousand people, with its own shops, school, health centre and green spine. Fast roads run around the sectors, never through them. They're numbered (there is famously no Sector 13).</p>
+      <p><b>The 7Vs.</b> A strict hierarchy of seven road types, from V1 highways linking to other cities, through V2 grand avenues and V3 fast roads around the sectors, down to V7 footpaths and cycle paths through the green belts.</p>
+      <p><b>The body.</b> Le Corbusier described the city like a human body: the <em>head</em> is the Capitol Complex (the assembly, high court and secretariat) set against the Shivalik hills; the <em>heart</em> is the commercial centre in Sector 17; the lungs are its parks and the man-made Sukhna Lake.</p>
+    </div>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo"><img src="img/assembly.jpg" alt="Le Corbusier's Palace of Assembly in Chandigarh reflected in a pool, with its curved concrete portico" width="1600" height="1280" loading="lazy"><figcaption><b>The Palace of Assembly</b>, Capitol Complex. Part of a UNESCO World Heritage listing of Le Corbusier's work since 2016.</figcaption></figure>
+    <figure class="photo"><img src="img/chd-hand.jpg" alt="The Open Hand monument in Chandigarh, a giant metal hand sculpture on a concrete base against blue sky" width="1600" height="2400" loading="lazy"><figcaption><b>The Open Hand</b>, Le Corbusier's symbol for the city: “open to give, open to receive.”</figcaption></figure>
+  </div>
+  <figure class="photo full"><img src="img/chdaerial.jpg" alt="Aerial photograph of Chandigarh showing its regular grid of sectors and tree-lined roads" width="1600" height="841" loading="lazy"><figcaption><b>Chandigarh from the air.</b> The sector grid is clearly visible, softened by millions of trees.</figcaption></figure>
+  <div class="split rev">
+    <figure class="photo"><img src="img/chd-vroad.jpg" alt="A wide tree-lined road in Chandigarh with flowering trees" width="1600" height="838" loading="lazy"><figcaption><b>A Chandigarh avenue.</b> Wide, green, orderly, and planned for the car.</figcaption></figure>
+    <div class="prose side">
+      <p>Chandigarh was also tightly controlled. “Frame control” rules dictated the façades of buildings along major roads, and the city's founding document, the <em>Edict of Chandigarh</em>, set out its principles to protect the plan from change. It was designed for about 500,000 people.</p>
+      <p>By many measures it has worked. Chandigarh regularly tops Indian rankings for cleanliness and quality of life. It's green, orderly, well served with schools and hospitals, and its institutions and modernist buildings are admired worldwide.</p>
+      <p>But it has well-known problems too. Its low density and wide roads made it a car city in a country where most people didn't own cars. The neat sectors left little room for the informal markets, workshops and housing that poorer residents need, so they grew in villages and settlements on the periphery and in neighbouring towns like Mohali and Panchkula. The “tricity” region now holds several times the half-million people the plan imagined. Critics say it's a beautiful city to drive through and a harder one to walk in.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>The same square kilometre</h3>
+    <p>The clearest way to see the difference is to look at both cities at exactly the same scale. Below, both maps are locked to the same zoom level. On the left, the heart of Shahjahanabad around Chandni Chowk and the Jama Masjid. On the right, a typical Chandigarh sector. Switch to satellite and zoom them together.</p>
+  </div>
+  <figure class="fig map-fig twin-fig" id="twin">
+    <figcaption class="fig-head"><span class="fig-n">Map</span> Old Delhi and Chandigarh, same scale</figcaption>
+    <div class="map-ui"><div class="twin-zoom" role="group" aria-label="Zoom both maps"><button type="button" class="seg" data-zz="-1">− Zoom out</button><button type="button" class="seg" data-zz="1">+ Zoom in</button></div><div class="layer-toggle" role="group" aria-label="Map layer"><button type="button" class="seg" data-l="map">Map</button><button type="button" class="seg on" data-l="sat">Satellite</button></div></div>
+    <div class="twin"><div><span class="twin-lab old">Shahjahanabad (Old Delhi)</span><div class="map" id="twin-a" role="region" aria-label="Map of Old Delhi"></div></div><div><span class="twin-lab new">Chandigarh, Sector 22</span><div class="map" id="twin-b" role="region" aria-label="Map of Chandigarh"></div></div></div>
+    <p class="fig-note">Both maps always share the same scale. The white square on each marks roughly 500 × 500 metres.</p>
+  </figure>
+
+  <figure class="fig" id="fig-compare">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> Side by side</figcaption>
+    <div class="compare" id="compare"></div>
+  </figure>
+
+  <div class="prose">
+    <p>So which one got it right? Both, and neither. Shahjahanabad shows what centuries of organic growth can produce: a dense, mixed, walkable, climate-adapted city full of life, but one that struggles badly with infrastructure, congestion, fire safety and basic services, because nobody planned for them at the scale it grew to. Chandigarh shows what a strong plan can deliver: clean, green, well-serviced, beautifully designed neighbourhoods, but at low density, built around cars, and rigid enough that much of the region's real growth happened outside it.</p>
+    <p>The lesson modern planners draw from cities like these isn't to choose one. It's to combine them: plan the things that are hard to add later (street networks, transit, water, sewers, parks, schools), and then let the city fill in flexibly, densely and messily, the way living cities always have.</p>
+  </div>
+</section>
+
+<!-- ═════════════ EPILOGUE ═════════════ -->
+<section class="sheet end" id="ch-end" data-ch="What makes a good city" data-st="End">
+  <header class="ch-head"><span class="ch-n">13</span><h2>What makes a good city?</h2><p class="ch-sub">Ten lessons from Paris, New York, Tokyo, Delhi and Chandigarh</p></header>
+  <ol class="lessons" id="lessons"></ol>
+  <div class="prose">
+    <p>Next time you walk down a street, any street, try reading it the way a planner would. Why is it this wide? Why does it bend here? Why are these buildings five storeys and not twenty? Where does the water come from, where does it go, and who decided? Who had to move out of the way for it to be built? A city is the biggest thing human beings make together, and every bit of it is a decision someone made, or failed to make, long before you got there.</p>
+    <p class="lead">Once you start seeing the plan, you can't stop.</p>
+  </div>
+  <section class="sources" aria-labelledby="src-h">
+    <h3 id="src-h">Sources &amp; further reading</h3>
+    <ol>
+      <li>Kostof, S. (1991). <em>The City Shaped: Urban Patterns and Meanings Through History</em>; (1992) <em>The City Assembled</em>.</li>
+      <li>Jacobs, J. (1961). <em>The Death and Life of Great American Cities</em>; Caro, R. (1974). <em>The Power Broker: Robert Moses and the Fall of New York</em>.</li>
+      <li>Johnson, S. (2006). <em>The Ghost Map</em> (John Snow and the 1854 cholera outbreak); Halliday, S. (1999). <em>The Great Stink of London</em>.</li>
+      <li>Jordan, D. P. (1995). <em>Transforming Paris: The Life and Labors of Baron Haussmann</em>; Pinkney, D. H. (1958). <em>Napoleon III and the Rebuilding of Paris</em>; Ville de Paris, Plan Local d'Urbanisme bioclimatique (2023); Planetizen / Dezeen coverage of the 37 m height limit.</li>
+      <li>Ballon, H. (Ed.) (2012). <em>The Greatest Grid: The Master Plan of Manhattan, 1811–2011</em>; NYC Department of City Planning, history of the 1916 Zoning Resolution; Willis, C. (1995). <em>Form Follows Finance</em>.</li>
+      <li>Sorensen, A. (2002). <em>The Making of Urban Japan</em>; Tokyo Metropolitan Government, “Land Use Zoning” (use districts, 1992 and 2017 revisions); Hidaka &amp; others on land readjustment; Shane Phillips, notes on Tokyo housing (UCLA Lewis Center, 2024).</li>
+      <li>NACTO (2016). <em>Transit Street Design Guide</em>, “Designing to Move People”; Duranton, G., &amp; Turner, M. A. (2011). The fundamental law of road congestion. <em>American Economic Review</em>, 101(6).</li>
+      <li>Moreno, C., et al. (2021). Introducing the “15-minute city.” <em>Smart Cities</em>, 4(1).</li>
+      <li>Blake, S. P. (1991). <em>Shahjahanabad: The Sovereign City in Mughal India, 1639–1739</em>; Ehlers, E., &amp; Krafft, T. (Eds.) (2003). <em>Shahjahanabad/Old Delhi: Tradition and Colonial Change</em>.</li>
+      <li>Prakash, V. (2002). <em>Chandigarh's Le Corbusier: The Struggle for Modernity in Postcolonial India</em>; Kalia, R. (1987). <em>Chandigarh: The Making of an Indian City</em>; Chandigarh Administration, Chandigarh Master Plan 2031; UNESCO (2016), The Architectural Work of Le Corbusier.</li>
+      <li>Moorhouse, P., London Fire Brigade &amp; Museum of London on the Great Fire of 1666.</li>
+    </ol>
+    <p class="img-cred"><b>Images.</b> Historical maps, paintings and archival photographs via Wikimedia Commons (public domain or Creative Commons, including the Norman B. Leventhal Map Center, Library of Congress, the Metropolitan Museum of Art, Paris Musées, BnF Gallica, the British Library and Geographicus). Modern photographs from Unsplash. Street maps © Esri, HERE, Garmin and OpenStreetMap contributors; satellite imagery © Esri and its data providers. All diagrams drawn in code for this page.</p>
+    <p class="back"><a href="/lrn/">← All lrn notes</a> · <a href="#top">Back to the top ↑</a></p>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

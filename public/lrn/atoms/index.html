@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything Jiggles: A Curious Person's Guide to Atoms — lrn</title>
+<meta name="description" content="What atoms are, what's inside them, why they behave the way they do, and why you can't walk through walls. Taught the Feynman way, with 19 interactive figures.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0c18">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atom.css">
+<script src="atom.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Everything Jiggles</span>
+  <nav aria-label="Quick links"><a href="#ch-jiggle">Jiggling</a><a href="#ch-electron">Electrons</a><a href="#ch-table">The table</a></nav>
+</header>
+
+<!-- floating atom nav -->
+<button class="atom-nav" id="atom-nav" type="button" aria-expanded="false" aria-controls="chap-menu" aria-label="Chapters">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="an-track" cx="32" cy="32" r="27"/><circle class="an-fill" id="an-fill" cx="32" cy="32" r="27"/><g class="an-orbits"><ellipse cx="32" cy="32" rx="18" ry="7"/><ellipse cx="32" cy="32" rx="18" ry="7" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="18" ry="7" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="4.2" class="an-nuc"/><circle r="2.4" class="an-e" id="an-e"/></svg>
+  <span class="an-label" id="an-label">Begin</span>
+</button>
+<nav class="chap-menu" id="chap-menu" aria-label="Chapter list" hidden></nav>
+
+<!-- ═════════════ HERO ═════════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas class="hero-cv" id="hero-cv" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 19 · Physics</p>
+    <h1 id="title"><span class="h-every">Everything</span><span class="h-jig" aria-label="Jiggles">
+      <span>J</span><span>i</span><span>g</span><span>g</span><span>l</span><span>e</span><span>s</span></span></h1>
+    <p class="deck">A curious person's guide to atoms: what they are, what's inside them, why they behave the way they do, and why, if they're mostly empty, you can't put your hand through a table.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-28">November 2026</time> · 60 min · 19 interactives</p>
+  </div>
+  <p class="hero-hint" id="hero-hint" aria-hidden="true"><span class="hand">move your cursor over the drop: that's a magnifying glass</span></p>
+  <a class="hero-cue" href="#story" aria-label="Start reading"><i aria-hidden="true"></i></a>
+</section>
+
+<main id="story">
+
+<!-- ═════════════ PROLOGUE ═════════════ -->
+<section class="paper" id="ch-prologue" data-ch="The one sentence" data-tile="0|Os|One sentence">
+  <div class="prose">
+    <p class="dropcap">Suppose the world ends.</p>
+    <p>Not the people, just the knowledge. Some catastrophe wipes out every book, every hard drive, every equation, and you get to pass exactly <em>one sentence</em> to whoever comes next. One sentence to carry the most science in the fewest words. What would you write?</p>
+    <p>Richard Feynman asked this question at the start of his famous physics lectures at Caltech in 1961, and his answer is the best place I know to start thinking about the world. He would write that all things are made of atoms:</p>
+  </div>
+  <blockquote class="the-sentence" id="the-sentence">
+    <p><span>“…little particles that move around in perpetual motion,</span> <span>attracting each other when they are a little distance apart,</span> <span>but repelling upon being squeezed into one another.”</span></p>
+    <cite>Richard Feynman, <em>The Feynman Lectures on Physics</em>, Vol. I, ch. 1</cite>
+  </blockquote>
+  <div class="prose">
+    <p>That's it. That's the sentence. It doesn't look like much. But the remarkable thing is how much falls out of it if you just think a little: why ice melts, why sweat cools you down, why you can smell bread from the next room, why a tyre gets hot when you pump it up, why the sky doesn't fall on your head. Almost everything.</p>
+    <p>So that's what we're going to do. We're going to start with that one sentence, and then keep asking the questions a curious person actually asks, the ones that most textbooks hurry past. <em>If atoms are mostly empty, why is the table hard? Why doesn't the electron fall into the nucleus? Where did my atoms come from? Can you really turn lead into gold?</em></p>
+    <p>You don't need any maths. You need to be willing to be surprised, because nature, it turns out, is much stranger and much more beautiful than anything we would have made up.</p>
+    <p class="lead">Let's start with a drop of water.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 1. JIGGLE ═════════════ -->
+<section class="space" id="ch-jiggle" data-ch="Everything jiggles" data-tile="1|Jg|Jiggling">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter one</p><h2>Everything is jiggling</h2></header>
+  <div class="prose">
+    <p>Look at a drop of water. It sits there, smooth and still. Magnify it a thousand times and it still looks smooth. Magnify it a million times and, well, it gets a bit grainy. Magnify it a <em>billion</em> times and you finally see it: the water is made of little blobs, packed close together, and every single one of them is moving. Jostling. Bumping. Spinning. Never stopping.</p>
+    <p>Each blob is a <strong>molecule</strong> of water: one oxygen atom with two hydrogen atoms stuck to it, like a head with two ears. And the important thing, the thing to really hold on to, is that they are <em>always</em> moving. A drop sitting perfectly still on the table is, inside, a riot.</p>
+    <p>Now read the second half of Feynman's sentence again. The molecules attract each other when they're a little way apart: that's why water hangs together in a drop instead of flying off as a mist. And they repel when you squeeze them together: that's why you can't compress water into a smaller bottle no matter how hard you push.</p>
+    <p>Here's the whole idea in a box. Every dot below obeys just those rules: jiggle, attract a little at a distance, push back hard up close. Nothing else is programmed in. Turn up the heat and watch.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-jiggle">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> One sentence, in a box</figcaption>
+    <div class="jig-grid">
+      <canvas id="jig" class="jig-cv" width="640" height="440" aria-label="Simulation of particles that attract and repel. At low temperature they lock into a crystal, at medium temperature they flow like a liquid, at high temperature they fly apart like a gas."></canvas>
+      <div class="jig-side">
+        <div class="phase" id="phase"><span id="phase-name">Solid</span><small id="phase-note">Locked in place, jiggling on the spot.</small></div>
+        <label class="ctl">Heat<output id="o-heat">cold</output><input type="range" id="r-heat" min="0" max="100" value="8"></label>
+        <div class="thermo"><i id="thermo-i"></i></div>
+        <svg id="lj" class="lj" viewBox="0 0 260 170" role="img" aria-label="Force between two atoms against distance: strong push when close, gentle pull a little further away, nothing far away."></svg>
+        <p class="hand-note">↑ the force between two atoms. Too close: shove. A little apart: pull. Far apart: nothing.</p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Do you see what happened? Cold, the dots settle into a neat pattern, each one trembling in its own little cage made by its neighbours. That's a <strong>solid</strong>: ice. Warm them up and they jiggle so hard they break out of their cages, sliding and tumbling past each other but still clinging together. That's a <strong>liquid</strong>. Heat them more and they fly apart completely, bouncing off the walls. That's a <strong>gas</strong>: steam.</p>
+    <p>Same molecules. Same rules. The only thing that changed was how hard they were jiggling.</p>
+    <p>And that, by the way, is what heat <em>is</em>. Not a fluid, not a substance, just the jiggling of atoms. When you say something is hot, you mean its atoms are jiggling violently. When you touch a hot stove, its frantic atoms bash into the atoms of your finger and set them jiggling too, hard enough to break things. That's a burn. Cold is just less jiggling. And there's a bottom, a temperature where the jiggling is as small as nature allows: absolute zero, −273.15 °C.</p>
+    <p>Now you can explain a whole pile of everyday mysteries, just from the sentence:</p>
+  </div>
+  <div class="mysteries" id="mysteries">
+    <button type="button" class="myst"><b>Why does sweating cool you down?</b><span>The water molecules on your skin aren't all jiggling equally. Now and then a particularly fast one breaks free and flies off. That's evaporation. But it's always the <em>fastest</em> ones that escape, so the ones left behind are slower on average. Slower means colder. Your sweat is constantly shedding its hottest molecules.</span></button>
+    <button type="button" class="myst"><b>How can you smell bread from the next room?</b><span>Molecules from the hot bread fly off into the air, get knocked about by trillions of collisions with air molecules, and wander, drunkenly, all the way to your nose, where special molecules in your nose recognise their shapes. A smell is molecules arriving.</span></button>
+    <button type="button" class="myst"><b>Why does a bicycle pump get hot?</b><span>Pushing the handle down means the piston is moving into the air molecules. Molecules that bounce off a moving piston come back faster, like a tennis ball off a moving racquet. Faster molecules: hotter air.</span></button>
+    <button type="button" class="myst"><b>Why does air press on everything?</b><span>Every square centimetre of your skin is being hit by billions of billions of air molecules every second. Each hit is a tiny push; all together it's about one kilogram of force on every square centimetre. You don't feel it because you're pushing back from the inside just as hard.</span></button>
+    <button type="button" class="myst"><b>Why does sugar dissolve faster in hot tea?</b><span>The water molecules are jiggling harder, so they bash into the sugar crystal harder and more often, knocking sugar molecules loose and carrying them off.</span></button>
+    <button type="button" class="myst"><b>Why do things expand when heated?</b><span>Jiggling harder takes more room. Each atom shoves its neighbours a little further away. That's why railway tracks have gaps and why a stuck jar lid loosens under hot water.</span></button>
+  </div>
+</section>
+
+<!-- ═════════════ 2. PROOF ═════════════ -->
+<section class="paper" id="ch-proof" data-ch="How do we know?" data-tile="2|Pf|Proof">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter two</p><h2>But how do we <em>know</em>?</h2></header>
+  <div class="prose">
+    <p>Fair question. Nobody has ever looked at a glass of water and seen molecules. So why believe in them?</p>
+    <p>The idea is very old. Around 400 BC the Greek philosopher Democritus reasoned that if you kept cutting a thing in half, you'd eventually reach a piece that couldn't be cut. He called it <em lang="grc-Latn">atomos</em>, “uncuttable.” Thinkers in ancient India, in the Nyaya–Vaisheshika school, came up with a similar idea and called the smallest pieces <em>paramāṇu</em>. But it was a guess. A good guess, but a guess.</p>
+    <p>By the 1800s chemists had strong hints. Elements always combined in neat whole-number ratios, which is exactly what you'd expect if they were built from countable pieces. But hints aren't proof, and some very serious scientists, like the physicist Ernst Mach, refused to believe in things nobody could see. As late as 1900, you could be a respected professor and think atoms were just a convenient fiction.</p>
+    <p>What settled it was a strange little dance first noticed by a botanist.</p>
+    <h3>The pollen that wouldn't keep still</h3>
+    <p>In 1827 Robert Brown was looking at tiny particles from pollen grains floating in water under his microscope, and they were trembling. Zigzagging around, never stopping, for no reason anyone could see. He thought at first it might be some kind of life, so he tried dust, and powdered glass, and even ground-up rock. They all danced.</p>
+    <p>In 1905, a 26-year-old patent clerk named Albert Einstein figured out what was going on. The particles are being bombarded, from every side, by water molecules too small to see. Most of the time the hits from left and right roughly cancel. But not exactly. At any instant, by pure chance, a few more hit one side than the other, and the particle lurches. Einstein worked out precisely how far a particle should wander, depending on how big and how numerous the molecules were.</p>
+  </div>
+  <figure class="fig wide" id="fig-brown">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Brownian motion: kicked by the invisible</figcaption>
+    <div class="brown-wrap">
+      <canvas id="brown" class="brown-cv" width="760" height="380" aria-label="A large grain wanders randomly. Toggle reveals the tiny molecules hitting it from all sides."></canvas>
+      <div class="brown-ui">
+        <button type="button" class="seg" id="brown-reveal" aria-pressed="false">Reveal the molecules</button>
+        <button type="button" class="seg ghost" id="brown-trail">Clear trail</button>
+      </div>
+    </div>
+    <p class="fig-note">What Brown saw is the yellow grain. What Einstein imagined is everything else.</p>
+  </figure>
+  <div class="prose">
+    <p>Three years later the French physicist Jean Perrin did the experiments, painstakingly tracking tiny particles under a microscope, and they matched Einstein's predictions. From the size of the jiggle he could count the molecules: how many there are in a given amount of stuff. He got the same number from completely different experiments. Perrin won the Nobel Prize in 1926, and the argument was over. Atoms are real.</p>
+    <p>Today we don't even need to be clever about it. A <strong>scanning tunnelling microscope</strong> drags an extraordinarily sharp needle over a surface, feeling the bumps of individual atoms (without quite touching them) the way you'd read Braille. In 1989, Don Eigler and Erhard Schweizer at IBM used one to push 35 xenon atoms around on a frozen nickel crystal, one at a time, until they spelled out the company's name. The whole logo was 17 billionths of a metre wide. People had argued for two thousand years about whether atoms existed. Now we were arranging them.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 3. SMALL ═════════════ -->
+<section class="space" id="ch-small" data-ch="How small?" data-tile="3|Sm|Small">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter three</p><h2>How small is small?</h2></header>
+  <div class="prose">
+    <p>Atoms are small. Everybody knows that. But “small” is one of those words that stops meaning anything once you get past the size of a grain of sand. So let's try to feel it.</p>
+    <p>Feynman had a lovely way of putting it. Take an apple and blow it up until it's the size of the Earth. Now the atoms in the apple are about the size of the original apple. That's the ratio: an atom is to an apple roughly as an apple is to the planet.</p>
+    <p>Or try a zoom. Drag the slider, and every step makes things ten times smaller.</p>
+  </div>
+  <figure class="fig wide" id="fig-zoom">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> The long way down</figcaption>
+    <div class="zoom">
+      <div class="zoom-stage" id="zoom-stage" aria-live="polite"></div>
+      <input type="range" id="r-zoom" min="0" max="100" value="0" step="0.1" aria-label="Zoom level">
+      <div class="zoom-scale" id="zoom-scale"></div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>A typical atom is about a ten-billionth of a metre across: 0.1 nanometres. Lay carbon atoms side by side across the width of one human hair and you'd need around half a million of them.</p>
+    <p>And because they're so small, there are a <em>lot</em> of them. Numbers this big stop meaning anything too, so here are some comparisons that might stick.</p>
+  </div>
+  <div class="counts" id="counts">
+    <article class="count"><div class="c-ill" data-ill="cup"></div><b class="c-num" data-sci="8.4e24">8.4 × 10²⁴</b><p>molecules in one cup of water. There are about 1,500 times more molecules in your cup than there are cups of water in all the oceans on Earth.</p></article>
+    <article class="count"><div class="c-ill" data-ill="breath"></div><b class="c-num">≈ 1</b><p>molecule from Julius Caesar's dying breath, in every breath you take. A breath holds so many molecules, and they've had 2,000 years to mix through the atmosphere, that the odds come out around one. (Rough, but fun.)</p></article>
+    <article class="count"><div class="c-ill" data-ill="body"></div><b class="c-num">7 × 10²⁷</b><p>atoms in a 70 kg human. That's seven billion billion billion. About two-thirds of them are hydrogen.</p></article>
+  </div>
+  <p class="hand-big">If you counted the atoms in your body at one per second, you would need about 200 billion billion years. The universe is 13.8 billion years old.</p>
+</section>
+
+<!-- ═════════════ 4. EMPTY ═════════════ -->
+<section class="paper" id="ch-empty" data-ch="The empty atom" data-tile="4|Em|Empty">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter four</p><h2>Opening the uncuttable</h2></header>
+  <div class="prose">
+    <p>So atoms are real, and very small. The Greeks said they couldn't be cut. The Greeks were wrong.</p>
+    <p>In 1897 the British physicist J.J. Thomson discovered the <strong>electron</strong>: a particle with negative electric charge, much, much lighter than any atom, that could be pulled out of all kinds of matter. So atoms had parts. But atoms are electrically neutral, so there must be something positive in there too, to balance the electrons. Thomson's guess was a sort of pudding: a blob of positive stuff with electrons stuck in it like raisins. It became known as the plum pudding model, and it was perfectly sensible.</p>
+    <p>Then, between 1909 and 1911, Ernest Rutherford and his young assistants Hans Geiger and Ernest Marsden did one of the most beautiful experiments in history. They fired alpha particles (heavy, fast, positively charged bullets thrown out by radioactive radium) at a sheet of gold foil so thin it was only about a thousand atoms thick, and watched where they went.</p>
+    <p>If atoms were puddings, the bullets should punch straight through, maybe deflected a hair. Try it yourself.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-ruth">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> The gold foil experiment</figcaption>
+    <div class="ruth-ui" role="group" aria-label="Atom model">
+      <button type="button" class="seg on" data-m="pudding">What Thomson expected</button>
+      <button type="button" class="seg" data-m="nucleus">What Rutherford found</button>
+    </div>
+    <canvas id="ruth" class="ruth-cv" width="900" height="420" aria-label="Alpha particles fired at gold atoms. With the pudding model they pass straight through. With a tiny nucleus most pass but a few bounce sharply or straight back."></canvas>
+    <div class="ruth-stats"><span>Fired <b id="r-fired">0</b></span><span>Straight through <b id="r-thru">0</b></span><span>Deflected a lot <b id="r-big">0</b></span><span>Bounced back <b id="r-back">0</b></span></div>
+    <p class="fig-note">Exaggerated for visibility: in the real foil, only about 1 alpha particle in 8,000 bounced back sharply.</p>
+  </figure>
+  <div class="prose">
+    <p>Most of the alpha particles went straight through, as expected. But a very few, roughly one in eight thousand, bounced back at steep angles, some almost straight back toward the source. Rutherford later said it was the most incredible thing that had ever happened to him: like firing a 15-inch artillery shell at a sheet of tissue paper and having it come back and hit you.</p>
+    <p>There's only one way a heavy bullet bounces back: it hits something heavier, concentrated in a tiny spot. So nearly all of an atom's mass, and all its positive charge, must be packed into a minuscule core at the centre. Rutherford called it the <strong>nucleus</strong>. The electrons are somewhere outside, far, far away.</p>
+    <h3>How far away?</h3>
+    <p>This is the part that boggles everybody. The nucleus is somewhere between ten thousand and a hundred thousand times smaller across than the atom. If the atom were a cricket stadium, the nucleus would be a peppercorn sitting at the centre of the pitch. And that peppercorn would weigh more than 99.9% of the whole stadium.</p>
+  </div>
+  <figure class="fig wide" id="fig-scale">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> Blow up an atom</figcaption>
+    <div class="scale-ui" role="group" aria-label="Choose how big the nucleus is">
+      <span class="hand">If the nucleus were…</span>
+      <button type="button" class="seg on" data-n="0">a peppercorn</button>
+      <button type="button" class="seg" data-n="1">a football</button>
+      <button type="button" class="seg" data-n="2">a hot-air balloon</button>
+    </div>
+    <div class="scale-stage" id="scale-stage"></div>
+    <p class="scale-read" id="scale-read"></p>
+  </figure>
+  <div class="prose">
+    <p>So you might say an atom is 99.9999999999% empty space, and people often do. Here's a startling way to feel what that means. The nuclei of all the atoms in your body, packed together with no space between them, would make a speck smaller than a grain of sand. Squeeze all eight billion people on Earth down that way and you get this:</p>
+  </div>
+  <figure class="fig" id="fig-cube">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Humanity, compressed</figcaption>
+    <div class="cube-wrap">
+      <div class="cube-scene" id="cube-scene" aria-hidden="true"></div>
+      <div class="cube-side">
+        <label class="ctl">People<output id="o-people">8 billion</output><input type="range" id="r-people" min="0" max="100" value="100"></label>
+        <p class="cube-read" id="cube-read"></p>
+      </div>
+    </div>
+    <p class="fig-note">Our sum: people × 62 kg average ÷ nuclear density (about 2.3 × 10¹⁷ kg per cubic metre). A neutron star is roughly this: a city-sized ball of nuclear matter.</p>
+  </figure>
+  <div class="prose">
+    <p>All of humanity, in about 2 cubic centimetres. It would weigh about 500 billion kilograms, so don't try to put it in your tea.</p>
+    <p>But careful. “Empty” is a slippery word here, and we'll come back to it. The space isn't empty the way a cupboard is empty. The electrons fill it, in a way we'll have to be very careful to describe. And it's exactly that filling that makes your table solid. Hold that thought.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 5. NUCLEUS ═════════════ -->
+<section class="space" id="ch-nucleus" data-ch="The nucleus" data-tile="5|Nu|Nucleus">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter five</p><h2>The heart of the matter</h2></header>
+  <div class="prose">
+    <p>Let's look inside the peppercorn. The nucleus is made of two kinds of particles, about the same weight, stuck together in a lump.</p>
+    <p><strong class="c-p">Protons</strong> carry positive charge, exactly equal and opposite to the electron's negative charge. <strong class="c-n">Neutrons</strong>, found by James Chadwick in 1932, carry no charge at all. Each weighs about 1,836 times as much as an electron, which is why nearly all your weight is in your nuclei.</p>
+    <p>Now here is the single most important fact in all of chemistry, and it's wonderfully simple: <strong>the number of protons is what makes an element that element.</strong> One proton: hydrogen. Two: helium. Six: carbon. Seventy-nine: gold. That's it. That's the whole difference between the air you breathe and the ring on your finger. Not what the protons are made of, which is identical, just how many there are.</p>
+    <p>Neutrons can vary. Carbon with six neutrons and carbon with eight neutrons are both carbon; chemically they behave almost identically. We call these versions <strong>isotopes</strong>. Electrons can vary too: add or remove one and you get a charged atom, an <strong>ion</strong>, but it's still the same element. Build some atoms and see.</p>
+  </div>
+  <figure class="fig wide" id="fig-build">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Build an atom</figcaption>
+    <div class="build">
+      <div class="build-stage"><svg id="build-svg" viewBox="0 0 420 420" role="img" aria-label="The atom you are building, with its nucleus and electron shells."></svg></div>
+      <div class="build-side">
+        <div class="b-tile" id="b-tile"></div>
+        <div class="b-ctl">
+          <div class="b-row"><span class="dot p"></span>Protons<button type="button" data-k="p" data-d="-1" aria-label="Remove proton">−</button><b id="b-p">1</b><button type="button" data-k="p" data-d="1" aria-label="Add proton">+</button></div>
+          <div class="b-row"><span class="dot n"></span>Neutrons<button type="button" data-k="n" data-d="-1" aria-label="Remove neutron">−</button><b id="b-n">0</b><button type="button" data-k="n" data-d="1" aria-label="Add neutron">+</button></div>
+          <div class="b-row"><span class="dot e"></span>Electrons<button type="button" data-k="e" data-d="-1" aria-label="Remove electron">−</button><b id="b-e">1</b><button type="button" data-k="e" data-d="1" aria-label="Add electron">+</button></div>
+        </div>
+        <ul class="b-facts" id="b-facts"></ul>
+        <div class="b-quick"><span>Try:</span><button type="button" data-q="6,6,6">Carbon-12</button><button type="button" data-q="6,8,6">Carbon-14</button><button type="button" data-q="1,2,1">Tritium</button><button type="button" data-q="11,12,10">Sodium ion</button><button type="button" data-q="2,2,2">Helium</button></div>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>Wait. Why doesn't the nucleus explode?</h3>
+    <p>If you've been paying attention, something should be bothering you. Protons are all positive. Like charges repel. And inside a nucleus they're jammed incredibly close together, so the electric push between them is ferocious: two protons that close shove each other apart with a force of around 230 newtons, roughly the weight of a large dog, acting on something a trillion times smaller than a speck of dust. A nucleus should blow itself to bits instantly.</p>
+    <p>It doesn't, because there's another force in nature, one you never notice in daily life, called the <strong>strong nuclear force</strong>. It's the strongest force we know, about a hundred times stronger than the electric push at nuclear distances. But it has a strange personality: it only works at extremely short range. Bring two protons (or neutrons) to within about a trillionth of a millimetre and it grabs them like glue. Pull them a little further apart and it simply switches off.</p>
+  </div>
+  <figure class="fig" id="fig-strong">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> A tug-of-war at the heart of every atom</figcaption>
+    <svg id="strong" class="strong" viewBox="0 0 640 300" role="img" aria-label="Two protons; drag them apart and see the electric push versus the strong pull."></svg>
+    <label class="ctl">Distance between two protons<output id="o-dist">1.0 fm</output><input type="range" id="r-dist" min="0" max="100" value="22"></label>
+    <p class="strong-read" id="strong-read"></p>
+    <p class="fig-note">Shapes simplified. 1 fm (femtometre) = a millionth of a billionth of a metre, roughly the size of a proton.</p>
+  </figure>
+  <div class="prose">
+    <p>That's why neutrons matter. They add strong-force glue without adding any electric repulsion. Small nuclei are happy with about as many neutrons as protons. Big nuclei, with lots of protons all pushing on each other, need extra neutrons to hold together: lead has 82 protons and 126 neutrons. And above a certain size, even that isn't enough. Lead is the heaviest truly stable element. (Bismuth, next door, is technically radioactive, but its half-life is about a billion times the age of the universe.) We'll come back to what happens to those.</p>
+
+    <h3>And inside the protons?</h3>
+    <p>Protons and neutrons aren't the bottom either. Each is made of three smaller particles called <strong>quarks</strong>. Two kinds matter for ordinary stuff, with the whimsical names “up” and “down.” A proton is up-up-down; a neutron is up-down-down. The quarks are held together by particles called gluons (because, yes, they glue), and that gluing is the strong force at its most fundamental level.</p>
+    <p>Now here's something that I think is one of the most astonishing facts in all of science. Add up the masses of the three quarks in a proton. You get about <em>one percent</em> of the proton's mass.</p>
+  </div>
+  <figure class="fig" id="fig-mass">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> Where does a proton's weight come from?</figcaption>
+    <div class="mass">
+      <div class="mass-bar"><div class="mb-q" id="mb-q"><span>quarks ~1%</span></div><div class="mb-e" id="mb-e"><span>energy of motion and gluon fields ~99%</span></div></div>
+      <div class="proton-ill" id="proton-ill" aria-hidden="true"></div>
+    </div>
+    <p class="fig-note">Lattice QCD calculations (2018) split the rest into quark motion, gluon field energy and a quantum “anomaly” term.</p>
+  </figure>
+  <div class="prose">
+    <p>The other 99% is energy: the frantic motion of the quarks, rattling around at nearly the speed of light, and the energy stored in the gluon fields holding them in. Einstein's E = mc² says energy and mass are the same thing in different clothes, and here it is, in you. When you step on a scale, almost everything it's weighing is <em>energy</em> trapped inside your protons and neutrons. You are, quite literally, mostly made of locked-up motion.</p>
+    <p>Are quarks the bottom? As far as anyone can tell today, yes: quarks and electrons appear to be truly fundamental, with no parts inside. But people said that about atoms, too. The honest answer is: we don't know, and that's what makes it exciting.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 6. ELECTRON ═════════════ -->
+<section class="paper" id="ch-electron" data-ch="The electron" data-tile="6|El|Electron">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter six</p><h2>Why doesn't the electron fall in?</h2></header>
+  <div class="prose">
+    <p>Now we come to the real mystery. The picture everyone has of an atom, from logos and cartoons, is a little solar system: a nucleus in the middle with electrons whizzing round it in neat orbits like planets. It's a lovely picture. It's also wrong, and it's wrong in a way that turned physics upside down.</p>
+    <p>Here's the trouble. The electron is negative and the nucleus is positive, so they attract. Fine: the planets attract the Sun too, and they just go round and round. But an electric charge going round in a circle gives off light; that's how radio antennas work. Giving off light means losing energy. Losing energy means spiralling inward. Physicists could work out how long a whirling electron would last before crashing into the nucleus: about a hundred-billionth of a second.</p>
+    <p>So by the physics everyone believed, every atom in the universe should have collapsed almost instantly. Yet here you are, reading this, made of atoms that have been perfectly stable for billions of years. Something was badly wrong with the physics.</p>
+    <h3>You can't squeeze an electron</h3>
+    <p>The answer came from <strong>quantum mechanics</strong>, and the key idea is something called the uncertainty principle. Here it is in plain words: <em>the more tightly you pin down where a tiny particle is, the more wildly its speed jiggles.</em> It's not that our instruments are clumsy. It's how nature is built. An electron confined to a small space <em>must</em> be moving fast, and the smaller the space, the faster it must move.</p>
+    <p>So imagine the electron trying to fall in. The closer it gets to the nucleus, the lower its electrical energy, which it likes. But the more tightly it's confined, the faster it has to jiggle, and that costs energy, which it doesn't like. There's a tug-of-war, and it settles at a balance point. That balance point is the size of the atom. Feynman did this exact calculation in his lectures. Try it.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-squeeze">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> Squeeze a hydrogen atom</figcaption>
+    <div class="sq-grid">
+      <div class="sq-atom"><canvas id="sq-cv" width="360" height="360" aria-label="The electron cloud around the nucleus. Squeezing it makes the electron jiggle faster."></canvas></div>
+      <div class="sq-side">
+        <svg id="sq-plot" class="sq-plot" viewBox="0 0 440 280" role="img" aria-label="Energy against size of atom: jiggle energy rises when small, electric energy falls; the total has a minimum at the real size of hydrogen."></svg>
+        <label class="ctl">Size of the electron's space<output id="o-r">0.53 Å</output><input type="range" id="r-r" min="0" max="100" value="21"></label>
+        <p class="sq-read" id="sq-read"></p>
+      </div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>The lowest point of the total-energy curve sits at about 0.53 ångströms (half a ten-billionth of a metre). That's precisely the measured size of a hydrogen atom, and the energy there, 13.6 electron-volts, is precisely the energy it takes to rip hydrogen's electron away. Out of nothing but the uncertainty principle and the electric force, we've predicted how big atoms are. That's why atoms don't collapse. They <em>can't</em>. And it's why you don't, either.</p>
+
+    <h3>Not a ball, not an orbit</h3>
+    <p>So what <em>is</em> the electron doing in there, if it isn't orbiting? This is where we have to be honest about how strange things get. An electron isn't a little ball. It behaves in some ways like a wave, a ripple spread out through space, and the size of the ripple at any spot tells you how likely you are to find the electron there if you look.</p>
+    <p>And waves have a remarkable property when they're confined. Think of a guitar string. Pinned at both ends, it can only vibrate in certain patterns: the whole string swinging together, or two halves, or three thirds. Nothing in between. That's why a guitar string plays a note, not a mush. An electron wave wrapped around a nucleus has the same problem: it has to fit neatly into itself, or it cancels itself out.</p>
+  </div>
+  <figure class="fig" id="fig-ring">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> Only some waves fit</figcaption>
+    <svg id="ringwave" class="ringwave" viewBox="0 0 400 400" role="img" aria-label="A wave wrapped around a nucleus. It only forms a stable pattern when a whole number of wavelengths fits around."></svg>
+    <label class="ctl">Wavelengths around the loop<output id="o-wn">1.00</output><input type="range" id="r-wn" min="100" max="500" value="100"></label>
+    <p class="ring-read" id="ring-read"></p>
+  </figure>
+  <div class="prose">
+    <p>A stable pattern only forms when a whole number of waves fits around. One wave, two waves, three waves: allowed. Two and a half: the wave tangles with itself and destroys itself. Each allowed pattern has its own particular energy. So an electron in an atom can't have just any energy. It can only sit on certain rungs of a ladder, with nothing in between. This is what the word <em>quantum</em> means: the energy comes in steps.</p>
+    <p>That ring is a cartoon, of course. Real atoms are three-dimensional, and the allowed wave patterns are three-dimensional clouds that chemists call <strong>orbitals</strong>. They come in wonderful shapes. Here they are, drawn the honest way: each dot is a place you might find the electron if you looked.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-orb">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> What an electron “looks like”</figcaption>
+    <div class="orb-ui" role="group" aria-label="Orbital"><button type="button" class="seg on" data-o="1s">1s</button><button type="button" class="seg" data-o="2s">2s</button><button type="button" class="seg" data-o="2p">2p</button><button type="button" class="seg" data-o="3p">3p</button><button type="button" class="seg" data-o="3d">3d</button><button type="button" class="seg" data-o="3dz">3d (z²)</button></div>
+    <canvas id="orb" class="orb-cv" width="560" height="460" aria-label="A rotating cloud of dots showing where the electron is likely to be found."></canvas>
+    <p class="orb-read" id="orb-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Does this make sense? Honestly, not in the way that a ball on a string makes sense. Feynman, who won a Nobel Prize for his work in quantum physics, famously said he thought he could safely say that nobody understands quantum mechanics. He meant that you can't picture it in terms of everyday things, because nothing in everyday life behaves like this. But the rules work, to more decimal places than anything else in science. We just have to accept that nature knows how to do it and we're the ones who have to catch up.</p>
+    <p class="aside-note">One more wonderful oddity: every electron in the universe is exactly identical to every other. Not similar; identical. You couldn't put a scratch on one to tell them apart. That turns out to matter enormously, as we're about to see.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 7. TABLE ═════════════ -->
+<section class="space" id="ch-table" data-ch="The periodic table" data-tile="7|Pt|Periodic">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter seven</p><h2>Why the periodic table is that weird shape</h2></header>
+  <div class="prose">
+    <p>You've seen the periodic table on a classroom wall, that lumpy chart with the tall columns on each side and a dip in the middle and two strange rows floating at the bottom. It always looks a bit arbitrary. It isn't. Its shape falls straight out of one more rule about electrons.</p>
+    <p>The rule was found by Wolfgang Pauli in 1925 and it's called the <strong>exclusion principle</strong>: no two electrons in an atom can be in exactly the same state. Each orbital can hold at most two electrons (and they must spin in opposite directions). That's it. Once an orbital is full, the next electron has to go somewhere else, somewhere higher up the energy ladder, usually further out.</p>
+    <p>So as you build bigger and bigger atoms, adding one proton and one electron at a time, the electrons stack up in layers called <strong>shells</strong>. The first shell holds 2. The next holds 8. Then 8 again, then 18… And here's the punchline: <em>chemistry is almost entirely about the outermost shell.</em> The inner electrons are tucked away and don't take part. So atoms with the same number of electrons in their outer shell behave alike, and they line up in the same column.</p>
+    <p>Click any element.</p>
+  </div>
+  <figure class="fig xwide" id="fig-table">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> The periodic table, decoded</figcaption>
+    <div class="pt-modes" role="group" aria-label="Colour by"><button type="button" class="seg on" data-mode="family">Families</button><button type="button" class="seg" data-mode="outer">Outer electrons</button><button type="button" class="seg" data-mode="state">Solid · liquid · gas</button></div>
+    <div class="pt-wrap"><div class="pt" id="pt" role="grid" aria-label="Periodic table"></div>
+      <aside class="pt-card" id="pt-card" aria-live="polite"></aside>
+    </div>
+    <div class="pt-legend" id="pt-legend"></div>
+  </figure>
+  <div class="prose">
+    <p>Look at the far right column: helium, neon, argon. Their outer shells are completely full. They have nothing to gain and nothing to give, so they barely react with anything. Chemists call them the <strong>noble gases</strong>, as if they were aristocrats too grand to mix. Neon in a sign just glows; it won't burn, won't rust, won't combine.</p>
+    <p>Now look at the far left: lithium, sodium, potassium. Each has a full shell plus <em>one</em> lonely electron sitting out on its own. They're desperate to get rid of it. Drop a lump of sodium in water and it fizzes, skids across the surface and can burst into flame. One column over from the noble gases sit fluorine and chlorine, one electron <em>short</em> of a full shell and just as desperate to grab one. That's why chlorine gas is so nasty.</p>
+    <p>Here's another surprise. You'd think an atom with 80 electrons would be enormous next to one with 3. But every extra proton pulls all the electrons in tighter, so the clouds shrink even as they fill. A gold atom, with 79 electrons, is roughly the same size as a lithium atom with three.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 8. BONDS ═════════════ -->
+<section class="paper" id="ch-bonds" data-ch="Why atoms stick" data-tile="8|Bd|Bonds">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter eight</p><h2>Why atoms stick together</h2></header>
+  <div class="prose">
+    <p>Atoms with incomplete outer shells are, in a sense, uncomfortable. And the way they get comfortable is by dealing in electrons with their neighbours. That dealing is a <strong>chemical bond</strong>, and it's the reason the world isn't just a gas of loose atoms.</p>
+    <p>There are two main ways to do the deal. One is to <em>give</em>: sodium hands its lonely outer electron to chlorine. Now sodium is positive and chlorine is negative, and opposite charges cling together. The other is to <em>share</em>: two atoms each put an electron into a pair that sits between them, and both nuclei are attracted to that shared pair, which holds them together. Watch both.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-bond">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> Giving and sharing</figcaption>
+    <div class="bond-ui" role="group" aria-label="Choose a bond"><button type="button" class="seg on" data-b="nacl">Sodium + chlorine → salt</button><button type="button" class="seg" data-b="h2">Hydrogen + hydrogen</button><button type="button" class="seg" data-b="h2o">Water</button></div>
+    <svg id="bond" class="bond" viewBox="0 0 800 360" role="img" aria-label="Animation of atoms bonding."></svg>
+    <p class="bond-read" id="bond-read"></p>
+    <button type="button" class="replay" id="bond-replay">↻ Replay</button>
+  </figure>
+  <div class="prose">
+    <p>Here's a lovely example of how strange chemistry looks from the outside and how sensible it looks from the inside. Sodium is a soft metal that explodes in water. Chlorine is a poisonous green gas that was used as a weapon in the First World War. Put them together and you get… table salt, which you sprinkle on your chips. The atoms are the same atoms. But in salt, sodium has already given away its troublesome electron and chlorine has already received one. Both are satisfied, so neither is dangerous anymore.</p>
+    <p>And the water molecule? It's bent, like a boomerang, with the oxygen at the corner. Oxygen hogs the shared electrons a bit, so its end is slightly negative and the hydrogen ends slightly positive. That tiny lopsidedness is why water molecules cling to each other so strongly, why water dissolves so many things, why ice floats, and, in a real sense, why life is possible at all. All from where a few electrons prefer to sit.</p>
+    <p>Every smell, every taste, every medicine, every digestion, every thought firing in your brain is, at bottom, atoms trading and sharing electrons. Chemistry is just the electron's social life.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 9. LIGHT ═════════════ -->
+<section class="space" id="ch-light" data-ch="Light and colour" data-tile="9|Lt|Light">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter nine</p><h2>Where colour comes from</h2></header>
+  <div class="prose">
+    <p>Remember the energy ladder: electrons in an atom can only sit on certain rungs. Now give the atom a kick, by heating it or running electricity through it, and an electron jumps up to a higher rung. It doesn't stay. A moment later it drops back down, and the energy it loses goes out as a little packet of light, a <strong>photon</strong>.</p>
+    <p>The size of the drop decides the colour. A small drop makes red light. A bigger one makes green, bigger still blue and violet. And since every element has its own particular ladder, every element gives off its own particular set of colours, like a fingerprint made of light. Make the electron jump.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-ladder">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> Hydrogen's ladder</figcaption>
+    <div class="lad-grid">
+      <svg id="ladder" class="ladder" viewBox="0 0 420 380" role="img" aria-label="Energy levels of hydrogen. Click a level to drop the electron down to level 2 and emit visible light."></svg>
+      <div class="lad-side">
+        <p class="hand">click a high rung to drop the electron to rung 2 →</p>
+        <div class="spectrum" id="spectrum" aria-label="Spectrum of emitted colours"><div class="sp-rainbow"></div></div>
+        <p class="lad-read" id="lad-read">Each line in the strip is a colour hydrogen can make. It can't make any others.</p>
+      </div>
+    </div>
+  </figure>
+  <div class="prose">
+    <p>This is why a neon sign glows that particular orange-red, why sodium streetlights are that famous sickly yellow, and why fireworks come in such specific colours: the chemists who make them choose elements for their fingerprints. Light the fuse.</p>
+  </div>
+  <figure class="fig wide dark" id="fig-flame">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 16</span> Fireworks are chemistry</figcaption>
+    <canvas id="fw" class="fw-cv" width="900" height="380" aria-label="Fireworks in the colours of different elements."></canvas>
+    <div class="flame-ui" id="flame-ui" role="group" aria-label="Choose an element"></div>
+  </figure>
+  <div class="prose">
+    <p>The fingerprint trick works in reverse, too, and it's how we know what stars are made of. In 1868 astronomers studying the Sun's light during an eclipse saw a bright yellow line that matched no element on Earth. They named the unknown element after the Greek for the Sun, <em>helios</em>. Helium was discovered in the Sun almost thirty years before anyone found it on Earth. We know the chemistry of stars thousands of light-years away without ever going there, just by reading their light.</p>
+    <p>Most colours around you work a bit differently: a red apple isn't glowing, it's absorbing the other colours of sunlight and bouncing back the red. But the reason it absorbs some colours and not others comes back to the same thing: the electrons in its molecules can only take energy in particular sized steps.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 10. TOUCH ═════════════ -->
+<section class="paper" id="ch-touch" data-ch="Do you touch anything?" data-tile="10|Tc|Touch">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter ten</p><h2>Have you ever actually touched anything?</h2></header>
+  <div class="prose">
+    <p>Now we can answer the question that's been nagging since Chapter Four. If atoms are almost entirely empty space, why doesn't your hand go straight through the table?</p>
+    <p>Because “empty” was the wrong word. The space in an atom isn't filled with stuff, but it is filled with the electron's cloud, and the cloud is negatively charged. When the atoms of your hand approach the atoms of the table, their outer clouds start to overlap, and two things happen at once. The electric push between the negative clouds grows rapidly. And, even more importantly, Pauli's exclusion principle kicks in: the electrons of your hand and the electrons of the table can't crowd into the same states, so pushing them together would mean forcing electrons up to much higher energy rungs. That costs a great deal of energy. Nature resists, hard.</p>
+  </div>
+  <figure class="fig wide" id="fig-touch">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 17</span> Your finger meets a table</figcaption>
+    <svg id="touch" class="touch" viewBox="0 0 800 320" role="img" aria-label="Two atoms being pushed together. As their electron clouds overlap, the repulsive force shoots up."></svg>
+    <label class="ctl">Push<output id="o-push">gentle</output><input type="range" id="r-push" min="0" max="100" value="10"></label>
+    <p class="touch-read" id="touch-read"></p>
+  </figure>
+  <div class="prose">
+    <p>So in a sense, you have never touched anything in your life. Your atoms have never “contacted” the atoms of your chair. What you feel as touch is the electric and quantum pushback between electron clouds, happening across a gap. Your chair is holding you up, right now, by refusing to let your electrons share its electrons' places.</p>
+    <p>That's also the second half of Feynman's sentence: <em>repelling upon being squeezed into one another</em>. Solidity, the most obvious, most physical, most down-to-earth property there is, turns out to be a quantum effect. Pauli's rule isn't some exotic laboratory curiosity. It's the reason you don't sink through the floor.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 11. STARS ═════════════ -->
+<section class="space" id="ch-stars" data-ch="Where atoms come from" data-tile="11|St|Stardust">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter eleven</p><h2>You are made of old stars</h2></header>
+  <div class="prose">
+    <p>So where did all these atoms come from? It's a long story, and it's the best story there is.</p>
+    <p>In the first few minutes after the Big Bang, 13.8 billion years ago, the universe was hot and dense enough to fuse protons together, but it cooled too fast to build much. It made hydrogen, a good deal of helium, a pinch of lithium, and that was all. For millions of years, the universe had nothing else. No carbon, no oxygen, no iron. Nothing you could make a planet or a person out of.</p>
+    <p>Then gravity pulled clouds of hydrogen together into stars. In the crushing heat at the centre of a star, nuclei slam together hard enough to overcome their electric repulsion and fuse, releasing energy. That's what sunlight is. Hydrogen fuses to helium; in bigger stars, helium fuses to carbon and oxygen, and on up the table, all the way to iron. Iron is where it stops: fusing iron costs energy instead of releasing it.</p>
+    <p>When big stars run out of fuel they collapse and explode as supernovae, blasting their elements into space. Dying smaller stars puff theirs off more gently. And many of the heaviest elements, like gold, platinum and uranium, seem to be forged mostly in the most violent events of all: collisions between neutron stars, those city-sized balls of nuclear matter we met in Chapter Four. In 2017 astronomers watched one happen, 130 million light-years away, and saw the signature of freshly made heavy elements in its glow.</p>
+  </div>
+  <figure class="fig xwide" id="fig-origin">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 18</span> Where each element was born</figcaption>
+    <div class="pt-wrap"><div class="pt" id="pt-origin" role="grid" aria-label="Periodic table coloured by cosmic origin"></div><aside class="pt-card" id="pt-origin-card" aria-live="polite"></aside></div>
+    <div class="pt-legend" id="origin-legend"></div>
+    <p class="fig-note">Simplified: each element is coloured by its main source in our solar system, after Jennifer Johnson's 2019 chart in <em>Science</em>. Many elements have several sources, and astronomers still argue over some.</p>
+  </figure>
+  <div class="prose">
+    <p>So the calcium in your bones and the oxygen you just breathed were made inside stars that lived and died before the Sun existed. The iron in your blood came, in large part, from exploding white dwarfs. If you wear gold, it was very likely forged in a collision of dead stars. The hydrogen in your body's water is older still, nearly as old as the universe. Carl Sagan's famous line is just literally true: we are made of star-stuff.</p>
+    <h3>Your atoms are second-hand</h3>
+    <p>And atoms, once made, are extraordinarily durable. A carbon atom doesn't wear out, doesn't get tired, doesn't remember where it's been. The carbon atoms in your body have been in rocks, in oceans, in the air, in plants, in other animals, and almost certainly in other people. You breathe atoms out, drink them in, eat them, shed them. A large share of the atoms in your body are replaced within a few years, though some, like those in your tooth enamel, stay much longer.</p>
+  </div>
+  <figure class="fig" id="fig-body">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 19</span> What you're made of</figcaption>
+    <div class="body-ui" role="group" aria-label="Measure by"><button type="button" class="seg on" data-v="mass">By weight</button><button type="button" class="seg" data-v="count">By number of atoms</button></div>
+    <div class="body-grid"><div class="waffle" id="waffle" aria-hidden="true"></div><ul class="body-legend" id="body-legend"></ul></div>
+    <p class="body-read" id="body-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Feynman loved this thought. He pointed out that the atoms in your brain are swapped out over time, so the atoms that make up your memory of last year are not the ones that were there last year. You are not a <em>thing</em>, exactly. You're a pattern: a dance that atoms come into, join for a while, and leave.</p>
+  </div>
+</section>
+
+<!-- ═════════════ 12. DECAY ═════════════ -->
+<section class="paper" id="ch-decay" data-ch="Unstable atoms" data-tile="12|Dc|Decay">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Chapter twelve</p><h2>Atoms that fall apart</h2></header>
+  <div class="prose">
+    <p>Most atoms are stable forever, or near enough. But some nuclei have the wrong mix of protons and neutrons, or are simply too big, and sooner or later they rearrange themselves, spitting out a particle and some energy and becoming a different element. That's <strong>radioactivity</strong>, discovered by Henri Becquerel in 1896 and explored by Marie and Pierre Curie, who found two new radioactive elements, polonium and radium.</p>
+    <p>And here's the deepest strangeness. There is no way to know <em>when</em> a particular atom will decay. None. It isn't that we lack the information; there's no clock ticking inside. An atom of carbon-14 that's been sitting around for ten thousand years is no more “due” to decay than one made yesterday. It's genuinely, fundamentally random.</p>
+    <p>And yet. Put enough atoms together and the randomness turns into beautiful predictability. In a fixed stretch of time called the <strong>half-life</strong>, almost exactly half of any large pile of the atoms will have decayed. Then half of the rest. Then half of that. Watch it happen to four hundred atoms.</p>
+  </div>
+  <figure class="fig wide" id="fig-decay">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 20</span> Randomness becomes a law</figcaption>
+    <div class="dec-ui"><div role="group" aria-label="Isotope"><button type="button" class="seg on" data-iso="c14">Carbon-14</button><button type="button" class="seg" data-iso="i131">Iodine-131</button><button type="button" class="seg" data-iso="u238">Uranium-238</button></div><button type="button" class="seg go" id="dec-go">▶ Start the clock</button></div>
+    <div class="dec-grid"><div class="dec-atoms" id="dec-atoms" aria-hidden="true"></div><svg id="dec-plot" class="dec-plot" viewBox="0 0 400 260" role="img" aria-label="Number of undecayed atoms against time, halving every half-life."></svg></div>
+    <p class="dec-read" id="dec-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Carbon-14 is the basis of <strong>radiocarbon dating</strong>. Living things keep taking in carbon, including a small, steady fraction of carbon-14 made in the upper atmosphere. When they die, the intake stops and the carbon-14 starts ticking away with a half-life of 5,730 years. Measure how much is left in an old bone or a scrap of ancient cloth and you know how long ago it stopped living.</p>
+    <p>Radioactive decay is also quietly heating the planet under your feet. Uranium, thorium and potassium decaying deep inside the Earth supply something like half of the heat flowing out from its interior. That heat drives volcanoes and moves continents.</p>
+
+    <h3>So can you turn lead into gold?</h3>
+    <p>The alchemists spent centuries trying, and now you know why they failed: chemistry only rearranges electrons, and an element's identity is in its nucleus. To turn one element into another you have to change the number of protons, and that takes nuclear physics. In 1980, Glenn Seaborg's team at the Lawrence Berkeley Laboratory did it, smashing beams of carbon and neon nuclei into bismuth (gold's neighbour, much easier to work with than lead) and knocking out protons. They made a few thousand atoms of gold. Seaborg estimated that, at the cost of running the accelerator, it worked out at more than a quadrillion dollars an ounce. Alchemy works. It's just a terrible business.</p>
+
+    <h3>Where the big energy comes from</h3>
+    <p>When a uranium-235 nucleus splits in two, the pieces weigh slightly less than the original. About a tenth of a percent of the mass just… disappears, turned into energy via E = mc². Because c² is such an enormous number, that tiny bit of mass is a colossal amount of energy. Completely splitting one kilogram of uranium-235 releases about as much energy as burning three thousand tonnes of coal. Fusion in the Sun works the same way in the other direction, and it's been running for four and a half billion years.</p>
+    <p>That's the difference between chemistry and nuclear physics in one line. Chemistry is electrons rearranging, a few electron-volts per atom. Nuclear reactions are nuclei rearranging, millions of electron-volts per atom. Same atoms. A million times the energy.</p>
+  </div>
+</section>
+
+<!-- ═════════════ EPILOGUE ═════════════ -->
+<section class="space finale" id="ch-end" data-ch="What to remember" data-tile="13|Rm|Remember">
+  <header class="ch-head"><div class="tile"></div><p class="ch-kick">Finally</p><h2>Twelve things every human should know about atoms</h2></header>
+  <div class="prose">
+    <p>If you've come all this way, here's the whole thing on one page. Tap each to remember why.</p>
+  </div>
+  <ol class="truths" id="truths"></ol>
+  <div class="prose">
+    <p>Feynman ended that first lecture by saying something I've always loved: that the more we learn about nature, the more we find that its imagination is far greater than ours. Nobody would have invented atoms that are mostly empty but can't be squeezed, electrons that are waves, protons whose weight is mostly motion, or the elements of your body being cooked in dying stars. We had to go and look.</p>
+    <p>So next time you're holding a cup of tea, think about it for a second. Eight million billion billion molecules, jiggling, clinging, colliding, every one of them identical to its neighbours, made of atoms forged in stars billions of years ago, kept from collapsing by a rule that says you can't pin an electron down. And the cup won't let your fingers through, because its electrons refuse to share.</p>
+    <p class="lead">Everything jiggles. Isn't that wonderful?</p>
+  </div>
+  <div class="end-atom" id="end-atom" aria-hidden="true"></div>
+
+  <section class="sources" aria-labelledby="src-h">
+    <h3 id="src-h">Sources &amp; further reading</h3>
+    <ol>
+      <li>Feynman, R. P., Leighton, R. B., &amp; Sands, M. <em>The Feynman Lectures on Physics</em>, Vol. I, ch. 1 “Atoms in Motion” and Vol. III, ch. 2 (the uncertainty-principle estimate of atomic size). Free online at feynmanlectures.caltech.edu.</li>
+      <li>Feynman, R. P. (1965). <em>The Character of Physical Law</em> (on understanding quantum mechanics); “The Value of Science” (1955), on the atoms of the brain being replaced.</li>
+      <li>Einstein, A. (1905). On the motion of small particles suspended in liquids at rest. <em>Annalen der Physik</em> 17; Perrin, J. (1909), <em>Brownian Movement and Molecular Reality</em>; Nobel Prize in Physics 1926.</li>
+      <li>Eigler, D. M., &amp; Schweizer, E. K. (1990). Positioning single atoms with a scanning tunnelling microscope. <em>Nature</em>, 344, 524–526.</li>
+      <li>Rutherford, E. (1911). The scattering of α and β particles by matter and the structure of the atom. <em>Philosophical Magazine</em>, 21; Geiger, H., &amp; Marsden, E. (1909), <em>Proc. Royal Society A</em>, 82; Rutherford's 1936 lecture on the development of atomic theory (the 15-inch shell remark).</li>
+      <li>Thomson, J. J. (1897) on cathode rays; Chadwick, J. (1932). Possible existence of a neutron. <em>Nature</em>, 129; Pauli, W. (1925) on the exclusion principle.</li>
+      <li>Yang, Y.-B. et al. (2018). Proton mass decomposition from the QCD energy momentum tensor. <em>Physical Review Letters</em>, 121; Science News coverage, “Physicists finally calculated where the proton's mass comes from.”</li>
+      <li>Johnson, J. A. (2019). Populating the periodic table: Nucleosynthesis of the elements. <em>Science</em>, 363(6426), 474–478; Abbott, B. P. et al. (2017) and follow-ups on the neutron-star merger GW170817 and its kilonova.</li>
+      <li>Composition of the human body: Emsley, J. <em>The Elements</em>; Wikipedia, “Composition of the human body” (≈7 × 10²⁷ atoms; hydrogen ≈62% by count).</li>
+      <li>Aleklett, K., Morrissey, D. J., Loveland, W., McGaughey, P. L., &amp; Seaborg, G. T. (1981). Energy dependence of ²⁰⁹Bi fragmentation in relativistic nuclear collisions. <em>Physical Review C</em>, 23; Scientific American, “Fact or Fiction?: Lead Can Be Turned into Gold.”</li>
+      <li>KamLAND Collaboration (2011). Partial radiogenic heat model for Earth revealed by geoneutrino measurements. <em>Nature Geoscience</em>, 4, 647–651.</li>
+      <li>Lockyer, N., and Janssen, J. (1868) on the solar D₃ line; Ramsay, W. (1895) on terrestrial helium. NIST Atomic Spectra Database for hydrogen and flame-test wavelengths.</li>
+    </ol>
+    <p class="img-cred">Every figure on this page is drawn in code. Numbers marked “rough” are back-of-the-envelope estimates of the kind Feynman liked: right to within a factor of a few, and meant to give you a feel rather than a decimal place.</p>
+    <p class="back"><a href="/lrn/">← All lrn notes</a> · <a href="#top">Back to the top ↑</a></p>
+  </section>
+</section>
+
+</main>
+</body>
+</html>

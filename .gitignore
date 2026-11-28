@@ -16,3 +16,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .claude/
+
+# casefiles: private case bibles, solutions, source art (never commit)
+casefiles/_private/

@@ -30,6 +30,7 @@ export const TAPES = [
   { label: 'Writings', href: '/writings', side: 'A', length: 'C-90', shell: '#2b2622', band: '#e0a43a', ink: '#f2e6cf', note: 'long play' },
   { label: 'Tidbits', href: '/tidbits', side: 'B', length: 'C-30', shell: '#c4583f', band: '#24555a', ink: '#f6ecd7', note: 'short cuts' },
   { label: 'lrn', href: '/lrn', side: 'B', length: 'C-60', shell: '#141414', band: '#ff5a36', ink: '#f4f0e6', note: 'long readable notes' },
+  { label: 'Casefiles', href: '/casefiles/', side: 'B', length: 'C-90', shell: '#1d2420', band: '#d9a45b', ink: '#e7e2d6', note: 'mysteries to solve' },
   { label: 'Library', href: '/library', side: 'A', length: 'C-120', shell: '#2f5d62', band: '#e8b04b', ink: '#f6ecd7', note: 'the archive' },
 ] as const;
 
@@ -43,6 +44,7 @@ export const NAV = [
   { label: 'Writings', href: '/writings', color: '#d9532e' },
   { label: 'Tidbits', href: '/tidbits', color: '#6c9a37' },
   { label: 'lrn', href: '/lrn', color: '#ff5a36' },
+  { label: 'Casefiles', href: '/casefiles/', color: '#d9a45b' },
   { label: 'Library', href: '/library', color: '#7b5cc8' },
 ] as const;
 
