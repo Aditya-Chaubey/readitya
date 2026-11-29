@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Table: How to Negotiate Anything — lrn</title>
+<meta name="description" content="How to negotiate, from salary talks to street markets: interests, walk-away alternatives, anchors, fairness, listening and concessions, with the research behind them and the stories of famous deals.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14382c">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,400;0,18..144,700;0,18..144,900;1,18..144,400;1,18..144,700;1,18..144,900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deal.css">
+<script src="deal.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Across the Table</span>
+  <button type="button" class="pb-btn" id="pb-btn" aria-controls="playbook">Playbook <b id="pb-count">0/12</b></button>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<aside class="playbook" id="playbook" hidden aria-label="Your playbook"><div class="pb-head"><h3>Your playbook</h3><button type="button" class="pb-close" id="pb-close" aria-label="Close">×</button></div><p class="pb-sub">One card for every chapter you read. They're all waiting at the end, too.</p><div class="pb-list" id="pb-list"></div></aside>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <div class="felt" aria-hidden="true"></div>
+  <div class="table-scene" aria-hidden="true">
+    <div class="side side-a"><span class="who">Seller</span><b id="ha">₹50,000</b></div>
+    <div class="gap"><i id="hgap"></i><span id="hdeal">…</span></div>
+    <div class="side side-b"><span class="who">You</span><b id="hb">₹30,000</b></div>
+  </div>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 24 · Life Skills</p>
+    <h1 id="title"><span class="t1">Across</span> <span class="t2">the Table</span></h1>
+    <p class="deck">How to negotiate anything, from a salary to a shawl in a street market. What diplomats, FBI hostage negotiators and decades of research have learned about getting a good deal without losing the relationship, or your soul.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-30">November 2026</time> · 60 min · 15 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Take your seat ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="You're already negotiating" data-card="0">
+  <div class="prose">
+    <p class="dropcap">You negotiated something today. Maybe it was what to have for dinner, or who would do the dishes. Maybe it was the fare for an auto-rickshaw, a deadline at work, or a five-year-old who wanted ten more minutes before bed (the five-year-old probably won).</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/vegmarket.jpg" alt="A vegetable vendor sits beside baskets of tomatoes, greens and gourds on a street in Hyderabad" loading="lazy" width="1800" height="1199"><figcaption>A vegetable seller in Hyderabad. Millions of small negotiations happen on streets like this every morning. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Most of us don't think of these as negotiations, so we don't think about how we do them. We save the word for the big, scary moments, such as a job offer, buying a car or asking for a raise, and then walk into those moments with no plan at all, hoping to be liked and dreading being thought greedy. So we accept the first number, split the difference, or say nothing.</p>
+    <p>That silence is expensive. In the early 2000s, the economist <b>Linda Babcock</b> looked at graduates of a master's programme at Carnegie Mellon University. Only about <b>7% of the women</b> had negotiated their first job offer, compared with <b>57% of the men</b>. Those who did negotiate raised their starting salary by about 7.4% on average, roughly $4,000. That's a few minutes of awkwardness against thousands of dollars a year. And because future raises are usually a percentage of what you already earn, the gap compounds for an entire career.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-ask">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> The price of not asking</figcaption>
+    <p class="fig-intro">Two people get the same job offer. One accepts it. The other asks politely and gets a little more. Both then get the same yearly raises. Watch the gap grow.</p>
+    <canvas id="ask" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-sal">Starting offer (₹ lakh / year)</label><input type="range" id="r-sal" min="3" max="40" step="0.5" value="8"><output id="o-sal">₹8 lakh</output></div>
+      <div class="ctrl col"><label for="r-bump">Extra gained by asking</label><input type="range" id="r-bump" min="0" max="15" step="0.5" value="7"><output id="o-bump">7%</output></div>
+      <div class="ctrl col"><label for="r-raise">Yearly raise</label><input type="range" id="r-raise" min="0" max="12" step="0.5" value="6"><output id="o-raise">6%</output></div>
+    </div>
+    <p class="read" id="ask-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>(The gender gap in Babcock's study turned out to be about more than confidence, by the way. Later research by Hannah Riley Bowles and others found that women who negotiate are often judged more harshly for it than men, so their hesitation was partly a sensible reading of how they'd be treated. Newer surveys suggest the gap in <em>asking</em> has narrowed a lot. We'll come back to how to ask in a way that works.)</p>
+    <p>The good news is that negotiation is a skill, not a personality trait. You don't need to be pushy, quick-witted or ruthless. Some of the best negotiators in the world are quiet, curious people who ask a lot of questions. What they have is a <em>map</em>: they understand what's really going on underneath the haggling. This article will give you that map, then the psychology, then the moves.</p>
+    <p>One more thing. Each chapter ends with a card for your <b>playbook</b>, shown at the top of the screen. By the end you'll have twelve.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/campdavid.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Map</h2><p>What's really on the table</p></div>
+</section>
+
+<section class="sheet" id="ch-interests" data-ch="The window in the next room" data-card="1">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>The window in the next room</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/follett.jpg" alt="Portrait of Mary Parker Follett in a high lace collar" loading="lazy" width="258" height="363"><figcaption><b>Mary Parker Follett</b> 1868–1933 · Management thinker who saw, a century ago, that most conflicts hide a better answer.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">Some time in the 1920s, an American social worker and management thinker named <b>Mary Parker Follett</b> was reading in one of the smaller rooms of the Harvard library. Another reader wanted the window open. Follett wanted it shut.</p>
+      <p>This is the shape of most arguments. One side wants <em>open</em>, the other wants <em>shut</em>, and it looks as though somebody has to lose. The usual fixes are just as unsatisfying. One person wins and the other sulks. Or they compromise and open the window halfway, which gives one of them half the fresh air he wanted and the other half the cold draught she was trying to avoid.</p>
+      <p>Instead, they opened the window in the <em>next</em> room, where nobody was sitting. He got his fresh air. She stayed out of the wind. Follett told the story in a 1925 lecture to explain an idea she called <b>integration</b>: finding a solution where both sides get what they really need, instead of each getting half of what they asked for.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The trick was to look underneath what each person said they wanted. What they said ("open the window," "shut it") were <b>positions</b>. Why they wanted it ("I want fresh air," "I don't want a draught on me") were <b>interests</b>. Positions are often incompatible. Interests frequently aren't.</p>
+    <p>Fifty-six years later, in 1981, two members of the Harvard Negotiation Project, <b>Roger Fisher</b> and <b>William Ury</b>, used Follett's library story in a short book called <em>Getting to Yes</em>. It became one of the best-selling business books ever written. Its central advice was "focus on interests, not positions," and its favourite example was much bigger than a window.</p>
+
+    <h3>Thirteen days at Camp David</h3>
+    <p>In 1967, during the Six-Day War, Israel captured the Sinai Peninsula from Egypt. For the next eleven years the two countries remained enemies, and every peace proposal broke on the same rock. Egypt insisted on getting all of Sinai back. Israel insisted on keeping at least part of it. Draw a line on the map anywhere you like, and one side would reject it.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/campdavid.jpg" alt="Menachem Begin and Anwar Sadat shake hands outside a cabin at Camp David, surrounded by trees" loading="lazy" width="1800" height="1221"><figcaption>Israeli Prime Minister Menachem Begin (left) and Egyptian President Anwar Sadat greet each other at Camp David, September 1978. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>In September 1978, US President Jimmy Carter invited Egypt's president <b>Anwar Sadat</b> and Israel's prime minister <b>Menachem Begin</b> to Camp David, the presidential retreat in the Maryland woods. The talks went so badly that after a few days Sadat and Begin stopped meeting face to face at all. Carter shuttled between their cabins instead, working from a single draft agreement that the American team rewrote over and over (by some counts, more than twenty times) as each side criticised it.</p>
+    <p>The breakthrough came from asking <em>why</em>. Why did Israel want to keep part of Sinai? Not because it wanted the sand. It wanted <b>security</b>: no Egyptian tanks massed on its border, ready to roll in, as had happened before. Why did Egypt want all of it? Because Sinai had been Egyptian territory since the time of the pharaohs; giving any of it up was a matter of <b>sovereignty</b> and national pride, after centuries of foreign occupation.</p>
+    <p>Once you see the interests, a solution appears that neither position allowed. Sinai would be returned entirely to Egypt, with Egyptian flags flying over it, but large parts of it would be <b>demilitarised</b>, with limits on troops and international observers. Egypt got its land and its dignity. Israel got its buffer.</p>
+  </div>
+  <div class="split rev">
+    <figure class="photo zoomable"><img src="img/treaty1979.jpg" alt="Sadat, Carter and Begin clasp hands together at a signing table" loading="lazy" width="1100" height="743"><figcaption>Sadat, Carter and Begin at the White House signing ceremony for the Camp David Accords, 17 September 1978. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Even then it nearly collapsed. On the last day, Begin was packing to leave. Carter, as he later told the story, had promised to sign photographs of the three leaders for Begin's grandchildren. Instead of just signing them, he had his secretary find out each grandchild's name and wrote a personal message on each. Begin, standing on his cabin porch, read the names aloud one by one, and his eyes filled with tears. They kept talking. That evening the Camp David Accords were signed, followed by a peace treaty in 1979 that has held for more than forty-five years.</p>
+      <p>Interests got them to the table. A human gesture kept them there.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-why">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Ask "why?"</figcaption>
+    <p class="fig-intro">Each dispute starts with two positions that can't both win. Tap "Why?" under each side to dig down to the interest, then see what becomes possible.</p>
+    <div class="segs" role="group" aria-label="Dispute"><button type="button" class="seg on" data-d="0">The library</button><button type="button" class="seg" data-d="1">Sinai, 1978</button><button type="button" class="seg" data-d="2">Your rent</button><button type="button" class="seg" data-d="3">The orange</button></div>
+    <div class="why" id="why"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Asking "why?" sounds simple, but people skip it all the time, because positions feel like the whole conversation. A useful habit: whenever someone states a demand, ask yourself, and often them, "What would that get you?" or "What's important to you about that?" And do the same for yourself before you walk in. You may discover that what you're fighting for isn't what you actually need.</p>
+  </div>
+  <div class="card-slot" data-card="1"></div>
+</section>
+
+<section class="sheet alt" id="ch-batna" data-ch="Your walk-away" data-card="2">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Your walk-away</h2>
+    <p class="dropcap">The single most important question in any negotiation is one you should answer before you say a word: <em>what will I do if we don't agree?</em></p>
+    <p>Fisher and Ury gave it an awkward but unforgettable name: your <b>BATNA</b>, the Best Alternative To a Negotiated Agreement. If the job offer falls through, what will you do? Stay in your current job? Take another offer? If the shopkeeper won't come down, can you buy the same thing three stalls away? If the landlord won't budge on rent, could you move?</p>
+    <p>Your BATNA is your power. It sets the point below which you should walk away, because any deal worse than your BATNA is worse than no deal at all. And the better your BATNA, the less you need this particular deal, which means you can ask for more, wait longer and walk away calmly. People who negotiate badly usually haven't thought about their alternatives at all, so every deal looks better than nothing.</p>
+    <p>The flip side is just as important: what is <em>their</em> BATNA? What happens to them if you walk away? Very often we overestimate the other side's power because we only see our own desperation. There's a story often told in negotiation classes that shows this perfectly.</p>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/trmoose.jpg" alt="A 1912 postcard showing a bull moose charging, labelled Progressive, with a portrait of Theodore Roosevelt and the words My Hat Is Still In The Ring" loading="lazy" width="1100" height="691"><figcaption>A 1912 campaign postcard for Theodore Roosevelt's "Bull Moose" Progressive Party. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>In 1912, Theodore Roosevelt was running for president again, and his campaign printed some three million copies of a pamphlet with his photograph on the cover. Just before they were to be handed out, someone noticed a line of small print: the photo was copyrighted by a studio in Chicago. Using it without permission could cost a dollar a copy. Three million dollars was a ruinous sum.</p>
+      <p>The campaign seemed to have no good options: reprinting would take too long, and the studio held all the cards. But the campaign manager, George Perkins, saw it differently. He sent the studio a telegram: we are planning to distribute millions of pamphlets with Roosevelt's picture on the cover. It will be great publicity for the studio whose photograph we use. How much will you pay us to use yours? Respond immediately. The studio, the story goes, replied that it had never done anything like this before, but would be pleased to offer $250.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The details have probably been polished in the retelling, but the lesson is real. The studio didn't know it had a strong position, and Perkins framed the deal so that <em>its</em> alternative, not being chosen, looked like the loss. Before you assume you're the weak party, ask what the other side loses if you walk away.</p>
+
+    <h3>The walk-out at Reykjavik</h3>
+    <p>Sometimes using your BATNA means actually getting up and leaving. In October 1986, US President Ronald Reagan and Soviet leader Mikhail Gorbachev met at Höfði House, a small white building on the seafront in Reykjavik, Iceland. Over two days they came astonishingly close to agreeing to eliminate huge numbers of nuclear weapons, perhaps all of them. Then everything snagged on one issue: Gorbachev demanded that Reagan confine his "Star Wars" missile-defence programme to the laboratory. Reagan refused, and walked out.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/reykroom.jpg" alt="Reagan and Gorbachev sit at a small table with interpreters in Höfði House" loading="lazy" width="1800" height="1194"><figcaption>Reagan and Gorbachev at Höfði House, Reykjavik, 11 October 1986. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/reykleave.jpg" alt="Reagan and Gorbachev outside Höfði House at dusk after the final meeting, looking grim" loading="lazy" width="1800" height="1191"><figcaption>Leaving after the final session. The press called the summit a failure. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>The world's press called the summit a disaster. But the walk-out showed both sides exactly where the lines were and how much the other wanted a deal. Fourteen months later, in December 1987, the two men signed the Intermediate-Range Nuclear Forces Treaty in Washington, which eliminated an entire class of nuclear missiles, about 2,700 of them. Walking away wasn't the end of the negotiation. It was a move within it.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/inf.jpg" alt="Gorbachev and Reagan sign the INF Treaty at a desk in the White House East Room" loading="lazy" width="1800" height="1110"><figcaption>Gorbachev and Reagan sign the INF Treaty at the White House, 8 December 1987, fourteen months after the "failed" summit. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>The practical lesson: <b>improve your BATNA before you negotiate</b>. Get the second job offer. Find the other flat. Get a quote from another supplier. Nothing will make you a calmer, stronger negotiator than knowing you'll be fine if this one falls through.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-batna">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> Build your walk-away</figcaption>
+    <p class="fig-intro">You've been offered a job at ₹10 lakh a year. Tick the alternatives you actually have and watch your walk-away point, and your leverage, move.</p>
+    <div class="batna" id="batna"></div>
+  </figure>
+  <div class="card-slot" data-card="2"></div>
+</section>
+
+<section class="sheet" id="ch-zopa" data-ch="The zone and the pie" data-card="3">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>The zone and the pie</h2>
+    <p class="dropcap">Once you know your walk-away point, you can see the shape of the whole negotiation.</p>
+    <p>Picture someone selling a second-hand motorbike. Their walk-away, the least they'd accept, is ₹40,000; below that they'd rather keep it or sell to a dealer. You're buying, and your walk-away is ₹55,000; above that you'd buy a different bike. Neither of you knows the other's number. But between ₹40,000 and ₹55,000 lies a range where <em>any</em> price is better for both of you than no deal. Negotiators call it the <b>ZOPA</b>, the Zone Of Possible Agreement.</p>
+    <p>If the seller's minimum is higher than the buyer's maximum, there's no ZOPA and no deal is possible, however skilfully anyone negotiates; walking away is the right outcome. If there is a ZOPA, the deal will land somewhere inside it, and where exactly depends on information, anchors, patience and skill, which is what the rest of this article is about.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-zopa">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> Find the ZOPA</figcaption>
+    <p class="fig-intro">Drag the two walk-away points. The green band is where a deal can happen. The asking price and first offer are the opening moves.</p>
+    <canvas id="zopa" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-smin">Seller's walk-away (minimum)</label><input type="range" id="r-smin" min="20" max="80" step="1" value="40"><output id="o-smin">₹40,000</output></div>
+      <div class="ctrl col"><label for="r-bmax">Your walk-away (maximum)</label><input type="range" id="r-bmax" min="20" max="80" step="1" value="55"><output id="o-bmax">₹55,000</output></div>
+    </div>
+    <p class="read" id="zopa-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>The pie is usually bigger than it looks</h3>
+    <p>When only one thing is on the table, like the price of a motorbike, negotiation really is a tug-of-war: every rupee one side gains, the other loses. Researchers call this <b>distributive</b> bargaining, or "claiming value."</p>
+    <p>But most real negotiations involve several issues at once, and the two sides rarely care about them equally. A job offer isn't just salary: there's the start date, working from home, the title, training, a signing bonus. A company might find salary hard to move (it has pay bands) but not care at all whether you start in three weeks or six. You might care a lot about working from home two days a week and much less about the title. When each side gives way on what matters less to it and gains on what matters more, both end up better off. This is called <b>logrolling</b>, and it's the heart of <b>integrative</b> negotiation, or "creating value."</p>
+    <p>Studies of negotiation exercises find again and again that many pairs leave value on the table: they settle for a split-down-the-middle compromise on each issue when a trade would have made them both happier. Try it below.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-pie">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> Grow the pie: a job offer with three issues</figcaption>
+    <p class="fig-intro">You and the employer score each option in points (higher is better for that side). Neither of you can see the other's scores in real life, but here you can. Build a deal and see where it lands. Can you beat the "split everything down the middle" compromise for <em>both</em> sides?</p>
+    <div class="pie-grid">
+      <div class="pie-issues" id="pie-issues"></div>
+      <canvas id="pie" class="cv" width="520" height="440"></canvas>
+    </div>
+    <p class="read" id="pie-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The way to find these trades in real life is to talk about priorities and to put several issues on the table at once, rather than settling them one by one. If you agree the salary first, you've used up your bargaining chip before discovering that the company would happily have given you an extra remote day. A good question: "If you could only change one thing about this offer, what would it be?" Ask it, and answer it honestly when it's asked of you.</p>
+  </div>
+  <div class="card-slot" data-card="3"></div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/versailles.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>The Mind</h2><p>Anchors, fairness and feelings</p></div>
+</section>
+
+<section class="sheet" id="ch-anchor" data-ch="The first number" data-card="4">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>The first number</h2>
+    <p class="dropcap">In the early 1970s, two Israeli psychologists ran an experiment that seems almost silly. It turned out to explain a great deal about how negotiations go.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/kahneman.jpg" alt="Photograph of Daniel Kahneman seated on a stage" loading="lazy" width="1100" height="733"><figcaption><b>Daniel Kahneman</b> 1934–2024 · With Amos Tversky, he mapped the mental shortcuts that skew our judgement. He won the 2002 Nobel Prize in economics.</figcaption></figure>
+    <div class="prose">
+      <p><b>Amos Tversky</b> and <b>Daniel Kahneman</b> showed people a wheel of fortune numbered from 0 to 100. Secretly, it was rigged to stop at either 10 or 65. After it stopped, they asked: is the percentage of African countries in the United Nations higher or lower than that number? And then: what's your best guess for the actual percentage?</p>
+      <p>The wheel obviously had nothing to do with Africa. But people who saw it stop at 10 guessed, on average (the median), 25%. People who saw 65 guessed 45%. A meaningless number, seen a moment earlier, dragged their estimates up or down by twenty points. This is <b>anchoring</b>: the first number we see becomes a reference point, and we adjust away from it, but not nearly enough.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-wheel">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Spin the wheel</figcaption>
+    <p class="fig-intro">Try the original experiment on yourself. Spin, answer the first question, then make your guess. (No peeking.)</p>
+    <div class="wheel-grid">
+      <canvas id="wheel" class="cv round" width="420" height="420"></canvas>
+      <div class="wheel-q" id="wheel-q"></div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>If a random wheel can do that, imagine what a deliberate first offer can do. In 1987 the researchers Gregory Northcraft and Margaret Neale had estate agents in Tucson, Arizona tour a real house for sale and estimate its value. Everyone got the same thick information packet, except for one detail: the listing price, which was set either above or below the house's true appraised value. The agents' estimates followed the listing price up and down. Amateur students did the same. The professionals were affected almost as much as the students, and when asked what had influenced them, most agents did not mention the listing price at all.</p>
+    <p>In negotiations, the first offer acts as an anchor for everything that follows. In a 2001 study, Adam Galinsky and Thomas Mussweiler found that whoever made the first offer, buyer or seller, tended to get a better outcome. In one of their experiments the first offer was correlated with the final price at about 0.85, which is about as strong as relationships get in psychology.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-first">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> The anchor's pull</figcaption>
+    <p class="fig-intro">The same flat, the same two people, the same walk-away points. The only thing that changes is who opens and with what number. (A simple illustration of the pattern the studies found, not a formula.)</p>
+    <canvas id="first" class="cv" width="1000" height="260"></canvas>
+    <div class="segs" role="group" aria-label="Who opens"><button type="button" class="seg on" data-o="s">The landlord opens</button><button type="button" class="seg" data-o="t">You open</button></div>
+    <div class="ctrl"><label for="r-open">Opening number</label><input type="range" id="r-open" min="0" max="100" step="1" value="70"><output id="o-open"></output></div>
+    <p class="read" id="first-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>So should you go first?</h3>
+    <p>The research gives a fairly clear answer: <b>go first if you have a good idea of what the thing is worth</b>. A confident, well-justified opening pulls the whole conversation toward you. But if you genuinely don't know the market, say you're selling something unusual and have no idea what buyers will pay, going first risks anchoring yourself far too low. Then it's better to do research first, or let them open and learn from their number.</p>
+    <p>A few more findings worth knowing:</p>
+    <ul class="ticks">
+      <li><b>Ambitious, but defensible.</b> An opening that's high but backed by a reason ("similar flats in this building rent for ₹38,000") anchors strongly. One that's absurd can insult the other side and end the conversation.</li>
+      <li><b>Precise numbers anchor harder.</b> In a 2013 study by Malia Mason and colleagues, people who received a precise offer, say ₹19,850 instead of ₹20,000, made smaller counteroffers, assuming the precise figure came from careful research. Later studies add a caution: in some markets, or if overdone, a very precise number can come across as rigid.</li>
+      <li><b>Defend against their anchor.</b> If they open with something extreme, don't counter against it as if it were reasonable, because that accepts their frame. Say calmly that it's far outside what you were expecting, and put your own well-reasoned number on the table instead.</li>
+    </ul>
+  </div>
+  <div class="card-slot" data-card="4"></div>
+</section>
+
+<section class="sheet alt" id="ch-fair" data-ch="Why people burn money" data-card="5">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>Why people burn money</h2>
+    <p class="dropcap">Here's a game. I give you ₹100 and tell you to split it with a stranger. You can offer them any amount. If they accept, you each keep your share. If they reject it, neither of you gets anything.</p>
+    <p>What should you offer? Classical economics says: one rupee. A rational stranger should accept, because one rupee is better than nothing. And what would you do if you were the stranger and someone offered you one rupee out of a hundred?</p>
+    <p>This is the <b>ultimatum game</b>, first studied by the German economist Werner Güth and colleagues in 1982, and since played by many thousands of people around the world. The results are remarkably consistent. Most people offer between 40% and 50%. And offers of around 20% or less get rejected about half the time. People will happily give up free money to punish someone they think is treating them unfairly.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-ult">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> The ultimatum game</figcaption>
+    <p class="fig-intro">You have ₹100 to split with each of 20 strangers. Set your offer and play. The strangers respond the way real people tend to in experiments: low offers get rejected more often.</p>
+    <div class="ctrl"><label for="r-ult">Your offer to each stranger</label><input type="range" id="r-ult" min="0" max="100" step="5" value="10"><output id="o-ult">₹10</output><button type="button" class="btn" id="ult-go">Play 20 rounds</button></div>
+    <div class="ult-board" id="ult-board"></div>
+    <p class="read" id="ult-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The lesson for negotiators isn't that you should always be generous. It's that <b>people care about fairness, and about being treated with respect, as much as about the money</b>. A deal that is technically better for the other side can still be rejected if it feels insulting. That's why the reason you give for a number matters as much as the number, and why squeezing out the very last rupee can cost you the deal, or the relationship afterwards.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/versailles.jpg" alt="William Orpen's painting of the signing of the Treaty of Versailles in the Hall of Mirrors, with statesmen gathered around a table" loading="lazy" width="1800" height="2156"><figcaption>William Orpen, <em>The Signing of Peace in the Hall of Mirrors, Versailles, 28 June 1919</em>. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>History has a grim version of the same lesson. At the end of the First World War, the victorious Allies imposed the Treaty of Versailles on a defeated Germany, which was not allowed to negotiate the terms. It had to accept responsibility for the war, give up territory, disarm and pay enormous reparations. The young British economist John Maynard Keynes resigned from the British delegation in protest and wrote a furious book predicting that a peace felt as humiliating would breed resentment and instability. Historians still debate how much the treaty contributed to the rise of Hitler, but the resentment it fed was real and was exploited ruthlessly. A deal one side experiences as an insult is rarely a stable deal.</p>
+  </div>
+  <div class="card-slot" data-card="5"></div>
+</section>
+
+<section class="sheet" id="ch-listen" data-ch="What the FBI knows" data-card="6">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>What the FBI knows</h2>
+    <p class="dropcap">Imagine a negotiation where the other side has a gun, hostages and nothing left to lose. You can't offer to split the difference. You can't walk away. What do you do?</p>
+    <p>Hostage negotiation became a profession in the early 1970s, after police sieges and the 1972 Munich Olympics ended in bloodshed. The New York Police Department set up one of the first dedicated teams in 1973, and the FBI followed. What they learned, over thousands of cases, was surprising: the most powerful tool wasn't a clever offer or a threat. It was <b>listening</b>, done with real skill.</p>
+    <p><b>Chris Voss</b> spent more than two decades at the FBI and became its lead international kidnapping negotiator. In his 2016 book <em>Never Split the Difference</em>, he argues that the techniques that calm a desperate man on a phone work just as well on a car dealer or a boss. The core idea is <b>tactical empathy</b>: deliberately understanding and naming how the other person feels, not because you agree with them, but because people who feel understood calm down, open up and become willing to solve problems with you. Here are his main tools.</p>
+  </div>
+  <div class="tools">
+    <div><h4>Mirroring</h4><p>Repeat the last few words someone said, as a gentle question. "We can't go above twelve." <i>"Can't go above twelve?"</i> It invites them to explain, and they usually reveal more. In a 2003 Dutch study, a waitress who repeated customers' orders back to them word for word earned noticeably larger tips than when she simply said "OK." People like people who reflect them.</p></div>
+    <div><h4>Labelling</h4><p>Name the emotion you sense: <i>"It sounds like you're under a lot of pressure to keep costs down."</i> <i>"It seems like this has been frustrating."</i> Naming a feeling tends to defuse it. Start with "It seems…" or "It sounds…", not "I think you feel…", which puts the focus on you.</p></div>
+    <div><h4>Calibrated questions</h4><p>Ask open "how" and "what" questions that make the other side work on your problem: <i>"How am I supposed to do that?"</i> <i>"What would need to happen for this to work?"</i> They give the other side a feeling of control while steering them toward your constraints. Avoid "why", which can sound like an accusation.</p></div>
+    <div><h4>The accusation audit</h4><p>Say the worst things they might be thinking about you before they can: <i>"You're probably going to think I'm being unreasonable, asking for this."</i> It takes the sting out, and they often reply "No, not at all."</p></div>
+    <div><h4>Aim for "That's right"</h4><p>Summarise their situation so well that they say "That's right." That's real agreement. "You're right" is usually a polite way of saying "please stop talking."</p></div>
+    <div><h4>Make "no" safe</h4><p>People get defensive when cornered into saying yes. Asking "Is now a bad time to talk?" or "Would it be a terrible idea to…?" lets them say no and feel in control, which oddly makes them more open.</p></div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-talk">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> The rent conversation</figcaption>
+    <p class="fig-intro">Your landlord wants to raise the rent by 15%. You'd like to stay, but not at that price. Choose what to say at each turn and watch how the conversation goes.</p>
+    <div class="talk" id="talk"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Notice what these tools have in common: none of them involves arguing. You're not trying to win a debate; you're trying to understand the other person well enough that the two of you can solve a shared problem. Listening is also how you discover the interests from Chapter 1. People rarely announce their real interests, but they leak them when they feel heard.</p>
+  </div>
+  <div class="card-slot" data-card="6"></div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/grandbazaar.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>The Moves</h2><p>Offers, haggling, tricks and the salary talk</p></div>
+</section>
+
+<section class="sheet" id="ch-concede" data-ch="The dance of concessions" data-card="7">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>The dance of concessions</h2>
+    <p class="dropcap">Once the first offers are on the table, the two sides usually move toward each other in steps. Those steps say more than you might think.</p>
+    <p>Every concession sends a signal. Big concessions tell the other side there's plenty more room. Steady, equal-sized concessions suggest you'll keep going at the same rate forever. But concessions that <b>get smaller each time</b> say: I'm running out of room; we're getting close to my limit. Experienced negotiators read these patterns instinctively. So should you, and you should send the signal you intend.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-pattern">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> Read the concessions</figcaption>
+    <p class="fig-intro">Three sellers started at ₹1,00,000 for the same car and have each made three concessions. Which one is closest to their real limit?</p>
+    <canvas id="pattern" class="cv" width="1000" height="330"></canvas>
+    <div class="segs" role="group" aria-label="Pick a seller"><button type="button" class="seg" data-p="0">Seller A</button><button type="button" class="seg" data-p="1">Seller B</button><button type="button" class="seg" data-p="2">Seller C</button></div>
+    <p class="read" id="pattern-read">Tap the seller you think is nearest their limit.</p>
+  </figure>
+
+  <div class="prose">
+    <h3>Why "let's split the difference" is usually a bad idea</h3>
+    <p>When two offers are some distance apart, it's tempting to propose meeting exactly in the middle. It feels fair. But the middle is only fair if both opening offers were equally reasonable, and it rewards whoever opened more aggressively. If the seller asked ₹1,00,000 for a car worth ₹70,000, and you offered ₹60,000, splitting the difference gives them ₹80,000. Voss titled his book <em>Never Split the Difference</em> for this reason: a split is lazy, and often leaves both sides with an outcome neither actually wanted, like the half-open library window.</p>
+
+    <h3>A plan for haggling: the Ackerman model</h3>
+    <p>For simple price haggling, Voss recommends a system he learned from Mike Ackerman, a former CIA officer turned kidnap-and-ransom consultant. It sounds mechanical, but it uses everything in Part Two: a strong anchor, shrinking concessions and a precise final number.</p>
+    <ol class="steps-list">
+      <li>Set your <b>target</b> price: what you'd genuinely be happy to pay.</li>
+      <li>Open at <b>65%</b> of your target.</li>
+      <li>Raise to <b>85%</b>, then <b>95%</b>, then <b>100%</b>, in shrinking steps.</li>
+      <li>Between steps, use empathy and calibrated questions ("How am I supposed to do that?") to get them to move first.</li>
+      <li>Make your final offer a <b>precise, odd number</b>, like ₹37,850, so it feels calculated and final, and throw in something small that isn't money to show you've reached your limit.</li>
+    </ol>
+    <p>The 65% opening is aggressive, and in some settings, such as a car showroom with fixed price lists, it can end the conversation before it starts. Use judgement. But the structure, ambitious opening, shrinking steps and precise final offer, works well almost anywhere prices are genuinely negotiable.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-ack">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> Your Ackerman plan</figcaption>
+    <p class="fig-intro">Enter your target price and get your four offers, with the reasons to say alongside each.</p>
+    <div class="ack-in"><label for="ack-t">Target price ₹</label><input type="number" id="ack-t" value="40000" min="100" step="100"></div>
+    <div class="ack" id="ack"></div>
+  </figure>
+  <div class="card-slot" data-card="7"></div>
+</section>
+
+<section class="sheet alt" id="ch-bazaar" data-ch="The bazaar" data-card="8">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>The bazaar</h2>
+    <p class="dropcap">For most of human history, and in much of the world today, prices weren't printed on tags. They were discovered, through conversation, in markets.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/chandni.jpg" alt="Sacks of dried fruit and nuts piled high in front of shops in a crowded Old Delhi market lane" loading="lazy" width="1800" height="1199"><figcaption>Dry fruit for sale at Khari Baoli in Old Delhi, Asia's largest spice market, next to Chandni Chowk. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Walk through Chandni Chowk in Delhi, the Grand Bazaar in Istanbul or the souks of Marrakech and you'll see negotiation as daily theatre. The shopkeeper names a high price with a smile. You look shocked, laugh, offer much less. Tea may appear. There are sighs, appeals to the quality of the stitching, the cost of silk, the needs of the shopkeeper's family, and the long, slow dance of offers moving toward each other. Both of you know the rules, and done well, both of you enjoy it.</p>
+    <p>A few things experienced market hagglers know:</p>
+    <ul class="ticks">
+      <li><b>Know the going rate first.</b> Ask a few stalls before you show real interest. That's your BATNA: the same thing, three shops away.</li>
+      <li><b>Don't fall in love in public.</b> The moment the seller sees you must have this particular carpet, your leverage is gone.</li>
+      <li><b>Let them open, then counter low but friendly.</b> In tourist markets, first prices can be several times what locals pay.</li>
+      <li><b>Bundle.</b> "What if I take three?" gives the seller a reason to drop the price without losing face.</li>
+      <li><b>Walk away, slowly.</b> It's the strongest move you have. Very often you'll be called back with a better price.</li>
+      <li><b>Keep it warm.</b> Smile, joke, compliment the goods. A shopkeeper who likes you will go lower than one you've insulted.</li>
+      <li><b>Know when not to.</b> Fighting a poor vegetable seller over ₹10 is not a victory. Haggle where it's expected and the stakes justify it.</li>
+    </ul>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/grandbazaar.jpg" alt="The vaulted, painted ceiling of a passage in Istanbul's Grand Bazaar lined with shops and shoppers" loading="lazy" width="1800" height="1349"><figcaption>The Grand Bazaar in Istanbul, trading since the 1460s, with some 4,000 shops. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/souk.jpg" alt="A stall in the Marrakech souk piled with pyramids of dried fruit and nuts" loading="lazy" width="1800" height="1193"><figcaption>A dried-fruit stall in the souk in Marrakech. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+
+  <figure class="fig wide" id="fig-haggle">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> Haggle for a shawl</figcaption>
+    <p class="fig-intro">A shopkeeper in a busy market is selling a hand-embroidered shawl. Similar ones nearby seem to go for ₹1,500 to ₹2,500. He has a secret lowest price, different every game. Make offers, walk away if you dare, and see how well you do.</p>
+    <div class="haggle" id="haggle"></div>
+  </figure>
+
+  <div class="prose">
+    <h3>Culture changes the rules</h3>
+    <p>Market haggling is one style. Others are very different. In much of East Asia, business negotiations can take a long time because building trust comes first and the deal second; pushing hard for a quick close can be seen as rude. In Japan, decisions are often agreed informally behind the scenes before a meeting, so the formal meeting confirms rather than decides. Americans and northern Europeans tend to value directness and getting to the point; people from many other cultures find that abrupt. Some cultures treat an opening offer as the start of a long dance; others see a big gap between offers as a sign of bad faith. None of these is right or wrong. The skill is noticing which game you're in.</p>
+  </div>
+  <div class="card-slot" data-card="8"></div>
+</section>
+
+<section class="sheet" id="ch-history" data-ch="Deals that changed the map" data-card="9">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Deals that changed the map</h2>
+    <p class="dropcap">Everything in this article has been tested at the highest stakes there are. Two stories show the map and the moves at work.</p>
+    <h3>The city that came with a continent</h3>
+    <p>In 1802, the most important port in North America was New Orleans, at the mouth of the Mississippi River. American farmers west of the Appalachians shipped their crops downriver and out through its docks. Then news arrived that Spain had secretly handed the city, and the vast territory of Louisiana behind it, to Napoleon's France. President Thomas Jefferson was alarmed: a powerful, ambitious France controlling the Mississippi was a threat to the young country's survival.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/livingston.jpg" alt="Portrait of Robert R. Livingston in a dark coat" loading="lazy" width="1100" height="1358"><figcaption><b>Robert R. Livingston</b> 1746–1813 · US minister in Paris. He came to buy a city.</figcaption></figure>
+    <div class="prose">
+      <p>Jefferson's minister in Paris, <b>Robert Livingston</b>, was instructed to try to buy New Orleans and some land along the Gulf coast. He was authorised to offer up to 50 million francs, about $9 million. For months he got nowhere. The French simply weren't interested.</p>
+      <p>What Livingston couldn't see were Napoleon's interests, which had changed dramatically. France's plan for an American empire depended on the rich sugar colony of Saint-Domingue (now Haiti). But an army of formerly enslaved people under Toussaint Louverture and later Jean-Jacques Dessalines had fought off the French, and yellow fever had destroyed the expedition sent to crush them. Without Saint-Domingue, Louisiana was a costly territory France could not defend, especially with a new war against Britain coming. And war needed money.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/talleyrand.jpg" alt="Portrait of Talleyrand standing in an elegant interior" loading="lazy" width="1100" height="1678"><figcaption><b>Talleyrand</b> 1754–1838 · Napoleon's foreign minister, and one of history's great survivors.</figcaption></figure>
+    <div class="prose">
+      <p>On 11 April 1803, Napoleon's foreign minister, <b>Talleyrand</b>, asked Livingston a question that must have made his head spin: what would the United States give for the <em>whole</em> of Louisiana?</p>
+      <p>Livingston, stunned, offered 20 million francs, a lowball (and he had no authority to buy the whole territory at all). The French negotiator held out. Over the next three weeks, joined by James Monroe, newly arrived from America, the Americans negotiated a price of 60 million francs plus the US taking on about 20 million francs of debts owed to American citizens: roughly $15 million in total. The treaty was signed on 30 April 1803.</p>
+    </div>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/napoleon.jpg" alt="Jacques-Louis David's portrait of Napoleon standing in his study" loading="lazy" width="1100" height="1101"><figcaption>Napoleon, painted by Jacques-Louis David in 1812. Nine years earlier, he needed cash for a war more than he needed an American empire. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/louisianatreaty.jpg" alt="A painted mural of Livingston, Monroe and Barbé-Marbois at a table signing the Louisiana Purchase treaty" loading="lazy" width="1800" height="1440"><figcaption>The signing of the Louisiana Purchase, as imagined in a mural in the US Capitol. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/louisianamap.jpg" alt="A historical map of the United States in 1803 with the Louisiana Purchase shaded across the middle of the continent" loading="lazy" width="1280" height="842"><figcaption>The Louisiana Purchase: about 828,000 square miles, which doubled the size of the United States at less than three cents an acre. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>The United States had come to buy a city and left with a territory from which all or part of fifteen future states would be carved. The lesson isn't that Livingston was brilliant: he mostly wasn't. It's that the other side's interests decide what's possible, and they can change completely without you noticing. Keep asking what they need, and keep listening. Sometimes the deal you came for isn't the best deal on offer.</p>
+
+    <h3>Thirteen days in October</h3>
+    <p>On 16 October 1962, President John F. Kennedy was shown photographs taken by an American U-2 spy plane over Cuba. They showed Soviet nuclear missile sites under construction, about 150 kilometres from Florida.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/cubau2.jpg" alt="A black and white aerial reconnaissance photograph of a missile site in Cuba with labels" loading="lazy" width="1160" height="1121"><figcaption>A U-2 reconnaissance photo of a Soviet missile site in Cuba, October 1962. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/excomm.jpg" alt="President Kennedy and Defense Secretary Robert McNamara in conversation in the White House" loading="lazy" width="1800" height="1189"><figcaption>Kennedy with Defense Secretary Robert McNamara during the crisis. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>For thirteen days the world stood closer to nuclear war than at any time before or since. Kennedy's military advisers pushed for air strikes and an invasion. Instead he chose a naval "quarantine" around Cuba, which bought time to negotiate. On 26 October a long, emotional letter arrived from the Soviet leader, Nikita Khrushchev, offering to remove the missiles if the United States promised not to invade Cuba. The next day a second, harsher message arrived demanding more: the US must also remove its Jupiter nuclear missiles from Turkey, on the Soviet border.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/dobrynin.jpg" alt="Photograph of Soviet ambassador Anatoly Dobrynin in glasses" loading="lazy" width="1100" height="1476"><figcaption><b>Anatoly Dobrynin</b> 1919–2010 · Soviet ambassador in Washington, and the back channel.</figcaption></figure>
+    <div class="prose">
+      <p>Publicly trading away the Turkish missiles would look like caving in to blackmail and would shake America's allies. So Kennedy's team did something clever. Publicly, they replied to the first letter, accepting its terms as if the second had never arrived. Privately, that same evening, the president's brother, Attorney General <b>Robert Kennedy</b>, met the Soviet ambassador, <b>Anatoly Dobrynin</b>, and told him that the Jupiter missiles would be quietly removed within a few months, but that this could never be presented as part of a deal.</p>
+      <p>Khrushchev accepted the next morning. Both sides got what they most needed: the Soviets got the missiles out of Turkey and a promise against invasion; Kennedy got the missiles out of Cuba without being seen to give in. Each leader could face his own generals and his own public. The Jupiters were removed in April 1963, and the secret part of the deal stayed secret for years.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The lesson is <b>face</b>. In almost every negotiation, people need to be able to explain the outcome to someone else, whether that's a boss, a family or an electorate, without looking weak. Helping the other side save face costs you very little, and it can be the difference between a deal and a disaster.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/nixonzhou.jpg" alt="President Nixon and Premier Zhou Enlai raise their glasses in a toast at a banquet in Beijing" loading="lazy" width="1800" height="1190"><figcaption>Richard Nixon and Zhou Enlai toast each other in Beijing, February 1972. The Shanghai Communiqué they produced let each side state its own position on Taiwan, side by side, rather than forcing an agreement neither could accept. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="card-slot" data-card="9"></div>
+</section>
+
+<section class="sheet alt" id="ch-tricks" data-ch="Dirty tricks" data-card="10">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>Dirty tricks, and how to defuse them</h2>
+    <p class="dropcap">Not everyone across the table has read <em>Getting to Yes</em>. Some people use tactics designed to pressure, confuse or exhaust you. The best defence is simply to recognise them: a trick you can name loses most of its power. You can even name it out loud, calmly: "It feels like we're being given a deadline to stop us thinking this through. Is that right?"</p>
+  </div>
+  <figure class="fig wide" id="fig-tricks">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> Spot the tactic</figcaption>
+    <p class="fig-intro">Each card describes something that happens across the table. Name the tactic, then flip the card for the defence.</p>
+    <div class="tricks" id="tricks"></div>
+  </figure>
+  <div class="card-slot" data-card="10"></div>
+</section>
+
+<section class="sheet" id="ch-salary" data-ch="Your turn: the salary talk" data-card="11">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Your turn: the salary talk</h2>
+    <p class="dropcap">Let's put it all together for the negotiation most people dread the most.</p>
+    <p>First, a reassurance. When a company makes you an offer, it has already decided it wants you; recruiting is slow and expensive, and walking away from a candidate over a polite request is rare. Most hiring managers <em>expect</em> some negotiation, and many build a little room into the first offer for exactly that reason.</p>
+    <p>Here's the approach, step by step:</p>
+    <ol class="steps-list">
+      <li><b>Prepare your map.</b> Research the market rate for the role, from salary surveys, friends in the industry and job sites. Know your BATNA (your current job, other offers) and your walk-away number.</li>
+      <li><b>Know your priorities beyond salary.</b> Joining bonus, start date, remote days, title, learning budget, review date. These are your logrolling chips.</li>
+      <li><b>Express enthusiasm first.</b> "I'm really excited about this role and the team." You're negotiating as a future colleague, not an opponent.</li>
+      <li><b>Anchor with a reason.</b> "Based on my research for similar roles, and given my experience with X, I was expecting something closer to ₹14.6 lakh." A precise, justified figure.</li>
+      <li><b>Then stop talking.</b> Silence is uncomfortable, and the other side will often fill it with something useful.</li>
+      <li><b>Use calibrated questions if they push back.</b> "What flexibility is there on the package?" "How could we bridge the gap?"</li>
+      <li><b>Negotiate the package, not just the number.</b> If salary is fixed, move to other issues.</li>
+      <li><b>Get it in writing</b>, and say thank you.</li>
+    </ol>
+    <p>Hannah Riley Bowles's research suggests one framing works especially well for anyone worried about seeming pushy, women in particular: present the request as being about the relationship and the shared future. "I want to make sure I can fully commit to this and hit the ground running" lands better than "I deserve more." It's not about pretending; it's about showing you're on the same side.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-script">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> Write your script</figcaption>
+    <p class="fig-intro">Fill in your situation. You'll get a script to adapt, built on everything in this article.</p>
+    <div class="script" id="script"></div>
+  </figure>
+  <div class="card-slot" data-card="11"></div>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="The playbook" data-card="12">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>The playbook</h2>
+    <p class="dropcap">Mary Parker Follett's open window, Carter's signed photographs, Perkins's telegram, the walk-out at Reykjavik, Talleyrand's question and Robert Kennedy's quiet promise in Washington: each was a negotiation, and none was won by shouting.</p>
+    <p>If there's one thread through all of them, it's this: the best negotiators are the most curious people in the room. They want to know what the other side really needs, what happens if there's no deal, what the thing is really worth, and how the other person feels. Then they use what they learn to find a deal both sides can live with, and to claim a fair share of it without apology.</p>
+    <p>You negotiate every day. Now you have a map. Here are your twelve cards.</p>
+  </div>
+  <div class="pb-final" id="pb-final"></div>
+
+  <div class="quiz-wrap" id="fig-quiz">
+    <h3 class="qz-h">Fig. 15 · Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Roger Fisher, William Ury and Bruce Patton, <em>Getting to Yes: Negotiating Agreement Without Giving In</em> (1981; 3rd ed. 2011).</li>
+      <li>Chris Voss with Tahl Raz, <em>Never Split the Difference</em> (2016).</li>
+      <li>Deepak Malhotra and Max Bazerman, <em>Negotiation Genius</em> (2007).</li>
+      <li>G. Richard Shell, <em>Bargaining for Advantage</em> (1999; 3rd ed. 2018).</li>
+      <li>Mary Parker Follett, "Constructive Conflict" (1925), in <em>Dynamic Administration</em> (1941).</li>
+      <li>Linda Babcock and Sara Laschever, <em>Women Don't Ask</em> (2003); H. R. Bowles, L. Babcock and L. Lai, "Social incentives for gender differences in the propensity to initiate negotiations," <em>OBHDP</em> (2007).</li>
+      <li>A. Tversky and D. Kahneman, "Judgment under Uncertainty: Heuristics and Biases," <em>Science</em> (1974).</li>
+      <li>G. Northcraft and M. Neale, "Experts, amateurs, and real estate," <em>OBHDP</em> 39 (1987).</li>
+      <li>A. Galinsky and T. Mussweiler, "First offers as anchors," <em>JPSP</em> 81 (2001).</li>
+      <li>M. Mason, A. Lee, E. Wiley and D. Ames, "Precise offers are potent anchors," <em>JESP</em> 49 (2013).</li>
+      <li>W. Güth, R. Schmittberger and B. Schwarze, "An experimental analysis of ultimatum bargaining," <em>JEBO</em> (1982); H. Oosterbeek et al., meta-analysis, <em>Experimental Economics</em> (2004).</li>
+      <li>R. van Baaren et al., "Mimicry for money," <em>JESP</em> 39 (2003).</li>
+      <li>Jimmy Carter, <em>Keeping Faith</em> (1982); Lawrence Wright, <em>Thirteen Days in September</em> (2014).</li>
+      <li>Robert Livingston to James Madison, 11 and 13 April 1803 (Founders Online, US National Archives).</li>
+      <li>Robert F. Kennedy, <em>Thirteen Days</em> (1969); Michael Dobbs, <em>One Minute to Midnight</em> (2008).</li>
+      <li>Erin Meyer, <em>The Culture Map</em> (2014).</li>
+    </ul>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Vegetable_vendor_in_the_streets_of_Hyderabad.jpg">Vegetable vendor in the streets of Hyderabad</a> · <a href="https://commons.wikimedia.org/wiki/File:Menahem_Begin_and_Anwar_Sadat_greet_each_other_at_Camp_David._-_NARA_-_181090.tif">Menahem Begin and Anwar Sadat greet each other at Camp David. - NARA - 181090</a> · <a href="https://commons.wikimedia.org/wiki/File:Mary_Parker_Follett.jpg">Mary Parker Follett</a> · <a href="https://commons.wikimedia.org/wiki/File:Anwar_Sadat_Jimmy_Carter_Menachem_Begin_sign_Camp_David_Accords-1978_(cropped).jpg">Anwar Sadat Jimmy Carter Menachem Begin sign Camp David Accords-1978 (cropped)</a> · <a href="https://commons.wikimedia.org/wiki/File:My_Hat_Is_Still_In_The_Ring%2C_1912_(Theodore_Roosevelt)_-_Springtail_Postcard_(4334013529).jpg">My Hat Is Still In The Ring, 1912 (Theodore Roosevelt) - Springtail Postcard (4334013529)</a> · <a href="https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_Meeting_with_Soviet_General_Secretary_Gorbachev_at_Hofdi_House_During_The_Reykjavik_Summit_Iceland_-_DPLA_-_af5603d8cc5dc9f3bd2f69b218e112bd.jpg">President Ronald Reagan Meeting with Soviet General Secretary Gorbachev at Hofdi House During The Reykjavik Summit Iceland - DPLA - af5603d8cc5dc9f3bd2f69b218e112bd</a> · <a href="https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_Says_Goodbye_to_Soviet_General_Secretary_Gorbachev_After_The_Last_Meeting_at_Hofdi_House_Reykjavik_Iceland_-_DPLA_-_d9d8b7c77e5d309bfee95fca303feea3.jpg">President Ronald Reagan Says Goodbye to Soviet General Secretary Gorbachev After The Last Meeting at Hofdi House Reykjavik Iceland - DPLA - d9d8b7c77e5d309bfee95fca303feea3</a> · <a href="https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg">Reagan and Gorbachev signing</a> · <a href="https://commons.wikimedia.org/wiki/File:William_Orpen_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors%2C_Versailles.jpg">William Orpen - The Signing of Peace in the Hall of Mirrors, Versailles</a> · <a href="https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327).jpg">Daniel Kahneman (3283955327)</a> · <a href="https://commons.wikimedia.org/wiki/File:Istanbul_-_Grand_Bazaar_(55107617958).jpg">Istanbul - Grand Bazaar (55107617958)</a> · <a href="https://commons.wikimedia.org/wiki/File:Dry_fruits_being_sold_at_Khari_Baoli_market_in_Old_Delhi.jpg">Dry fruits being sold at Khari Baoli market in Old Delhi</a> · <a href="https://commons.wikimedia.org/wiki/File:Puesto_de_frutos_en_el_Zoco_--_2014_--_Marrakech%2C_Marruecos.jpg">Puesto de frutos en el Zoco -- 2014 -- Marrakech, Marruecos</a> · <a href="https://commons.wikimedia.org/wiki/File:Robert_R_Livingston%2C_attributed_to_Gilbert_Stuart_(1755-1828).jpg">Robert R Livingston, attributed to Gilbert Stuart (1755-1828)</a> · <a href="https://commons.wikimedia.org/wiki/File:Charles_Maurice_de_Talleyrand-P%C3%A9rigord_-_Pierre-Paul_Prud'hon.jpg">Charles Maurice de Talleyrand-Périgord - Pierre-Paul Prud'hon</a> · <a href="https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project_(cropped).jpg">Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project (cropped)</a> · <a href="https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Louisiana_Purchase%2C_1803.jpg">Flickr - USCapitol - Louisiana Purchase, 1803</a> · <a href="https://commons.wikimedia.org/wiki/File:Geography_028_-_Map_of_the_Louisiana_Purchase_-_1803.jpg">Geography 028 - Map of the Louisiana Purchase - 1803</a> · <a href="https://commons.wikimedia.org/wiki/File:Cuban_missiles.jpg">Cuban missiles</a> · <a href="https://commons.wikimedia.org/wiki/File:McNamara_and_Kennedy.jpg">McNamara and Kennedy</a> · <a href="https://commons.wikimedia.org/wiki/File:AF_Dobrynin_01.png">AF Dobrynin 01</a> · <a href="https://commons.wikimedia.org/wiki/File:Nixon_and_Zhou_toast.jpg">Nixon and Zhou toast</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

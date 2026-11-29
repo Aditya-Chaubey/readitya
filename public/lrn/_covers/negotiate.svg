@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="f" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#24594a"/><stop offset=".55" stop-color="#14382c"/><stop offset="1" stop-color="#081a14"/></radialGradient></defs>
+<rect width="800" height="500" fill="url(#f)"/>
+<ellipse cx="400" cy="300" rx="330" ry="120" fill="none" stroke="#c9a24a" stroke-width="3" opacity=".55"/>
+<ellipse cx="400" cy="300" rx="300" ry="100" fill="#0e2a21" opacity=".55"/>
+<g font-family="monospace" font-weight="600" font-size="34">
+<rect x="110" y="150" width="210" height="70" rx="12" fill="#0b1f18" stroke="#e3c27a" stroke-width="2"/><text x="215" y="197" text-anchor="middle" fill="#f0d9a8">₹50,000</text>
+<rect x="480" y="150" width="210" height="70" rx="12" fill="#0b1f18" stroke="#bfe3d0" stroke-width="2"/><text x="585" y="197" text-anchor="middle" fill="#bfe3d0">₹30,000</text></g>
+<path d="M330 185 H470" stroke="#c9a24a" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M380 172 l-14 13 l14 13 M420 172 l14 13 l-14 13" stroke="#c9a24a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="400" cy="320" r="46" fill="#8e2a2a"/><circle cx="400" cy="320" r="36" fill="none" stroke="#e3a59a" stroke-width="2" opacity=".6"/>
+<text x="400" y="333" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="34" fill="#f6f1e6">Deal</text>
+<g fill="#c9a24a" opacity=".85"><circle cx="210" cy="320" r="10"/><circle cx="232" cy="330" r="10"/><circle cx="580" cy="326" r="10"/><circle cx="600" cy="314" r="10"/></g>
+</svg>

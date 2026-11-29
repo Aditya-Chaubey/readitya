@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'negotiate',
+    title: 'Across the Table: How to Negotiate Anything',
+    deck: 'Interests, walk-away alternatives, anchors, fairness, FBI listening skills and concessions, with the research behind them, famous deals from Camp David to the Cuban missile crisis, and practice rounds from a rent talk to a street-market haggle.',
+    topic: 'Life Skills',
+    date: '2026-11-30',
+    minutes: 60,
+    interactives: 15,
+    cover: '/lrn/_covers/negotiate.svg',
+    bg: '#14382c',
+    fg: '#f6f1e6',
+    accent: '#c9a24a',
+  },
+  {
     slug: 'electricity',
     title: 'The Spark: How Electricity Works, from Amber to the Grid',
     deck: 'Charge, current, voltage, magnetism, AC and DC, the grid and the transistor, built up from a single electron and told through the people who worked it out, from Thales and Franklin to Faraday, Edison and Tesla.',
