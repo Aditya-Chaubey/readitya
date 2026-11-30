@@ -1,531 +1,567 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Investing 101 — lrn</title>
-  <meta name="description" content="A beginner's guide to investing, from your first rupee to a portfolio you can stick with. Learn stocks, bonds, funds, risk, costs and strategy with eleven hands-on tools.">
-  <meta name="theme-color" content="#11281f">
-  <meta property="og:title" content="Investing 101 — Build wealth on purpose">
-  <meta property="og:description" content="From your first rupee to a portfolio you can stick with. An illustrated beginner's guide with eleven interactive tools.">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="https://readitya.com/lrn/investing-101/cover.jpg">
-  <link rel="canonical" href="https://readitya.com/lrn/investing-101/">
-  <link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="investing.css">
-  <script type="module" src="investing.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Patient Rupee: Investing 101 — lrn</title>
+<meta name="description" content="Investing from the ground up: inflation, compounding, shares, bonds, gold, crashes, diversification, index funds, your own psychology and how to start in India, with the history and research behind each idea.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="invest.css">
+<script src="invest.js" defer></script>
 </head>
-<body>
-  <a class="skip" href="#start">Skip to the guide</a>
-  <div class="progress" aria-hidden="true"><span id="reading-progress"></span></div>
-  <header class="mast" id="top">
-    <div class="wrap mast-inner">
-      <a class="brand" href="/lrn/" aria-label="LRN home"><img src="../_shared/mark.svg" alt="" width="34" height="34"></a>
-      <nav aria-label="Quick links"><a href="#chapters">Chapters</a><a href="#glossary">Glossary</a><a href="#first-investment">Get started</a></nav>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">The Patient Rupee</span>
+  <span class="ticker" id="ticker" aria-hidden="true"></span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="coins" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 25 · Money</p>
+    <h1 id="title"><span class="t1">The Patient</span> <span class="t2">Rupee</span></h1>
+    <p class="sub">Investing 101</p>
+    <p class="deck">How money grows, and how it quietly shrinks. What you're actually buying when you buy a share, why crashes are normal, why most experts can't beat a simple index fund, and how to start in India with your first ₹500, told through 400 years of booms, busts and the people who learned the hard way.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-30">November 2026</time> · 60 min · 15 interactives</p>
+  </div>
+  <p class="hero-cap" id="hero-cap" aria-hidden="true"></p>
+  <a class="hero-cue" href="#story">Start growing ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet ledger" id="ch-open" data-ch="Two friends, ten years">
+  <div class="prose">
+    <p class="dropcap">Asha and Ravi are best friends who started working in the same year. At 25, Asha began putting ₹5,000 a month into an index fund. Ravi thought he'd start later, once he was earning more.</p>
+    <p>At 35, Asha got married, had a child, and stopped investing altogether. She never added another rupee. That same year, Ravi finally started: ₹5,000 a month, every month, for the next twenty-five years.</p>
+    <p>So by the time they're both 60, Asha has put in ₹6 lakh over ten years, and Ravi has put in ₹15 lakh over twenty-five years. Who has more money?</p>
+    <p>Almost everyone guesses Ravi. He saved more, for longer. But if both earned the same steady 10% a year, Asha ends up with roughly <b>₹1.08 crore</b>, and Ravi with about <b>₹62 lakh</b>. Asha wins, with less than half the money, because her rupees had an extra ten years to grow.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-race">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> Asha vs Ravi</figcaption>
+    <p class="fig-intro">Asha invests from 25 to 35, then stops. Ravi invests from 35 to 60. Change the monthly amount and the yearly return, and see who ends up ahead.</p>
+    <canvas id="race" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-amt">Monthly investment</label><input type="range" id="r-amt" min="1000" max="25000" step="500" value="5000"><output id="o-amt"></output></div>
+      <div class="ctrl col"><label for="r-ret">Yearly return (assumed, steady)</label><input type="range" id="r-ret" min="4" max="14" step="0.5" value="10"><output id="o-ret"></output></div>
     </div>
-  </header>
+    <p class="read" id="race-read"></p>
+  </figure>
 
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true">✳</span> LRN FIELD GUIDE / MONEY</p>
-          <h1 id="title">Investing <em>101</em></h1>
-          <p class="hero-deck">Build wealth on purpose.</p>
-          <p class="hero-intro">Learn what you’re buying, how to choose a strategy, and what to do when markets fall. Start with your first rupee and build a portfolio you can live with.</p>
-          <div class="hero-actions"><a class="button light" href="#start">Start reading</a><a class="button outline" href="#compound">Try the compounding lab</a></div>
-        </div>
-        <figure class="hero-art">
-          <img src="cover.jpg" alt="An amber sunrise over a series of ascending forest-green terraces" width="1536" height="1024" fetchpriority="high">
-        </figure>
-      </div>
-      <div class="wrap hero-meta"><span>13 chapters</span><span>11 interactive tools</span><span>India starting guide</span><span>60-term glossary</span></div>
-    </section>
+  <div class="prose">
+    <p>That is the single most important idea in investing, and it's almost entirely about <b>time</b>. Not cleverness, not secret tips, not picking the next big company. It works for anyone, with any amount, as long as they start and then leave it alone.</p>
+    <p>(You may have seen the quote, attributed to Albert Einstein, that compound interest is the "eighth wonder of the world." There's no evidence he ever said it. The idea is true anyway.)</p>
+    <p>This article is a complete beginner's guide, written for India but true almost anywhere. We'll start with why money left alone shrinks, then look at what you can actually own, then at the rules of the game: crashes, diversification, fees and the surprising fact that most professional fund managers lose to a simple index. Then we'll look at the biggest danger of all, which is you. And we'll finish with exactly how to start, and how to spot the scams waiting for you.</p>
+  </div>
+</section>
 
-    <nav id="chapters" class="chapter-band" aria-label="Reading paths">
-      <div class="wrap paths">
-        <a href="#start"><span>01 / FOUNDATIONS</span><b>How money grows</b></a>
-        <a href="#assets"><span>02 / PRODUCTS</span><b>What you can buy</b></a>
-        <a href="#risk"><span>03 / STRATEGY</span><b>Build a portfolio</b></a>
-        <a href="#first-investment"><span>04 / PRACTICE</span><b>Make your first investment</b></a>
-      </div>
-    </nav>
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/rupee1940.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>Why Bother?</h2><p>Inflation and compounding</p></div>
+</section>
 
-    <div class="wrap reading-layout" id="guide">
-      <aside class="rail">
-        <nav aria-label="Contents">
-          <details id="contents" open>
-            <summary>In this guide</summary>
-            <ol>
-              <li><a href="#start">What investing does</a></li>
-              <li><a href="#foundation">Before you invest</a></li>
-              <li><a href="#returns">How returns work</a></li>
-              <li><a href="#assets">What you can own</a></li>
-              <li><a href="#funds">How to read a fund</a></li>
-              <li><a href="#risk">Build a portfolio</a></li>
-              <li><a href="#strategies">Investing strategies</a></li>
-              <li><a href="#first-investment">Your first investment</a></li>
-              <li><a href="#maintain">Keep it on course</a></li>
-              <li><a href="#mistakes">Mistakes and scams</a></li>
-              <li><a href="#library">Books and evidence</a></li>
-              <li><a href="#glossary">Glossary</a></li>
-              <li><a href="#quiz">Check your understanding</a></li>
-            </ol>
-          </details>
-        </nav>
-      </aside>
-
-      <article class="article" aria-label="Investing 101 guide">
-        <section class="chapter" id="start">
-          <header class="chapter-head"><p class="eyebrow">01 / THE IDEA</p><h2>What investing <em>actually does</em></h2></header>
-          <p class="lede">Investing means putting money into an asset with the expectation of future income, growth in value, or both. In exchange for that possibility, you give up some certainty about what the money will be worth when you need it.</p>
-          <p>Suppose you have ₹10,000. In a savings account, its job might be to cover a repair tomorrow. In a stock fund, its job might be to help pay for life twenty years from now. The balances start at the same number, but the money has different jobs. The second can fall sharply just when you need it. The first can steadily lose buying power if interest lags inflation.</p>
-          <p>Behind every investment, ask where the return comes from. A share represents part of a company that may generate more profit over time. A bond is a loan whose borrower promises interest and repayment. A rented property can pay rent and change in price. Gold pays no income, so your return depends on the price someone else will pay. This one question helps you tell a credible investment thesis from a sales pitch.</p>
-          <div class="definition-grid">
-            <div><h3>Saving</h3><p>Keep money accessible for bills, emergencies and known short-term needs. The terms of the account or deposit matter.</p></div>
-            <div><h3>Investing</h3><p>Take measured risk to pursue a future goal. Expected return is an estimate. Actual return is what happened.</p></div>
-            <div><h3>Trading</h3><p>Seek gains from changes in price, often over shorter periods. Execution, costs and timing play a bigger role.</p></div>
-          </div>
-          <p>An investor’s edge can be very ordinary. You can wait, spread risk, keep costs down and save on a schedule. Your returns remain uncertain. These choices improve the parts of the outcome you can control. <a class="ref" href="#s-sec">SEC investing basics</a></p>
-        </section>
-
-        <section class="chapter" id="foundation">
-          <header class="chapter-head"><p class="eyebrow">02 / BEFORE YOU BUY</p><h2>Give every rupee <em>a job</em></h2></header>
-          <p class="lede">A portfolio starts with a deadline and a cash flow. Choose investments after you know how much you can put away and when you might have to take it back.</p>
-          <h3>Protect the money you can’t afford to lose</h3>
-          <ol class="steps">
-            <li><div><strong>Find your investable surplus.</strong> Start with take-home income. Set aside essential expenses, minimum debt payments, necessary insurance, irregular bills and the cash you need to keep available. Build a recurring contribution around what remains in an ordinary month.</div></li>
-            <li><div><strong>Build an emergency buffer.</strong> Three to six months of essential spending is a common starting heuristic. Irregular income, dependents or a difficult job market can justify more. Keep this money easy to reach and learn the withdrawal and deposit-protection rules.</div></li>
-            <li><div><strong>Deal with expensive debt.</strong> Paying down a balance charging 24% can avoid a high, known interest cost. A steady 24% investment return is a very different proposition. Keep a buffer and check early-repayment terms before committing extra cash.</div></li>
-            <li><div><strong>Separate your goals.</strong> Write down the amount, target date, currency and flexibility for each. A ₹2 lakh course fee due in eighteen months needs different treatment from retirement spending that can be adjusted over decades.</div></li>
-          </ol>
-          <div class="note"><strong>Put dates on the money</strong><p>For a fixed, near-term bill, protecting principal and access generally matter most. For a flexible goal several years away, mix growth and stability according to what a delay would cost you. For a distant goal, consider growth assets if your finances and temperament can absorb sustained declines. Move money needed soon into suitable lower-risk assets as the date approaches.</p></div>
-          <h3>How much do you actually need?</h3>
-          <p>Start in today’s money. A ₹10 lakh goal ten years away would cost roughly ₹16.29 lakh if its price rose 5% every year. Your particular expense can inflate faster or slower than the general price index. Use a conservative return assumption, then test a lower one. If you still come up short, the controllable levers are a higher contribution, a later date or a smaller goal.</p>
-          <p>Count emergency reserves separately from long-term investments. Money locked until retirement and a property you live in may make you wealthier on paper without helping with a sudden bill. The companion LRN guide covers pay, budgets, debt and insurance in more detail. <a class="ref" href="/lrn/money/">Slow Rich</a></p>
-        </section>
-
-        <section class="chapter" id="returns">
-          <header class="chapter-head"><p class="eyebrow">03 / THE MATH</p><h2>Compounding needs <em>time</em></h2></header>
-          <p class="lede">At a steady 8%, ₹10,000 becomes ₹10,800 after a year and ₹11,664 after two. In year two you earn a return on the original ₹10,000 and on the previous ₹800 of growth.</p>
-          <p>Use <strong>total return</strong> to count both price changes and cash distributions. If you buy a share for ₹100, collect a ₹3 dividend and sell for ₹108, your total return is 11% before costs and tax. Quoted yield alone misses the move in price. For a fund comparison, check whether the benchmark includes reinvested dividends or interest.</p>
-          <p><strong>Nominal return</strong> measures the number of rupees. <strong>Real return</strong> measures purchasing power. Divide one plus the nominal return by one plus inflation, then subtract one. An 8% nominal return against 5% inflation is about 2.86% real. Over many years that difference matters considerably.</p>
-          <figure class="lab" id="compound" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>Time in the market</h3><p>Change the contribution, horizon and assumptions. Watch how much of the balance comes from deposits and how much comes from the assumed growth.</p></figcaption>
-            <div class="controls" id="grow-controls">
-              <label>Monthly contribution <span class="control-value" id="grow-monthly-value" aria-hidden="true">₹5,000</span><input id="grow-monthly" type="range" min="0" max="50000" step="500" value="5000"></label>
-              <label>Years <span class="control-value" id="grow-years-value" aria-hidden="true">25</span><input id="grow-years" type="range" min="1" max="45" value="25"></label>
-              <label>Annual return <span class="control-value" id="grow-rate-value" aria-hidden="true">8%</span><input id="grow-rate" type="range" min="-8" max="16" step="0.5" value="8"></label>
-              <label>Inflation <span class="control-value" id="grow-inflation-value" aria-hidden="true">5%</span><input id="grow-inflation" type="range" min="0" max="12" step="0.5" value="5"></label>
-            </div>
-            <canvas class="chart" id="growth-chart" aria-hidden="true"></canvas>
-            <p class="legend"><span class="key green">Projected balance</span><span class="key gold">Total contributions</span></p>
-            <div class="metrics" aria-live="polite"><div><span>Projected balance</span><strong id="grow-balance">—</strong></div><div><span>Contributed</span><strong id="grow-paid">—</strong></div><div><span>Today’s purchasing power</span><strong id="grow-real">—</strong></div></div>
-            <p class="fine">Fixed effective annual growth converted to a monthly rate, with deposits at month-end. Inflation adjusts the ending balance. Taxes, fees and month-to-month fluctuations are excluded. Illustrative assumptions can include losses.</p>
-          </figure>
-          <h3>Average return and compound return answer different questions</h3>
-          <p>A portfolio that gains 50% and then loses 50% has a simple average return of zero. ₹100 becomes ₹150 and then ₹75. Its annual compound return is about −13.4%. <strong>CAGR</strong>, the compound annual growth rate, is the constant annual rate that connects a starting value to an ending value with no intervening cash flows.</p>
-          <p>If you add or withdraw money, <strong>XIRR</strong> uses the dates of those cash flows to estimate your personal annualized return. A fund’s <strong>time-weighted return</strong> chains together returns between cash flows to evaluate the investment independent of when an investor adds or removes money. Compare returns over the same dates, currency and cost basis. An annualized result from a lucky quarter can make a volatile investment look far more predictable than it is.</p>
-          <p>The <strong>rule of 72</strong> is shorthand for a doubling time at a steady positive rate. Divide 72 by the rate as a percentage. At 8%, the shorthand gives nine years. Actual markets deliver uneven gains and losses, and fees and taxes change the result. <a class="ref" href="#s-sec">SEC investing basics</a></p>
-        </section>
-
-        <section class="chapter" id="assets">
-          <header class="chapter-head"><p class="eyebrow">04 / THE BUILDING BLOCKS</p><h2>What can you <em>actually own?</em></h2></header>
-          <p class="lede">An asset class describes the exposure you own. A vehicle describes how you hold it. A stock fund and an individual stock are different vehicles for equity exposure. A bond ETF is still a bond investment.</p>
-          <figure class="lab" id="asset-explorer" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE EXPLORER</p><h3>Follow the return</h3><p>Choose an asset to see what you own, how you are paid and how things can go wrong.</p></figcaption>
-            <div class="choices" id="asset-buttons" role="group" aria-label="Asset classes">
-              <button type="button" data-asset="cash" aria-pressed="false">Cash</button><button type="button" data-asset="bonds" aria-pressed="false">Bonds</button><button type="button" data-asset="stocks" aria-pressed="true">Stocks</button><button type="button" data-asset="property" aria-pressed="false">Real estate</button><button type="button" data-asset="gold" aria-pressed="false">Gold</button><button type="button" data-asset="alts" aria-pressed="false">Alternatives</button>
-            </div>
-            <div class="asset-detail" aria-live="polite"><p class="eyebrow" id="asset-category">OWNERSHIP</p><h4 id="asset-name">Stocks</h4><div class="asset-lines"><div><b>You own</b><span id="asset-own">A slice of a business.</span></div><div><b>Return comes from</b><span id="asset-pay">Earnings, dividends and the price buyers are willing to pay.</span></div><div><b>Watch for</b><span id="asset-risk">Business failure, price declines and concentration.</span></div></div></div>
-          </figure>
-          <h3>Stocks give you a claim on a business</h3>
-          <p>Companies can reinvest profits, pay dividends or buy back shares. Shareholders get what remains after obligations to creditors. They can lose their entire investment. When you buy on an exchange, you are usually buying from another investor. Buying new shares in an IPO or another issuance occurs in the primary market, with IPO proceeds going to the company for newly issued shares or to existing holders for shares they sell.</p>
-          <p><strong>Market capitalization</strong> is share price multiplied by shares outstanding. A ₹100 share of a company with one billion shares represents a larger business by market cap than a ₹1,000 share of one with a million shares. <strong>Large-, mid- and small-cap</strong> describe company size relative to market conventions. Smaller companies can be less liquid and more vulnerable to funding trouble. A low unit price tells you little about valuation.</p>
-          <h3>Bonds promise payments on a schedule</h3>
-          <p>A ₹10,000 bond with a 7% annual coupon promises ₹700 a year under its terms. The issuer is expected to repay face value at maturity. Your yield depends on the price you pay. A bond bought above face value can still pay a 7% coupon on face value while delivering a lower yield to maturity. <strong>Yield to maturity</strong> is the discount rate that equates the price and scheduled payments. Earning that rate as a compounded return also depends on receiving those payments and reinvesting coupons at that rate.</p>
-          <p>When market yields rise, existing fixed coupons look less attractive, so fixed-rate bond prices generally fall. <strong>Duration</strong> estimates sensitivity to yield changes. Higher duration usually means more price movement for the same change in yield. Credit risk is the chance a borrower fails to pay. Bond funds add fund costs and changing holdings. A typical open-ended bond fund has no single maturity at which you automatically receive your original investment. <a class="ref" href="#s-bonds">SEC bond bulletin</a></p>
-          <figure class="lab" id="bond-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>What’s a fixed coupon worth?</h3><p>Price a ₹10,000 bond with a 7% annual coupon at different market yields and maturities.</p></figcaption>
-            <div class="controls">
-              <label>Market yield <span class="control-value" id="bond-yield-value" aria-hidden="true">9%</span><input id="bond-yield" type="range" min="0" max="16" step="0.25" value="9"></label>
-              <label>Years to maturity <span class="control-value" id="bond-years-value" aria-hidden="true">5</span><input id="bond-years" type="range" min="1" max="30" value="5"></label>
-            </div>
-            <div class="metrics two" aria-live="polite"><div><span>Model price</span><strong id="bond-price">—</strong></div><div><span>Compared with face value</span><strong id="bond-change">—</strong></div></div>
-            <p class="fine">The model discounts all promised annual coupons and principal at one yield. It assumes no default, taxes, accrued interest or trading costs.</p>
-          </figure>
-          <h3>Cash, real estate and everything else</h3>
-          <p><strong>Cash and equivalents</strong> include bank savings, short deposits and instruments such as Treasury bills. Compare maturity, access and who guarantees what. A money market or liquid mutual fund is a portfolio of securities whose value can change. In India, DICGC protection applies to eligible deposits at insured banks up to ₹5 lakh per depositor per bank in the same right and capacity, including principal and interest. <a class="ref" href="#s-dicgc">DICGC deposit insurance</a></p>
-          <p><strong>Property</strong> can generate rent and appreciation. Vacancy, repairs, taxes, debt, transaction costs and an exit that takes months can dominate the outcome. A <strong>REIT</strong> provides exposure to property through a trust or company. Listed units can trade more easily than a building, while remaining sensitive to leverage, property sectors and interest rates.</p>
-          <p><strong>Gold and commodities</strong> can behave differently from stocks and bonds in some periods. Physical holdings may involve storage, insurance and wide dealer spreads. Funds can add fees and may own futures or mining shares, each of which behaves differently from the spot commodity. Gold has no ongoing cash flow and can fall or stagnate for long stretches.</p>
-          <p><strong>Private equity, venture capital and private credit</strong> may involve long lockups, opaque marks, high fees, limited disclosures and manager risk. Infrequent price updates can make risk look lower. <strong>Cryptoassets</strong> can have extreme price moves, platform failures, irreversible transfers and regulatory or custody risk. <strong>Derivatives</strong> such as options and futures can hedge an existing exposure or amplify it. Margin, expiry and leverage make the path matter. <a class="ref" href="#s-products">SEC investment products</a></p>
-        </section>
-
-        <section class="chapter" id="funds">
-          <header class="chapter-head"><p class="eyebrow">05 / WRAPPERS AND COSTS</p><h2>Learn to <em>read a fund</em></h2></header>
-          <p class="lede">A fund pools investors’ money and buys assets according to a stated mandate. Owning a fund unit gives you proportional exposure to what the fund owns, after its costs.</p>
-          <div class="table-wrap">
-            <table>
-              <caption>Two decisions that often get confused</caption>
-              <thead><tr><th scope="col">Decision</th><th scope="col">What it changes</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Index or active</th><td>An index fund follows published benchmark rules. An active manager can choose and weight holdings within a mandate. Either can hold stocks, bonds or other assets.</td></tr>
-                <tr><th scope="row">Mutual fund or ETF</th><td>A conventional open-ended mutual fund usually transacts at the applicable NAV under cut-off rules. An ETF trades during exchange hours at a market price, with a bid–ask spread and possible premium or discount to NAV.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>NAV</strong> is assets minus liabilities divided by the units outstanding. A ₹10 NAV and a ₹100 NAV can buy identical exposure for the same amount of money. Check whether an index is broad or narrow, how it selects and weights companies, and how often it reconstitutes. A market-cap-weighted index can concentrate in the largest companies. A sector ETF can hold dozens of names exposed to one economic shock. <a class="ref" href="#s-fund">SEC fund mechanics</a></p>
-          <h3>Read these before you buy</h3>
-          <ol class="steps">
-            <li><div><strong>Mandate and benchmark.</strong> What does it own? Check geography, sector, firm size, bond maturity and credit, and currency exposure. Read the benchmark methodology. For like-for-like performance, compare with the appropriate total-return benchmark.</div></li>
-            <li><div><strong>Holdings and overlap.</strong> Look at the largest positions and sector weights. A large-cap fund, a broad domestic index fund and a tech fund may each hold the same major technology names. Include employer shares when you count exposure.</div></li>
-            <li><div><strong>All-in cost.</strong> Add the relevant expense ratio, platform or advisory fees, trading commissions, spread, foreign exchange costs, exit load and taxes. Some apply once, others compound every year. Fund NAV returns generally reflect operating expenses already.</div></li>
-            <li><div><strong>Tracking and execution.</strong> Tracking difference is the gap between fund and index return over a period. Tracking error usually measures how variable that gap is. For an ETF, check spread, premium or discount, market hours and liquidity in the fund and underlying assets.</div></li>
-            <li><div><strong>Terms and risks.</strong> Read the factsheet, scheme documents or prospectus, portfolio, and risk label. Check purchase and redemption terms, cash distributions, any lock-in and how custody and reporting work.</div></li>
-          </ol>
-          <figure class="lab" id="fee-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>Small fees, long shadow</h3><p>Start two portfolios with ₹1 lakh and give both a steady 8% gross annual return. See what happens when their annual fees differ.</p></figcaption>
-            <div class="controls three">
-              <label>Portfolio A fee <span class="control-value" id="fee-low-value" aria-hidden="true">0.20%</span><input id="fee-low" type="range" min="0" max="3" step="0.05" value="0.20"></label>
-              <label>Portfolio B fee <span class="control-value" id="fee-high-value" aria-hidden="true">1.50%</span><input id="fee-high" type="range" min="0" max="3" step="0.05" value="1.50"></label>
-              <label>Years <span class="control-value" id="fee-years-value" aria-hidden="true">30</span><input id="fee-years" type="range" min="1" max="45" value="30"></label>
-            </div>
-            <div class="bar-chart" aria-hidden="true"><div><span>A</span><i id="fee-bar-a"></i></div><div><span>B</span><i id="fee-bar-b"></i></div></div>
-            <div class="metrics" aria-live="polite"><div><span>Portfolio A</span><strong id="fee-a">—</strong></div><div><span>Portfolio B</span><strong id="fee-b">—</strong></div><div><span>Ending value gap</span><strong id="fee-gap">—</strong></div></div>
-            <p class="fine">The fee is applied after each year’s growth for illustration. The gap includes growth forgone on fees. No additional deposits, taxes or trading costs.</p>
-          </figure>
-          <h3>Other fund designs you’ll encounter</h3>
-          <p>A <strong>balanced or multi-asset fund</strong> holds more than one asset class and may rebalance for you. A <strong>target-date fund</strong> adjusts its mix along a scheduled glide path. Funds with the same date may take very different risks. A <strong>fund of funds</strong> holds other funds, so look through to the underlying exposures and all layers of cost. Some funds distribute cash. Others retain income or reinvest it under local terms. A payout generally reduces the fund’s NAV by the amount distributed, all else equal.</p>
-          <p>A fund that charges less keeps more of the same gross return in your pocket. When comparing funds with different mandates, weigh the exposures, taxes and trading costs too. <a class="ref" href="#s-fees">SEC fee bulletin</a> <a class="ref" href="#s-target">SEC target-date fund bulletin</a></p>
-        </section>
-
-        <section class="chapter" id="risk">
-          <header class="chapter-head"><p class="eyebrow">06 / PORTFOLIO DESIGN</p><h2>Build for <em>bad years</em></h2></header>
-          <p class="lede">Asset allocation is the mix of stocks, bonds, cash and other assets you hold. Start with how much damage you can survive and how long the money can stay invested.</p>
-          <div class="definition-grid">
-            <div><h3>Capacity</h3><p>How much loss your finances can absorb. Consider job stability, emergency cash, debt, dependents and the deadline.</p></div>
-            <div><h3>Tolerance</h3><p>How much uncertainty you can live with without abandoning the plan. Think in rupees as well as percentages.</p></div>
-            <div><h3>Need</h3><p>How much growth a goal demands. A plan that needs extraordinary returns may require higher savings or a different date.</p></div>
-          </div>
-          <p><strong>Volatility</strong> measures how much returns vary. <strong>Drawdown</strong> measures decline from a previous peak. A 40% loss turns ₹10 lakh into ₹6 lakh and then requires a 66.7% gain to get back to the peak. <strong>Permanent loss</strong> can result when a business fails, a borrower defaults or you have to sell at a bad time. <strong>Liquidity risk</strong> is the risk of needing money when you cannot sell promptly at a reasonable price.</p>
-          <p><strong>Diversification</strong> spreads exposure across sources of risk, such as companies, sectors, countries, issuers and maturities. <strong>Correlation</strong> measures how returns move together and can change during crises. Stocks and bonds can fall in the same year. Global holdings may reduce dependence on one market while introducing currency, tax and access issues. Match cash and stabilizing assets to the currency and timing of near-term liabilities where practical. <a class="ref" href="#s-allocation">SEC allocation guide</a></p>
-          <figure class="lab" id="stress-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>The bad-year test</h3><p>Start with ₹10 lakh. Set your stock and bond weights. Cash gets the remainder. Then choose a hypothetical shock.</p></figcaption>
-            <div class="choices" id="stress-buttons" role="group" aria-label="Market scenarios">
-              <button type="button" data-shock="equity" aria-pressed="true">Stock sell-off</button><button type="button" data-shock="rates" aria-pressed="false">Rates jump</button><button type="button" data-shock="both" aria-pressed="false">Stocks and bonds fall</button>
-            </div>
-            <div class="controls">
-              <label>Stocks <span class="control-value" id="stress-stock-value" aria-hidden="true">60%</span><input id="stress-stock" type="range" min="0" max="100" step="5" value="60"></label>
-              <label>Bonds <span class="control-value" id="stress-bond-value" aria-hidden="true">30%</span><input id="stress-bond" type="range" min="0" max="40" step="5" value="30"></label>
-            </div>
-            <div class="allocation" aria-hidden="true"><i id="stress-stock-bar"></i><i id="stress-bond-bar"></i><i id="stress-cash-bar"></i></div>
-            <p class="legend"><span class="key green">Stocks</span><span class="key gold">Bonds</span><span class="key pale">Cash (<span id="stress-cash">10%</span>)</span></p>
-            <div class="metrics" aria-live="polite"><div><span>After the shock</span><strong id="stress-end">—</strong></div><div><span>Portfolio change</span><strong id="stress-return">—</strong></div><div><span>Gain to recover</span><strong id="stress-recover">—</strong></div></div>
-            <p class="fine" id="stress-assumptions">Assumptions: stocks −40%, bonds +3%, cash 0%. One-period model before fees and taxes.</p>
-          </figure>
-          <h3>Match the mix to the goal</h3>
-          <p>Here are three illustrative allocations for different jobs. Percentages apply to that goal’s money. Emergency cash sits outside the example long-term portfolios. The bond sleeve’s maturity and credit quality can matter as much as its size.</p>
-          <div class="table-wrap">
-            <table>
-              <caption>Example mixes to stress-test</caption>
-              <thead><tr><th scope="col">Goal</th><th scope="col">Example mix</th><th scope="col">Reasoning</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Fixed bill in 18 months</th><td>100% suitable cash or short deposits</td><td>Focus on liquidity and matching maturity to the bill.</td></tr>
-                <tr><th scope="row">Flexible goal in 7–10 years</th><td>40% broad stocks, 50% high-quality bonds, 10% cash</td><td>Make room for growth and plan to dial down risk before spending.</td></tr>
-                <tr><th scope="row">Retirement in 25+ years</th><td>75% broad stocks, 25% high-quality bonds</td><td>A growth-heavy mix for someone with the capacity and willingness to hold through severe declines.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>You can express a mix through separate stock and bond funds, a suitable diversified multi-asset fund, or a local retirement vehicle. A broad domestic stock index spreads company risk within one country. A global stock fund can spread country risk too. Read what it includes, what it excludes, and what it costs you to own.</p>
-        </section>
-
-        <section class="chapter" id="strategies">
-          <header class="chapter-head"><p class="eyebrow">07 / STRATEGIES</p><h2>Find a strategy <em>you can repeat</em></h2></header>
-          <p class="lede">Each strategy needs a reason to exist, a way to measure it and a plan for when it looks foolish. Start with a broad, low-cost benchmark and make any added complexity earn its place.</p>
-          <h3>Broad indexing and buy-and-hold</h3>
-          <p>A broad index portfolio aims to capture the returns of a market or markets less costs. Choose the allocation first, build it with suitable low-cost funds and rebalance as needed. You’ll hold winners, losers and the occasional bubble along the way. Holding for years gives the investments time to work but leaves you exposed to market-wide losses.</p>
-          <p>William Sharpe’s arithmetic explains the cost hurdle. Within a fixed market, before costs, the average actively managed dollar and the average passively managed dollar earn the same return when taken across the whole market under his definitions. After costs, the higher-cost aggregate falls behind. S&amp;P’s SPIVA reports compare active funds against assigned benchmarks and count funds that close or merge. Results vary by period and category, and a benchmark’s published return omits the costs of a product that tracks it. <a class="ref" href="#s-sharpe">Sharpe’s paper</a> <a class="ref" href="#s-spiva">SPIVA India scorecard</a></p>
-          <div class="table-wrap">
-            <table>
-              <caption>Where common strategies get their edge, if they have one</caption>
-              <thead><tr><th scope="col">Approach</th><th scope="col">What you are betting on</th><th scope="col">What can go wrong</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Value</th><td>Prices below a conservative estimate of future cash flows.</td><td>Declining businesses can look cheap for good reasons. Estimates can be badly wrong.</td></tr>
-                <tr><th scope="row">Growth</th><td>Sales, earnings or cash flow growing enough to justify the price.</td><td>Even a great business can disappoint when its price already assumes near perfection.</td></tr>
-                <tr><th scope="row">Income</th><td>Dividends, interest or property distributions funding spending.</td><td>High yield can signal distress. Distributions can be cut and taxable. Track total return.</td></tr>
-                <tr><th scope="row">Factor tilts</th><td>Rules that overweight traits such as value, quality, size or momentum.</td><td>Long periods of lagging the market, turnover, taxes and differences in fund construction.</td></tr>
-                <tr><th scope="row">Core and satellite</th><td>A diversified core plus a limited sleeve for a researched theme, factor or stock.</td><td>Overlapping holdings and an uncapped satellite can quietly take over your risk budget.</td></tr>
-                <tr><th scope="row">Tactical trading</th><td>Timing, information or execution good enough to beat trading and tax costs.</td><td>The edge can vanish. Leverage can turn a temporary move into a permanent loss.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>A first pass at valuing a business</h3>
-          <p>Read the annual report. Explain in plain language what the business sells, who pays, why customers return and what could interrupt that. Compare profit with cash from operations. Inspect borrowing, interest coverage, capital spending, stock-based compensation and changes in share count. Review incentives, related-party transactions and risks that could change the economics.</p>
-          <p><strong>P/E</strong> is share price divided by earnings per share. At ₹200 and ₹10 in earnings, it is 20×. Negative or cyclical earnings can make the number misleading. <strong>Free cash flow</strong> commonly means operating cash flow minus capital expenditures. <strong>Discounted cash flow</strong> expresses future cash flows in present money using a discount rate. Small changes in long-run growth and discount rates can have an outsized effect. Compare cash flows with the matching valuation measure, such as equity value for equity cash flow.</p>
-          <p>A <strong>margin of safety</strong>, in Benjamin Graham’s sense, is a cushion between a conservative value estimate and the price. Use a range of plausible values and state what would invalidate your thesis. For example, if the investment only works with higher margins, cheaper financing and a generous exit multiple, each assumption deserves scrutiny. Compare the idea with the low-effort alternative of holding the market. <a class="ref" href="#s-graham">The Intelligent Investor</a></p>
-          <h3>Contribution schedule and market timing</h3>
-          <p>A SIP is a systematic investment plan, a scheduled purchase often used for mutual funds in India. Investing as you earn puts new money to work regularly. If you already have a lump sum earmarked for a long-term portfolio, spreading purchases out involves choosing to hold some of it in cash. Vanguard found immediate investment beat a three-month phase-in about two-thirds of the time in one historical comparison. A short written phase-in can make sense if it helps you follow through. Neither approach protects you once the money is invested. <a class="ref" href="#s-vanguard-timing">Vanguard entry-timing research</a></p>
-          <figure class="lab" id="timing-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>One lump sum, two ways in</h3><p>Invest ₹60,000 on day one or buy ₹10,000 at the start of each month for six months. Change the price path and compare.</p></figcaption>
-            <div class="choices" id="timing-buttons" role="group" aria-label="Price paths"><button type="button" data-path="climb" aria-pressed="true">Steady climb</button><button type="button" data-path="dip" aria-pressed="false">Dip and recover</button><button type="button" data-path="fall" aria-pressed="false">Steady fall</button></div>
-            <canvas class="chart" id="timing-chart" aria-hidden="true"></canvas>
-            <p class="fine" id="timing-prices"></p>
-            <div class="metrics two" aria-live="polite"><div><span>Immediate purchase</span><strong id="timing-immediate">—</strong></div><div><span>Phased purchases</span><strong id="timing-phased">—</strong></div></div>
-            <p class="fine">Valued at the sixth month’s purchase price immediately after the final purchase. Fractional units allowed. Idle cash earns zero. No taxes or fees.</p>
-          </figure>
-          <p>A single backtest is a hypothesis generator. Check whether the rule was chosen after seeing the data, losing assets disappeared from the sample, trades used future information or costs were ignored. Ask how the strategy performed in regimes beyond the one that made its chart look good.</p>
-        </section>
-
-        <section class="chapter" id="first-investment">
-          <header class="chapter-head"><p class="eyebrow">08 / FROM PLAN TO PURCHASE</p><h2>Make your <em>first investment</em></h2></header>
-          <p class="lede">Pick the goal, choose the account, choose the asset, then place the order. That sequence keeps an app’s list of trending investments from choosing your portfolio for you.</p>
-          <ol class="steps">
-            <li><div><strong>Write your instructions.</strong> Specify the purpose, date, contribution amount and target mix. Decide how you will act after a large loss. Keep near-term obligations and emergency money outside the risk budget.</div></li>
-            <li><div><strong>Choose an account.</strong> An ordinary brokerage account and a retirement account can hold similar assets but have different access, costs and tax rules. Compare local alternatives and available employer contributions. Check allowed holdings, withdrawal rules and beneficiary or nomination procedures.</div></li>
-            <li><div><strong>Verify the provider.</strong> Use the regulator or exchange’s own register. Review custody, exit or transfer charges, statements, account recovery and security. Use the verified app or site, a unique password and two-factor authentication if offered.</div></li>
-            <li><div><strong>Research the product.</strong> Record the exact scheme and plan, or the ticker, exchange and security identifier. Check benchmark, holdings, risks, full costs and liquidity. For a fund, read the factsheet and formal scheme documents or prospectus.</div></li>
-            <li><div><strong>Place and verify a small first order.</strong> Check the amount, units, price constraints and any charges. Review status, executed price and settlement. Save the confirmation and compare it with your statement. For recurring buys, confirm the debit and the subsequent allotment.</div></li>
-          </ol>
-          <h3>What happens when you click Buy?</h3>
-          <p>A conventional open-ended mutual-fund purchase is generally specified by amount and executed at the applicable NAV under the relevant rules. For example, before fees or rounding, ₹5,000 at an applicable ₹50 NAV buys 100 units. The displayed NAV can be from the previous valuation. Cut-off time and receipt of funds can affect the NAV actually allotted.</p>
-          <p>For exchange trades, the <strong>bid</strong> is a price buyers offer and the <strong>ask</strong> is a price sellers request. If the best quotes are ₹99.90 and ₹100.10, the quoted spread is ₹0.20. A <strong>market order</strong> prioritizes execution, and the final price can be worse than the quote. A <strong>limit buy</strong> sets the most you will pay. It can fill in parts or stay unfilled. A <strong>stop order</strong> triggers another order once a threshold is reached. A gap may lead to an execution far from the trigger, or a stop-limit order may fail to execute. Confirm the order’s validity and avoid resubmitting while an order’s status is unclear. <a class="ref" href="#s-orders">SEC order types</a></p>
-          <div class="note"><strong>Getting started in India</strong><p>For exchange-listed stocks and ETFs, you will typically use a bank account, a trading account with a registered broker and a demat account with a depository participant. For many mutual funds, you can invest in statement-of-account form through the AMC or an eligible platform after KYC without a demat account. Verify requirements for your route and residency. <a class="ref" href="#s-sebi-trade">SEBI account guide</a> <a class="ref" href="#s-sebi-kyc">SEBI KYC guide</a></p></div>
-          <p>For Indian mutual funds, <strong>Direct</strong> and <strong>Regular</strong> plans of the same scheme generally share a portfolio and investment objective. Regular plans include distribution expenses and generally have a higher expense ratio. Look at any separate charges for a platform or advice when comparing. Understand Growth and IDCW distribution options, exit loads, the scheme’s benchmark and the current SEBI Riskometer. Keep separate notes on whether a feature affects your return, your taxes or when you get cash. <a class="ref" href="#s-amfi">AMFI plan comparison</a> <a class="ref" href="#s-riskometer">SEBI Riskometer</a></p>
-          <p>For Indian government securities, RBI Retail Direct is another route for eligible investors. It gives access to eligible government issues and secondary trades. Credit backing and price stability are separate questions. Selling a longer-dated government bond before maturity exposes you to market yields and liquidity. <a class="ref" href="#s-rbi">RBI Retail Direct</a></p>
-          <p>For retirement in India, compare any employer-linked benefits with options such as the National Pension System and the Public Provident Fund. NPS is market-linked and its retirement account has rules for access and exit. PPF is a government small-savings scheme with a long term and restrictions on early access. Check eligibility, contribution rules, withdrawal terms and tax treatment before relying on either for a deadline. Count existing retirement holdings when deciding your overall mix. <a class="ref" href="#s-nps">PFRDA on NPS</a> <a class="ref" href="#s-ppf">India Post savings schemes</a></p>
-          <p>Tax depends on residency, asset type, account, dates and current rules. Capital gains, dividends and interest can follow different rules. A fund switch or sale to rebalance can create a taxable event. Keep your purchase cost, transaction dates, distribution records, statements and sales proceeds. Verify the rules for the relevant year and product before transacting. <a class="ref" href="#s-tax">Indian Income Tax Department filing guidance</a></p>
-          <h3>A first month, from salary to statement</h3>
-          <p>Priya has an emergency fund and ₹12,000 left after ordinary expenses. She needs ₹72,000 for a course in a year, so she sets aside ₹6,000 a month in accessible savings. The other ₹6,000 is for retirement. She chooses an illustrative 70/30 stock and bond mix after testing a bad year. Her first scheduled contribution assigns ₹4,200 to a broad equity fund and ₹1,800 to a high-quality bond fund, subject to each fund’s minimums.</p>
-          <p>She checks the actual scheme names and applicable NAVs on the confirmations, makes sure both purchases have been allotted and records the costs. The next month’s prices will change how many units she gets. Six months later, if stock gains have pushed the equity weight above 70%, she can direct more of the next contribution to bonds. If the course starts early, she can access what she has saved for it and work out the remaining shortfall separately.</p>
-          <figure class="lab" id="first-checklist" data-lab>
-            <figcaption><p class="eyebrow">WORKSHEET</p><h3>Before you place the order</h3><p>Check off the steps as you go. Progress is saved in this browser when local storage is available.</p></figcaption>
-            <fieldset class="checklist">
-              <legend class="sr-only">First investment checklist</legend>
-              <label><input type="checkbox" value="goal"> I know the goal, deadline and amount.</label>
-              <label><input type="checkbox" value="buffer"> I can leave this money invested through a rough period.</label>
-              <label><input type="checkbox" value="provider"> I verified the provider with the regulator or exchange.</label>
-              <label><input type="checkbox" value="product"> I can explain what I own, its costs and how it can lose money.</label>
-              <label><input type="checkbox" value="order"> I know how to check the order, allotment or settlement.</label>
-              <label><input type="checkbox" value="review"> I have a contribution schedule and review date.</label>
-            </fieldset>
-            <div class="check-foot"><p id="check-status" role="status">0 of 6 complete</p><button type="button" class="small-button" id="check-reset">Reset checklist</button></div>
-          </figure>
-        </section>
-
-        <section class="chapter" id="maintain">
-          <header class="chapter-head"><p class="eyebrow">09 / THE LONG MIDDLE</p><h2>Keep it <em>on course</em></h2></header>
-          <p class="lede">A portfolio is a set of decisions you make repeatedly. Write the rules while you are calm, and revisit them when your life changes.</p>
-          <h3>Make a one-page investment policy</h3>
-          <p>Write down the goal, target date, contribution, target weights, acceptable drift, eligible holdings and maximum position size for individual bets. Decide when to review the plan, who can access the records and how new contributions are directed. On a bad day, use the document to distinguish a change in circumstances from a change in prices.</p>
-          <div class="note"><strong>An example policy</strong><p>“This account funds spending starting in 25 years. I will contribute ₹10,000 a month when income allows. The target is 70% broad equity and 30% high-quality bonds. I will review every June, direct new cash to the underweight sleeve and consider trades if either weight is at least five percentage points off target, after checking tax and costs. If I need this money earlier, I will revisit the allocation.”</p></div>
-          <h3>Rebalancing restores the mix you chose</h3>
-          <p>If ₹60,000 of stock rises to ₹90,000 while ₹40,000 of bonds stays flat, stocks now make up approximately 69.2% of the ₹1.3 lakh portfolio. To return to 60/40, you could sell ₹12,000 of stocks and buy ₹12,000 of bonds, or add ₹20,000 to bonds alone. New contributions can spare you a sale. A calendar rule or a drift band gives you a consistent trigger. Taxes, loads and spreads may change the best route. <a class="ref" href="#s-allocation">SEC rebalancing guide</a></p>
-          <figure class="lab" id="rebalance-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>Get back to 60/40</h3><p>Start with ₹60,000 of stocks and ₹40,000 of bonds. Move stocks up or down while bonds stay flat.</p></figcaption>
-            <div class="controls one"><label>Stock return <span class="control-value" id="rebal-change-value" aria-hidden="true">+50%</span><input id="rebal-change" type="range" min="-60" max="100" step="5" value="50"></label></div>
-            <div class="allocation two-color" aria-hidden="true"><i id="rebal-stock-bar"></i><i id="rebal-bond-bar"></i></div>
-            <div class="metrics" aria-live="polite"><div><span>Current stock weight</span><strong id="rebal-weight">—</strong></div><div><span id="rebal-trade-label">Trade between assets</span><strong id="rebal-trade">—</strong></div><div><span id="rebal-cash-label">Add cash to the underweight asset</span><strong id="rebal-cash">—</strong></div></div>
-            <p class="fine">Both routes restore the target stock weight before fees and taxes. Cash is added directly to the underweight asset in the contribution route.</p>
-          </figure>
-          <h3>What changes when you start spending?</h3>
-          <p>Withdrawals make the order of returns matter. Early losses can force sales when prices are low, leaving fewer units to recover later. This is sequence-of-returns risk. It can occur even with the same average and compound return on the underlying assets. Cash for near-term spending, a suitable allocation and flexible withdrawals can help manage the risk. Build a spending plan around essential costs, other income, inflation, longevity, taxes and the ability to adjust if markets disappoint.</p>
-          <figure class="lab" id="sequence-lab" data-lab>
-            <figcaption><p class="eyebrow">INTERACTIVE LAB</p><h3>Same returns, different retirement</h3><p>Two ₹10 lakh portfolios receive the same six yearly returns in opposite order. Change the amount withdrawn at the start of each year.</p></figcaption>
-            <div class="controls one"><label>Annual withdrawal <span class="control-value" id="sequence-spend-value" aria-hidden="true">₹50,000</span><input id="sequence-spend" type="range" min="0" max="180000" step="5000" value="50000"></label></div>
-            <canvas class="chart" id="sequence-chart" aria-hidden="true"></canvas>
-            <p class="legend"><span class="key green">Gains come earlier</span><span class="key gold">Losses come earlier</span></p>
-            <div class="metrics two" aria-live="polite"><div><span>Gains first, ending balance</span><strong id="sequence-strong">—</strong><small id="sequence-strong-short"></small></div><div><span>Losses first, ending balance</span><strong id="sequence-weak">—</strong><small id="sequence-weak-short"></small></div></div>
-            <p class="fine">Gains-first path: +22%, +15%, +8%, +5%, −12%, −20%. The other path reverses those returns. Withdrawals stop at available assets. No taxes, fees or inflation adjustment.</p>
-          </figure>
-          <p>Set a realistic review cadence. Check that contributions went through, the mandate still fits, fees did not creep up, and your mix still reflects your needs. If you are selling, identify the reason before placing the order. Spending on a planned goal, restoring a target mix or replacing a changed mandate are decisions you can explain without a market forecast.</p>
-        </section>
-
-        <section class="chapter" id="mistakes">
-          <header class="chapter-head"><p class="eyebrow">10 / KEEPING YOUR EDGE</p><h2>Get good at <em>avoiding damage</em></h2></header>
-          <p class="lede">Large, avoidable losses can undo years of careful saving. Make the expensive mistakes harder to commit in the first place.</p>
-          <dl class="playbook">
-            <div><dt>Chasing last year’s winner</dt><dd>Ask what pushed returns up and what today’s price assumes. Compare against a relevant benchmark over different periods. Short histories and lists of survivors make success look easier to identify than it was.</dd></div>
-            <div><dt>Panic-selling your allocation</dt><dd>Check whether the goal, cash needs or investment itself changed. Price falls often feel like new information about your future. Use your written rules and distinguish a broad drawdown from a product or thesis failure.</dd></div>
-            <div><dt>Borrowing to invest</dt><dd>Margin adds interest expense and can force sales. A leveraged strategy can fail even if your long-term view turns out right. Some derivative positions can lose more than the initial capital posted. SEBI found that 93% of individual equity derivatives traders in its FY22–FY24 study incurred losses over the period. <a class="ref" href="#s-sebi-fno">SEBI derivatives study</a></dd></div>
-            <div><dt>Confusing activity with skill</dt><dd>Record entry and exit reasons. Compare results with a suitable benchmark after costs and tax. A good decision can have a poor outcome, and a gamble can pay off. Use enough observations before claiming an edge.</dd></div>
-            <div><dt>Ignoring concentration outside the portfolio</dt><dd>Your paycheck, employer shares and home may all depend on the same company, city or economy. Assess how much of your livelihood and wealth rides on one outcome.</dd></div>
-            <div><dt>Trusting a screenshot over a register</dt><dd>Be wary of guaranteed high returns, pressure to act, fake dashboards, requests to transfer money to a personal account, and “unlock” fees before you can withdraw. Visit regulator and exchange sites independently. Never share an OTP or let a stranger control your device. Keep evidence and contact the provider, bank or appropriate official reporting channel promptly if you suspect fraud. <a class="ref" href="#s-scam">SEBI scam guide</a> <a class="ref" href="#s-scores">SEBI grievance process</a></dd></div>
-          </dl>
-          <p>If you seek help, check a professional’s registration, specialty, compensation, conflicts of interest and services in writing. Ask how they are paid if you buy an investment, whether there are ongoing charges and how you can leave.</p>
-        </section>
-
-        <section class="chapter" id="library">
-          <header class="chapter-head"><p class="eyebrow">11 / THE READING ROOM</p><h2>Good books, <em>tested ideas</em></h2></header>
-          <p class="lede">Read these for the problem each author helps you solve. Keep the principles and examine the assumptions behind any specific portfolio.</p>
-          <div class="book-grid">
-            <article class="book" id="s-graham"><p class="eyebrow">BENJAMIN GRAHAM · JASON ZWEIG</p><h3>The Intelligent Investor</h3><p>Graham separates the effort-intensive work of selecting securities from a defensive approach built for people with less time. His Mr. Market character gives you permission to ignore quotes that don’t suit you. Chapters 8 and 20 cover market fluctuations and margin of safety. Zweig’s commentary helps bridge eras.</p><p><strong>Try it.</strong> Before buying a stock, write what makes it worth more than its price and what would prove you wrong.</p><a href="https://www.harpercollins.com/products/the-intelligent-investor-third-edition-benjamin-grahamjason-zweig">HarperCollins edition</a></article>
-            <article class="book" id="s-bogle"><p class="eyebrow">JOHN C. BOGLE</p><h3>The Little Book of Common Sense Investing</h3><p>Bogle makes the case for owning broad markets at low cost over long periods. Fees are a persistent drag even when returns are unpredictable. His case for indexing starts with the market and the price you pay to access it.</p><p><strong>Try it.</strong> Compare the all-in cost and coverage of two funds targeting the same market.</p><a href="https://www.wiley.com/en-us/The%2BLittle%2BBook%2Bof%2BCommon%2BSense%2BInvesting%3A%2BThe%2BOnly%2BWay%2Bto%2BGuarantee%2BYour%2BFair%2BShare%2Bof%2BStock%2BMarket%2BReturns%2C%2BUpdated%2Band%2BRevised-p-9781119404507">Wiley edition</a></article>
-            <article class="book" id="s-malkiel"><p class="eyebrow">BURTON G. MALKIEL</p><h3>A Random Walk Down Wall Street</h3><p>Malkiel walks through bubbles, popular forecasting systems and the difficulty of beating competitive markets. He connects diversification with the investor’s time horizon and financial situation.</p><p><strong>Try it.</strong> Ask what evidence could distinguish a new strategy from a chart selected after the fact.</p><a href="https://wwnorton.com/books/9781324035435">W. W. Norton edition</a></article>
-            <article class="book" id="s-housel"><p class="eyebrow">MORGAN HOUSEL</p><h3>The Psychology of Money</h3><p>Housel puts luck, risk, endurance and room for error ahead of elaborate spreadsheets. A plan you can keep funding through setbacks can be more valuable than one with a more impressive assumed return.</p><p><strong>Try it.</strong> Write how you would respond to a large decline while earning less than usual.</p><a href="https://legacy.harriman-house.com/psychologyofmoney">Harriman House edition</a></article>
-          </div>
-          <h3>What the evidence can tell you</h3>
-          <p><strong>Warren Buffett on low-cost exposure.</strong> In Berkshire Hathaway’s 2013 letter, Buffett describes instructions for a particular trust to put 90% into a very low-cost S&amp;P 500 index fund and 10% into short-term government bonds. Take the emphasis on simplicity and low friction. The trust’s equity-heavy U.S. allocation reflects its own circumstances. <a class="ref" href="#s-buffett">Berkshire’s letter, p. 19</a></p>
-          <p><strong>Vanguard on what you can control.</strong> Set useful goals, choose a diversified balance, minimize costs and maintain discipline. These principles help organize decisions even when you change markets, account types or providers. <a class="ref" href="#s-vanguard">Vanguard’s investing principles</a></p>
-          <p><strong>S&amp;P on active fund selection.</strong> For the decade ending December 2025, SPIVA India reported that about 76% of the Indian active large-cap equity funds studied trailed the assigned benchmark. One-year outcomes looked different across categories. Use the reported period, benchmark and fund universe to understand the claim. <a class="ref" href="#s-spiva">SPIVA India year-end 2025</a></p>
-          <p><strong>Morningstar on investor behavior.</strong> Its U.S. Mind the Gap research compares fund returns with estimates of the returns earned by invested dollars, including the timing of flows. The gap illustrates why your own experience can differ from a fund chart. Cash flows have many causes, including ordinary spending needs. <a class="ref" href="#s-morningstar">Morningstar Mind the Gap research</a></p>
-          <details class="sources" open>
-            <summary>Sources and further reading</summary>
-            <ul>
-              <li id="s-sec"><a href="https://www.investor.gov/introduction-investing">SEC Investor.gov — Introduction to Investing</a></li>
-              <li id="s-allocation"><a href="https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset">SEC — Asset Allocation, Diversification, and Rebalancing</a></li>
-              <li id="s-products"><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products">SEC — Investment Products</a></li>
-              <li id="s-bonds"><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-86">SEC — Interest Rates and Fixed-Rate Bond Prices</a></li>
-              <li id="s-fund"><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/characteristics-mutual-funds-exchange-traded-funds">SEC — Mutual Funds and ETFs</a></li>
-              <li id="s-fees"><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated">SEC — How Fees and Expenses Affect Your Portfolio</a></li>
-              <li id="s-target"><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/target-date-funds-investor-bulletin">SEC — Target-Date Funds</a></li>
-              <li id="s-orders"><a href="https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders">SEC — Types of Orders</a></li>
-              <li id="s-dicgc"><a href="https://www.dicgc.org.in/FAQs">DICGC — Deposit Insurance FAQ</a></li>
-              <li id="s-sebi-trade"><a href="https://investor.sebi.gov.in/securities-trading.html">SEBI — Securities Accounts and Trading</a></li>
-              <li id="s-sebi-kyc"><a href="https://investor.sebi.gov.in/kyc.html">SEBI — Know Your Customer</a></li>
-              <li id="s-riskometer"><a href="https://investor.sebi.gov.in/riskometer.html">SEBI — Understanding the Riskometer</a></li>
-              <li id="s-amfi"><a href="https://www.amfiindia.com/investor/knowledge-center-info?zoneName=DirectPlan">AMFI — Direct and Regular Mutual Fund Plans</a></li>
-              <li id="s-rbi"><a href="https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3337">RBI — Retail Direct FAQ</a></li>
-              <li id="s-nps"><a href="https://pfrda.org.in/en/schemes/national-pension-system/about-nps">PFRDA — About the National Pension System</a></li>
-              <li id="s-ppf"><a href="https://www.indiapost.gov.in/banking-services/savings">India Post — Savings Schemes</a></li>
-              <li id="s-tax"><a href="https://www.incometax.gov.in/iec/foportal/help/FileITR-2Online-FAQ">Income Tax Department of India — ITR-2 FAQ</a></li>
-              <li id="s-scam"><a href="https://investor.sebi.gov.in/spot-any-scam.html">SEBI — How to Spot a Scam</a></li>
-              <li id="s-scores"><a href="https://investor.sebi.gov.in/securities-resolvedispute.html">SEBI — Grievance Redressal</a></li>
-              <li id="s-sebi-fno"><a href="https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html">SEBI — Individual Equity F&amp;O Study, FY22–FY24</a></li>
-              <li id="s-sharpe"><a href="https://web.stanford.edu/~wfsharpe/art/active/active.htm">William F. Sharpe — The Arithmetic of Active Management</a></li>
-              <li id="s-vanguard-timing"><a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf">Vanguard — Immediate Investment and Cost Averaging</a></li>
-              <li id="s-vanguard"><a href="https://corporate.vanguard.com/content/corporatesite/us/en/corp/about-our-funds/how-we-invest/principles-for-investing-success.html">Vanguard — Four Principles for Investment Success</a></li>
-              <li id="s-buffett"><a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf">Warren Buffett — Berkshire Hathaway 2013 Letter</a></li>
-              <li id="s-spiva"><a href="https://www.spglobal.com/spdji/en/spiva/article/spiva-india-year-end-2025/">S&amp;P Dow Jones Indices — SPIVA India Year-End 2025</a></li>
-              <li id="s-morningstar"><a href="https://www.morningstar.com/business/insights/research/mind-the-gap">Morningstar — Mind the Gap</a></li>
-            </ul>
-          </details>
-        </section>
-
-        <section class="chapter" id="glossary">
-          <header class="chapter-head"><p class="eyebrow">12 / QUICK REFERENCE</p><h2>The investing <em>glossary</em></h2></header>
-          <p class="lede">Definitions for the terms you’ll see in fund documents, account screens and investing research.</p>
-          <div class="lab glossary" data-lab>
-            <div class="controls" id="glossary-controls" hidden>
-              <label for="term-query">Search terms<input type="search" id="term-query" placeholder="Try risk, NAV or bond" autocomplete="off"></label>
-              <label for="term-category">Category<select id="term-category"><option value="">All categories</option><option>Allocation</option><option>Assets</option><option>Funds</option><option>Returns</option><option>Trading</option></select></label>
-            </div>
-            <p class="fine" id="term-count" role="status">60 terms</p>
-            <dl class="terms" id="term-list">
-              <div data-category="Allocation"><dt>Asset allocation</dt><dd>The percentage of a portfolio assigned to each asset class. <a href="#risk" aria-label="Read more about Asset allocation">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Asset class</dt><dd>A group of assets with related economic characteristics, such as stocks, bonds or cash. <a href="#assets" aria-label="Read more about Asset class">In context</a></dd></div>
-              <div data-category="Funds"><dt>Benchmark</dt><dd>A standard used to judge an investment’s performance or risk over comparable periods. <a href="#funds" aria-label="Read more about Benchmark">In context</a></dd></div>
-              <div data-category="Trading"><dt>Bid–ask spread</dt><dd>The gap between the best available buying and selling quotes. <a href="#first-investment" aria-label="Read more about Bid–ask spread">In context</a></dd></div>
-              <div data-category="Assets"><dt>Bond</dt><dd>A debt instrument that promises specified cash payments under its terms. <a href="#assets" aria-label="Read more about Bond">In context</a></dd></div>
-              <div data-category="Returns"><dt>CAGR</dt><dd>Compound annual growth rate. The constant annual rate linking a beginning and ending value in the absence of intermediate cash flows. <a href="#returns" aria-label="Read more about CAGR">In context</a></dd></div>
-              <div data-category="Returns"><dt>Capital gain</dt><dd>An increase in an asset’s value over its cost. A gain is realized when the asset is sold above its applicable cost basis. <a href="#first-investment" aria-label="Read more about Capital gain">In context</a></dd></div>
-              <div data-category="Assets"><dt>Cash equivalent</dt><dd>A short-term, generally highly liquid instrument that can typically be converted into a known amount of cash with little change in value. <a href="#assets" aria-label="Read more about Cash equivalent">In context</a></dd></div>
-              <div data-category="Returns"><dt>Compounding</dt><dd>Growth or decline that acts on the accumulated balance, including earlier returns. <a href="#returns" aria-label="Read more about Compounding">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Correlation</dt><dd>A measure from −1 to +1 of how two series move together. It can vary over time. <a href="#risk" aria-label="Read more about Correlation">In context</a></dd></div>
-              <div data-category="Trading"><dt>Cost basis</dt><dd>The amount assigned to an investment for measuring a gain or loss, adjusted under applicable tax rules. <a href="#first-investment" aria-label="Read more about Cost basis">In context</a></dd></div>
-              <div data-category="Assets"><dt>Coupon</dt><dd>The stated interest payment on a bond, often quoted as a percentage of face value. <a href="#assets" aria-label="Read more about Coupon">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Credit risk</dt><dd>The possibility that a borrower will miss a payment or otherwise fail to meet its obligations. <a href="#assets" aria-label="Read more about Credit risk">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Currency risk</dt><dd>The possibility that exchange-rate changes will reduce the return measured in your spending currency. <a href="#risk" aria-label="Read more about Currency risk">In context</a></dd></div>
-              <div data-category="Trading"><dt>Demat account</dt><dd>An Indian account for holding eligible securities in electronic form. <a href="#first-investment" aria-label="Read more about Demat account">In context</a></dd></div>
-              <div data-category="Assets"><dt>Derivative</dt><dd>A contract whose value depends on an asset, rate, index or other reference. <a href="#assets" aria-label="Read more about Derivative">In context</a></dd></div>
-              <div data-category="Funds"><dt>Direct plan</dt><dd>An Indian mutual-fund plan that excludes the distribution expenses built into the regular plan of the same scheme. <a href="#first-investment" aria-label="Read more about Direct plan">In context</a></dd></div>
-              <div data-category="Returns"><dt>Discounted cash flow</dt><dd>A valuation method that expresses expected future cash flows in today’s money using a discount rate. <a href="#strategies" aria-label="Read more about Discounted cash flow">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Diversification</dt><dd>Spreading exposure across different investments and sources of risk. <a href="#risk" aria-label="Read more about Diversification">In context</a></dd></div>
-              <div data-category="Assets"><dt>Dividend</dt><dd>A payment a company makes to shareholders. Its amount and continuation depend on the company’s decisions and circumstances. <a href="#assets" aria-label="Read more about Dividend">In context</a></dd></div>
-              <div data-category="Trading"><dt>Dollar-cost averaging</dt><dd>Investing fixed amounts on a schedule. The term also describes spreading out the investment of cash already on hand. <a href="#strategies" aria-label="Read more about Dollar-cost averaging">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Drawdown</dt><dd>A drop in value measured from an earlier peak. <a href="#risk" aria-label="Read more about Drawdown">In context</a></dd></div>
-              <div data-category="Assets"><dt>Duration</dt><dd>A family of bond measures. Modified or effective duration estimates price sensitivity to changes in yield. <a href="#assets" aria-label="Read more about Duration">In context</a></dd></div>
-              <div data-category="Returns"><dt>EPS</dt><dd>Earnings per share. A company’s earnings available to common shareholders divided by weighted average shares under the applicable accounting measure. <a href="#strategies" aria-label="Read more about EPS">In context</a></dd></div>
-              <div data-category="Assets"><dt>Equity</dt><dd>Ownership, such as a common share in a business or the residual value of an asset after related debts. <a href="#assets" aria-label="Read more about Equity">In context</a></dd></div>
-              <div data-category="Funds"><dt>ETF</dt><dd>Exchange-traded fund. A fund whose shares can be bought or sold through an exchange. <a href="#funds" aria-label="Read more about ETF">In context</a></dd></div>
-              <div data-category="Funds"><dt>Exit load</dt><dd>A charge on redeeming units under specified conditions, such as selling within a stated period. <a href="#funds" aria-label="Read more about Exit load">In context</a></dd></div>
-              <div data-category="Funds"><dt>Expense ratio</dt><dd>Annual operating expenses as a percentage of fund assets. Compare definitions and other costs separately. <a href="#funds" aria-label="Read more about Expense ratio">In context</a></dd></div>
-              <div data-category="Assets"><dt>Face value</dt><dd>The stated principal of a bond, generally due at maturity under its terms. <a href="#assets" aria-label="Read more about Face value">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Factor tilt</dt><dd>An intentional overweight to characteristics such as value, quality, company size or momentum. <a href="#strategies" aria-label="Read more about Factor tilt">In context</a></dd></div>
-              <div data-category="Returns"><dt>Free cash flow</dt><dd>Cash generated after capital spending under a stated definition. A common calculation is operating cash flow minus capital expenditures. <a href="#strategies" aria-label="Read more about Free cash flow">In context</a></dd></div>
-              <div data-category="Funds"><dt>Glide path</dt><dd>A planned schedule for changing an allocation, often as a target retirement date approaches or passes. <a href="#funds" aria-label="Read more about Glide path">In context</a></dd></div>
-              <div data-category="Funds"><dt>IDCW</dt><dd>Income Distribution cum Capital Withdrawal. An Indian mutual-fund distribution option. Payouts reduce NAV, all else equal. <a href="#first-investment" aria-label="Read more about IDCW">In context</a></dd></div>
-              <div data-category="Funds"><dt>Index</dt><dd>A rules-based measure of a basket of assets. A fund is needed to invest in a strategy that tracks it. <a href="#funds" aria-label="Read more about Index">In context</a></dd></div>
-              <div data-category="Funds"><dt>Index fund</dt><dd>A fund that aims to follow an index’s performance before allowing for fund costs and other tracking differences. <a href="#funds" aria-label="Read more about Index fund">In context</a></dd></div>
-              <div data-category="Returns"><dt>Inflation</dt><dd>A rise in the general price level, reducing what a unit of currency can buy. <a href="#returns" aria-label="Read more about Inflation">In context</a></dd></div>
-              <div data-category="Trading"><dt>IPO</dt><dd>Initial public offering. A company’s first public offering of shares. <a href="#assets" aria-label="Read more about IPO">In context</a></dd></div>
-              <div data-category="Trading"><dt>KYC</dt><dd>Know Your Customer. Identity and related checks a financial institution or intermediary performs. <a href="#first-investment" aria-label="Read more about KYC">In context</a></dd></div>
-              <div data-category="Trading"><dt>Leverage</dt><dd>Borrowing or using contracts to increase exposure relative to invested capital. <a href="#mistakes" aria-label="Read more about Leverage">In context</a></dd></div>
-              <div data-category="Trading"><dt>Limit order</dt><dd>An order that can execute at a specified price or better. It may go unfilled. <a href="#first-investment" aria-label="Read more about Limit order">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Liquidity</dt><dd>How easily and quickly an asset can be sold with limited impact on the price you receive. <a href="#risk" aria-label="Read more about Liquidity">In context</a></dd></div>
-              <div data-category="Trading"><dt>Margin</dt><dd>Collateral required to hold certain positions, or the credit arrangement used to borrow from a broker. <a href="#mistakes" aria-label="Read more about Margin">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Margin of safety</dt><dd>A cushion between purchase price and a conservative estimate of value. <a href="#strategies" aria-label="Read more about Margin of safety">In context</a></dd></div>
-              <div data-category="Assets"><dt>Market cap</dt><dd>A listed company’s share price multiplied by its outstanding shares. <a href="#assets" aria-label="Read more about Market cap">In context</a></dd></div>
-              <div data-category="Trading"><dt>Market order</dt><dd>An instruction to trade at available prices. Execution price can differ from the displayed quote. <a href="#first-investment" aria-label="Read more about Market order">In context</a></dd></div>
-              <div data-category="Assets"><dt>Maturity</dt><dd>The date when a debt instrument’s principal is due under its terms. <a href="#assets" aria-label="Read more about Maturity">In context</a></dd></div>
-              <div data-category="Funds"><dt>Mutual fund</dt><dd>A pooled investment whose units represent a proportional interest in a managed portfolio. <a href="#funds" aria-label="Read more about Mutual fund">In context</a></dd></div>
-              <div data-category="Funds"><dt>NAV</dt><dd>Net asset value. Fund assets minus liabilities, usually quoted per unit for an open-ended fund. <a href="#funds" aria-label="Read more about NAV">In context</a></dd></div>
-              <div data-category="Returns"><dt>Nominal return</dt><dd>Return expressed in currency terms before adjusting for inflation. <a href="#returns" aria-label="Read more about Nominal return">In context</a></dd></div>
-              <div data-category="Returns"><dt>P/E ratio</dt><dd>Price per share divided by earnings per share. Specify whether earnings are historical or forecast. <a href="#strategies" aria-label="Read more about P/E ratio">In context</a></dd></div>
-              <div data-category="Returns"><dt>Real return</dt><dd>Return after adjusting for the change in purchasing power due to inflation. <a href="#returns" aria-label="Read more about Real return">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Rebalancing</dt><dd>Adjusting holdings or contributions to restore intended portfolio weights. <a href="#maintain" aria-label="Read more about Rebalancing">In context</a></dd></div>
-              <div data-category="Assets"><dt>REIT</dt><dd>Real estate investment trust. A vehicle for exposure to income-producing real estate or real estate financing, depending on its structure. <a href="#assets" aria-label="Read more about REIT">In context</a></dd></div>
-              <div data-category="Allocation"><dt>Sequence risk</dt><dd>The effect the order of investment returns can have on outcomes when money is withdrawn or contributed. <a href="#maintain" aria-label="Read more about Sequence risk">In context</a></dd></div>
-              <div data-category="Trading"><dt>Settlement</dt><dd>Completion of an executed trade through delivery of securities and payment. <a href="#first-investment" aria-label="Read more about Settlement">In context</a></dd></div>
-              <div data-category="Trading"><dt>SIP</dt><dd>Systematic investment plan. A schedule for regular purchases, commonly of Indian mutual-fund units. <a href="#strategies" aria-label="Read more about SIP">In context</a></dd></div>
-              <div data-category="Returns"><dt>Total return</dt><dd>Price change plus income over a period, typically with reinvestment in published fund or index figures. <a href="#returns" aria-label="Read more about Total return">In context</a></dd></div>
-              <div data-category="Funds"><dt>Tracking error</dt><dd>A measure of how variable a fund’s return differences from its benchmark are over time. <a href="#funds" aria-label="Read more about Tracking error">In context</a></dd></div>
-              <div data-category="Returns"><dt>XIRR</dt><dd>An annualized, money-weighted return estimated from dated inflows, outflows and ending value. <a href="#returns" aria-label="Read more about XIRR">In context</a></dd></div>
-              <div data-category="Assets"><dt>Yield to maturity</dt><dd>The discount rate that equates a bond’s price with the present value of its promised coupons and principal. <a href="#assets" aria-label="Read more about Yield to maturity">In context</a></dd></div>
-            </dl>
-            <p id="term-empty" hidden>No matching terms. Try a shorter search or select all categories.</p>
-          </div>
-        </section>
-
-        <section class="chapter" id="quiz">
-          <header class="chapter-head"><p class="eyebrow">13 / CHECK YOUR UNDERSTANDING</p><h2>Would you <em>know what to do?</em></h2></header>
-          <p class="lede">Five decisions you might face in the real world. Pick an answer, then check the reasoning.</p>
-          <form class="lab quiz" id="investing-quiz" data-lab>
-            <fieldset>
-              <legend>1. Your tuition bill is due in 14 months. What matters most for that money?</legend>
-              <label><input type="radio" name="q1" value="a" required> Maximizing the possible return</label>
-              <label><input type="radio" name="q1" value="b"> Reliable access and limited risk to principal</label>
-              <label><input type="radio" name="q1" value="c"> Picking an ETF with the most holdings</label>
-              <p class="quiz-note" id="quiz-note-1" hidden>With a fixed near-term deadline, liquidity and principal protection take priority. Even a broad stock ETF can fall sharply before the bill is due.</p>
-            </fieldset>
-            <fieldset>
-              <legend>2. A ₹100 stock pays a ₹3 dividend and ends at ₹108. What’s your total return before costs?</legend>
-              <label><input type="radio" name="q2" value="a" required> 8%</label>
-              <label><input type="radio" name="q2" value="b"> 3%</label>
-              <label><input type="radio" name="q2" value="c"> 11%</label>
-              <p class="quiz-note" id="quiz-note-2" hidden>Add ₹8 of price growth and ₹3 of cash income, then divide by the ₹100 initial price.</p>
-            </fieldset>
-            <fieldset>
-              <legend>3. Market yields rise. What usually happens to an existing fixed-rate bond’s price?</legend>
-              <label><input type="radio" name="q3" value="a" required> It falls</label>
-              <label><input type="radio" name="q3" value="b"> It rises</label>
-              <label><input type="radio" name="q3" value="c"> It always stays at face value</label>
-              <p class="quiz-note" id="quiz-note-3" hidden>New bonds offer more interest at the higher yield. The existing fixed payments become less attractive at the old price.</p>
-            </fieldset>
-            <fieldset>
-              <legend>4. Your target is 60% stocks. A rally takes you to 70%. How could new contributions help?</legend>
-              <label><input type="radio" name="q4" value="a" required> Put them into the stocks that rallied</label>
-              <label><input type="radio" name="q4" value="b"> Direct them into the underweight assets</label>
-              <label><input type="radio" name="q4" value="c"> Divide every contribution equally across holdings</label>
-              <p class="quiz-note" id="quiz-note-4" hidden>Adding to the underweight assets can bring the stocks toward their target weight without realizing gains through a sale.</p>
-            </fieldset>
-            <fieldset>
-              <legend>5. Two funds track the same index. The first has a lower NAV. What does that tell you?</legend>
-              <label><input type="radio" name="q5" value="a" required> The first fund is cheaper to hold</label>
-              <label><input type="radio" name="q5" value="b"> The first fund has more upside</label>
-              <label><input type="radio" name="q5" value="c"> A unit represents a smaller amount of net assets</label>
-              <p class="quiz-note" id="quiz-note-5" hidden>NAV is a price per unit. Compare fund costs, tracking and holdings to assess the choice. A lower NAV lets the same amount buy more units.</p>
-            </fieldset>
-            <div class="check-foot"><button type="submit" class="button primary" disabled>Check answers</button><button type="reset" class="small-button">Start over</button></div>
-            <p id="quiz-status" class="quiz-status" role="status"></p>
-          </form>
-
-          <div class="closing"><p class="eyebrow">TAKE ONE STEP</p><h3>Give your next contribution a purpose.</h3><p>Write down a goal and a date. Choose the first amount you can set aside, then decide whether that money needs stability or has time to grow.</p><a class="button light" href="#first-checklist">Open the first-investment checklist</a></div>
-        </section>
-      </article>
+<section class="sheet" id="ch-melt" data-ch="Money melts">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>Money melts</h2>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/rupee1940.jpg" alt="A one-rupee banknote issued in 1940, bearing the portrait of King George VI" loading="lazy" width="1100" height="691"><figcaption>A one-rupee note from 1940. Back then it could buy a few kilos of rice. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">Ask your grandparents what things cost when they were young and you'll hear numbers that sound made up. A cinema ticket for a few annas. A kilo of sugar for a couple of rupees. Gold at a few hundred rupees for ten grams.</p>
+      <p>They're not exaggerating. Prices go up, a little every year, and over decades the little adds up to a lot. This is <b>inflation</b>, and it means that a rupee you keep under the mattress buys a bit less every year that passes.</p>
     </div>
-  </main>
-  <footer class="footer">
-    <div class="wrap footer-inner"><a class="brand" href="/lrn/" aria-label="LRN home"><img src="../_shared/mark.svg" alt="" width="30" height="30"></a><p>General investing education. Examples use hypothetical returns and allocations.</p><a href="#top">Back to top</a></div>
-  </footer>
+  </div>
+  <div class="prose">
+    <p>In India, consumer prices have risen at roughly 6–7% a year on average over the last few decades, faster in the 1970s and 1980s, slower in recent years. That sounds small, but it compounds. At 6% a year, prices double in about 12 years. Something that cost ₹100 in 1979, when the Sensex stock index was born, costs somewhere around ₹2,500 today.</p>
+    <p>There's a handy shortcut for this called the <b>rule of 72</b>: divide 72 by a yearly percentage and you get roughly how many years it takes for something to double. At 6% inflation, prices double in 72 ÷ 6 = 12 years. At 8%, in 9 years. The same rule works in your favour for investment growth, as we'll see.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-melt">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Watch ₹1 lakh melt</figcaption>
+    <p class="fig-intro">Keep ₹1 lakh in cash and do nothing. Slide the years forward and see what it would buy, in today's money.</p>
+    <div class="melt">
+      <div class="note-stage"><div class="note" id="note"><span class="n-amt">₹1,00,000</span><span class="n-lab">face value</span></div></div>
+      <div>
+        <div class="ctrl col"><label for="r-my">Years from now</label><input type="range" id="r-my" min="0" max="40" step="1" value="10"><output id="o-my"></output></div>
+        <div class="ctrl col"><label for="r-inf">Inflation per year</label><input type="range" id="r-inf" min="2" max="10" step="0.5" value="6"><output id="o-inf"></output></div>
+        <div class="big-num" id="melt-num"></div>
+        <p class="read" id="melt-read"></p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>This is why "safe" isn't always safe. Money in a savings account earning 3% while prices rise at 6% is shrinking by about 3% a year in real terms, slowly but surely. Investors call the return after inflation the <b>real return</b>, and it's the only number that tells you whether you're actually getting richer.</p>
+    <p>So the first job of investing isn't to get rich. It's to <b>not get poorer</b>. And to beat inflation reliably over long periods, you need your money to own things that grow: businesses, mostly. But first, let's see what growth does over a very long time.</p>
+  </div>
+</section>
+
+<section class="sheet alt ledger" id="ch-franklin" data-ch="Franklin's 200-year experiment">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Franklin's 200-year experiment</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/franklin.jpg" alt="Portrait of Benjamin Franklin in a fur-collared coat by Joseph Duplessis" loading="lazy" width="1100" height="1360"><figcaption><b>Benjamin Franklin</b> 1706–1790 · Printer, scientist, diplomat and, in his will, a patient investor.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">When Benjamin Franklin died in 1790, his will contained a strange gift. He left £1,000 each to his birth city, Boston, and his adopted home, Philadelphia. But they weren't allowed to spend it.</p>
+      <p>The money was to be lent out to young tradesmen at interest, and the interest added to the fund, for a hundred years. Then the cities could spend part of it on public works. The rest had to keep growing for another hundred years. Franklin, who loved arithmetic, calculated that after two centuries each city's £1,000 would have grown into millions.</p>
+      <p>He was roughly right. The funds didn't grow as fast as Franklin hoped: there were mismanaged loans, changing laws and long stretches when the money barely earned anything. But in 1990, two hundred years after his death, the two funds were worth about <b>$6.5 million</b> in total, from a starting gift of £2,000. Boston's share was about $4.5 million; Philadelphia's about $2 million. Philadelphia's went largely to the Franklin Institute science museum, and Boston's helped found a technical college that still bears his name.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Franklin understood something that our brains find hard to grasp: growth that builds on itself starts painfully slowly and then becomes enormous. In the first year, ₹1 lakh growing at 10% earns ₹10,000. In year two it earns ₹11,000, because last year's growth is now growing too. By year 25, that same ₹1 lakh is earning over ₹90,000 a year on its own, more than nine times what it earned in year one. This is <b>compounding</b>: returns earning returns.</p>
+    <p>It's why the early years feel like nothing is happening, and why most people give up during them. In the chart below, look at how the gold area, the growth, starts as a sliver and ends up dwarfing everything you put in.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-grow">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> The compounding lab</figcaption>
+    <p class="fig-intro">Invest a lump sum, a monthly amount (a SIP, or systematic investment plan), or both. Blue is what you put in. Gold is what growth added.</p>
+    <canvas id="grow" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl4">
+      <div class="ctrl col"><label for="r-lump">Lump sum today</label><input type="range" id="r-lump" min="0" max="1000000" step="10000" value="100000"><output id="o-lump"></output></div>
+      <div class="ctrl col"><label for="r-sip">Monthly SIP</label><input type="range" id="r-sip" min="0" max="50000" step="500" value="5000"><output id="o-sip"></output></div>
+      <div class="ctrl col"><label for="r-yrs">Years</label><input type="range" id="r-yrs" min="1" max="40" step="1" value="25"><output id="o-yrs"></output></div>
+      <div class="ctrl col"><label for="r-gr">Yearly return</label><input type="range" id="r-gr" min="2" max="15" step="0.5" value="10"><output id="o-gr"></output></div>
+    </div>
+    <p class="read" id="grow-read"></p>
+    <p class="fig-note">Steady returns for illustration. Real markets go up and down a lot along the way, and taxes and fees reduce the final number.</p>
+  </figure>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/beurs.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>What You Can Own</h2><p>Shares, loans, gold and land</p></div>
+</section>
+
+<section class="sheet" id="ch-share" data-ch="A slice of a company">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>A slice of a company</h2>
+    <p class="dropcap">In 1602, the Dutch government did something new. To fund dangerous, expensive voyages to the spice islands of Asia, it chartered the <b>Dutch East India Company</b>, the VOC, and invited ordinary people to buy a piece of it.</p>
+    <p>Before then, merchants usually funded one voyage at a time: put money in, wait for the ship to return (or sink), split the profits, and close the venture. The VOC was different. It was a permanent company, and anyone could buy a share in it, from wealthy merchants to maids and craftsmen. More than a thousand people did in Amsterdam alone. And crucially, if you wanted your money back, you didn't have to wait for the company to pay you: you could sell your share to someone else.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/voc.jpg" alt="A handwritten VOC share receipt from 1606 on aged paper" loading="lazy" width="1100" height="801"><figcaption>A receipt for a VOC share from 1606, one of the oldest surviving share certificates in the world. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/beurs.jpg" alt="Emanuel de Witte's painting of merchants gathered in the arcaded courtyard of the Amsterdam Exchange" loading="lazy" width="1000" height="1051"><figcaption>The courtyard of the Amsterdam Exchange, painted by Emanuel de Witte in 1653. Traders met here every day to buy and sell VOC shares. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>So people needed a place to meet, and in 1611 Amsterdam opened a purpose-built exchange, arguably the world's first stock market. Every day at midday, traders crowded its courtyard to buy and sell VOC shares. The price rose and fell with news of ships, wars and spices. Almost everything about modern stock markets was invented there within a few decades.</p>
+    <h3>Under the banyan tree</h3>
+    <p>India's stock market began much the same way, two and a half centuries later. In the 1850s, a handful of share brokers in Bombay started meeting under a banyan tree near what is now Horniman Circle, in front of the Town Hall. As their numbers grew they moved from tree to tree, and in 1874 they settled on a street that came to be called <b>Dalal Street</b> (<em>dalal</em> means broker). In 1875 they formed the Native Share and Stock Brokers' Association, which became the <b>Bombay Stock Exchange</b>: the oldest stock exchange in Asia.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/dalal.jpg" alt="A blue street sign reading Dalal Street in Hindi and English" loading="lazy" width="1600" height="1200"><figcaption>Dalal Street, Mumbai: India's Wall Street. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/bse.jpg" alt="The Phiroze Jeejeebhoy Towers of the Bombay Stock Exchange, with its curved ground floor and illuminated BSE sign" loading="lazy" width="1800" height="1507"><figcaption>The Bombay Stock Exchange's Phiroze Jeejeebhoy Towers, completed in 1980. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>In 1986 the exchange launched the <b>Sensex</b>, an index tracking 30 of India's biggest companies, backdated so that it equalled 100 in 1978–79. By January 2026 it stood at about 85,800. That's an increase of more than 850 times in under 47 years, roughly 15% a year, and that's before counting the dividends companies paid out along the way.</p>
+
+    <h3>What you actually own</h3>
+    <p>When you buy a share, you're buying a tiny piece of a real business: its factories, brands, customers and, above all, its future profits. If the company has a billion shares and you own one, you own one-billionth of everything it earns.</p>
+    <p>Your return comes from three places. First, <b>dividends</b>: cash the company pays out of its profits. Second, <b>earnings growth</b>: as the business grows, each share's slice of profit gets bigger, and the share becomes worth more. Third, <b>valuation</b>: how much people are willing to pay for each rupee of profit. That's measured by the price-to-earnings ratio, or P/E, and it swings with optimism and fear. Over short periods, the third one dominates and prices bounce around wildly. Over long periods, the first two take over.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-src">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> Where a share's return comes from</figcaption>
+    <p class="fig-intro">A company over ten years. Set how fast its profits grow, how much it pays in dividends, and whether investors end up paying more or less for each rupee of profit.</p>
+    <div class="src">
+      <div>
+        <div class="ctrl col"><label for="r-eg">Profit growth per year</label><input type="range" id="r-eg" min="0" max="20" step="0.5" value="10"><output id="o-eg"></output></div>
+        <div class="ctrl col"><label for="r-dy">Dividend yield</label><input type="range" id="r-dy" min="0" max="5" step="0.25" value="1.25"><output id="o-dy"></output></div>
+        <div class="ctrl col"><label for="r-pe">P/E after 10 years (starts at 22)</label><input type="range" id="r-pe" min="10" max="40" step="1" value="22"><output id="o-pe"></output></div>
+      </div>
+      <div class="src-out" id="src-out"></div>
+    </div>
+    <p class="read" id="src-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Shares are also the riskiest common investment. Companies can shrink or go bankrupt, and if they do, shareholders are paid last, often nothing at all. That's the price of the higher long-run return. Hold that thought; we'll deal with it in Part Three.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-lend" data-ch="Lending: FDs and bonds">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>Lending: FDs and bonds</h2>
+    <p class="dropcap">The other big way to make money with money is to lend it.</p>
+    <p>When you put money in a <b>fixed deposit</b>, you're lending it to a bank for a fixed period at a fixed interest rate. A <b>bond</b> is the same idea, with the government or a company as the borrower: you lend them, say, ₹1,000 for ten years, and they promise to pay you interest every year (the <b>coupon</b>) and give back your ₹1,000 at the end. In India, the safest borrower is the central government, whose bonds are called government securities, or G-secs. Small savings schemes like PPF and the post office deposits are also, in effect, loans to the government.</p>
+    <p>Lending is safer than owning, because lenders get paid before shareholders, and the payments are agreed in advance. But the upside is capped: if the company triples its profits, the lender still just gets the agreed interest. And after inflation and tax, fixed deposits often earn a real return close to zero.</p>
+    <p>Bonds have one quirk that confuses almost everyone. Once a bond exists, it can be bought and sold, and its price moves <em>opposite</em> to interest rates. Suppose you own a bond paying 7%, and then interest rates rise so that new bonds pay 9%. Nobody will pay full price for your 7% bond when they could get 9% elsewhere, so its price falls until it's an equally good deal. When rates fall, the reverse happens.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-bond">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> The bond seesaw</figcaption>
+    <p class="fig-intro">You own a ₹1,000 bond that pays 7% a year (₹70) and has ten years left. Move the interest rate on new bonds and see what yours is worth.</p>
+    <canvas id="bond" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><label for="r-rate">Interest rate on new bonds</label><input type="range" id="r-rate" min="3" max="12" step="0.25" value="7"><output id="o-rate"></output></div>
+    <p class="read" id="bond-read"></p>
+  </figure>
+</section>
+
+<section class="sheet ledger" id="ch-gold" data-ch="Gold, land and the long race">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>Gold, land and the long race</h2>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/gold.jpg" alt="An open box of heavy gold bridal bangles and necklaces" loading="lazy" width="1800" height="1200"><figcaption>Bridal gold. Across South Asia, gold is jewellery, savings, insurance and inheritance all at once. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p class="dropcap">No country loves gold like India. Indian households are estimated to hold more than 20,000 tonnes of it, much of it as jewellery passed down through generations. For centuries, in a country where banks were scarce and governments came and went, gold was the savings account that couldn't be confiscated, devalued or defaulted on.</p>
+    <p>Gold has some real virtues. It tends to hold its value over very long periods, and it often rises when everything else is falling, which makes a small amount a useful shock absorber. Its price in rupees has also benefited from the rupee weakening against the dollar over the decades. And in 2025 it had a spectacular year.</p>
+    <p>But gold has one big weakness: <b>it doesn't produce anything</b>. A company earns profits and a bond pays interest, but a gold bar just sits there. Its entire return depends on someone paying more for it later. Over long periods, gold's growth has tended to be modest compared with businesses, with long dry spells: gold in rupees barely kept up with inflation between 1996 and 2005, and was cheaper in 2015 than it had been in 2012.</p>
+    <p>Real estate is the other Indian favourite. A home you live in is a wonderful thing, but as an investment, property is expensive to buy and sell, hard to diversify, hard to sell quickly when you need the money, and the rental yield on Indian homes is low, often around 2–3% a year. It can work, but it's not the easy, guaranteed winner it's often assumed to be.</p>
+    <p>So how have these choices actually done? Let's run the race.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-race2">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> ₹1 lakh in 1979: the long race</figcaption>
+    <p class="fig-intro">Suppose your grandparents had put ₹1 lakh into each option in 1979, when the Sensex began, and never touched it. Press play. (Rough, rounded figures; see the note below.)</p>
+    <canvas id="race2" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="race2-go">▶ Play 1979 → 2025</button><div class="segs sm" role="group" aria-label="Scale"><button type="button" class="seg on" data-sc="log">Log scale</button><button type="button" class="seg" data-sc="lin">Normal scale</button></div></div>
+    <p class="read" id="race2-read"></p>
+    <p class="fig-note">Sensex: index level only, so it leaves out dividends, which would add very roughly another 1–1.5% a year. Gold: approximate year-average prices for 10 g, with the late-2025 surge. Fixed deposit: a typical ~8% a year compounded, before tax. Inflation: ~7.2% a year. All before tax and costs. Past returns don't guarantee future ones.</p>
+  </figure>
+
+  <div class="prose">
+    <p>The shares won, by a mile, and that's the usual result over long periods in most countries with growing economies. The rest of this article is about how to actually earn that return, because the race above hides something important. The Sensex didn't go up in a nice smooth line. It went up like a staircase built by a drunk, with terrifying drops along the way. And most people who tried to ride it got thrown off.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/crash1929.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>The Rules of the Game</h2><p>Crashes, baskets, fees and your own brain</p></div>
+</section>
+
+<section class="sheet" id="ch-crash" data-ch="Crashes are normal">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Crashes are normal</h2>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/crash1929.jpg" alt="A huge crowd gathered on Wall Street outside the New York Stock Exchange during the 1929 crash" loading="lazy" width="1800" height="1418"><figcaption>Crowds outside the New York Stock Exchange during the crash of October 1929. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p class="dropcap">In 1992, a Bombay stockbroker named Harshad Mehta was the most famous man in Indian finance. He drove a Lexus, lived in a sea-facing flat with a golf putting green, and the press called him the "Big Bull." As he poured money into favoured shares, the Sensex more than doubled in a few months, reaching about 4,500 in April 1992.</p>
+    <p>Then the journalist Sucheta Dalal revealed where his money was coming from: he had been illegally diverting funds from the banking system, through loopholes in how banks traded government bonds with each other, to the tune of thousands of crores. The bubble burst. Within a year the Sensex had fallen by more than half.</p>
+    <p>That's what crashes look like from the inside: everyone is sure prices will keep rising, until suddenly everyone is sure they'll keep falling. And they happen far more often than most people expect. Over its history, the Sensex has fallen by more than half three separate times, and by 20–40% many more.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-crashes">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Four big falls, and the climb back</figcaption>
+    <p class="fig-intro">Tap each crash to see how far the Sensex fell, and how long it took to get back to where it was. (Approximate figures.)</p>
+    <div class="segs" role="group" aria-label="Crash"><button type="button" class="seg on" data-c="0">1992 · The Big Bull</button><button type="button" class="seg" data-c="1">2000 · Dot-com</button><button type="button" class="seg" data-c="2">2008 · Global crisis</button><button type="button" class="seg" data-c="3">2020 · Covid</button></div>
+    <canvas id="crashes" class="cv" width="1000" height="320"></canvas>
+    <p class="read" id="crash-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The most recent was the fastest. As Covid spread in early 2020, the Sensex fell from about 42,000 in January to 25,981 on 23 March 2020, the day India announced a nationwide lockdown: a drop of almost 39% in two months, including its worst single day ever. People who sold in panic locked in that loss. But by November 2020, just eight months later, the index was back above its January high. A year after the bottom, it was up around 90%.</p>
+    <p>Here's the key insight: <b>crashes are the price of admission</b>. Shares earn more than safe investments precisely <em>because</em> they sometimes fall terrifyingly. If they didn't, everyone would buy them, their prices would rise, and their future returns would shrink. The volatility isn't a flaw in the system. It's what you're being paid to sit through.</p>
+    <p>The question isn't whether you'll face a crash. You will, probably several. The question is what you'll do when it happens. Try it.</p>
+  </div>
+
+  <figure class="fig wide dark" id="fig-panic">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> The panic test</figcaption>
+    <p class="fig-intro">You've invested ₹10 lakh in an index fund. Press start and watch the years go by. At some point, the market will crash. You'll have to decide what to do.</p>
+    <canvas id="panic" class="cv" width="1000" height="360"></canvas>
+    <div class="panic-ctrl" id="panic-ctrl"><button type="button" class="btn" id="panic-go">▶ Start the clock</button></div>
+    <p class="read" id="panic-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt ledger" id="ch-basket" data-ch="Don't bet on one horse">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>Don't bet on one horse</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/markowitz.jpg" alt="Yearbook photograph of a young Harry Markowitz" loading="lazy" width="300" height="382"><figcaption><b>Harry Markowitz</b> 1927–2023 · As a 25-year-old student he worked out the maths of diversification, and won a Nobel Prize for it.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1952, a 25-year-old graduate student at the University of Chicago named <b>Harry Markowitz</b> published a fourteen-page paper called "Portfolio Selection." It put numbers on an old proverb: don't put all your eggs in one basket.</p>
+      <p>Markowitz showed that what matters isn't how risky each investment is on its own, but how they behave <em>together</em>. Two shares that each swing wildly can, combined, swing much less, as long as they don't swing at the same time. When one company has a bad year, another has a good one, and the bumps partly cancel out. Diversification, he showed, lets you reduce risk without giving up return. It's been called the only free lunch in finance. In 1990, Markowitz shared the Nobel Prize in economics for the idea.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>This matters because individual companies are far riskier than the market as a whole. Most of the Sensex's thirty original companies from 1986 are no longer in it; some shrank, some were taken over, some simply faded. Studies of US stocks have found that most individual shares over their lifetimes actually do worse than safe government bills, and that the market's entire long-run gain came from a small minority of spectacular winners. If you own just one or two shares, you're betting you've found one of those rare winners. If you own the whole market, you're guaranteed to own them all.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-div">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> One share vs many</figcaption>
+    <p class="fig-intro">200 investors each put ₹1 lakh into shares chosen at random and hold for ten years. Each dot is one investor's result. Change how many companies each one owns.</p>
+    <canvas id="div" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl"><label for="r-n">Companies per investor</label><input type="range" id="r-n" min="1" max="50" step="1" value="1"><output id="o-n">1</output></div>
+    <p class="read" id="div-read"></p>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-beat" data-ch="Can anyone beat the market?">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>Can anyone beat the market?</h2>
+    <p class="dropcap">If diversification is the answer, the obvious next step is to hire an expert to pick a diversified set of the <em>best</em> shares for you. That's what most mutual funds do. Surely a team of analysts who study companies all day can beat the average?</p>
+    <p>Mostly, no. In 1973, the Princeton economist Burton Malkiel argued in <em>A Random Walk Down Wall Street</em> that a blindfolded monkey throwing darts at the stock pages could pick a portfolio that would do just as well as the experts. His reasoning: share prices already reflect everything that's publicly known, because thousands of smart people are competing to find any bargain. So the price moves mainly in response to news nobody can predict.</p>
+    <p>The evidence has been brutal ever since. S&P Dow Jones Indices publishes a regular scorecard called SPIVA that compares actively managed funds with their benchmark index. In India, over the ten years to the end of 2025, roughly <b>three-quarters of large-company funds did worse than the index</b> they were trying to beat. Mid- and small-company funds did even worse. The pattern holds in almost every country SPIVA measures.</p>
+    <p>Why? It isn't that fund managers are stupid. It's that they're competing mainly against each other, so their average performance before costs is roughly the market average. Then they charge fees, which pushes the average below the market. And the few who do beat it in one period rarely keep doing it in the next.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/bogle.jpg" alt="Black and white photograph of John Bogle with arms crossed" loading="lazy" width="594" height="792"><figcaption><b>John C. Bogle</b> 1929–2019 · Founder of Vanguard and inventor of the first index fund for ordinary investors, mocked at the time as "Bogle's folly."</figcaption></figure>
+    <div class="prose">
+      <h3>Bogle's folly</h3>
+      <p>If you can't beat the market, why not just <em>buy</em> the market? In 1976, an American named <b>John Bogle</b>, who had just founded a fund company called Vanguard, launched the First Index Investment Trust. It didn't try to pick winners at all. It simply bought every company in the S&P 500 index in proportion to its size, and charged a tiny fee because it didn't need expensive analysts.</p>
+      <p>Wall Street laughed. Competitors called it "Bogle's folly"; a poster circulated in the industry declared index funds "un-American"; and the chairman of Fidelity said he couldn't believe most investors would be satisfied with merely average returns. Bogle hoped to raise $150 million and raised just $11.3 million. Today, index funds manage many trillions of dollars, and Bogle's idea is widely seen as the most important financial innovation for ordinary people of the past century.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/buffett.jpg" alt="Warren Buffett speaking at a conference" loading="lazy" width="1100" height="936"><figcaption><b>Warren Buffett</b> b. 1930 · One of the most successful stock pickers in history, who tells almost everyone else to buy an index fund.</figcaption></figure>
+    <div class="prose">
+      <h3>Buffett's million-dollar bet</h3>
+      <p>In 2007, Warren Buffett, perhaps the most famous stock-picker who ever lived, made a public bet. He wagered $1 million that a plain, low-cost S&P 500 index fund would beat any selection of hedge funds, the most expensive, exclusive money managers on Earth, over the next ten years. A firm called Protégé Partners took the bet and picked five funds of hedge funds.</p>
+      <p>The result wasn't close. From 2008 to 2017, the index fund returned about <b>7.1% a year</b>. Protégé's selections averaged about <b>2.2%</b> after their fees. Buffett gave his winnings to charity, and in his letters to shareholders he has repeatedly recommended that most people simply buy a low-cost index fund.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-bet">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> The bet, year by year</figcaption>
+    <p class="fig-intro">What $100 became under each side, using the average yearly returns from the bet. (The real path was bumpier: the hedge funds led in 2008, when markets crashed, and the index fund pulled ahead from 2011.)</p>
+    <canvas id="bet" class="cv" width="1000" height="260"></canvas>
+  </figure>
+
+  <div class="prose">
+    <h3>The quiet killer: fees</h3>
+    <p>A big part of the reason indexes win is cost. Every fund charges an annual fee called the <b>expense ratio</b>, taken out of your money whether the fund does well or badly. In India, a low-cost index fund might charge 0.1–0.3% a year; a traditional actively managed fund in a "regular" plan sold through a distributor can charge 1.5–2%. That gap sounds tiny. Over decades, compounding turns it into a fortune.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-fee">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> What fees really cost</figcaption>
+    <p class="fig-intro">Two funds earn the same return before fees. One charges more. Compare the endings.</p>
+    <canvas id="fee" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-fa">Cheap fund fee</label><input type="range" id="r-fa" min="0.05" max="1" step="0.05" value="0.2"><output id="o-fa"></output></div>
+      <div class="ctrl col"><label for="r-fb">Expensive fund fee</label><input type="range" id="r-fb" min="0.5" max="2.5" step="0.05" value="1.6"><output id="o-fb"></output></div>
+      <div class="ctrl col"><label for="r-fy">Years (₹10,000 a month)</label><input type="range" id="r-fy" min="5" max="40" step="1" value="30"><output id="o-fy"></output></div>
+    </div>
+    <p class="read" id="fee-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-brain" data-ch="Your own worst enemy">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Your own worst enemy</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/newton.jpg" alt="Portrait of Isaac Newton with long grey hair" loading="lazy" width="1100" height="1374"><figcaption><b>Isaac Newton</b> 1643–1727 · Explained gravity and the motion of the planets. Lost a fortune in the South Sea Bubble.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1720, Isaac Newton, the greatest scientist of his age and by then Master of the Royal Mint, owned shares in the South Sea Company, which had promised enormous profits from trade with South America. He sold early, at a healthy profit.</p>
+      <p>Then he watched the price keep climbing as all of London went mad for South Sea shares. Unable to bear watching his friends get rich, he bought back in, much nearer the top. When the bubble burst later that year, the shares collapsed. Newton reportedly lost around £20,000, a fortune at the time, and for the rest of his life, it's said, he couldn't bear to hear the company's name.</p>
+      <p>If the man who worked out the laws of gravity couldn't resist the crowd, the rest of us should be humble about our chances.</p>
+    </div>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/southsea.jpg" alt="William Hogarth's engraving The South Sea Scheme, showing a crowd around a merry-go-round of investors" loading="lazy" width="1800" height="1499"><figcaption>William Hogarth's satirical print <em>The South Sea Scheme</em>, 1721: Londoners ride a merry-go-round of speculation while honesty is whipped in the street. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/tulip.jpg" alt="Hendrik Pot's painting of a wagon of foolish speculators with a sail, driven by Flora, the goddess of flowers" loading="lazy" width="1800" height="1307"><figcaption>Hendrik Pot's <em>Flora's Wagon of Fools</em>, around 1640, mocking the Dutch tulip craze. Historians now think the mania was smaller than legend says, but the painting captures the mood. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>Psychologists now understand why markets make us act against our own interests. The most powerful force is <b>loss aversion</b>, which Daniel Kahneman and Amos Tversky documented in the late 1970s: losing ₹1,000 hurts roughly twice as much as gaining ₹1,000 feels good. So when prices fall, the pain pushes us to sell, just when shares are cheapest. And when prices soar, envy and fear of missing out push us to buy, just when they're most expensive. Exactly what Newton did.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-flip">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> Would you take this bet?</figcaption>
+    <p class="fig-intro">A fair coin is tossed once. Tails, you lose ₹1,000. Heads, you win… how much would it take for you to accept? Set your minimum.</p>
+    <div class="flip">
+      <div class="coin" id="coin"><span>₹</span></div>
+      <div>
+        <div class="ctrl col"><label for="r-win">Heads, I win at least</label><input type="range" id="r-win" min="500" max="4000" step="100" value="1000"><output id="o-win"></output></div>
+        <button type="button" class="btn" id="flip-go">That's my number</button>
+        <p class="read" id="flip-read"></p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The cost of these instincts can be measured. Every year, the research firm Morningstar compares the returns that funds earn with the returns their investors actually get, which depend on when they bought and sold. In its latest study, for the ten years to the end of 2025, American fund investors earned about <b>1.2 percentage points a year less</b> than the funds they owned, simply because they tended to buy after prices rose and sell after they fell. The gap was biggest for the most volatile funds. The investment worked; the investors' timing didn't.</p>
+    <p>The best defences are boring. Automate your investing so it happens without a decision (a monthly SIP is perfect for this). Don't check your portfolio every day; the more often you look, the more often you'll see losses. Write down your plan when you're calm, and follow it when you're not. And remember that a market crash is a sale: the same businesses, at lower prices.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/kahneman.jpg" alt="Photograph of Daniel Kahneman seated on a stage" loading="lazy" width="1100" height="733"><figcaption><b>Daniel Kahneman</b> 1934–2024 · Psychologist who won the Nobel Prize in economics for showing how real people make decisions.</figcaption></figure>
+    <div class="prose">
+      <p>Kahneman's work explains a strange fact about investing: unlike almost everything else in life, effort and activity don't reliably lead to better results. Trading more usually means paying more in costs and taxes, and acting more often on the very instincts that hurt us. In a well-known study of tens of thousands of American households, the economists Brad Barber and Terrance Odean found that the people who traded most earned the lowest returns. Patience, it turns out, is a skill.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/bull.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Your First Rupee</h2><p>How to actually start, in India</p></div>
+</section>
+
+<section class="sheet ledger" id="ch-start" data-ch="How to start">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>How to start</h2>
+    <p class="dropcap">India is in the middle of an investing boom. In September 2026, Indians put a record <b>₹32,490 crore</b> into mutual funds through SIPs in a single month, across roughly ten crore SIP accounts. A decade ago, most of that money would have gone into gold, property or fixed deposits. Here's how to join in sensibly.</p>
+    <h3>First, the order of operations</h3>
+    <p>Investing comes <em>fourth</em>, not first. Before you put a rupee into the stock market:</p>
+  </div>
+  <ol class="order" id="order">
+    <li><b>Build an emergency fund.</b> Keep three to six months of essential expenses somewhere safe and easy to reach, like a savings account, sweep FD or liquid fund. This stops a job loss or hospital bill from forcing you to sell investments in a crash.</li>
+    <li><b>Kill expensive debt.</b> Credit card debt in India typically costs around 36–42% a year. No investment reliably earns that. Paying it off is a guaranteed, risk-free return at that rate.</li>
+    <li><b>Get insured.</b> A pure term life insurance policy if anyone depends on your income, and health insurance for everyone. Avoid products that mix insurance and investment (many endowment and "money-back" policies), which usually do both jobs badly.</li>
+    <li><b>Now invest</b>, for goals more than three to five years away. Money you need sooner belongs in deposits or debt funds, not shares.</li>
+  </ol>
+  <div class="prose">
+    <h3>The Indian menu, simply</h3>
+  </div>
+  <div class="menu">
+    <div><span class="tag t-eq">Shares</span><h4>Index funds and ETFs</h4><p>Own the whole Nifty 50 or Sensex (or a broader index) for a tiny fee. The simplest, cheapest core for most people. Choose the <b>direct</b> plan, which skips the distributor commission.</p></div>
+    <div><span class="tag t-eq">Shares</span><h4>Active equity funds</h4><p>A manager picks shares. Some do well for a while; most trail the index over ten years after fees. If you use them, prefer direct plans and keep costs low.</p></div>
+    <div><span class="tag t-eq">Shares · tax</span><h4>ELSS</h4><p>Equity funds with a three-year lock-in that can cut your tax under the old tax regime.</p></div>
+    <div><span class="tag t-debt">Lending</span><h4>EPF and PPF</h4><p>EPF comes from your salary (8.25% in recent years). PPF is a 15-year government-backed account paying 7.1% recently, tax-free. Safe, steady, locked away.</p></div>
+    <div><span class="tag t-debt">Lending</span><h4>Fixed deposits and debt funds</h4><p>For near-term goals and your emergency fund. Interest is taxed at your income-tax slab rate.</p></div>
+    <div><span class="tag t-mix">Retirement</span><h4>NPS</h4><p>The National Pension System: a low-cost mix of shares and bonds for retirement, with extra tax benefits and limits on early withdrawal.</p></div>
+    <div><span class="tag t-gold">Gold</span><h4>Gold ETFs and gold funds</h4><p>Exposure to gold's price without making charges, purity worries or lockers. A small slice can steady a portfolio.</p></div>
+    <div><span class="tag t-no">Avoid</span><h4>Tips, F&O and "guaranteed" schemes</h4><p>SEBI studies found about nine in ten individual traders in futures and options lost money. Skip it while you're learning.</p></div>
+  </div>
+  <div class="prose">
+    <p>A note on tax, as of the 2024 Budget rules: gains on equity funds held for more than a year are taxed at 12.5%, but only on gains above ₹1.25 lakh in a financial year; gains on equity held for a year or less are taxed at 20%. Rules change often, so check the current position before you sell.</p>
+
+    <h3>How much in shares?</h3>
+    <p>The right mix depends on two things: <b>when you'll need the money</b>, and <b>how you'll behave when it falls</b>. Money for a goal 15 years away can ride out several crashes. Money for a house deposit in two years can't. And a mix you'll panic out of is worse than a more cautious one you'll actually stick with.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-mix">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> A starting mix</figcaption>
+    <p class="fig-intro">A rough starting point for one goal, based on common rules of thumb. It's not personal advice, but it shows how the two questions shape the answer.</p>
+    <div class="mixer">
+      <div>
+        <div class="ctrl col"><label for="r-h">When will you need this money?</label><input type="range" id="r-h" min="1" max="30" step="1" value="15"><output id="o-h"></output></div>
+        <p class="lbl2">If this money fell 30% in a year, you would…</p>
+        <div class="segs" role="group" aria-label="Temperament"><button type="button" class="seg" data-t="-1">Sell it all</button><button type="button" class="seg on" data-t="0">Worry, but hold</button><button type="button" class="seg" data-t="1">Buy more</button></div>
+        <p class="read" id="mix-read"></p>
+      </div>
+      <canvas id="donut" class="cv round" width="360" height="360"></canvas>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>Why a SIP works so well</h3>
+    <p>A SIP invests a fixed amount every month, automatically. Its hidden superpower is that it buys <b>more units when prices are low</b> and fewer when they're high, without you having to decide anything. It doesn't guarantee a profit, but it turns market falls from a source of fear into a quiet discount, and it keeps you investing through the moments when your instincts would tell you to stop.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-sip">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> A SIP through a bad year</figcaption>
+    <p class="fig-intro">₹5,000 a month into a fund whose price dips and recovers. Each bar shows how many units that month's ₹5,000 bought.</p>
+    <canvas id="sip" class="cv" width="1000" height="320"></canvas>
+    <p class="read" id="sip-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-scams" data-ch="Too good to be true">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Too good to be true</h2>
+  </div>
+  <div class="split">
+    <figure class="photo zoomable"><img src="img/ponzi.jpg" alt="Charles Ponzi seated at a desk in a light suit, writing" loading="lazy" width="600" height="360"><figcaption>Charles Ponzi at work in Boston, 1920. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1920, an Italian immigrant in Boston named Charles Ponzi promised investors a 50% return in 45 days. His story was that he could profit from international postal reply coupons, buying them cheaply abroad and redeeming them for more in America. There was a tiny grain of truth in it, but no way to make money at that scale.</p>
+      <p>What Ponzi actually did was pay earlier investors with money from newer ones. As long as new money kept pouring in faster than he had to pay out, everyone seemed to be getting rich, and the happy investors brought in their friends. Within months, tens of thousands of people had handed him millions of dollars. Then a newspaper investigation began, the new money dried up, and the whole thing collapsed in August 1920.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The trick now carries his name, and it has never gone away. In 2008, Bernie Madoff, a former chairman of the Nasdaq stock market, confessed that his famously steady investment business was a Ponzi scheme; investors' account statements showed some $65 billion that didn't exist. In India, collapses like the Saradha chit-fund scandal in 2013 wiped out the savings of huge numbers of small depositors in eastern India. Today the same promises arrive on WhatsApp and Telegram: "sure-shot" stock tips, trading groups promising 3% a week, fake apps showing fake profits.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/madoff.jpg" alt="Police photograph of Bernard Madoff" loading="lazy" width="903" height="1100"><figcaption>Bernie Madoff, 2009. His fraud ran for decades because its returns looked steady and modest, not spectacular. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/bubbles.jpg" alt="A 1901 cartoon of a bull blowing bubbles while a crowd of speculators reaches for them" loading="lazy" width="1800" height="1215"><figcaption>"Wall Street Bubbles: Always the Same," a 1901 cartoon by Udo Keppler. The bull blows; the crowd chases. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>The rules for protecting yourself are simple. <b>Guaranteed high returns don't exist</b>: anything promising much more than a government bond with no risk is lying, or taking risks it isn't telling you about. Be very suspicious of pressure to act fast, of returns that depend on recruiting others, and of anyone you can't verify. Check that advisers are registered with SEBI, the market regulator, and invest only through regulated platforms.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-flags">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> Red flag or fine?</figcaption>
+    <p class="fig-intro">Each card is something you might hear or read. Tap the verdict.</p>
+    <div class="flags" id="flags"></div>
+    <p class="read" id="flags-read"></p>
+  </figure>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="The whole plan on one page">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>The whole plan on one page</h2>
+    <p class="dropcap">Four hundred years after Amsterdam's merchants crowded into their courtyard to trade the first shares, the most reliable way to build wealth turns out to be almost embarrassingly simple. It isn't exciting. It doesn't make good television. It works.</p>
+  </div>
+  <ol class="plan">
+    <li><b>Start now, with whatever you have.</b> Time is the ingredient you can't buy later. Asha beat Ravi with less money.</li>
+    <li><b>Protect the base first.</b> Emergency fund, no expensive debt, proper insurance.</li>
+    <li><b>Own businesses for the long run</b>, because cash and deposits barely keep up with inflation.</li>
+    <li><b>Diversify widely and cheaply.</b> A low-cost index fund owns the winners for you.</li>
+    <li><b>Keep fees low.</b> Every 1% a year compounds into a fortune lost.</li>
+    <li><b>Automate it and leave it alone.</b> A monthly SIP, checked a few times a year.</li>
+    <li><b>Expect crashes, and don't sell in them.</b> They're the price of admission.</li>
+    <li><b>Ignore anything that sounds too good to be true.</b> It is.</li>
+  </ol>
+  <div class="prose">
+    <p>Franklin's money took two hundred years to make its point. Yours won't need to. But it will need patience, which is the one thing the market can't give you and can't take away. Be the patient rupee.</p>
+  </div>
+
+  <div class="quiz-wrap" id="fig-quiz">
+    <h3 class="qz-h">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Burton Malkiel, <em>A Random Walk Down Wall Street</em> (1973; many editions).</li>
+      <li>John C. Bogle, <em>The Little Book of Common Sense Investing</em> (2007).</li>
+      <li>Morgan Housel, <em>The Psychology of Money</em> (2020).</li>
+      <li>Monika Halan, <em>Let's Talk Money</em> (2018): an excellent Indian personal-finance guide.</li>
+      <li>Harry Markowitz, "Portfolio Selection," <em>Journal of Finance</em> 7 (1952).</li>
+      <li>Daniel Kahneman and Amos Tversky, "Prospect Theory," <em>Econometrica</em> (1979); Kahneman, <em>Thinking, Fast and Slow</em> (2011).</li>
+      <li>S&P Dow Jones Indices, <em>SPIVA India Scorecard</em>, year-end 2025.</li>
+      <li>Warren Buffett, Berkshire Hathaway shareholder letter for 2017 (on the ten-year bet); Long Now Foundation, Long Bets record.</li>
+      <li>Morningstar, <em>Mind the Gap</em> (ten years to 31 December 2025).</li>
+      <li>Brad Barber and Terrance Odean, "Trading Is Hazardous to Your Wealth," <em>Journal of Finance</em> (2000).</li>
+      <li>Hendrik Bessembinder, "Do Stocks Outperform Treasury Bills?" <em>Journal of Financial Economics</em> (2018).</li>
+      <li>Lodewijk Petram, <em>The World's First Stock Exchange</em> (2014), on the VOC and Amsterdam.</li>
+      <li>Anne Goldgar, <em>Tulipmania</em> (2007), on what really happened in 1637.</li>
+      <li>Sucheta Dalal and Debashis Basu, <em>The Scam</em> (1993), on Harshad Mehta.</li>
+      <li>Britannica and contemporary reporting on Benjamin Franklin's bequest to Boston and Philadelphia.</li>
+      <li>BSE Sensex historical data; Business Standard and Outlook Money on the Sensex at 40; historical gold price tables (₹937/10 g in 1979).</li>
+      <li>AMFI monthly data (SIP inflows, September 2026); Income Tax Department FAQs on the 2024 capital gains changes; SEBI study on individual traders in equity F&O (2023, 2024).</li>
+    </ul>
+    <p><b>Disclaimer:</b> this article is for education, not personal financial advice. Figures are rounded and illustrative, returns are never guaranteed, and past performance does not predict the future. Consider your own situation, or a SEBI-registered adviser, before investing.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:KGVI_rupee_1_note_obverse.jpg">KGVI rupee 1 note obverse</a> · <a href="https://commons.wikimedia.org/wiki/File:BenFranklinDuplessis.jpg">BenFranklinDuplessis</a> · <a href="https://commons.wikimedia.org/wiki/File:Emanuel_de_Witte_-_De_binnenplaats_van_de_beurs_te_Amsterdam.jpg">Emanuel de Witte - De binnenplaats van de beurs te Amsterdam</a> · <a href="https://commons.wikimedia.org/wiki/File:VOC_aandeel_9_september_1606.jpg">VOC aandeel 9 september 1606</a> · <a href="https://commons.wikimedia.org/wiki/File:Dalal_Street_sign.jpg">Dalal Street sign</a> · <a href="https://commons.wikimedia.org/wiki/File:BSE_-_Bombay_Stock_Exchange_Building.jpg">BSE - Bombay Stock Exchange Building</a> · <a href="https://commons.wikimedia.org/wiki/File:Bridal_gold_jewellery_in_Bangladeshi_wedding.jpg">Bridal gold jewellery in Bangladeshi wedding</a> · <a href="https://commons.wikimedia.org/wiki/File:Crowds_gathering_outside_New_York_Stock_Exchange.jpg">Crowds gathering outside New York Stock Exchange</a> · <a href="https://commons.wikimedia.org/wiki/File:Harry_Markowitz_1945_yearbook_photo.jpg">Harry Markowitz 1945 yearbook photo</a> · <a href="https://commons.wikimedia.org/wiki/File:Photo_of_a_John_C._Bogle_By_Bill_Cramer.jpg">Photo of a John C. Bogle By Bill Cramer</a> · <a href="https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg">Warren Buffett at the 2015 SelectUSA Investment Summit</a> · <a href="https://commons.wikimedia.org/wiki/File:Isaac_Newton_by_James_Thronill%2C_after_Sir_Godfrey_Kneller.jpg">Isaac Newton by James Thronill, after Sir Godfrey Kneller</a> · <a href="https://commons.wikimedia.org/wiki/File:William_Hogarth_-_The_South_Sea_Scheme.png">William Hogarth - The South Sea Scheme</a> · <a href="https://commons.wikimedia.org/wiki/File:Hendrik_Gerritsz._Pot_001.jpg">Hendrik Gerritsz. Pot 001</a> · <a href="https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327).jpg">Daniel Kahneman (3283955327)</a> · <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Bull_in_front_of_BSE_Mumbai.jpg">Statue of Bull in front of BSE Mumbai</a> · <a href="https://commons.wikimedia.org/wiki/File:Charles_Ponzi.jpg">Charles Ponzi</a> · <a href="https://commons.wikimedia.org/wiki/File:BernardMadoff.jpg">BernardMadoff</a> · <a href="https://commons.wikimedia.org/wiki/File:Wall_Street_bubbles_-_Always_the_same_-_Keppler_1901.jpg">Wall Street bubbles - Always the same - Keppler 1901</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
 </body>
 </html>
