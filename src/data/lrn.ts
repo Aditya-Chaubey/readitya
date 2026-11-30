@@ -26,6 +26,32 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'start-a-business',
+    title: 'Open for Business: How to Start a Business From Scratch',
+    deck: 'Finding a problem worth solving, proving someone will pay, unit economics, break-even, pricing and cash flow, structures and paperwork in India, funding, first customers, why businesses die and when to quit your job, told through one home baker\'s first year.',
+    topic: 'Money',
+    date: '2026-11-30',
+    minutes: 60,
+    interactives: 15,
+    cover: '/lrn/_covers/start-a-business.svg',
+    bg: '#1d2b26',
+    fg: '#f6efe3',
+    accent: '#f0b429',
+  },
+  {
+    slug: 'fno',
+    title: 'The Other Side of the Trade: F&O, Explained',
+    deck: 'A beginner\'s guide to futures and options: from Thales\'s olive presses and Osaka\'s rice exchange to Black–Scholes and India\'s weekly-expiry boom, why roughly nine in ten individual traders lose, who wins instead, what actually works, and what technology can and can\'t do.',
+    topic: 'Money',
+    date: '2026-11-30',
+    minutes: 65,
+    interactives: 15,
+    cover: '/lrn/_covers/fno.svg',
+    bg: '#0e1014',
+    fg: '#e7eaf0',
+    accent: '#ff5a1f',
+  },
+  {
     slug: 'negotiate',
     title: 'Across the Table: How to Negotiate Anything',
     deck: 'Interests, walk-away alternatives, anchors, fairness, FBI listening skills and concessions, with the research behind them, famous deals from Camp David to the Cuban missile crisis, and practice rounds from a rent talk to a street-market haggle.',

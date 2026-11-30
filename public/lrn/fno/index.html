@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Other Side of the Trade: F&amp;O Trading, Explained — lrn</title>
+<meta name="description" content="A beginner's guide to futures and options: what they are, where they came from, how they're priced, why nine in ten individual traders in India lose money, who wins instead, what actually works, and what technology can and can't do.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fno.css">
+<script src="fno.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">The Other Side of the Trade</span>
+  <span class="ticker" id="ticker" aria-hidden="true"></span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="tape" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 26 · Money</p>
+    <h1 id="title"><span class="t1">The Other Side</span> <span class="t2">of the Trade</span></h1>
+    <p class="sub">F&amp;O trading, explained from scratch</p>
+    <p class="deck">Futures and options are 2,500-year-old ideas that now fit in your phone. This is a complete beginner's guide: what the words mean, how the machinery works, why roughly nine in ten individual traders in India lose money, who is on the other side of their trades, which strategies actually hold up, and what technology can and can't do for you.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-30">November 2026</time> · 65 min · 15 interactives</p>
+  </div>
+  <div class="hero-pnl" id="hero-pnl" aria-hidden="true"><span>Nifty 25000 CE · expiry today</span><b id="hp-px">₹6.00</b><i id="hp-ch"></i></div>
+  <a class="hero-cue" href="#story">Take the trade ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Tuesday, 2:40 pm">
+  <div class="prose">
+    <p class="dropcap">It's a Tuesday afternoon in Indore, and Karan has fifty minutes left to get rich.</p>
+    <p>He's 24, works in sales, and keeps a trading app on the first screen of his phone. Tuesday is expiry day for Nifty options, the day this week's contracts die. The Nifty 50 index is at 24,880. Karan thinks it's about to jump.</p>
+    <p>So he buys the "25,000 call" for ₹6. That gives him the right to the index's gains above 25,000, but only until 3:30 pm today. Options trade in fixed bundles called lots, and one Nifty lot is 65 units, so each lot costs him 65 × ₹6 = ₹390. He buys 100 lots. Total: <b>₹39,000</b>, about a month of his salary.</p>
+    <p>If the Nifty closes at 25,100, each unit is worth ₹100 at expiry, and his ₹39,000 becomes ₹6.5 lakh. He's seen screenshots of exactly this on Telegram. He's done it once before, for a smaller amount, and he hasn't stopped thinking about it since.</p>
+    <p>At 3:30 pm the Nifty closes at 24,930. It went up, as he predicted, just not far enough. His options expire worthless. The ₹39,000 is gone, plus a few hundred rupees in charges and taxes.</p>
+  </div>
+
+  <aside class="callout"><b>Karan isn't real, but his trade is.</b> He's a composite. His numbers, though, are what SEBI's own studies describe again and again: young, buying cheap options, close to expiry, and losing.</aside>
+
+  <div class="prose">
+    <p>Here's the question this whole article is built around: <b>who got Karan's ₹39,000?</b></p>
+    <p>Every option that someone buys, someone else sold. In this case the seller was very likely not a person at all. It was probably software, running on a server in a rack a few metres from the exchange's own computers in Mumbai. That server sold Karan the option, hedged its risk in microseconds, and did the same with tens of thousands of other Karans that afternoon.</p>
+    <p>Futures and options, "F&amp;O" in Indian market slang, are not a scam. They're among the most useful financial tools ever invented. Farmers, airlines, banks and fund managers use them every day to protect themselves. They also happen to be the most efficient machine yet built for moving money from people who don't understand them to people who do.</p>
+    <p>This guide will make you one of the people who understands them. We'll start 2,500 years ago with a philosopher and some olive presses, build up the machinery piece by piece, follow India's journey to becoming the world's busiest options market, count who wins and who loses, and then look honestly at what works, including what computers can and can't do. By the end you'll be able to look at any F&amp;O trade and tell who's likely on the other side, and why.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/dojimapng.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Machinery</h2><p>Promises, futures, options and prices</p></div>
+</section>
+
+<section class="sheet" id="ch-promise" data-ch="A promise about the future">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>A promise about the future</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/thales.jpg" alt="A weathered Roman marble head of Thales of Miletus, bearded, in a museum display" loading="lazy" width="1100" height="1586"><figcaption><b>Thales of Miletus</b> c. 624–546 BCE · A Roman-era marble head of the philosopher who, according to Aristotle, made a fortune from olive presses.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">The first derivatives trade in recorded history was made by a philosopher who was tired of being mocked for being poor.</p>
+      <p>Thales of Miletus lived in what is now western Turkey around 600 BCE. He's often called the first Greek philosopher. People liked to point out that all his thinking hadn't made him any money. So, as Aristotle tells it in his <em>Politics</em>, Thales decided to prove a point.</p>
+      <p>Reading the stars (or, more likely, the weather), he became convinced that next year's olive harvest would be huge. In the winter, when nobody wanted olive presses, he paid small deposits to their owners in Miletus and Chios for the right to use them at harvest time. Because it was winter and no one was bidding against him, the deposits were cheap.</p>
+      <p>The harvest came in enormous. Suddenly everybody needed a press at once. Thales held the rights to most of them, and he rented them out "at any rate he pleased." Aristotle's moral: philosophers could be rich if they wanted to. It just wasn't what they cared about.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Look at what Thales actually bought. Not olives, and not presses. He bought a <b>right</b>: the right, but not the obligation, to use the presses later at a price agreed today. If the harvest had been poor, he'd simply have walked away and lost his deposits. That's exactly what an option is, two and a half thousand years before the word existed.</p>
+    <p>A <b>derivative</b> is any contract whose value <em>derives</em> from something else, called the <b>underlying</b>. The underlying might be olives, rice, wheat, oil, a currency, a single company's shares, or a stock index like the Nifty 50. The contract itself is just a promise about the future. That's the whole idea. Everything else is detail.</p>
+  </div>
+
+  <figure class="photo zoomable"><img src="img/olivepress.jpg" alt="A large wooden beam olive press with a stone base inside a dim stone workshop" loading="lazy" width="1100" height="733"><figcaption>A wooden olive press in a 17th-century workshop in Trsteno, Croatia. Thales's presses would have been simpler, but the economics were the same: idle all year, desperately needed at harvest. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <div class="prose">
+    <h3>Why anyone would want one</h3>
+    <p>The simplest derivative is a <b>forward contract</b>, and it exists because of a problem that every farmer understands.</p>
+    <p>Imagine a wheat farmer in Madhya Pradesh in November. She's sowing now, but she won't sell her crop until April. If the price of wheat falls by then, a good year could become a disaster. Meanwhile, a flour miller in Indore has the opposite fear: if wheat prices rise by April, his margins vanish.</p>
+    <p>So they shake hands on a deal: in April, she'll sell him 100 quintals at ₹2,400 a quintal, whatever the market price is then. Neither is gambling. Both are giving up the chance of a lucky break in exchange for certainty. That's called <b>hedging</b>, and it's the reason derivatives exist at all.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-forward">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> The farmer and the miller</figcaption>
+    <p class="fig-intro">They agree today on ₹2,400 a quintal for 100 quintals in April. Drag April's market price and see what each of them gets, with and without the contract.</p>
+    <canvas id="fwd" class="cv" width="1000" height="340"></canvas>
+    <div class="ctrl"><label for="r-harv">Market price in April</label><input type="range" id="r-harv" min="1600" max="3200" step="25" value="2000"><output id="o-harv"></output></div>
+    <p class="read" id="fwd-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Notice what the contract does. Whatever happens, the farmer ends up with ₹2.4 lakh and the miller pays ₹2.4 lakh. Whatever one gains versus the market, the other loses, rupee for rupee. A derivative never creates money. It only moves risk, and money, from one side to the other. Remember that. It's the most important sentence in this article.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Rice tickets in Osaka</h3>
+    <p>Forwards have one big weakness: you have to trust the other person. If wheat soars to ₹3,200, the farmer is sorely tempted to "forget" the deal and sell to someone else. And you can't easily pass a handshake deal to a third party.</p>
+    <p>The first people to solve this at scale were rice merchants in 18th-century Osaka. In Japan, samurai were paid in rice, so rice was effectively money, and Osaka was where it was traded. Merchants at the Dojima rice market began trading paper receipts for rice that hadn't been delivered yet, and then contracts on future rice that were never meant to be delivered at all, just settled in cash.</p>
+    <p>In 1730 the shogunate officially recognised the Dojima Rice Exchange. It had standard contract sizes, fixed delivery dates, and clearing houses that stood between buyers and sellers. Historians generally call it the world's first organised futures market.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/dojimaprint.jpg" alt="A Japanese woodblock print showing traders in kimono gathered on the wooden floor of the Dojima rice market" loading="lazy" width="1100" height="1466"><figcaption>The Dojima rice market, from Utagawa Kunikazu's <em>One Hundred Views of Naniwa</em> (Osaka), 1860s. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/osakarice.jpg" alt="Black and white photograph of a dense crowd of men in hats packed into a two-storey hall with balconies" loading="lazy" width="572" height="436"><figcaption>The Dojima Rice Exchange in 1914, still packed. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>A century later, the same need appeared on the other side of the world. In the 1840s, grain from the American Midwest was pouring into Chicago faster than the city could store it. Prices crashed at harvest and soared in spring. In 1848 a group of merchants founded the <b>Chicago Board of Trade</b>, and by 1865 it had formalised standardised grain contracts called <b>futures</b>, with rules requiring both sides to post a deposit called <b>margin</b>.</p>
+    <p>For the next 150 years, that's what derivatives trading looked like: hundreds of men in coloured jackets in an octagonal pit, shouting and signalling prices with their hands. The technology has changed completely. The logic hasn't changed at all.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/wheatpit.jpg" alt="Black and white photograph of traders in suits and hats packed together, arms raised, shouting in the wheat pit" loading="lazy" width="1280" height="974"><figcaption>The wheat pit of the Chicago Board of Trade, around 1920. Traders bid by shouting and signalling with their hands, a system called "open outcry." <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-futures" data-ch="Futures: the promise, standardised">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Futures: the promise, standardised</h2>
+    <p class="dropcap">A <b>futures contract</b> is a forward contract with the handshake replaced by an exchange. You agree to buy or sell something on a fixed future date at a price agreed today, but every term except the price is standardised, so anyone can trade with anyone.</p>
+    <p>In India today, most futures trading is on the Nifty 50 index, the Bank Nifty index, and around 200 individual stocks. Here's the vocabulary you'll need, using a Nifty future as the example:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Underlying</dt><dd>The thing the contract is about. Here, the Nifty 50 index.</dd></div>
+    <div><dt>Lot size</dt><dd>You can't buy "one Nifty." You trade in lots, set by the exchange. Since January 2026, one Nifty lot is <b>65 units</b>.</dd></div>
+    <div><dt>Contract value</dt><dd>Price × lot size. At a Nifty of 25,000, one lot controls 25,000 × 65 = <b>₹16.25 lakh</b> of index.</dd></div>
+    <div><dt>Expiry</dt><dd>The day the contract ends. Nifty contracts expire on Tuesdays: monthly futures on the last Tuesday of the month.</dd></div>
+    <div><dt>Settlement</dt><dd>Index futures are <b>cash-settled</b>. Nobody delivers 50 companies' shares; you just receive or pay the difference. Stock futures in India are physically settled if you hold them to expiry.</dd></div>
+    <div><dt>Long / short</dt><dd>Buying a future ("going long") means you profit if the price rises. Selling one ("going short") means you profit if it falls, even if you never owned anything.</dd></div>
+  </dl>
+  <div class="prose">
+    <h3>The clearing house: nobody has to trust anybody</h3>
+    <p>The real genius of a futures exchange is invisible. When you buy a Nifty future, you don't actually have a contract with the seller. A <b>clearing corporation</b> (NSE Clearing, for NSE) steps into the middle. It becomes the seller to every buyer and the buyer to every seller. If your counterparty goes bust, that's the clearing house's problem, not yours.</p>
+    <p>To protect itself, the clearing house demands two things.</p>
+    <p>First, <b>margin</b>: a deposit you must post before you trade. For a Nifty future it's typically somewhere around 10 to 15 percent of the contract value, so roughly ₹2 lakh to control ₹16 lakh. This is set by a risk model that estimates how much the contract could plausibly lose in a day or two.</p>
+    <p>Second, <b>mark-to-market</b>. Every evening, every open futures position is revalued at the day's settlement price, and the profit or loss is paid in cash. If you're long and the Nifty rose 100 points, ₹6,500 (100 × 65) lands in your account tonight. If it fell 100 points, ₹6,500 leaves it. Losers pay winners daily, so debts never pile up.</p>
+    <p>And if your losses eat into your margin, your broker asks you to top it up. That's a <b>margin call</b>. If you can't pay, the broker closes your position for you, usually at the worst moment.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-margin">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Ride a futures contract for a week</figcaption>
+    <p class="fig-intro">You've put ₹2.5 lakh into your account and bought (or sold) one Nifty futures lot at 25,000. The exchange needs about ₹2 lakh as margin. Step through the week one day at a time and watch the cash move every evening.</p>
+    <div class="seg" id="mtm-side" role="group" aria-label="Position"><button type="button" class="on" data-v="1">Long (bought)</button><button type="button" data-v="-1">Short (sold)</button></div>
+    <canvas id="mtm" class="cv" width="1000" height="360"></canvas>
+    <div class="btns"><button type="button" class="btn" id="mtm-next">Next day ›</button><button type="button" class="btn ghost" id="mtm-reset">Start again</button></div>
+    <p class="read" id="mtm-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Leverage: the word that explains everything</h3>
+    <p>Here's why futures are so seductive. With ₹2 lakh of margin, you control ₹16 lakh of index. That's about <b>8× leverage</b>. If the Nifty rises 2%, your contract gains ₹32,500, which is a 16% return on your margin. In a day.</p>
+    <p>The same arithmetic works in reverse, and it works faster than people expect. A 2% fall costs you 16% of your margin. A 5% fall, which happens to the Nifty a few times a decade and occasionally in a single day, wipes out 40%. A futures position doesn't care whether you were "right in the long run." Mark-to-market settles the score every single evening.</p>
+    <p>India has actually reduced leverage a lot. Until 2020, brokers commonly let traders take intraday positions worth 20 or 30 times their money. SEBI's "peak margin" rules, phased in during 2020 and 2021, now require the full margin to be in your account before you trade. Eight times is still plenty to ruin someone.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-options" data-ch="Options: the right, not the obligation">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Options: the right, not the obligation</h2>
+    <p class="dropcap">A future is an obligation: both sides must go through with it. An <b>option</b>, like Thales's deposit on the presses, splits the deal unevenly. The buyer gets a <b>right</b>. The seller takes on an <b>obligation</b>. The buyer pays the seller a fee for this, called the <b>premium</b>.</p>
+    <p>There are only two kinds:</p>
+  </div>
+  <div class="two-up">
+    <div class="kind call"><h4>Call option</h4><p>The right to <b>buy</b> the underlying at a fixed price, called the <b>strike price</b>, until expiry. You buy a call if you think the price will go <b>up</b>.</p><p class="eg">Karan's 25,000 call: if the Nifty finishes at 25,100, the call is worth 100 points.</p></div>
+    <div class="kind put"><h4>Put option</h4><p>The right to <b>sell</b> the underlying at the strike price until expiry. You buy a put if you think the price will go <b>down</b>, or to insure something you own.</p><p class="eg">A 25,000 put: if the Nifty finishes at 24,700, the put is worth 300 points.</p></div>
+  </div>
+  <div class="prose">
+    <p>The easiest way to understand an option is to think of it as <b>insurance</b>. A put is literally an insurance policy on a falling price. The buyer pays a small, known premium. The seller is the insurance company: it pockets the premium and hopes nothing bad happens, but if disaster strikes, it pays out, possibly far more than the premium.</p>
+    <p>That's the crucial asymmetry:</p>
+    <ul class="ticks">
+      <li><b>Option buyers</b> can lose at most the premium they paid. Their possible gain can be very large.</li>
+      <li><b>Option sellers</b> (also called "writers") can gain at most the premium they received. Their possible loss can be very large, in theory unlimited for a call.</li>
+    </ul>
+    <p>Because a seller's risk is open-ended, the exchange makes sellers post a large margin, much like a futures trader. Buyers just pay the premium up front. This is why so many small traders buy options: it's the only side they can afford. Keep that in mind; it will matter a lot in Part Three.</p>
+    <h3>The hockey stick</h3>
+    <p>Traders draw options with a <b>payoff diagram</b>: your profit or loss at expiry (up the side) against the underlying's price at expiry (along the bottom). Each of the four basic positions makes a shape like a hockey stick: flat on one side, sloped on the other. Try them.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-payoff">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> Four hockey sticks</figcaption>
+    <p class="fig-intro">Strike 25,000, premium ₹150 a unit, one lot of 65. Pick a position, then drag across the chart (or use the slider) to choose where the Nifty finishes on expiry day.</p>
+    <div class="seg" id="pay-kind" role="group" aria-label="Position"><button type="button" class="on" data-v="lc">Buy a call</button><button type="button" data-v="lp">Buy a put</button><button type="button" data-v="sc">Sell a call</button><button type="button" data-v="sp">Sell a put</button></div>
+    <canvas id="pay" class="cv drag" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-exp">Nifty at expiry</label><input type="range" id="r-exp" min="24000" max="26000" step="10" value="25300"><output id="o-exp"></output></div>
+    <p class="read" id="pay-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Two things to notice. First, a buyer's line and a seller's line are exact mirror images. Every rupee one gains, the other loses. Second, each line crosses zero at the <b>breakeven</b>: for a call, strike plus premium (25,150); for a put, strike minus premium (24,850). The Nifty doesn't just have to move in your direction. It has to move far enough to pay for the premium.</p>
+    <p>That was Karan's problem. He was right about the direction. The Nifty rose 50 points. But he needed it to rise 126 points just to break even, and he had fifty minutes.</p>
+    <h3>Reading an option chain</h3>
+    <p>Open any broker's app and you'll find an <b>option chain</b>: a table with strike prices down the middle, calls on the left, and puts on the right. It looks intimidating, but it's built from three ideas.</p>
+    <p><b>Moneyness.</b> A call with a strike below the current price is <b>in the money</b> (ITM): it would be worth something if it expired right now. A call with a strike above the current price is <b>out of the money</b> (OTM). The strike nearest the current price is <b>at the money</b> (ATM). For puts it's the other way round.</p>
+    <p><b>Intrinsic value</b> is what the option would be worth if it expired this second. A 24,800 call with the Nifty at 25,000 has 200 points of intrinsic value. An OTM option has none.</p>
+    <p><b>Time value</b> is everything else in the price. It's what you pay for the chance that things move your way before expiry. Karan's ₹6 was pure time value, and it was about to run out.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-chain">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> A live-ish option chain</figcaption>
+    <p class="fig-intro">A simplified Nifty chain, with prices from a standard pricing model. Move the Nifty and watch the in-the-money shading move with it. Tap any price to split it into intrinsic value and time value.</p>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-cs">Nifty now</label><input type="range" id="r-cs" min="24600" max="25400" step="10" value="25000"><output id="o-cs"></output></div>
+      <div class="ctrl col"><label for="r-cd">Days to expiry</label><input type="range" id="r-cd" min="0" max="30" step="1" value="7"><output id="o-cd"></output></div>
+    </div>
+    <div class="chain-wrap"><table class="chain" id="chain"><thead><tr><th colspan="2" class="cl">CALLS</th><th>Strike</th><th colspan="2" class="pt">PUTS</th></tr><tr><th>Price</th><th>Delta</th><th></th><th>Price</th><th>Delta</th></tr></thead><tbody></tbody></table></div>
+    <div class="split-bar" id="chain-split"></div>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-pricing" data-ch="What is an option worth?">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>What is an option worth?</h2>
+    <p class="dropcap">For most of history, nobody knew how to price an option properly. Traders guessed, using rules of thumb and gut feel. Then, in 1973, two papers and one building changed finance forever.</p>
+    <p>In April 1973, the <b>Chicago Board Options Exchange</b> opened in what had been a members' smoking lounge at the Board of Trade. It was the first exchange to trade standardised stock options. On its first day, 911 contracts changed hands, on just 16 stocks, and only calls. (Puts arrived in 1977.)</p>
+    <p>A few weeks later, the <em>Journal of Political Economy</em> published "The Pricing of Options and Corporate Liabilities" by Fischer Black and Myron Scholes. Robert Merton, at MIT, published a related paper the same year extending the maths. Together they gave the world the <b>Black–Scholes model</b>: a formula that takes five inputs and spits out what an option should cost.</p>
+  </div>
+  <div class="split rev">
+    <div class="gallery-2 tight">
+      <figure class="pcard zoomable"><img src="img/scholes.jpg" alt="Myron Scholes in a blue blazer, gesturing as he speaks" loading="lazy" width="1100" height="736"><figcaption><b>Myron Scholes</b> b. 1941 · Co-author of the formula.</figcaption></figure>
+      <figure class="pcard zoomable"><img src="img/merton.jpg" alt="Portrait of Robert C. Merton in a dark suit and red tie, smiling" loading="lazy" width="1100" height="1467"><figcaption><b>Robert C. Merton</b> b. 1944 · Extended it and shared the Nobel.</figcaption></figure>
+    </div>
+    <div class="prose">
+      <p>The key insight was beautiful. You can build a portfolio of the underlying shares and cash that behaves exactly like the option, adjusting it continuously as the price moves. If you can copy an option perfectly, it must cost the same as the copy. No guessing, no opinions about whether the market will rise.</p>
+      <p>Traders adopted it almost overnight. Within a few years, people on the floor were carrying calculators and printed sheets of Black–Scholes prices. Scholes and Merton won the Nobel Prize in economics in 1997. Black had died in 1995; the prize isn't awarded posthumously, but the committee went out of its way to mention him.</p>
+      <p>Hold on to that Nobel. We'll meet Scholes and Merton again in Chapter 9, in a less flattering story.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The five ingredients</h3>
+    <p>You don't need the formula. You need to understand what it says, because those five ingredients explain almost everything that happens to an option's price:</p>
+    <ol class="steps">
+      <li><b>The underlying's price.</b> Calls get more valuable as it rises; puts as it falls.</li>
+      <li><b>The strike price.</b> The further out of the money, the cheaper the option, because it needs a bigger move to pay off.</li>
+      <li><b>Time to expiry.</b> More time means more chance of a big move, so more value. This is the one that bit Karan.</li>
+      <li><b>Volatility.</b> How much the price is expected to jump around. The more uncertain the future, the more an option is worth, to buyers and sellers alike.</li>
+      <li><b>Interest rates.</b> A small effect; we'll mostly ignore it.</li>
+    </ol>
+    <p>Four of these you can look up. Volatility is the odd one out, because it's about the future, and nobody knows the future. So traders run the formula backwards: they take the option's actual market price and work out what volatility it implies. That's called <b>implied volatility</b>, or IV. It's the market's collective guess about how wild things will get. The <b>India VIX</b>, often called the "fear index," is built from exactly this: the implied volatility of Nifty options. It jumps when markets panic.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-price">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> The pricing lab</figcaption>
+    <p class="fig-intro">A Nifty 25,000 call, priced with Black–Scholes. The orange curve is today's price; the dashed hockey stick is what it will be worth at expiry. Move the sliders and watch the curve sink toward the stick as time runs out.</p>
+    <canvas id="bs" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-bs">Nifty now</label><input type="range" id="r-bs" min="24000" max="26000" step="10" value="25000"><output id="o-bs"></output></div>
+      <div class="ctrl col"><label for="r-bd">Days to expiry</label><input type="range" id="r-bd" min="0" max="60" step="1" value="30"><output id="o-bd"></output></div>
+      <div class="ctrl col"><label for="r-bv">Implied volatility</label><input type="range" id="r-bv" min="8" max="40" step="1" value="14"><output id="o-bv"></output></div>
+    </div>
+    <div class="greeks" id="greeks"></div>
+  </figure>
+
+  <div class="prose">
+    <h3>The Greeks</h3>
+    <p>Traders measure an option's sensitivity to each ingredient with a set of numbers named, mostly, after Greek letters. You'll see them in every option chain. Four matter:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Delta (Δ)</dt><dd>How much the option moves when the underlying moves one point. A delta of 0.5 means a 100-point Nifty rise adds about 50 points to the option. It's also a rough estimate of the chance the option finishes in the money.</dd></div>
+    <div><dt>Gamma (Γ)</dt><dd>How fast delta itself changes. Gamma is highest for at-the-money options near expiry, which is why they swing so violently on expiry day.</dd></div>
+    <div><dt>Theta (Θ)</dt><dd>How much value the option loses each day just from time passing. It's always working against the buyer and for the seller.</dd></div>
+    <div><dt>Vega (ν)</dt><dd>How much the price changes for each 1-point change in implied volatility. Buy options when IV is high, and even if you're right about the direction, a fall in IV can wipe out your gain. Traders call this an "IV crush."</dd></div>
+  </dl>
+  <div class="prose">
+    <h3>The melting ice cube</h3>
+    <p>Theta deserves its own picture, because it's the single most important fact for an option buyer to understand. An option is a wasting asset. Every day, some of its time value melts away, and the melting speeds up as expiry approaches. An at-the-money option loses value slowly a month out, then faster and faster, and then collapses in the last few days.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-theta">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Thirty days of melting</figcaption>
+    <p class="fig-intro">Three Nifty calls bought 30 days before expiry, with the Nifty sitting still at 25,000 the whole time. Press play and watch what time alone does to them.</p>
+    <canvas id="theta" class="cv" width="1000" height="340"></canvas>
+    <div class="btns"><button type="button" class="btn" id="th-play">▶ Play 30 days</button><span class="read inline" id="th-read"></span></div>
+  </figure>
+
+  <div class="prose">
+    <p>Look at the far out-of-the-money option. It's cheap because it's mostly hope, and hope is exactly what time destroys. That's why "cheap" options are rarely a bargain. On expiry day, an option like Karan's is a lottery ticket with a few hours left on it, and the market prices it accordingly.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/nse.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>India Goes All In</h2><p>From badla to the world's busiest options market</p></div>
+</section>
+
+<section class="sheet" id="ch-india" data-ch="From badla to the busiest market on Earth">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>From badla to the busiest market on Earth</h2>
+    <p class="dropcap">India has traded promises about the future for centuries, in cotton, jute, pepper and opium. But for most of the twentieth century, the government distrusted forward trading as gambling, and in 1969 it banned forward trading in shares altogether.</p>
+    <p>Speculators found a way round it anyway. On the Bombay Stock Exchange a home-grown system called <b>badla</b> let traders carry their positions forward from one settlement period to the next by paying (or earning) a fee, which worked a lot like an informal futures market. It had no clearing house, little transparency, and a habit of amplifying scams. SEBI banned it in 1994, allowed a modified version back, and finally replaced it for good in 2001.</p>
+    <p>By then, India had built the real thing. A SEBI committee chaired by economist L.C. Gupta recommended in 1998 that exchange-traded derivatives be introduced, starting with index futures. On <b>12 June 2000</b>, the National Stock Exchange launched Nifty futures (the BSE had launched Sensex futures three days earlier). Index options followed in June 2001, and options and futures on individual stocks in July and November that year.</p>
+    <p>For more than a decade, F&amp;O stayed a fairly specialised world of brokers, institutions and full-time traders. Then three things happened at once.</p>
+  </div>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/kamath.jpg" alt="Black and white photograph of Nithin Kamath in sunglasses and a polo shirt, smiling outdoors" loading="lazy" width="1100" height="1650"><figcaption><b>Nithin Kamath</b> · Co-founder of Zerodha (2010), whose flat ₹20-a-trade model reshaped Indian broking.</figcaption></figure>
+    <div class="prose">
+      <p><b>First, trading became nearly free.</b> In 2010, Nithin and Nikhil Kamath founded Zerodha, a "discount broker" charging a flat ₹20 per trade instead of a percentage. Others copied the model. Opening an account went from paperwork and a branch visit to ten minutes on a phone with Aadhaar and a selfie.</p>
+      <p><b>Second, options got weekly.</b> In 2016 the NSE launched weekly options on Bank Nifty, so a contract that used to last a month now lasted days. Nifty weeklies followed in 2019. Then came weeklies on more indices on both exchanges, until by 2023 there was an index expiry on <em>every single weekday</em>. Every day was expiry day somewhere.</p>
+      <p><b>Third, the pandemic.</b> In 2020, millions of young Indians were stuck at home, markets were whipsawing, and social media was full of people posting screenshots of overnight profits. Demat accounts exploded from about 4 crore in early 2020 to well over 15 crore within four years.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>The result was something the world had never seen. Options are counted by the number of contracts traded, and by 2024 roughly <b>nine of every ten stock-index option contracts traded anywhere on Earth</b> were traded on the NSE. That number flatters India, because Indian contracts are small: by money traded, US options markets are still several times larger. But by any measure, India had become the world's busiest options casino, and almost all of the activity was in index options expiring within days.</p>
+    <p>Regulators watched this with growing alarm. In 2023, 2024, 2025 and 2026, SEBI published studies of what was actually happening to individual traders. Their findings, which we'll go through in detail in the next chapter, were brutal. In late 2024 SEBI began to tighten the rules, and kept tightening.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-timeline">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Twenty-six years of Indian F&amp;O</figcaption>
+    <p class="fig-intro">Tap any milestone to see what changed and why it mattered.</p>
+    <div class="tl" id="tl"><div class="tl-track"></div></div>
+    <div class="tl-card" id="tl-card" aria-live="polite"></div>
+  </figure>
+
+  <div class="prose">
+    <h3>The rules today</h3>
+    <p>If you open an F&amp;O account in India at the end of 2026, these are the main rules you'll be playing under, most of them introduced since November 2024:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Bigger contracts</dt><dd>New index contracts must be worth at least ₹15 lakh when introduced (up from ₹5 lakh), so lots got bigger. Nifty's lot went to 75, and was later trimmed to 65 from January 2026 as the index rose.</dd></div>
+    <div><dt>One weekly expiry per exchange</dt><dd>Only one weekly index contract each: Nifty on NSE, expiring on Tuesdays; Sensex on BSE, on Thursdays. The others went monthly.</dd></div>
+    <div><dt>Premium up front</dt><dd>Option buyers must pay the full premium in advance; no borrowed money.</dd></div>
+    <div><dt>Expiry-day guardrails</dt><dd>Extra margin on short options on expiry day, and no margin benefit for spreads across expiries on the day one leg expires.</dd></div>
+    <div><dt>Higher tax on trading</dt><dd>From 1 April 2026, Securities Transaction Tax (STT) is 0.05% on futures sold and 0.15% on the premium of options sold, up from 0.02% and 0.1%.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>The intent is clear: make it harder and more expensive to buy cheap, short-lived lottery tickets. It's had an effect. Options volumes fell sharply in 2025, Brazil's B3 overtook the NSE as the world's biggest derivatives exchange by contracts traded for part of that year, and the number of active individual traders dropped. But as we'll see, the people still trading kept losing at almost exactly the same rate.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/cbotdisplay.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>Who Wins, and Why</h2><p>Counting the money on both sides</p></div>
+</section>
+
+<section class="sheet" id="ch-count" data-ch="Count the losers">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Count the losers</h2>
+    <p class="dropcap">Most debates about trading are fought with anecdotes. India is unusual because its regulator went and counted. SEBI took data from the largest brokers, covering millions of individual traders, and added up every profit, every loss and every rupee of charges. It has now done this four times.</p>
+  </div>
+  <div class="stats">
+    <div><b>89%</b><span>of individual F&amp;O traders lost money in FY22 (SEBI's first study, 2023)</span></div>
+    <div><b>93%</b><span>lost money over the three years FY22 to FY24, about ₹2 lakh each on average</span></div>
+    <div><b>91%</b><span>lost money in FY25, with net losses of over ₹1 lakh crore</span></div>
+    <div><b>87.7%</b><span>lost money in FY26, even after all the new rules; losses ₹91,685 crore</span></div>
+  </div>
+  <div class="prose">
+    <p>Read those numbers slowly. Over FY22 to FY24, individual traders lost a combined <b>₹1.81 lakh crore</b> after costs. Only about <b>1%</b> of them made a profit of more than ₹1 lakh over those three years. And here's the part that should worry anyone thinking "I'll be in the 7%": <b>three in four</b> of the traders who lost money in two straight years kept on trading in the third.</p>
+    <p>The FY26 study, published in August 2026, adds detail. Options accounted for 92% of individuals' losses. Traders under 30 made up 43% of all individual traders, up from 31% in FY22, and 88.5% of them lost money. The average loss per losing trader actually <em>rose</em> slightly, to about ₹1.17 lakh.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-hundred">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> A hundred traders</figcaption>
+    <p class="fig-intro">Each square is one individual F&amp;O trader. Pick a SEBI study and watch who ends the period with less money than they started with.</p>
+    <div class="seg" id="hd-yr" role="group" aria-label="Study"><button type="button" data-v="0">FY22</button><button type="button" class="on" data-v="1">FY22–24</button><button type="button" data-v="2">FY25</button><button type="button" data-v="3">FY26</button></div>
+    <div class="hundred" id="hundred" aria-hidden="true"></div>
+    <p class="read" id="hd-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>So who's on the other side?</h3>
+    <p>Remember the most important sentence in this article: a derivative never creates money, it only moves it. If individuals lost ₹1 lakh crore, somebody else collected it. SEBI's studies say who, and there are four main winners.</p>
+  </div>
+  <ol class="winners">
+    <li><b>Proprietary traders and foreign funds.</b> In FY24, while individuals lost about ₹75,000 crore, proprietary trading firms ("props," which trade their own money) made gross profits of about ₹33,000 crore, and foreign portfolio investors about ₹28,000 crore. And <b>97%</b> of the FPI profits and <b>96%</b> of the prop profits went to firms using <b>algorithmic trading</b>.</li>
+    <li><b>The government.</b> Every option sold pays STT, and every trade pays GST on the charges and stamp duty.</li>
+    <li><b>Brokers and exchanges.</b> Brokerage, exchange transaction fees and clearing charges. Over FY22 to FY24, individuals paid more than <b>₹50,000 crore</b> in transaction costs. In FY26, about ₹25,000 crore.</li>
+    <li><b>A very small number of skilled individuals,</b> who mostly behave like the props: systematic, well-capitalised, and on the selling side of lottery tickets.</li>
+  </ol>
+  <div class="prose">
+    <p>Put simply: the money flows from people trading by instinct on their phones to firms trading by algorithm on servers next to the exchange, with a toll paid to brokers, exchanges and the government on every trip. The next four chapters explain the four reasons why: costs, lottery tickets, hidden tail risk and speed.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-costs" data-ch="The house always takes its cut">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>The house always takes its cut</h2>
+    <p class="dropcap">Imagine a game where two players flip a coin for ₹100, and a dealer takes ₹2 from each of them every flip. Neither player has an edge. Both slowly go broke. The dealer gets rich without ever caring who wins.</p>
+    <p>F&amp;O trading between equally skilled people is exactly that game. Before you've made a single good or bad decision, every round trip (buying and then selling) costs you:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Brokerage</dt><dd>Typically a flat ₹20 per order at discount brokers, so ₹40 for a round trip.</dd></div>
+    <div><dt>STT</dt><dd>0.15% of the premium when you sell an option (since April 2026), and 0.15% of the intrinsic value if an option is exercised at expiry.</dd></div>
+    <div><dt>Exchange charges</dt><dd>About 0.035% of premium on NSE options, plus a tiny SEBI fee.</dd></div>
+    <div><dt>GST</dt><dd>18% on brokerage and exchange charges.</dd></div>
+    <div><dt>Stamp duty</dt><dd>0.003% of premium on the buy side.</dd></div>
+    <div><dt>The spread</dt><dd>The hidden one. You buy at the seller's asking price and sell at the buyer's bid price, so you lose the gap between them every round trip. In thin, far-out strikes the gap can be a big share of the price.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Each charge is small. But active traders trade a lot, and small numbers multiplied by hundreds of trades become big numbers. Build your own trading habit below and see what it costs before you've won or lost a single rupee on direction.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-costs">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> The toll booth</figcaption>
+    <p class="fig-intro">You trade Nifty options with ₹2 lakh of capital. Set your habits. The calculator uses the post-April-2026 charges above and assumes the bid–ask spread costs you 20 paise per unit on each side.</p>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-tpd">Round trips per day</label><input type="range" id="r-tpd" min="1" max="20" step="1" value="4"><output id="o-tpd"></output></div>
+      <div class="ctrl col"><label for="r-lots">Lots per trade</label><input type="range" id="r-lots" min="1" max="20" step="1" value="3"><output id="o-lots"></output></div>
+      <div class="ctrl col"><label for="r-prem">Option price</label><input type="range" id="r-prem" min="5" max="300" step="5" value="80"><output id="o-prem"></output></div>
+      <div class="ctrl col"><label for="r-days">Trading days a year</label><input type="range" id="r-days" min="20" max="240" step="10" value="200"><output id="o-days"></output></div>
+    </div>
+    <canvas id="costs" class="cv" width="1000" height="230"></canvas>
+    <p class="read" id="cost-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>For most active retail traders, costs alone eat a large part of their capital every year. So to break even, you don't just have to be better than average. You have to be better than average by enough to pay the toll, against opponents who pay far less. Big firms pay lower rates, often <em>earn</em> the spread instead of paying it, and trade with money that doesn't need to pay rent.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-lottery" data-ch="The lottery ticket">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>The lottery ticket</h2>
+    <p class="dropcap">Why do people buy lottery tickets, when everyone knows the lottery pays out far less than it takes in? Because a ticket costs ₹100 and could become ₹1 crore. The tiny chance of a life-changing win feels worth more than its mathematical value. Economists have measured this all over the world, and it has a name: <b>the longshot bias</b>.</p>
+    <p>Horse-racing bettors show it most clearly. They consistently overpay for long-shot horses and underpay for favourites. Options traders do exactly the same thing. Cheap, far out-of-the-money options with days or hours to expiry are the long shots of the market. They're what Karan bought. And they're what the people on the other side are delighted to sell.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/slot.jpg" alt="Two brightly lit slot machines in a casino with flashing reels and jackpot displays" loading="lazy" width="1037" height="778"><figcaption>Small stake, flashing lights, a small chance of a huge payout. A far out-of-the-money option on expiry day has the same economics. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>There's a second, subtler reason buyers lose. Study after study, in the US, Europe and India, has found that index options are, on average, slightly <b>overpriced</b>. The volatility the market implies (and charges for) tends to be higher than the volatility that actually turns up. That makes sense: sellers are providing insurance, and insurers charge more than the expected payout, because they're taking on the risk of catastrophe. Economists call the gap the <b>volatility risk premium</b>.</p>
+    <p>So the option buyer is fighting three things at once: theta melting the price every hour, an average built-in overcharge, and costs on every trade. The occasional huge win is real. That's what keeps people coming back. But over many tickets, the arithmetic grinds the other way.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-lottery">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> A year of lottery tickets</figcaption>
+    <p class="fig-intro">Every week, a trader puts ₹5,000 into Nifty calls about 1% out of the money, bought a day before expiry. The simulated market has realistic jumps and no trend. The options are priced at a modest premium to the volatility that actually turns up, plus costs. Run one trader's year, then a thousand traders.</p>
+    <canvas id="lot" class="cv" width="1000" height="360"></canvas>
+    <div class="btns"><button type="button" class="btn" id="lot-one">Run one year</button><button type="button" class="btn ghost" id="lot-k">Run 1,000 traders</button></div>
+    <p class="read" id="lot-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Run it a few times and the pattern is always the same. Most weeks the tickets expire worthless. Every so often one pays off many times over, and those are the weeks people remember and screenshot. Across a thousand traders, a few end the year well up. Most end it down. And the average trader, the one that really matters, loses.</p>
+    <p>If you take one thing from this chapter: <b>buying cheap options near expiry is the losing side of a game designed by people who do this for a living.</b> You may win sometimes. You are not likely to win over time.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-steam" data-ch="Pennies in front of a steamroller">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Pennies in front of a steamroller</h2>
+    <p class="dropcap">If buying options is a losing game, the obvious conclusion is: be the casino. Sell options instead. Collect the premium week after week and let theta and the volatility risk premium work for you.</p>
+    <p>Sellers do win most of the time. A trader who sells options well out of the money on both sides (called a <b>short strangle</b>) might collect premium nine weeks out of ten. The equity curve looks wonderful: a smooth line up and to the right. Many retail sellers describe it as a salary.</p>
+    <p>Then one week, the market moves five percent instead of one. Traders have a phrase for this strategy: <b>picking up pennies in front of a steamroller</b>. History is full of people who were flattened.</p>
+  </div>
+
+  <div class="story-card">
+    <figure class="photo zoomable"><img src="img/barings.jpg" alt="A 1920s oil painting of four partners of Baring Brothers seated and standing around a desk in a wood-panelled office" loading="lazy" width="1100" height="722"><figcaption>Partners of Baring Brothers in the 1920s, painted by Ambrose McEvoy. The bank had helped finance the Louisiana Purchase a century earlier. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <h3>1995: The man who broke Barings</h3>
+      <p>Barings was Britain's oldest merchant bank, 233 years old, and banker to the royal family. In Singapore it employed a 28-year-old derivatives trader named Nick Leeson, who was supposed to be doing low-risk arbitrage between exchanges.</p>
+      <p>Instead, Leeson was hiding losses in a secret error account, number 88888. To make the money back, he sold huge numbers of Nikkei index options in a <b>short straddle</b>, a bet that the Japanese market would stay roughly where it was, around 19,000.</p>
+      <p>At 5:46 am on 17 January 1995, a powerful earthquake struck Kobe, killing more than 6,000 people. The Nikkei fell sharply in the days that followed. Leeson's options losses ballooned, and he doubled down, buying Nikkei futures in a desperate bet on a rebound that didn't come.</p>
+      <p>By late February his losses were £827 million, more than the bank's entire capital. Barings collapsed on 26 February 1995 and was sold to the Dutch bank ING for £1.</p>
+    </div>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/kobe.jpg" alt="A collapsed section of elevated highway lying across a street in Kobe, with crushed vehicles beneath it" loading="lazy" width="1500" height="1000"><figcaption>Kobe on the morning of 17 January 1995. The earthquake that devastated the city also finished off Barings. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <div class="prose">
+    <h3>1998: The Nobel prize-winners</h3>
+    <p>Remember Myron Scholes and Robert Merton? In 1994 they became partners in a hedge fund called <b>Long-Term Capital Management</b>, founded by the star bond trader John Meriwether. LTCM made bets that were each individually small and "almost certain" to pay off, many of them effectively selling insurance against market turmoil, and it multiplied them with enormous leverage. It made around 40% a year in its first years.</p>
+    <p>Then in August 1998 Russia defaulted on its debt, and markets did what the models said was nearly impossible: everything moved against LTCM at once. It lost about $4.6 billion in under four months. The Federal Reserve Bank of New York organised a $3.6 billion rescue by fourteen banks, because LTCM was so entangled with Wall Street that its collapse threatened the whole system. A year after their Nobel, the formula's authors had learned that a model is only as good as its assumptions about rare events.</p>
+    <h3>2018: The rogue wave</h3>
+    <p>In November 2018, a Florida fund manager named James Cordier, who sold options on oil and natural gas futures for about 300 clients, posted a tearful video on YouTube. A sudden spike in natural gas prices had wiped out his clients' accounts, and reportedly left some owing money to their brokers. He called it a "rogue wave." His firm had marketed option selling as a high-probability strategy. Statistically, it was. Until it wasn't.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-steam">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> The seller's salary</figcaption>
+    <p class="fig-intro">A trader starts with ₹10 lakh and sells a Nifty strangle every week: a call and a put about 3% out of the money, with no protection. Like many, they add a lot for every ₹1.25 lakh in the account as it grows. Watch two years. Then try a different two years, or add protection.</p>
+    <canvas id="steam" class="cv" width="1000" height="360"></canvas>
+    <div class="btns"><button type="button" class="btn" id="st-play">▶ Play two years</button><button type="button" class="btn ghost" id="st-new">Different two years</button><label class="chk"><input type="checkbox" id="st-hedge"> Buy protection (an iron condor)</label></div>
+    <p class="read" id="st-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>This is the honest picture of option selling. On average, sellers do earn a premium; that's the volatility risk premium at work, and it's why the big firms sell. But they survive the steamroller because they hedge constantly, spread their risk across thousands of positions, keep most of their capital in reserve, and have models that cut positions before the losses become fatal. An individual selling naked options with most of their capital on margin is running the casino without the vault.</p>
+    <p>The check-box above shows the simplest fix: also buy cheaper options further out, to cap the damage. You give up some premium every week, but the steamroller can no longer flatten you. That's called <b>defined risk</b>, and we'll come back to it in Part Four.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-speed" data-ch="The speed of light">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>The speed of light</h2>
+    <p class="dropcap">The fourth reason retail traders lose is the one they can see least: they are trading against machines that are faster, cheaper and better informed, in a game where milliseconds matter.</p>
+    <p>Indian exchanges, like most exchanges, offer <b>co-location</b>: trading firms can rent rack space for their servers inside the exchange's own data centre, metres from the matching engine that pairs buyers with sellers. Their orders travel through a short fibre-optic cable. Yours travels from your phone, over the mobile network, to your broker's servers, through its risk checks, and only then to the exchange.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/racks.jpg" alt="A long, brightly lit aisle between rows of white server cabinets in a data centre" loading="lazy" width="1800" height="1201"><figcaption>A data-centre aisle in India. The fastest traders don't sit at desks; they rent racks like these as close to the exchange as possible. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/fiber.jpg" alt="A cut fibre-optic ribbon cable showing coloured inner strands" loading="lazy" width="1100" height="284"><figcaption>Fibre-optic cable. Light in glass travels about 20 cm per nanosecond, so in high-frequency trading, the length of a cable is a competitive advantage. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>How much faster? A typical retail order through a phone app takes somewhere in the tens to hundreds of milliseconds to reach the exchange. A co-located algorithm can see a price change, decide and respond in a few <em>microseconds</em>, thousands of times faster. By the time your order arrives, the price you saw has already been acted on.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-latency">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> The race you didn't know you were in</figcaption>
+    <p class="fig-intro">Big news hits. A phone trader and a co-located algorithm both react at once. Speeds are typical orders of magnitude, not measurements of any particular firm, and the race is slowed down enormously so you can see it.</p>
+    <canvas id="lat" class="cv" width="1000" height="300"></canvas>
+    <div class="btns"><button type="button" class="btn" id="lat-go">▶ Fire both orders</button></div>
+    <p class="read" id="lat-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Speed is only part of it. The big firms also have models that reprice every option on the chain thousands of times a second; the ability to hedge instantly in futures; huge capital to spread across positions; much lower costs per trade; and teams of mathematicians whose only job is to find patterns in how people like Karan trade. They don't need to predict where the Nifty is going. They make money by being the counterparty to people who think they can.</p>
+    <p>Speed has also caused scandals. In 2015, a whistleblower alleged that some brokers had gained unfair early access to NSE's co-location systems. SEBI later found lapses at the exchange and penalised it, and the case wound through appeals for years.</p>
+    <h3>The Jane Street order</h3>
+    <p>In July 2025, SEBI issued an extraordinary interim order against Jane Street, one of the world's biggest trading firms. SEBI alleged that on certain expiry days, the firm bought large amounts of Bank Nifty stocks and futures in the morning to push the index up, while building a much bigger options position that profited if the index fell, and then sold in the afternoon, pushing it down. SEBI said the group's Indian index-options profits from January 2023 to March 2025 were about ₹43,000 crore, and it ordered ₹4,844 crore of allegedly unlawful gains impounded.</p>
+    <p>Jane Street denied wrongdoing, deposited the money in escrow and was allowed back into the market while it contested the case. Whatever the final verdict, the order gave a glimpse of the scale on the other side. The firms making money from India's options market measure it in thousands of crores. The millions of individuals losing it measure their losses a few thousand rupees at a time.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/farmer.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>What Actually Works</h2><p>Hedging, defined risk, expectancy and survival</p></div>
+</section>
+
+<section class="sheet" id="ch-hedge" data-ch="Back to what derivatives are for">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Back to what derivatives are for</h2>
+    <p class="dropcap">After three chapters of carnage, you might think the lesson is "never touch F&amp;O." That's not quite right. The lesson is: <b>use derivatives for what they were invented for.</b> Thales wasn't gambling on olives. The Osaka merchants and the Chicago farmers weren't chasing screenshots. They were managing risk.</p>
+    <p>The best-supported uses of options for an individual look nothing like Karan's trade. They're slow, boring, and built around something you already own.</p>
+  </div>
+  <div class="two-up">
+    <div class="kind put"><h4>Protective put: insurance</h4><p>Say you have ₹16 lakh in a Nifty index fund and you're nervous about the next three months, but you don't want to sell (and pay tax). Buy one Nifty put lot a few percent below the market. If the market crashes, the put gains roughly what your fund loses below the strike. If it doesn't, you've paid a premium, just like a car insurance policy you didn't claim on.</p></div>
+    <div class="kind call"><h4>Covered call: renting out your upside</h4><p>You own shares (or the index) and sell a call above the current price. You collect the premium now. If the price rises past the strike, your gains are capped there, but you keep the premium. It's a way of earning a little extra income in exchange for giving up big rallies. Your downside is just like owning the shares, slightly cushioned.</p></div>
+  </div>
+  <div class="prose">
+    <p>These aren't magic. Insurance costs money, and a protective put bought every month for years would be a steady drag on returns. A covered call lags badly in a strong bull market. But they do something genuinely useful, which is to <em>reshape your risk</em>, and you understand exactly what you're giving up. The CBOE has published buy-write (covered call) and put-write indices on the S&amp;P 500 since the 2000s. Over long periods, studies found returns roughly in line with the index but with smaller swings, though both lag in strong rallies and still fall in crashes.</p>
+    <h3>Spreads: defined risk</h3>
+    <p>The other big idea is to combine options so that both your maximum loss and your maximum gain are known before you trade. A <b>bull call spread</b>, for example, means buying one call and selling another at a higher strike. The call you sell pays for part of the one you buy, and in return your profit is capped. You can't lose more than the net premium. Iron condors (the "protected strangle" from Chapter 9) work the same way for sellers.</p>
+    <p>Defined-risk strategies don't make you smarter. They make it impossible for one bad week to end your trading life. Build a few and compare their shapes:</p>
+  </div>
+
+  <figure class="fig wide" id="fig-builder">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> The strategy shelf</figcaption>
+    <p class="fig-intro">Classic option strategies on the Nifty at 25,000, priced 30 days from expiry. The chart shows profit or loss at expiry for one lot of 65. The panel shows the numbers that matter: maximum profit, maximum loss, and where you break even.</p>
+    <div class="seg wrap" id="sb-kind" role="group" aria-label="Strategy"></div>
+    <canvas id="sb" class="cv drag" width="1000" height="380"></canvas>
+    <div class="sb-panel" id="sb-panel"></div>
+  </figure>
+
+  <div class="prose">
+    <p>A useful habit: before you place any trade, draw its payoff, and say out loud the worst thing that can happen and how much it costs. If the answer to the second question is "I'm not sure" or "everything," don't place the trade.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-edge" data-ch="Edge, expectancy and staying alive">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>Edge, expectancy and staying alive</h2>
+    <p class="dropcap">Professional traders don't talk about whether a trade "worked." They talk about <b>expectancy</b>: how much a strategy makes or loses on average per trade, if you repeated it many times.</p>
+    <p>The formula is simple:</p>
+  </div>
+  <p class="formula">Expectancy = (win rate × average win) − (loss rate × average loss) − costs</p>
+  <div class="prose">
+    <p>A strategy that wins 40% of the time can be excellent, if its wins are three times its losses. A strategy that wins 90% of the time can be a disaster, if its losses are fifteen times its wins (hello, steamroller). Win rate on its own tells you almost nothing. That's why "90% accuracy!" in a Telegram channel's bio should make you more suspicious, not less.</p>
+    <p>Positive expectancy, sometimes called an <b>edge</b>, is necessary, but it isn't enough. You also have to survive long enough for the edge to show up. Even a genuinely good strategy has losing streaks, and if you bet too much on each trade, a normal streak can wipe you out before the averages save you. That's called <b>risk of ruin</b>, and it's controlled by <b>position sizing</b>: how much you risk on any single trade.</p>
+    <p>Most professional traders risk somewhere around 0.5% to 2% of their capital on any one trade. It sounds absurdly cautious. Try the alternative:</p>
+  </div>
+
+  <figure class="fig wide" id="fig-ruin">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> Twenty traders, one strategy</figcaption>
+    <p class="fig-intro">Twenty traders each start with ₹1 lakh and make 200 trades with the same strategy. The only thing that differs is luck. Change the strategy and the bet size, and see how many are still standing. "Ruined" means they lost half their money.</p>
+    <canvas id="ruin" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-wr">Win rate</label><input type="range" id="r-wr" min="20" max="80" step="1" value="45"><output id="o-wr"></output></div>
+      <div class="ctrl col"><label for="r-rr">Average win ÷ average loss</label><input type="range" id="r-rr" min="0.5" max="3" step="0.1" value="1.5"><output id="o-rr"></output></div>
+      <div class="ctrl col"><label for="r-risk">Risked per trade</label><input type="range" id="r-risk" min="0.5" max="25" step="0.5" value="2"><output id="o-risk"></output></div>
+    </div>
+    <div class="btns"><button type="button" class="btn ghost" id="ruin-new">New luck</button></div>
+    <p class="read" id="ruin-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Push the risk slider to 15 or 20 percent with the same winning strategy, and watch most of the twenty traders go broke anyway. Then set a negative expectancy, say a 40% win rate with wins equal to losses, and notice that no bet size saves you. Smaller bets just make the decline slower. Position sizing can't create an edge. It can only stop a real edge from being destroyed by bad luck.</p>
+    <p>This is why "go big on your best idea" is the most dangerous advice in trading, and why the traders who last are the ones who seem almost boringly cautious.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-rules" data-ch="If you're going to trade anyway">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>If you're going to trade anyway</h2>
+    <p class="dropcap">Plenty of people will read everything above and still want to try. That's a legitimate choice, as long as it's an informed one. Here's what the evidence, and the people who survive, suggest.</p>
+  </div>
+  <ol class="order">
+    <li><b>Get your foundations sorted first.</b> Emergency fund, no expensive debt, insurance, and long-term investing on autopilot. Trading money should be money whose total loss wouldn't change your life.</li>
+    <li><b>Learn before you pay.</b> Read the exchange's own educational material, paper-trade for a couple of months, and track the results honestly. If you can't make money on paper, you won't with real money and real emotions.</li>
+    <li><b>Start tiny and use defined risk.</b> One lot. Spreads instead of naked positions. Know your maximum loss before you click.</li>
+    <li><b>Size every trade small.</b> Risk 1–2% of your trading capital per trade, not 20%.</li>
+    <li><b>Count every cost,</b> including the spread, and trade less. Overtrading is the most reliable way to transfer money to the toll booth.</li>
+    <li><b>Treat cheap expiry-day options as lottery tickets.</b> If you buy them, buy them with lottery-ticket money.</li>
+    <li><b>Keep a journal.</b> Every trade, why you took it, and what happened. After three to six months, calculate your real expectancy after costs. If it's negative, stop. Most people never do this calculation, because they don't want to know the answer.</li>
+    <li><b>Ignore the gurus.</b> More on this below.</li>
+  </ol>
+  <div class="prose">
+    <h3>Taxes, briefly</h3>
+    <p>In India, F&amp;O profits aren't capital gains. They're treated as <b>non-speculative business income</b>, added to your other income and taxed at your slab rate. You file the more detailed ITR-3 form. The upside is that business losses from F&amp;O can be set off against other non-salary income and carried forward for up to eight years if you file on time. Depending on your turnover (calculated in a peculiar way for options) and profits, you may also need a tax audit. Talk to a chartered accountant before your first year's filing, not after.</p>
+    <h3>The guru economy</h3>
+    <p>Where there are millions of people losing money and desperate to win it back, there are people selling them hope. India's F&amp;O boom has created a whole industry of "finfluencers": Telegram channels with tips, paid courses promising consistent profits, and "algo" strategies with screenshots of huge gains.</p>
+    <p>SEBI has started acting. In February 2025 it banned the trading educator Asmita Patel and five related entities, and impounded more than ₹53 crore it alleged had been earned through unregistered advice dressed up as education. In December 2025 it went further, barring the trading academy run by Avadhut Sathe and impounding ₹546 crore. In both cases the defendants disputed SEBI's view.</p>
+    <figure class="photo zoomable"><img src="img/bubbles.jpg" alt="A 1901 colour cartoon of a bull in a checked suit blowing soap bubbles while a crowd of investors leaps to catch them" loading="lazy" width="1800" height="1215"><figcaption>"Wall Street bubbles: always the same," a cartoon by Udo Keppler in <em>Puck</em>, 1901. The financier blows bubbles; the crowd jumps for them. Swap the top hats for phones and it still works. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <p>The rules are simple. Anyone who gives you specific buy or sell recommendations for money must be registered with SEBI as an investment adviser or research analyst, and you can look them up on SEBI's website. Anyone promising guaranteed or "consistent" returns from F&amp;O is either lying or about to be very surprised. And always ask the question at the heart of this article: <em>if this strategy really made money reliably, why would they be selling it to me?</em></p>
+  </div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/racks.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>The Machines</h2><p>What technology can and can't do for you</p></div>
+</section>
+
+<section class="sheet" id="ch-algo" data-ch="Algorithms for everyone?">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>Algorithms for everyone?</h2>
+    <p class="dropcap">If the winners use algorithms, the obvious next thought is: give me an algorithm too. In India, that's now officially possible.</p>
+    <p>An <b>algorithmic trade</b> is simply one placed by a computer program following rules: "if the Nifty crosses its 20-day average, buy one lot," or something far more complicated. For years, retail traders could use broker APIs to run their own code, but it was a grey area. In February 2025, SEBI issued a framework for retail algo trading, which came fully into force on 1 April 2026. Algos must now run through your broker, be registered with the exchange and tagged with an ID, and API access needs extra security such as two-factor authentication. Providers of "black box" strategies, whose logic is hidden from you, must register with SEBI as research analysts.</p>
+    <p>That's good protection. But it doesn't change the most important fact about algorithms: <b>a program does exactly what you tell it, faster.</b> If your rules make money, an algo executes them without fear or fatigue. If your rules lose money, an algo loses it with perfect discipline.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/nyse.jpg" alt="Black and white photograph of brokers in suits crowding the floor of the New York Stock Exchange, holding slips of paper" loading="lazy" width="1800" height="1192"><figcaption>Then: brokers on the floor of the New York Stock Exchange, 1963. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/cbotfloor.jpg" alt="A large modern trading room with rows of desks and computer screens under a high ceiling" loading="lazy" width="1800" height="1198"><figcaption>Now: the old Chicago Board of Trade floor, rebuilt as rows of screens. The shouting has moved inside computers. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <h3>Forty-five minutes</h3>
+    <p>On the morning of 1 August 2012, Knight Capital was one of the biggest market-makers in the US, handling a large share of American stock trading. Overnight, technicians had installed new software on its servers, but missed one of the eight. That one server still contained old, retired code. When the market opened, it started firing off millions of unintended orders.</p>
+    <p>It took Knight's staff about 45 minutes to find the problem and stop it. By then the firm had lost about $440 million, more than its entire annual profit, and it had to be rescued and taken over within months. Machines don't get tired or scared. They also don't stop to ask whether what they're doing makes sense.</p>
+    <h3>The backtest trap</h3>
+    <p>The most common way retail algo traders fool themselves is with a <b>backtest</b>: running a strategy on historical data to see how it would have done. Backtests are useful. They're also dangerously easy to cheat with, without meaning to.</p>
+    <p>Here's how. You try a strategy. It doesn't work. You tweak the settings. You try again. After a few hundred tweaks, you find a version with a gorgeous equity curve. But you haven't found a pattern in the market. You've found a pattern in the <em>noise</em> of that particular stretch of history, one that's unlikely ever to repeat. Statisticians call this <b>overfitting</b>. It's the single biggest reason why strategies that look brilliant in backtests fail with real money.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-overfit">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> Finding gold in random noise</figcaption>
+    <p class="fig-intro">The price below is pure randomness, a coin flip each day, so no strategy can have a real edge. We test 300 moving-average strategies on the first two years, pick the best, and then let it trade the next two years, which it has never seen.</p>
+    <canvas id="ovf" class="cv" width="1000" height="380"></canvas>
+    <div class="btns"><button type="button" class="btn" id="ovf-go">Search 300 strategies</button><button type="button" class="btn ghost" id="ovf-new">New random market</button></div>
+    <p class="read" id="ovf-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Professionals defend against this by testing on data the strategy has never seen, by including realistic costs and slippage, by being suspicious of results that are too good, and by preferring simple ideas with an economic reason to work. If you can't explain <em>why</em> a strategy should make money, meaning who is on the other side and why they're willing to lose, it probably won't.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-tools" data-ch="What technology is actually good for">
+  <div class="prose">
+    <p class="chap-n">Chapter 15</p>
+    <h2>What technology is actually good for</h2>
+    <p class="dropcap">You will never beat the co-located firms at their own game. You can't out-speed them, out-compute them or out-spend them. But technology can still help an individual a great deal, as long as you use it to <em>control risk and behaviour</em> rather than to find a magic edge.</p>
+  </div>
+  <div class="toolgrid">
+    <div><h4>Guard rails</h4><p>Stop-loss orders, good-till-triggered orders, daily loss limits and the "kill switch" many brokers now offer to lock you out for the day. These protect you from your worst self, the one who wants to win it all back after a loss.</p></div>
+    <div><h4>Payoff and risk tools</h4><p>Option-chain analytics, payoff calculators and Greeks dashboards let you see a strategy's shape, maximum loss and sensitivity to volatility before you trade. Use them every time.</p></div>
+    <div><h4>Journals and statistics</h4><p>A spreadsheet or journaling app that calculates your real win rate, expectancy and costs is the most honest mirror a trader can have.</p></div>
+    <div><h4>Disciplined automation</h4><p>An algo is excellent at following rules you've already tested properly: entering spreads at fixed times, sizing positions, exiting at preset levels. It removes hesitation and panic. It doesn't supply the edge.</p></div>
+    <div><h4>Honest backtesting</h4><p>Test on unseen data, include costs, and expect live results to be worse than the backtest. If a strategy only works with one magic setting, it doesn't work.</p></div>
+    <div><h4>AI as a tutor, not an oracle</h4><p>AI tools are genuinely useful for explaining concepts, checking your understanding, writing and debugging backtest code, and summarising documents. They can't tell you where the Nifty will be on Tuesday. Nobody can. Anyone selling an "AI bot" with guaranteed monthly returns is selling you the oldest product in finance in a new box.</p></div>
+  </div>
+  <div class="prose">
+    <p>Notice the theme. The useful technologies all make you slower, more deliberate and more honest with yourself. The dangerous ones, from one-tap trading to Telegram tips to "AI signals," make you faster and more impulsive. In a game where the other side is faster than you will ever be, the only edge an individual can reliably build is discipline.</p>
+  </div>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="The other side of the trade">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>The other side of the trade</h2>
+    <p class="dropcap">Let's go back to Karan, staring at his phone at 3:31 pm on a Tuesday, ₹39,000 poorer.</p>
+    <p>He wasn't stupid. He was right about the direction. He just didn't understand the machine he was playing: that he needed 126 points, not 50; that the ₹6 he paid was mostly hope with an hour left to live; that the price included a small built-in premium for the seller; that he paid a toll going in and would have paid another coming out; and that on the other side of his trade sat a system that had done this a million times, with better information, lower costs and the patience to wait for him.</p>
+    <p>Derivatives are one of humanity's great financial inventions. They let farmers sleep at night, let airlines fix their fuel bills, and let investors insure their savings. Used for that, they're a gift. Used as a lottery on a phone, they're the most efficient way yet devised to move money from people who don't understand them to people who do.</p>
+    <p>Now you understand them. Here's the whole guide on one page.</p>
+  </div>
+  <ol class="plan">
+    <li><b>A derivative never creates money; it moves it.</b> Every time you trade, ask who's on the other side, and why.</li>
+    <li><b>Futures are leverage.</b> Mark-to-market settles the score every evening, whether you're "right in the long run" or not.</li>
+    <li><b>Options buyers pay for hope, and time destroys hope.</b> Theta is always working for the seller.</li>
+    <li><b>Breakeven, not direction.</b> The market has to move far enough, fast enough, to pay for the premium and the costs.</li>
+    <li><b>Nine in ten individual traders lose.</b> SEBI counted, four times. Assume you're one of them until your own journal proves otherwise.</li>
+    <li><b>Sellers win often and lose big.</b> Never sell options without a plan for the steamroller. Prefer defined risk.</li>
+    <li><b>Size every trade so no single loss can hurt you.</b> Survival comes before profit.</li>
+    <li><b>Use derivatives for what they're for:</b> insurance and reshaping risk on things you own.</li>
+    <li><b>Use technology to slow yourself down,</b> not speed yourself up.</li>
+    <li><b>If someone's selling a strategy that "always works," ask why they need your money.</b></li>
+  </ol>
+  <div class="prose">
+    <p>Thales proved his point with one trade and then, according to Aristotle, went back to philosophy. Of everything in his story, that may be the smartest part.</p>
+  </div>
+
+  <div class="quiz-wrap" id="fig-quiz">
+    <h3 class="qz-h">Test yourself</h3>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>SEBI, <em>Study on analysis of profit and loss of individual traders dealing in equity F&amp;O segment</em> (January 2023, covering FY22).</li>
+      <li>SEBI, <em>Analysis of Profits and Losses in the Equity Derivatives Segment (FY22–FY24)</em>, press release 37/2024 (23 September 2024).</li>
+      <li>SEBI study of individual traders' equity derivatives P&amp;L for FY25 (July 2025), and the two FY26 studies on profitability and trading behaviour (20 August 2026), as reported by Business Standard, Business Today, Moneylife and Outlook.</li>
+      <li>SEBI circular on measures to strengthen the equity index derivatives framework (1 October 2024); NSE circulars on lot-size revisions (October 2025) and the September 2025 expiry-day change.</li>
+      <li>Union Budget 2026–27 on Securities Transaction Tax (effective 1 April 2026), as reported by Business Standard and Business Today.</li>
+      <li>SEBI interim order in the matter of Jane Street group (3 July 2025) and subsequent reporting on the escrow deposit (July 2025).</li>
+      <li>SEBI circular on safer participation of retail investors in algorithmic trading (4 February 2025) and later timeline extensions.</li>
+      <li>SEBI orders concerning Asmita Patel Global School of Trading (February 2025) and Avadhut Sathe Trading Academy (December 2025).</li>
+      <li>NSE, history of equity derivatives (index futures launched 12 June 2000); Report of the L.C. Gupta Committee on Derivatives (1998).</li>
+      <li>World Federation of Exchanges and FIA data on exchange-traded derivatives volumes (2024–2025).</li>
+      <li>Aristotle, <em>Politics</em>, Book I, on Thales and the olive presses.</li>
+      <li>Fischer Black and Myron Scholes, "The Pricing of Options and Corporate Liabilities," <em>Journal of Political Economy</em> (1973); Robert C. Merton, "Theory of Rational Option Pricing" (1973).</li>
+      <li>Roger Lowenstein, <em>When Genius Failed</em> (2000), on Long-Term Capital Management.</li>
+      <li>Nick Leeson, <em>Rogue Trader</em> (1996); Bank of England, report on the collapse of Barings (1995).</li>
+      <li>US SEC, order in the matter of Knight Capital Americas (2013).</li>
+      <li>Joshua Coval and Tyler Shumway, "Expected Option Returns," <em>Journal of Finance</em> (2001), on the volatility risk premium.</li>
+      <li>Erik Snowberg and Justin Wolfers, "Explaining the Favorite–Long Shot Bias," <em>Journal of Political Economy</em> (2010).</li>
+      <li>John C. Hull, <em>Options, Futures, and Other Derivatives</em>, the standard textbook; Sheldon Natenberg, <em>Option Volatility and Pricing</em>.</li>
+      <li>Bloomberg and Institutional Investor reporting on OptionSellers.com (November 2018).</li>
+    </ul>
+    <p><b>Disclaimer:</b> this article is for education only. It is not investment advice or a recommendation to buy or sell any security or derivative. F&amp;O trading involves substantial risk of loss and is not suitable for most people. Simulations are simplified illustrations, not forecasts. Rules, lot sizes and tax rates change; check the latest from SEBI, the exchanges and a qualified professional.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Dojima-Rice-Exchange-Osaka-by-Yoshimitsu-Sasaki.png">Dojima-Rice-Exchange-Osaka-by-Yoshimitsu-Sasaki</a> · <a href="https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG">Arte romana, testa di talete di mileto, II sec.</a> · <a href="https://commons.wikimedia.org/wiki/File:Ancient_oil_press_in_olive_oil_production_workshop_in_Trsteno_15.jpg">Ancient oil press in olive oil production workshop in Trsteno 15</a> · <a href="https://commons.wikimedia.org/wiki/File:%E5%A0%82%E3%81%98%E3%81%BE%E7%B1%B3%E5%B8%82_(%E6%B5%AA%E8%8A%B1%E7%99%BE%E6%99%AF).jpg">堂じま米市 (浪花百景)</a> · <a href="https://commons.wikimedia.org/wiki/File:OsakaRiceMarket.jpg">OsakaRiceMarket</a> · <a href="https://commons.wikimedia.org/wiki/File:In_the_wheat_pit_of_the_Board_of_Trade_of_the_city_of_Chicago_LCCN2013646364.jpg">In the wheat pit of the Board of Trade of the city of Chicago LCCN2013646364</a> · <a href="https://commons.wikimedia.org/wiki/File:SCHOLES02.jpg">SCHOLES02</a> · <a href="https://commons.wikimedia.org/wiki/File:Robert_Merton_November_2010_03(1).jpg">Robert Merton November 2010 03(1)</a> · <a href="https://commons.wikimedia.org/wiki/File:IT7A2275_copy.jpg">IT7A2275 copy</a> · <a href="https://commons.wikimedia.org/wiki/File:Nithin_Kamath_(Zerodha_Broking_Limited).jpg">Nithin Kamath (Zerodha Broking Limited)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chicago_Board_of_Trade_electronic_displays.jpg">Chicago Board of Trade electronic displays</a> · <a href="https://commons.wikimedia.org/wiki/File:Slot_Machine.jpg">Slot Machine</a> · <a href="https://commons.wikimedia.org/wiki/File:Messrs_Baring_Brothers_%26_Co.jpg">Messrs Baring Brothers &amp; Co</a> · <a href="https://commons.wikimedia.org/wiki/File:Hanshin_Expressway_Nada_b059.jpg">Hanshin Expressway Nada b059</a> · <a href="https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg">Racks Amravati Data Center</a> · <a href="https://commons.wikimedia.org/wiki/File:RibbonCutout1.jpg">RibbonCutout1</a> · <a href="https://commons.wikimedia.org/wiki/File:Farmer_manually_harvesting_rice_in_Raichur,_Karnataka.jpg">Farmer manually harvesting rice in Raichur, Karnataka</a> · <a href="https://commons.wikimedia.org/wiki/File:Wall_Street_bubbles_-_Always_the_same_-_Keppler_1901.jpg">Wall Street bubbles - Always the same - Keppler 1901</a> · <a href="https://commons.wikimedia.org/wiki/File:NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg">NY stock exchange traders floor LC-U9-10548-6</a> · <a href="https://commons.wikimedia.org/wiki/File:Trading_Floor_in_the_Chicago_Board_of_Trade_Building.png">Trading Floor in the Chicago Board of Trade Building</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>
