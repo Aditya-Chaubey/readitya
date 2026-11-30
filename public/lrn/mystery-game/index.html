@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whodunnit at Home: How to Make a Mystery Game — lrn</title>
+<meta name="description" content="An in-depth guide to designing a murder mystery game for a house party: what makes a good mystery, fair-play clues, means-motive-opportunity, solution graphs, characters and secrets, twists, props, ciphers, kitchen forensics, pacing, hints and a complete ready-to-run blueprint.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161311">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Reenie+Beanie&family=Special+Elite&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<script src="case.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Whodunnit at Home</span>
+  <button type="button" class="bag-btn" id="bag-btn" aria-expanded="false" aria-controls="bag"><span class="bag-ico" aria-hidden="true">⌕</span> Evidence <b id="bag-n">0/10</b></button>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<aside class="bag" id="bag" aria-label="Evidence bag" hidden><h4>Evidence bag <small>Case: The Stolen Ending</small></h4><div id="bag-list"></div><a class="bag-solve" href="#ch-end">Ready to accuse? ↓</a></aside>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="board" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 28 · Games</p>
+    <h1 id="title"><span class="t1">Whodunnit</span> <span class="t2">at Home</span></h1>
+    <p class="sub">How to make a mystery game your friends will never forget</p>
+    <p class="deck">What makes a mystery satisfying instead of frustrating, how the great detective writers played fair, and how to build a multi-step murder game for a house party, from the first secret to the final accusation. With a machine for brainstorming twists, a cipher workshop, kitchen forensics, a complete blueprint you can run on Saturday, and one more thing: this article has a crime in it.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-11-30">November 2026</time> · 70 min · 15 interactives + one case to solve</p>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Move your torch across the board</p>
+  <a class="hero-cue" href="#story">Open the file ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="The lights go out">
+  <div class="prose">
+    <p class="dropcap">At 9:40 pm the lights go out.</p>
+    <p>Eight friends are standing in your living room, drinks in hand, dressed as people they're not. Someone laughs nervously. Someone else says "is this part of it?" When the lights come back, a ninth guest is slumped over the dining table, a playing card tucked into their collar, and an envelope on the sideboard reads: <em>Open me first.</em></p>
+    <p>For the next three hours, nobody checks their phone. People who've never met argue about alibis. The quietest guest at the party cracks the code that opens the locked box. Your most competitive friend is convinced, absolutely convinced, that the butler did it. And when the truth comes out at midnight, the whole room groans at once, because the answer was right in front of them all along.</p>
+    <p>That's the night you're trying to build. It's very achievable, and it doesn't need a big budget or acting talent. It needs <b>design</b>: a mystery that's fair, a structure that keeps everyone involved, and a few genuinely surprising moments that your friends haven't seen in every boxed murder-party kit.</p>
+    <p>This guide is the whole toolkit. We'll start with what makes a mystery story satisfying, using two centuries of detective fiction. Then we'll look at the games people already play, from Cluedo to escape rooms to China's enormous "script murder" industry. Then we'll design a mystery step by step: the solution, the clues, the characters, the twists, the props and the pacing of the night. At the end there's a complete blueprint for an eight-player party you could run this weekend.</p>
+  </div>
+
+  <aside class="casefile" id="case-intro">
+    <p class="cf-stamp">Case file · The Stolen Ending</p>
+    <p>One more thing. Last night, the night before this article was due to be published, the final chapter disappeared.</p>
+    <p>It was on a pen drive on the writer's desk in our shared studio. Four people were around that evening: <b>Rhea</b>, the editor; <b>Kabir</b>, the illustrator; <b>Tanvi</b>, the proofreader; and <b>Arjun</b>, the intern. One of them took it.</p>
+    <p>Ten pieces of evidence are hidden in the chapters below, marked with a tag like the one underneath. Tap a tag to bag it. When you think you know, make your accusation at the end. It's a small case, but it's built with every technique in this guide, so watch how it's done.</p>
+  </aside>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="1"><span>Evidence #1</span>Tap to bag it</button></div>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/ruemorgue.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Perfect Puzzle</h2><p>What makes a mystery satisfying</p></div>
+</section>
+
+<section class="sheet" id="ch-fair" data-ch="The fair-play contract">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>The fair-play contract</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/poe.jpg" alt="Daguerreotype portrait of Edgar Allan Poe with a dark moustache and a loosely tied cravat" loading="lazy" width="1100" height="1393"><figcaption><b>Edgar Allan Poe</b> 1809–1849 · Invented the detective story in 1841, with a locked room, a baffled police force and a brilliant amateur.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In April 1841, a Philadelphia magazine published a story by Edgar Allan Poe called "The Murders in the Rue Morgue." Two women are found brutally killed in a fourth-floor Paris apartment locked from the inside. The police are baffled. An eccentric amateur, C. Auguste Dupin, reads the newspaper reports, visits the scene, and reasons his way to an answer nobody expected.</p>
+      <p>Almost everything we expect from a mystery is in that one story: the impossible crime, the clueless police, the friend who narrates, the detective who notices what others miss, and the big explanation at the end. Poe called these tales of "ratiocination." We call them detective stories.</p>
+      <p>Forty-six years later, Arthur Conan Doyle gave the form its most famous hero. Sherlock Holmes made readers want to play along, to spot the clue before Holmes explained it. And that created a problem every mystery maker still faces: if readers are trying to solve it, the author has to play fair.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The Golden Age rulebook</h3>
+    <p>By the 1920s, detective fiction was a craze, and readers were furious when authors cheated: when the solution depended on a clue they'd never been shown, a secret twin, or a poison unknown to science. Writers began to codify the rules.</p>
+    <p>In 1928 the American critic S. S. Van Dine published "Twenty Rules for Writing Detective Stories." A year later the British priest and crime writer Ronald Knox, a founding member of London's Detection Club, wrote a shorter, wittier list: his "Decalogue," ten commandments for detective fiction. Members of the Detection Club even swore a mock-solemn oath to play fair with their readers. And in 1929 the American cousins writing as Ellery Queen added a famous device: just before the solution, the book stopped and issued a "Challenge to the Reader." <em>You now have every clue you need. Can you solve it?</em></p>
+    <p>That challenge is exactly what your party game is. Everything in this guide follows from one principle:</p>
+  </div>
+  <p class="formula">Every clue needed to solve the mystery must be available to the players before they're asked to solve it.</p>
+  <div class="prose">
+    <p>Some of Knox's rules have aged badly (one of them, about Chinese characters, is plainly racist and best forgotten). But most of them are still the best advice anyone has written for mystery makers. Here they are, with a verdict on each for a modern party game.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-knox">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 1</span> Knox's commandments, retried</figcaption>
+    <p class="fig-intro">Tap each of Knox's 1929 rules to see what it means and whether it still holds for a house-party mystery.</p>
+    <div class="knox" id="knox"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Notice the theme running through all of them. Knox wasn't telling writers to make mysteries easy. He was telling them that the <em>difficulty</em> has to come from cleverness, not concealment. A great mystery hides its answer in plain sight. A bad one hides it in a drawer the reader is never allowed to open.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="9"><span>Evidence #2</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet alt" id="ch-twist" data-ch="Surprising, yet inevitable">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Surprising, yet inevitable</h2>
+    <p class="dropcap">In 1926 Agatha Christie published <em>The Murder of Roger Ackroyd</em>, and caused a scandal. Without spoiling it for anyone who hasn't read it: the solution broke an assumption so basic that readers had never thought to question it. Some critics said she'd cheated. Christie pointed out that every clue was there on the page. Readers had simply looked straight past them. The book is now regularly voted one of the best crime novels ever written.</p>
+    <p>That's the effect every mystery maker is chasing, and it's surprisingly precise. The best solutions are <b>surprising</b> (players didn't see it coming) and <b>inevitable</b> (once explained, they couldn't have been anything else). Most failed mysteries manage only one. A solution that's obvious is boring. A solution that's surprising but arbitrary feels like a cheat. The magic is in the overlap.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/christie.jpg" alt="Sepia photograph of a young Agatha Christie with dark hair, wearing a high-collared blouse" loading="lazy" width="640" height="803"><figcaption><b>Agatha Christie</b> 1890–1976 · Learned about poisons working in a hospital dispensary in the First World War, and used that knowledge for the rest of her career.</figcaption></figure>
+    <div class="prose">
+      <h3>Why mysteries feel so good</h3>
+      <p>Psychologists have a theory about why unsolved puzzles grip us. In 1994 George Loewenstein of Carnegie Mellon University proposed the <b>information-gap theory</b> of curiosity: when we notice a gap between what we know and what we want to know, we feel a kind of itch, and we're strongly motivated to scratch it. A mystery is an information gap with a deadline.</p>
+      <p>Then there's the moment of insight, the "aha!" Researchers who study insight have found it feels different from grinding out an answer step by step: sudden, certain and pleasurable. A good mystery game is a machine for producing several of those moments in one evening, ideally for different people at different times.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The dog that didn't bark</h3>
+    <p>In Conan Doyle's 1892 story "Silver Blaze," a racehorse is stolen from its stable at night, and its trainer is found dead. A police inspector asks Holmes whether there's anything else he'd like to draw attention to.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/doyle.jpg" alt="Black and white portrait photograph of Arthur Conan Doyle with a large moustache" loading="lazy" width="1100" height="1755"><figcaption>Arthur Conan Doyle. Sherlock Holmes first appeared in 1887 and taught readers to play along. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/strand.jpg" alt="A 1927 cover of The Strand Magazine with an illustrated street scene" loading="lazy" width="1100" height="1607"><figcaption><em>The Strand Magazine</em>, where most Holmes stories, including "Silver Blaze," first appeared. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <blockquote class="quote"><p>"To the curious incident of the dog in the night-time."<br>"The dog did nothing in the night-time."<br>"That was the curious incident."</p></blockquote>
+  <div class="prose">
+    <p>The guard dog didn't bark, so the thief was someone the dog knew. It's the most famous clue in detective fiction, and it teaches something subtle: the best clues are often an <em>absence</em>, a contradiction or a small wrongness, not a bloody knife. Players remember the clue they reasoned out far more fondly than the one they were handed.</p>
+    <h3>The shapes of a twist</h3>
+    <p>Twists come in recognisable families. Knowing them helps you use one well, and avoid the ones your friends will see coming:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>The wrong victim</dt><dd>The killer meant to murder someone else. Suddenly every motive points in a new direction.</dd></div>
+    <div><dt>The wrong time</dt><dd>The death happened earlier or later than everyone thinks, so every alibi is useless.</dd></div>
+    <div><dt>No crime at all</dt><dd>An accident, or a death staged to look like murder. Use carefully: it can feel like a cheat unless clearly hinted.</dd></div>
+    <div><dt>Two culprits</dt><dd>Each provides the other's alibi, or two separate crimes happened on the same night.</dd></div>
+    <div><dt>The victim did it</dt><dd>A faked death, a framing, or a plan that backfired.</dd></div>
+    <div><dt>The trusted one</dt><dd>The narrator, the detective, the host. Christie's trick. Powerful once, and only once per friend group.</dd></div>
+    <div><dt>The impossible crime</dt><dd>A locked room, a vanishing weapon, a murder with no way in. The puzzle becomes "how," not just "who."</dd></div>
+    <div><dt>The inverted mystery</dt><dd>Players know who did it from the start, and must prove it, as in <em>Columbo</em>. Great for competitive groups.</dd></div>
+  </dl>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="2"><span>Evidence #3</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet" id="ch-mmo" data-ch="Means, motive, opportunity">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Means, motive, opportunity</h2>
+    <p class="dropcap">Real detectives, fictional ones and courtroom lawyers all use the same three questions to think about a suspect. Did they have the <b>means</b> (the ability, the weapon, the knowledge)? Did they have a <b>motive</b> (a reason)? Did they have the <b>opportunity</b> (were they in the right place at the right time)?</p>
+    <p>For a mystery designer, this triangle is the skeleton of the whole game. Your culprit must have all three. But to keep players guessing, most of your other suspects should have two out of three, so that every one of them looks guilty from some angle. The game is then about finding which leg of the triangle each innocent suspect is missing.</p>
+    <p>Try it. Five suspects, five pieces of evidence. Who's left standing?</p>
+  </div>
+
+  <figure class="fig wide" id="fig-mmo">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 2</span> The triangle test</figcaption>
+    <p class="fig-intro">A jeweller is poisoned at her own birthday dinner. Reveal each piece of evidence and watch it knock out a means, motive or opportunity for someone. Only one suspect should survive with all three.</p>
+    <div class="mmo" id="mmo"></div>
+    <div class="mmo-ev" id="mmo-ev"></div>
+    <p class="read" id="mmo-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>That's the rhythm of a good mystery in miniature: everyone starts suspicious, and evidence removes suspects one leg at a time. Notice that the evidence never says "the guilty one is…" It just closes doors. Players feel clever because <em>they</em> did the elimination.</p>
+    <h3>Everyone has a secret</h3>
+    <p>There's a second reason to give innocent characters motives: it gives them something to hide. In a party game, the most important design rule after fair play is this: <b>every character should have a secret that isn't the murder.</b> An affair, a debt, a forged painting, a fake degree, a lie about where they were. Innocent people lying about their own secrets is what makes the room crackle. It also means even the guest playing an innocent character has something to defend, and something to discover about everyone else.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="10"><span>Evidence #4</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet alt" id="ch-clues" data-ch="Clues: the atoms of a mystery">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>Clues: the atoms of a mystery</h2>
+    <p class="dropcap">In the 1940s, a wealthy Chicago heiress named Frances Glessner Lee did something extraordinary. Frustrated that police officers missed vital evidence at death scenes, she built miniature crime scenes: dollhouse-sized rooms, accurate down to working locks, tiny calendars and burned matches, each based on a real case. She called them the <em>Nutshell Studies of Unexplained Death</em>, after a police saying: "convict the guilty, clear the innocent, and find the truth in a nutshell."</p>
+    <p>Trainee investigators were given ninety minutes to study a diorama and write a report. The trick was that nothing was explained. They had to notice the open window, the position of a hand, the pot boiling on the stove. Eighteen of her dioramas are still used to train investigators at the Maryland medical examiner's office in Baltimore.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/nutkitchen.jpg" alt="Miniature diorama of a 1940s kitchen with a figure lying on the floor near the stove" loading="lazy" width="1800" height="1200"><figcaption>"Kitchen," one of Frances Glessner Lee's Nutshell Studies. Every object, from the calendar to the cooking pots, might matter. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/nutpink.jpg" alt="Miniature diorama of a pink-tiled bathroom with a figure in the bathtub" loading="lazy" width="1800" height="1200"><figcaption>"Pink Bathroom." Glessner Lee built the scenes so that the obvious explanation wasn't always the right one. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>Glessner Lee's dioramas are the perfect model for a mystery game: a scene packed with information, most of it innocent, some of it vital, none of it labelled. Your job as designer is to decide which facts become clues, and what kind of clue each one is.</p>
+    <p>Clues come in different flavours, and a good mystery mixes them. Too many of one kind and the game becomes monotonous: an hour of reading letters, or an hour of interrogation.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-clues">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 3</span> The clue cabinet</figcaption>
+    <p class="fig-intro">Ten kinds of clue, each with an example you could use at a party. Tap a drawer to open it. The best mysteries use at least five kinds.</p>
+    <div class="cabinet" id="cabinet"></div>
+  </figure>
+
+  <div class="prose">
+    <h3>Red herrings, done honestly</h3>
+    <p>A <b>red herring</b> is a clue that points the wrong way. They're essential: without them, the first clue found would point straight at the culprit. But they're also where most homemade mysteries go wrong.</p>
+    <p>The rule is that every red herring must have a <b>true, innocent explanation</b> that players can eventually discover. The bloodstained shirt belongs to the chef who cut himself; the threatening letter was written by the victim's sister, who's guilty of blackmail but not murder. A red herring that's simply never explained isn't misdirection. It's litter. Players will remember it at the reveal and feel cheated.</p>
+    <p>A good ratio for a party game is roughly two or three real clues for every red herring. More than that and the game becomes a fog; fewer and it becomes a straight line.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="8"><span>Evidence #5</span>Tap to bag it</button></div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/cluedo.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>Playing Detective</h2><p>The games people already love, and what to steal from each</p></div>
+</section>
+
+<section class="sheet" id="ch-history" data-ch="A short history of playing detective">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>A short history of playing detective</h2>
+    <p class="dropcap">During the Second World War, a musician named Anthony Pratt was working in a factory in Birmingham, England. Air raids kept people at home, and the country-house murder parties he'd once played at had stopped. So Pratt and his wife Elva designed a board game: a mansion floor plan, six suspects, six weapons, nine rooms, and a sealed envelope holding the answer. Pratt filed a patent in 1944. After delays caused by post-war shortages, the game came out in 1949 as <em>Cluedo</em>, called <em>Clue</em> in North America, and it has sold many millions of copies since.</p>
+  </div>
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/cluedo.jpg" alt="A row of brightly coloured wooden Cluedo pawns lined up on the game box" loading="lazy" width="1800" height="1200"><figcaption>"A spectrum of suspects": Cluedo's pawns. Pure deduction by elimination, wrapped in just enough story. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/mafia.jpg" alt="A group of young people seated around a table playing the party game Mafia, one with eyes closed" loading="lazy" width="1280" height="853"><figcaption>A game of Mafia in Kraków. Invented in Moscow in 1986, it turned the mystery into pure social deduction. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+  <div class="prose">
+    <p>Since then, people have invented dozens of ways to play detective, and each has something to teach a party designer:</p>
+  </div>
+  <ol class="order">
+    <li><b>Sherlock Holmes Consulting Detective (1981).</b> A boxed game of newspapers, a London directory and a map. Players choose which addresses to visit and read the matching paragraphs, then compare their solution with Holmes's. The lesson: <em>let players choose where to look.</em></li>
+    <li><b>How to Host a Murder (1985).</b> The boxed kits that made the murder-mystery dinner party a phenomenon: character booklets for each guest, revealed in rounds over dinner. The lesson: <em>structure the evening in rounds.</em></li>
+    <li><b>Mafia (1986).</b> Created by Dimitry Davidoff, a psychology student at Moscow State University. A few players are secretly killers; everyone argues about who. Remade as Werewolf, it spread worldwide. The lesson: <em>lying to friends' faces is thrilling.</em></li>
+    <li><b>Escape rooms (2007).</b> Takao Kato's company SCRAP ran the first well-documented "Real Escape Game" in Kyoto in July 2007, for teams of five or six. Within a decade there were thousands worldwide. The lesson: <em>physical puzzles and locks create a rush that reading never does.</em></li>
+    <li><b>Jubensha, "script murder" (2010s).</b> In China, live murder-mystery role-play exploded after a hit TV show called <em>Who's the Murderer</em>. By 2021 there were tens of thousands of dedicated venues, and industry estimates put the market at well over ten billion yuan. Players get long character scripts, secret goals and multiple acts. The lesson: <em>give every player a story of their own.</em></li>
+    <li><b>Return of the Obra Dinn (2018).</b> Lucas Pope's video game, in which you identify the fate of sixty crew members on a ghost ship from frozen moments. It never tells you whether one guess is right; it confirms answers only in groups of three, which stops brute-force guessing. The lesson: <em>check answers in batches, so guessing can't replace reasoning.</em></li>
+  </ol>
+  <figure class="photo wide zoomable"><img src="img/escape.jpg" alt="A dimly lit escape room styled as an explorer's study, with a large map on the wall and players examining it by lamplight" loading="lazy" width="1800" height="1350"><figcaption>An escape room in Bethesda, Maryland. The genre began in Kyoto in 2007; its great contribution is the padlock, a clue that physically opens. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>These games sit in different places on two big dimensions: how much is <b>puzzle versus role-play</b>, and whether players <b>compete or cooperate</b>. Your party game can sit anywhere on this map. Deciding where, on purpose, is your first design choice.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-map">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 4</span> The map of mystery games</figcaption>
+    <p class="fig-intro">Tap a game to see what makes it work and what to steal from it. Then pick where you want your party to sit.</p>
+    <canvas id="gmap" class="cv" width="1000" height="460"></canvas>
+    <div class="map-card" id="map-card"></div>
+  </figure>
+
+  <div class="prose">
+    <p>For most house parties, the sweet spot is near the middle: everyone plays a character with secrets (role-play), the group shares one goal of catching the killer (mostly cooperative), but some individual objectives and a hidden culprit add tension (a dash of competition), with a few physical puzzles to give the quieter guests a way to shine.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="5"><span>Evidence #6</span>Tap to bag it</button></div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/typewriter.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>The Blueprint</h2><p>Designing the mystery, backwards</p></div>
+</section>
+
+<section class="sheet" id="ch-back" data-ch="Start at the end">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Start at the end</h2>
+    <p class="dropcap">Mystery writers have a saying: you write a mystery backwards. You can't plant clues to a solution you haven't decided. So the design process runs in the opposite direction from the way players experience it.</p>
+  </div>
+  <ol class="order">
+    <li><b>The truth.</b> What actually happened, minute by minute, in the hour around the crime. Who did it, how, why, and what they did afterwards to cover it up. Write it as a timeline. This is your secret master document.</li>
+    <li><b>The key deductions.</b> The handful of conclusions players must reach to prove the truth. Usually three to six: "the death happened before 9:30," "the killer had a key," "Meena's alibi is fake."</li>
+    <li><b>The clues.</b> For each deduction, the evidence that supports it, and at least three ways to reach it (more on this below).</li>
+    <li><b>The characters.</b> Who knows what, who's lying about what, and why. Each innocent character's secret and motive.</li>
+    <li><b>The red herrings.</b> The innocent explanations that point the wrong way at first.</li>
+    <li><b>The structure.</b> When each clue appears during the evening: what's available at the start, what's in the Act Two envelope, what's locked in the box.</li>
+    <li><b>The props.</b> Only now do you make the letters, receipts and locks.</li>
+  </ol>
+  <div class="prose">
+    <p>Doing it in this order saves you from the most common disaster in homemade mysteries: a beautiful set of props and characters with a solution that doesn't actually follow from them.</p>
+    <h3>The Three Clue Rule</h3>
+    <p>In 2008 the game designer Justin Alexander wrote an essay on his blog, The Alexandrian, that has become standard advice for anyone running a mystery game. He called it the <b>Three Clue Rule</b>: <em>for any conclusion you want the players to reach, include at least three clues.</em></p>
+    <p>His reasoning is that players are unpredictable. They'll miss the clue you planted, find it but not realise it matters, or realise it matters and draw the wrong conclusion. A mystery with only one route to each deduction is like a chain: if any link breaks, the whole game stops, and you end up standing in your living room giving the answer away. Three routes turn the chain into a net.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-three">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 5</span> Why one clue is never enough</figcaption>
+    <p class="fig-intro">Each clue has a chance of being found, and a chance of being understood once found. Your mystery needs several deductions in a row. See how likely your players are to get all the way to the end.</p>
+    <canvas id="three" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-find">Chance a clue is found</label><input type="range" id="r-find" min="30" max="100" step="5" value="75"><output id="o-find"></output></div>
+      <div class="ctrl col"><label for="r-get">Chance it's understood</label><input type="range" id="r-get" min="30" max="100" step="5" value="70"><output id="o-get"></output></div>
+      <div class="ctrl col"><label for="r-steps">Deductions needed in a row</label><input type="range" id="r-steps" min="1" max="8" step="1" value="5"><output id="o-steps"></output></div>
+      <div class="ctrl col"><label for="r-per">Clues per deduction</label><input type="range" id="r-per" min="1" max="5" step="1" value="1"><output id="o-per"></output></div>
+    </div>
+    <p class="read" id="three-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>With one clue per step, even players who find and understand three-quarters of what you plant will usually get stuck somewhere. Three clues per step makes success the likely outcome, without making any single clue obvious. Redundancy isn't spoon-feeding. It's insurance.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="3"><span>Evidence #7</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet alt" id="ch-graph" data-ch="Draw the solution graph">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>Draw the solution graph</h2>
+    <p class="dropcap">Once you have your deductions and clues, draw them. Put the clues on the left, the deductions in the middle, and the solution on the right, and draw an arrow wherever a clue supports a deduction, or one deduction leads to another. Designers call this a <b>solution graph</b>, and it's the single most useful tool for testing a mystery before anyone plays it.</p>
+    <p>The graph shows you problems instantly. A deduction with only one arrow into it is fragile. A clue with no arrows out of it is either a red herring (make sure it has an innocent explanation) or a mistake. A solution reachable only through one long chain will stall. Click any clue below to "lose" it, as if players missed it, and see what survives.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-graph">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 6</span> Stress-test a mystery</figcaption>
+    <p class="fig-intro">A small sample mystery. Tap clues to remove them. Deductions turn grey when no surviving clue supports them. How many clues can players miss before the solution becomes unreachable?</p>
+    <div class="chalk-tabs" id="gr-mode" role="group" aria-label="Design"><button type="button" class="on" data-v="0">Fragile design (one clue each)</button><button type="button" data-v="1">Robust design (three-clue rule)</button></div>
+    <canvas id="graph" class="cv" width="1000" height="440"></canvas>
+    <div class="btns"><button type="button" class="btn ghost" id="gr-reset">Restore all clues</button></div>
+    <p class="read" id="graph-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Draw your graph on a big sheet of paper or a whiteboard. It takes half an hour and will save your party. It also becomes your cheat sheet on the night: when a team is stuck, you can see exactly which deduction they're missing and which of its clues to nudge them toward.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="6"><span>Evidence #8</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet" id="ch-chars" data-ch="Characters, secrets and goals">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>Characters, secrets and goals</h2>
+    <p class="dropcap">In a novel, characters exist to serve the plot. At a party, it's the other way round: the plot exists to give your guests something to do. Every guest should arrive with a character that's fun to play, and leave feeling they were at the centre of something.</p>
+    <p>A good character packet for a party guest has five parts:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Public face</dt><dd>What everyone knows: name, job, relationship to the victim, a costume suggestion. One paragraph, sent before the party so people can dress up.</dd></div>
+    <div><dt>Secret</dt><dd>What they're hiding, and why. Not the murder (unless they're the killer), but something they'll lie to protect.</dd></div>
+    <div><dt>What they know</dt><dd>Two or three facts about other people: things they saw, overheard or suspect. This is how information flows between guests instead of from the host.</dd></div>
+    <div><dt>Goals</dt><dd>Things to achieve during the evening beyond solving the case: find out who wrote the letter, get someone to confess their debt, acquire a particular object. Goals keep people moving and talking.</dd></div>
+    <div><dt>Act-by-act updates</dt><dd>Sealed envelopes opened in later rounds, revealing a new memory, a new secret or a new instruction. They let the story evolve and stop the second hour going flat.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>The magic happens in the <b>web</b> between characters. Each guest's secret should be discoverable through at least one other guest's knowledge or goal. That way, the evening becomes a network of conversations, not eight people queueing to question the host.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-web">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 7</span> The web of secrets</figcaption>
+    <p class="fig-intro">Eight characters from a sample mystery set at a wedding reception. Tap a character to see their secret, who knows it, and who they need to talk to. Notice that nobody is isolated.</p>
+    <canvas id="web" class="cv" width="1000" height="460"></canvas>
+    <p class="read" id="web-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Casting your friends</h3>
+    <p>Cast against type, gently. Give the shy friend a character with a juicy secret that others need, so people come to them. Give the loud friend a role that has to keep a lot hidden. Don't make your most competitive friend the killer unless they can lie convincingly for three hours; do make them the one with the most red herrings pointing their way, which they'll enjoy enormously.</p>
+    <p>Decide early whether the <b>killer knows they're the killer</b>. If they do, the game gains a thrilling liar in the room, but you need someone who'll enjoy it and won't crack. If they don't (because the killer is a non-player character, or everyone's memory is "foggy"), everyone can play with complete sincerity. Both work; the first is more dramatic, the second is safer for groups that don't know each other well.</p>
+  </div>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="4"><span>Evidence #9</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet alt" id="ch-brain" data-ch="Brainstorming something new">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Brainstorming something new</h2>
+    <p class="dropcap">The single biggest complaint about murder-mystery kits is that they're all the same: a 1920s mansion, a rich old man, a poison, a butler. Your friends have seen it. The fastest route to something fresh is to change one familiar element at a time, then see what new story falls out.</p>
+    <p>Below is a machine for doing exactly that. Each reel is a list of options; together they produce millions of combinations. Lock the reels you like and spin the rest. Most combinations will be silly. Every so often one will make you sit up, and that's your party.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-slot">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 8</span> The pitch machine</figcaption>
+    <p class="fig-intro">Spin for a premise: setting, victim, crime, twist, signature mechanic and a prop. Tap a reel to lock it.</p>
+    <div class="slot" id="slot"></div>
+    <div class="btns"><button type="button" class="btn" id="slot-go">Spin</button></div>
+    <p class="pitch" id="pitch"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Twelve settings your friends haven't played</h3>
+  </div>
+  <div class="ideas">
+    <div><b>The reality-show house</b>Contestants, cameras and a producer found dead in the confession room. Footage logs become clues.</div>
+    <div><b>A Bollywood film shoot</b>The leading man collapses between takes. The script pages have been rewritten.</div>
+    <div><b>A start-up launch party</b>The founder dies the night before the IPO. The cap table is a motive map.</div>
+    <div><b>A wedding sangeet</b>Two families, one feud, a choreographer who knows everyone's secrets.</div>
+    <div><b>The cooking competition final</b>A judge is poisoned. Every contestant had access to the pantry.</div>
+    <div><b>A school reunion, 15 years on</b>The class prankster is dead. Old yearbooks are the evidence.</div>
+    <div><b>The podcast recording</b>A true-crime host is killed mid-episode. The audio file is the crime scene.</div>
+    <div><b>An art gallery opening</b>The star painting is slashed and the artist is missing. Was it a forgery all along?</div>
+    <div><b>A space station, 2091</b>Life support was sabotaged. The station AI's logs have been edited.</div>
+    <div><b>A Diwali card party</b>Someone has been cheating at teen patti for years. Tonight, the banker is dead.</div>
+    <div><b>A haunted heritage hotel</b>The "ghost" in the east wing has a rational explanation, and a motive.</div>
+    <div><b>A time-loop</b>The party replays the same hour twice; what changed the second time?</div>
+  </div>
+  <div class="prose">
+    <p>A tip from professional designers: theme the <em>crime</em> to the setting, not just the decorations. In a cooking competition, the poison should be in a dish and the clue should involve a recipe. At a podcast recording, the key evidence should be audio. When the clues could only exist in that world, the setting stops being wallpaper and becomes the puzzle.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-lies" data-ch="Testimony and contradiction">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>Testimony and contradiction</h2>
+    <p class="dropcap">The most satisfying moment in any mystery is catching a liar. Not because a clue says "this person is lying," but because two things that can't both be true have been put side by side: a statement and a piece of evidence that contradicts it.</p>
+    <p>Contradiction clues are the gold standard of mystery design because they require players to hold two facts in mind at once, which is exactly what produces the "aha." The Nintendo game series <em>Ace Attorney</em> built an entire franchise on this one mechanic: listen to testimony, then present the piece of evidence that breaks it.</p>
+    <p>For a party, build in two or three key contradictions, and make sure the evidence that breaks each lie arrives separately from the lie itself, ideally in a different act or from a different player. Then let your friends find it. Try one:</p>
+  </div>
+
+  <figure class="fig wide" id="fig-lie">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 9</span> Break the alibi</figcaption>
+    <p class="fig-intro">Three guests give statements about the moment the host's whisky glass was poisoned on the terrace. Tap the statement you think is a lie, then tap the piece of evidence that proves it.</p>
+    <div class="lie" id="lie"></div>
+    <p class="read" id="lie-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Rules for lying</h3>
+    <p>Decide in advance what your characters may and may not lie about, and print it on their packet. A common, effective set of rules for a party:</p>
+  </div>
+  <ul class="ticks">
+    <li><b>Innocent characters</b> may lie only to protect their own secret. They must answer honestly about anything else.</li>
+    <li><b>The killer</b> may lie about anything, but can't destroy or hide physical evidence once it's in play.</li>
+    <li><b>Facts printed in a packet as "true"</b> must never be denied, so players can trust documents even when they can't trust people.</li>
+    <li><b>"I don't remember"</b> is allowed once per act, for the drama.</li>
+  </ul>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/nutred.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Making It Real</h2><p>Props, codes, locks and kitchen forensics</p></div>
+</section>
+
+<section class="sheet" id="ch-props" data-ch="Props that feel real">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Props that feel real</h2>
+    <p class="dropcap">Nothing sells a mystery like holding the evidence. A printed police report is fine. A crumpled receipt with a coffee ring, a torn letter in three pieces, a phone that unlocks with a code found elsewhere: these are what guests photograph and talk about for months.</p>
+    <p>The best props are ordinary objects from your story's world, with exactly one thing wrong about them. Some ideas that cost almost nothing:</p>
+  </div>
+  <div class="ideas">
+    <div><b>The old phone</b>Factory-reset a spare phone. Fill it with planted messages, photos and a call log. Lock it with a PIN hidden elsewhere.</div>
+    <div><b>Receipts</b>A restaurant bill for two when the suspect claimed to dine alone. A pharmacy receipt with a timestamp.</div>
+    <div><b>The torn letter</b>Tear it into three; hide the pieces in different rooms or packets. Players must cooperate to read it.</div>
+    <div><b>Photos from tonight</b>Stage a photo earlier in the evening (a "group selfie") and print it mid-game. Something in the background is a clue.</div>
+    <div><b>A voicemail</b>Record a message on your phone with a background sound (a temple bell, a train horn) that reveals where the caller really was.</div>
+    <div><b>Social media</b>A printed Instagram post whose timestamp breaks an alibi, or a fake profile run by the victim.</div>
+    <div><b>A newspaper front page</b>Printed with tomorrow's date and a headline that changes after the final act.</div>
+    <div><b>Smart-home logs</b>A printout of door sensor and light-switch events. Modern, believable, and perfect for timelines.</div>
+    <div><b>The will</b>Two versions, one unsigned. Who knew there was a new one?</div>
+    <div><b>Scent</b>A letter sprayed with a perfume that one character wears. Let players smell their way to a suspect.</div>
+    <div><b>The floor plan</b>A map of the "house" (your actual home) with rooms renamed. Clues hidden in the matching real rooms.</div>
+    <div><b>A locked box</b>A cheap 4-digit lockbox holding the most important document. Nothing creates a crowd like a lock.</div>
+  </div>
+  <figure class="photo zoomable"><img src="img/padlock.jpg" alt="A brass four-digit combination padlock against a plain background" loading="lazy" width="1100" height="1871"><figcaption>A four-digit combination lock: escape rooms' great gift to the party mystery. The code itself becomes a clue. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>Codes and ciphers</h3>
+    <p>A coded message is a classic for good reason: it's a puzzle inside the puzzle, and it gives the guests who love puzzles a job while others interrogate. Keep ciphers short (a few words), use them for information that's satisfying to unlock (an address, a name, a lock code), and always provide the key somewhere in the game: a pigpen grid scratched inside a book, a Caesar shift hinted by "the victim always said <em>three's a crowd</em>."</p>
+    <p>Here's a workshop for making them. Type your message, pick a cipher, and print.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-cipher">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 10</span> The cipher workshop</figcaption>
+    <p class="fig-intro">Six classic ciphers, ordered from easiest to hardest. The output updates as you type.</p>
+    <div class="chalk-tabs" id="ci-kind" role="group" aria-label="Cipher"><button type="button" class="on" data-v="a1z26">A1Z26</button><button type="button" data-v="caesar">Caesar shift</button><button type="button" data-v="atbash">Atbash</button><button type="button" data-v="pigpen">Pigpen</button><button type="button" data-v="morse">Morse</button><button type="button" data-v="vig">Vigenère</button></div>
+    <div class="ci-row">
+      <div class="ctrl col"><label for="ci-in">Your message</label><input type="text" id="ci-in" value="LOOK UNDER THE PIANO" maxlength="80" autocomplete="off"></div>
+      <div class="ctrl col" id="ci-key-wrap"><label for="ci-key">Key</label><input type="text" id="ci-key" value="3" maxlength="16" autocomplete="off"></div>
+    </div>
+    <div class="ci-out" id="ci-out"></div>
+    <p class="read" id="ci-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Locks whose codes are clues</h3>
+    <p>The best lock codes aren't random numbers written on a card. They're the answer to a small deduction. The time on a stopped clock. The number of candles on the cake in a photo. The year on a gravestone. The page number of an underlined passage. That way, opening the lock <em>proves</em> the players understood something.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-lock">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 11</span> Design a lock</figcaption>
+    <p class="fig-intro">Choose where each digit of your 4-digit code comes from. The designer writes the hint text for your props and checks the code isn't too guessable.</p>
+    <div class="lock-grid">
+      <div id="lock-sel"></div>
+      <div><canvas id="lock" class="cv" width="360" height="300"></canvas></div>
+    </div>
+    <p class="read" id="lock-read"></p>
+  </figure>
+  <div class="ev-wrap"><button type="button" class="ev" data-ev="7"><span>Evidence #10</span>Tap to bag it</button></div>
+</section>
+
+<section class="sheet alt" id="ch-lab" data-ch="Kitchen forensics and unforgettable mechanics">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>Kitchen forensics and unforgettable mechanics</h2>
+    <p class="dropcap">Real forensic science is irresistible to party guests, and a surprising amount of it can be done with things from your kitchen.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/cabbage.jpg" alt="A row of test tubes of red cabbage juice turning red, pink, purple, blue and green after different household liquids are added" loading="lazy" width="1800" height="1800"><figcaption><b>Red cabbage juice</b> · A natural pH indicator. Acids turn it pink, alkalis turn it green or yellow. Perfect for a "poison test."</figcaption></figure>
+    <div class="prose">
+      <p><b>The poison test.</b> Chop red cabbage, steep it in hot water and strain it: you get a purple liquid full of pigments called anthocyanins, which change colour with acidity. Tell guests the "poison" is alkaline. A drop of the purple test solution in the victim's glass (secretly spiked with a pinch of baking soda) turns green, while the other glasses (plain water or lemonade) stay purple or turn pink. Real chemistry, completely safe, and spectacular.</p>
+      <p><b>Fingerprints.</b> Dust a glass with cocoa powder or talc using a soft make-up brush, and lift the print with clear tape onto a card. Have each suspect "give their prints" during the evening by pressing an inked thumb on a card, and let players match them.</p>
+      <p><b>Invisible ink.</b> UV pens and small torches cost very little online. Write a message on a wall calendar or the back of a photo that only appears under the light. Lemon juice heated with a hair dryer also works, if you want old-school.</p>
+    </div>
+  </div>
+
+  <figure class="photo wide zoomable"><img src="img/uv.jpg" alt="An investigator in gloves shining a small ultraviolet torch onto a glass, making marks glow blue" loading="lazy" width="1280" height="861"><figcaption>An investigator examining a glass under ultraviolet light. Cheap UV torches and invisible-ink pens bring the same effect to a party. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <figure class="fig wide" id="fig-lab">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 12</span> The cabbage test</figcaption>
+    <p class="fig-intro">Add a household liquid to red cabbage indicator and see what colour it turns. Use this chart to design your "poison" test.</p>
+    <div class="lab">
+      <canvas id="lab" class="cv" width="420" height="320"></canvas>
+      <div id="lab-btns" class="lab-btns"></div>
+    </div>
+    <p class="read" id="lab-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Twenty mechanics your friends haven't seen</h3>
+    <p>Here's the brainstorm list. These are the moments that make a homemade mystery feel original. Pick two or three; more than that and the night becomes a theme park.</p>
+  </div>
+  <div class="mech" id="mech"></div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/dinner.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>Running the Night</h2><p>Pacing, difficulty, hints and the reveal</p></div>
+</section>
+
+<section class="sheet" id="ch-pace" data-ch="Shaping the evening">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Shaping the evening</h2>
+    <p class="dropcap">A mystery game is a piece of theatre with an audience that's also the cast. Like theatre, it needs a shape: a hook, a rising middle with surprises, and a climax. The enemy is the flat stretch where nobody knows what to do next.</p>
+    <p>The most reliable structure for a party is three acts, each opened by a sealed envelope or a dramatic event:</p>
+  </div>
+  <ol class="order">
+    <li><b>Arrival (30–45 min).</b> Drinks, costumes, introductions in character. Everyone gets their packet and a couple of easy goals ("find out who arrived with the victim"). No crime yet.</li>
+    <li><b>Act One: the crime (45 min).</b> The body is discovered. The first evidence is released. Everyone investigates the scene and starts questioning each other.</li>
+    <li><b>Act Two: the turn (45 min).</b> New envelopes reveal new information, a second event happens (a second body, a confession, a stolen object), and some early theories collapse.</li>
+    <li><b>Act Three: the endgame (30–45 min).</b> The final locked evidence becomes available. Players compare notes and prepare accusations.</li>
+    <li><b>The reveal (20–30 min).</b> Accusations with reasoning, then the true story.</li>
+  </ol>
+  <div class="prose">
+    <p>Tension should rise, but in steps, not a straight line: each act opens with a spike of new information, then settles as players process it. Leave a gap that's too long and energy drops; cram events too close and nobody has time to think. Build your evening below and watch the energy curve.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-pace">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 13</span> The energy curve</figcaption>
+    <p class="fig-intro">Set the length of each part of the night. The curve estimates the room's energy: spikes when something happens, a slow fade while people digest it. Red zones are where you'd lose people.</p>
+    <canvas id="pace" class="cv" width="1000" height="320"></canvas>
+    <div class="pace-ctl" id="pace-ctl"></div>
+    <p class="read" id="pace-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-gm" data-ch="Difficulty, hints and the game master">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>Difficulty, hints and the game master</h2>
+    <p class="dropcap">Your job on the night isn't to perform. It's to watch. The host of a mystery game is a game master: you know the solution, you see who's stuck, and you quietly steer so that the room ends up at the reveal at the right time, having had the right number of breakthroughs.</p>
+    <p>That starts with getting the difficulty right in the first place. Too easy and the case is solved in Act One; too hard and the reveal is a lecture to a room that gave up an hour ago. The variables you control:</p>
+  </div>
+
+  <figure class="fig wide" id="fig-diff">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 14</span> The difficulty dial</figcaption>
+    <p class="fig-intro">A rough model of how design choices change the odds that your group cracks the case on their own, and how long it takes. Aim for the green zone: solvable, but only near the end.</p>
+    <canvas id="diff" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-sus">Suspects</label><input type="range" id="r-sus" min="3" max="10" step="1" value="6"><output id="o-sus"></output></div>
+      <div class="ctrl col"><label for="r-ded">Key deductions</label><input type="range" id="r-ded" min="2" max="8" step="1" value="4"><output id="o-ded"></output></div>
+      <div class="ctrl col"><label for="r-red">Red herrings</label><input type="range" id="r-red" min="0" max="8" step="1" value="3"><output id="o-red"></output></div>
+      <div class="ctrl col"><label for="r-red2">Clues per deduction</label><input type="range" id="r-red2" min="1" max="4" step="1" value="3"><output id="o-red2"></output></div>
+      <div class="ctrl col"><label for="r-exp">Group's mystery experience</label><input type="range" id="r-exp" min="1" max="5" step="1" value="2"><output id="o-exp"></output></div>
+      <div class="ctrl col"><label for="r-hint">Hints you'll give</label><input type="range" id="r-hint" min="0" max="5" step="1" value="2"><output id="o-hint"></output></div>
+    </div>
+    <p class="read" id="diff-read"></p>
+  </figure>
+
+  <figure class="photo wide zoomable"><img src="img/lens.jpg" alt="A brass magnifying glass and a fountain pen resting on an antique wooden table" loading="lazy" width="1800" height="1350"><figcaption>The game master's real tool isn't a magnifying glass, it's attention: knowing which clue a stuck team is missing. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>The hint ladder</h3>
+    <p>When a group is stuck, never jump straight to the answer. Climb a ladder of hints, one rung at a time, waiting a few minutes between each:</p>
+  </div>
+  <ol class="order">
+    <li><b>The nudge.</b> "Has anyone looked closely at the photographs?" Points to an area, not a conclusion.</li>
+    <li><b>The pointer.</b> "Look at the clock in the background of that photo." Points to the clue.</li>
+    <li><b>The question.</b> "What time does that clock show, and where did Dev say he was then?" Points to the deduction.</li>
+    <li><b>The gift.</b> Only if everything else fails, and ideally delivered in character: a "witness" remembers something, or a new note slides under the door.</li>
+  </ol>
+  <div class="prose">
+    <p>Delivering hints <em>through the fiction</em> is much better than breaking character to explain. A friend who isn't playing can be the "inspector" who arrives in Act Two, or the "lawyer" who reads a codicil to the will. Players then feel they discovered something, rather than being rescued.</p>
+    <h3>The reveal</h3>
+    <p>The finale is the part your guests will remember, so script it. Collect accusations first, privately (on cards) or publicly, with each player or team required to name the culprit <em>and</em> explain motive, means and opportunity. Award points for each correct element, not just the name: it rewards reasoning over lucky guesses.</p>
+    <p>Then tell the true story, chronologically, ideally with the killer confessing in character. Pause at each key clue: "Remember the stopped clock?" Each pause is a small "aha" for someone in the room. End with the twist they missed. That groan is your applause.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-plan" data-ch="Your party plan">
+  <div class="prose">
+    <p class="chap-n">Chapter 15</p>
+    <h2>Your party plan</h2>
+    <p class="dropcap">Time to make it concrete. Tell the planner about your party, and it will sketch a structure: how many characters, how many clues, how many envelopes, and a run sheet for the night.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-plan">
+    <figcaption class="fig-head"><span class="fig-n">Exhibit 15</span> The party planner</figcaption>
+    <p class="fig-intro">Set your guest list and style. Everything updates: the cast, the clue budget, the materials and a timed run sheet you can print.</p>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-g">Guests playing</label><input type="range" id="r-g" min="4" max="16" step="1" value="8"><output id="o-g"></output></div>
+      <div class="ctrl col"><label for="r-h">Hours available</label><input type="range" id="r-h" min="2" max="5" step="0.5" value="3.5"><output id="o-h"></output></div>
+      <div class="ctrl col"><label for="r-start">Start time</label><input type="range" id="r-start" min="17" max="22" step="0.5" value="19.5"><output id="o-start"></output></div>
+    </div>
+    <div class="chalk-tabs" id="pl-style" role="group" aria-label="Style"><button type="button" class="on" data-v="mix">Balanced</button><button type="button" data-v="rp">Role-play heavy</button><button type="button" data-v="pz">Puzzle heavy</button></div>
+    <div class="plan-out" id="plan-out"></div>
+    <div class="btns"><button type="button" class="btn ghost" id="plan-print">Print run sheet</button></div>
+  </figure>
+
+  <div class="prose">
+    <h3>Two weeks before</h3>
+    <ul class="ticks">
+      <li>Write the truth timeline, the deductions and the solution graph.</li>
+      <li>Write character packets and send each guest their public face, so they can plan costumes.</li>
+      <li>Make props, lock codes and envelopes. Label every envelope with when it's opened.</li>
+      <li><b>Playtest.</b> Give your evidence to one or two friends who won't be at the party and watch them try to solve it. Don't help. You'll learn more in an hour than in a week of re-reading.</li>
+    </ul>
+    <h3>On the day</h3>
+    <ul class="ticks">
+      <li>Set the scene: lighting, music, the "body," tape outline, evidence placed in rooms.</li>
+      <li>Keep a single master sheet in your pocket: timeline, solution graph, hint ladder, envelope schedule.</li>
+      <li>Have a fallback for no-shows: write two characters who can be cut without breaking the solution, and fold their clues into others.</li>
+      <li>Feed people. Hungry detectives are grumpy detectives. Theme the food to the story if you can.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ BLUEPRINT ═════════ -->
+<section class="sheet blueprint" id="ch-blue" data-ch="A complete blueprint: The Last Toast">
+  <div class="prose">
+    <p class="chap-n">Blueprint</p>
+    <h2>The Last Toast</h2>
+    <p class="warn">This is a complete, ready-to-adapt mystery for eight players. It contains the solution. If you might ever play it rather than run it, skip to the epilogue.</p>
+    <p class="dropcap">Vikram Malhotra, 58, a self-made hotelier, is throwing a party at his home to celebrate his 30th wedding anniversary, and to announce that he's selling his hotel chain. At 9:40 pm, after giving a toast, he collapses. His glass is found on the balcony, where he went to take a phone call. He was poisoned.</p>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Character</th><th>Public face</th><th>Secret</th><th>Motive?</th></tr></thead>
+    <tbody>
+      <tr><th>Nalini Malhotra</th><td>Vikram's wife</td><td>Planning to leave him after the anniversary; has a lawyer's letter in her bag.</td><td>Inheritance, freedom</td></tr>
+      <tr><th>Rohan Malhotra</th><td>Son, runs one hotel</td><td>Has been skimming money from his hotel to cover gambling debts.</td><td>The sale would expose him</td></tr>
+      <tr><th>Ishita Rao</th><td>Vikram's business partner</td><td>Learned of the sale from the buyer, not from Vikram; was being squeezed out.</td><td>The sale ruins her</td></tr>
+      <tr><th>Dr Sameer Bhatt</th><td>Family doctor and old friend</td><td>Prescribed Vikram heart medication; knows an overdose would look natural.</td><td>None obvious (red herring: means)</td></tr>
+      <tr><th>Meera Khanna</th><td>Event planner for the party</td><td>Was Vikram's secret daughter from a relationship before his marriage. Came to meet him.</td><td>Abandonment (red herring)</td></tr>
+      <tr><th>Dev Sethi</th><td>Head chef at Vikram's flagship hotel</td><td>Was fired yesterday, quietly; he's cooking tonight as a "last favour."</td><td>Revenge</td></tr>
+      <tr><th>Anjali Sethi</th><td>Dev's wife, a pharmacist</td><td>Knows the poison; covered for Dev once before.</td><td>Protecting Dev</td></tr>
+      <tr><th>Kunal Desai</th><td>The buyer's lawyer</td><td>Was told to make sure the sale happened "whatever it takes."</td><td>Money</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <h3>The truth (host only)</h3>
+    <p><b>Ishita</b> poisoned the glass. She'd discovered the sale contract would void her partnership share. At 9:30 she phoned Vikram from the downstairs study, using the study's landline so it would look like a business call, and asked him to step onto the balcony "for privacy." While he talked, she came up the back stairs, slipped a crushed dose of heart medication (stolen from Dr Bhatt's bag in the hall) into the glass he'd left on the balcony rail, and went back down before he hung up at 9:36. She then returned to the party through the kitchen, claiming she'd been in the bathroom.</p>
+    <h3>The key deductions</h3>
+  </div>
+  <ol class="order">
+    <li><b>The poison went in on the balcony between 9:30 and 9:36</b>, not at the bar. (Bartender's photo of the toast at 9:28 shows the glass was clean and full; the balcony door sensor log; Dr Bhatt's statement that the drug acts within minutes.)</li>
+    <li><b>The 9:30 call came from inside the house.</b> (Vikram's phone shows the incoming number is the study landline; the study phone's redial button calls Vikram's mobile; Nalini says Vikram said "why are you calling from downstairs?")</li>
+    <li><b>Ishita wasn't in the bathroom.</b> (The bathroom was occupied by Rohan, who was hiding a phone call to his bookie; a photo shows Ishita's shawl draped in the study; Dev saw her coming in through the kitchen, not the hall.)</li>
+    <li><b>Ishita had a motive.</b> (Kunal's sale contract clause voiding her share; her angry unsent email on the study computer; Meera overheard her on the phone saying "he can't do this to me.")</li>
+    <li><b>The poison came from Dr Bhatt's bag</b>, which anyone could reach. (Pill count missing; bag in the hall; the back stairs come out next to the hall.)</li>
+  </ol>
+  <div class="prose">
+    <h3>Red herrings, and their innocent explanations</h3>
+    <ul class="ticks">
+      <li><b>Nalini's lawyer letter</b>: she was leaving him, not killing him. A second page shows she wanted only the house.</li>
+      <li><b>Rohan's gambling messages</b>: explain why he was hiding in the bathroom (which also breaks Ishita's alibi).</li>
+      <li><b>Dev's firing and Anjali's pharmacy knowledge</b>: they were in the kitchen together the whole time; the kitchen CCTV still proves it.</li>
+      <li><b>Meera's secret</b>: she's his daughter. Her birth certificate is the biggest "aha" of Act Two, and she's the one who overheard Ishita.</li>
+    </ul>
+    <h3>Structure</h3>
+  </div>
+  <dl class="terms">
+    <div><dt>Arrival</dt><dd>Toast at 9:28 (the host stages a real group photo!). Goals: Meera must learn who Vikram really is; Rohan must keep his phone hidden; Kunal must get Ishita alone.</dd></div>
+    <div><dt>Act One envelope</dt><dd>The body, the glass, Dr Bhatt's statement on the drug, the balcony door log, the bartender's photo.</dd></div>
+    <div><dt>Act Two envelope</dt><dd>Vikram's phone (PIN is the wedding date, found on the anniversary cake topper), the sale contract, Meera's birth certificate, kitchen CCTV still.</dd></div>
+    <div><dt>Act Three: locked box</dt><dd>Code = the 4 digits of the time on the study clock in a photo (9:30 → 0930). Inside: Ishita's unsent email and the pill count.</dd></div>
+    <div><dt>Unique mechanic</dt><dd>At the start of Act Two, the lights go out for 30 seconds and the shawl "moves" from the study to the bathroom: Ishita's character card instructs her to plant it. Observant players who photographed the study earlier catch her.</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="Make your accusation">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>Make your accusation</h2>
+    <p class="dropcap">Before you go: the stolen ending. You've had ten chances to bag evidence. If you missed some, scroll back; each chapter has one tag at the end. When you're ready, name the culprit and choose the evidence that proves it. A good accusation, like a good reveal, needs reasons.</p>
+  </div>
+  <div class="accuse" id="accuse"></div>
+  <div class="prose">
+    <h3>The whole guide on one card</h3>
+  </div>
+  <ol class="plan">
+    <li><b>Play fair.</b> Every clue needed must be in players' hands before the accusation.</li>
+    <li><b>Aim for surprising and inevitable.</b> Hide the answer in plain sight, not in a drawer.</li>
+    <li><b>Give everyone two legs of the triangle.</b> Means, motive or opportunity: only the killer has all three.</li>
+    <li><b>Give everyone a secret.</b> Innocent liars make the room crackle.</li>
+    <li><b>Design backwards.</b> Truth, deductions, clues, characters, structure, then props.</li>
+    <li><b>Three clues per deduction.</b> Draw the graph and stress-test it.</li>
+    <li><b>Use contradictions.</b> The best clue is a statement and a fact that can't both be true.</li>
+    <li><b>Make it physical.</b> Locks, phones, torn letters, kitchen chemistry.</li>
+    <li><b>Shape the night in acts.</b> A spike of news, then time to think.</li>
+    <li><b>Watch, nudge, then reveal.</b> Climb the hint ladder, and script the finale.</li>
+  </ol>
+  <div class="prose">
+    <p>Frances Glessner Lee filled her tiny rooms with a hundred innocent details so that the one that mattered would be hard to see, and impossible to forget once seen. That's the whole art. Now go and build your room.</p>
+  </div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Edgar Allan Poe, "The Murders in the Rue Morgue," <em>Graham's Magazine</em> (April 1841).</li>
+      <li>Arthur Conan Doyle, "Silver Blaze," <em>The Strand Magazine</em> (December 1892).</li>
+      <li>Ronald Knox, introduction to <em>The Best Detective Stories of the Year 1928</em> (1929), containing the "Decalogue"; S. S. Van Dine, "Twenty Rules for Writing Detective Stories," <em>American Magazine</em> (1928).</li>
+      <li>Martin Edwards, <em>The Golden Age of Murder</em> (2015), on the Detection Club and its oath.</li>
+      <li>Ellery Queen, <em>The Roman Hat Mystery</em> (1929), the first "Challenge to the Reader."</li>
+      <li>Agatha Christie, <em>The Murder of Roger Ackroyd</em> (1926); Christie's <em>An Autobiography</em> (1977) on her dispensary work.</li>
+      <li>George Loewenstein, "The Psychology of Curiosity: A Review and Reinterpretation," <em>Psychological Bulletin</em> (1994).</li>
+      <li>Corinne May Botz, <em>The Nutshell Studies of Unexplained Death</em> (2004); National Geographic and Smithsonian reporting on Frances Glessner Lee's dioramas and their continued use in Baltimore.</li>
+      <li>Justin Alexander, "Three Clue Rule," <em>The Alexandrian</em> (2008).</li>
+      <li>Histories of Cluedo (Anthony and Elva Pratt; Waddingtons, 1949), Mafia (Dimitry Davidoff, 1986), Sherlock Holmes Consulting Detective (1981) and How to Host a Murder (1985).</li>
+      <li>Scott Nicholson, "Peeking Behind the Locked Door: A Survey of Escape Room Facilities" (2015), and reporting on SCRAP's Real Escape Game (Kyoto, 2007).</li>
+      <li>China Daily, Sixth Tone and South China Morning Post reporting on the jubensha industry (2021–2022).</li>
+      <li>Lucas Pope, <em>Return of the Obra Dinn</em> (2018).</li>
+      <li>Royal Society of Chemistry and school chemistry resources on red cabbage as a pH indicator.</li>
+    </ul>
+    <p><b>Safety note:</b> never use real medicines, chemicals or anything ingestible as a "poison" prop beyond the harmless kitchen ingredients described here, and label every prop drink clearly so nobody drinks the evidence.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Daniel_Urrabieta_y_Vierge_-_The_Murders_in_the_Rue_Morgue.jpg">Daniel Urrabieta y Vierge - The Murders in the Rue Morgue</a> · <a href="https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe_2.jpg">Edgar Allan Poe 2</a> · <a href="https://commons.wikimedia.org/wiki/File:Agatha_Christie_as_a_young_woman.jpg">Agatha Christie as a young woman</a> · <a href="https://commons.wikimedia.org/wiki/File:Conan_doyle.jpg">Conan doyle</a> · <a href="https://commons.wikimedia.org/wiki/File:The_Strand_Magazine_(cover),_vol._73,_April_1927.jpg">The Strand Magazine (cover), vol. 73, April 1927</a> · <a href="https://commons.wikimedia.org/wiki/File:Nutshell_Studies_of_Unexplained_Death,_Kitchen.jpg">Nutshell Studies of Unexplained Death, Kitchen</a> · <a href="https://commons.wikimedia.org/wiki/File:Nutshell_Studies_of_Unexplained_Death,_Pink_Bathroom_diorama.jpg">Nutshell Studies of Unexplained Death, Pink Bathroom diorama</a> · <a href="https://commons.wikimedia.org/wiki/File:Project_365_-363_291215_A_Spectrum_Of_Suspects_(24028225976).jpg">Project 365 -363 291215 A Spectrum Of Suspects (24028225976)</a> · <a href="https://commons.wikimedia.org/wiki/File:Mafia_Game_in_Krakow_06.jpg">Mafia Game in Krakow 06</a> · <a href="https://commons.wikimedia.org/wiki/File:Escape_Room_-_%22The_Expedition%22_(Escape_Quest_Bethesda).jpg">Escape Room - "The Expedition" (Escape Quest Bethesda)</a> · <a href="https://commons.wikimedia.org/wiki/File:Vintage_Imperial_Typewriter_The_Good_Companion_Close_Up.jpg">Vintage Imperial Typewriter The Good Companion Close Up</a> · <a href="https://commons.wikimedia.org/wiki/File:Nutshell_Studies_of_Unexplained_Death,_Red_Bedroom.jpg">Nutshell Studies of Unexplained Death, Red Bedroom</a> · <a href="https://commons.wikimedia.org/wiki/File:Padlock_4_combination.JPG">Padlock 4 combination</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_cabbage_changing_colors.jpg">Red cabbage changing colors</a> · <a href="https://commons.wikimedia.org/wiki/File:Special_Agent_Adam_Deem_of_Air_Force_Office_of_Special_Investigation_Detachment_219.jpg">Special Agent Adam Deem of Air Force Office of Special Investigation Detachment 219</a> · <a href="https://commons.wikimedia.org/wiki/File:Guests_sitting_at_tables_during_chili_party,_Seattle,_December_16,_1915_(MOHAI_11178).jpg">Guests sitting at tables during chili party, Seattle, December 16, 1915 (MOHAI 11178)</a> · <a href="https://commons.wikimedia.org/wiki/File:Magnifying_glass_on_antique_table.jpg">Magnifying glass on antique table</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

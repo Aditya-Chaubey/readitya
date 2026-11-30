@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'mystery-game',
+    title: 'Whodunnit at Home: How to Make a Mystery Game',
+    deck: 'Fair-play clues, means-motive-opportunity, the three-clue rule, solution graphs, characters with secrets, twist brainstorming, ciphers, locks and kitchen forensics, pacing and hints, a complete party blueprint, and a small crime hidden in the article itself.',
+    topic: 'Games',
+    date: '2026-11-30',
+    minutes: 70,
+    interactives: 15,
+    cover: '/lrn/_covers/mystery-game.svg',
+    bg: '#191613',
+    fg: '#efe6d4',
+    accent: '#d9483b',
+  },
+  {
     slug: 'start-a-business',
     title: 'Open for Business: How to Start a Business From Scratch',
     deck: 'Finding a problem worth solving, proving someone will pay, unit economics, break-even, pricing and cash flow, structures and paperwork in India, funding, first customers, why businesses die and when to quit your job, told through one home baker\'s first year.',
