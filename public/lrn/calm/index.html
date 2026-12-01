@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Water: How to Be Calm in Any Situation — lrn</title>
+<meta name="description" content="A practical, evidence-based guide to calm: what stress does in your body, breathing techniques that work, naming emotions, grounding, the pause, Stoic control, catastrophic thinking, staying composed under pressure, and building a calmer baseline.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3340">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="calm.css">
+<script src="calm.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Still Water</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<button type="button" class="orb" id="orb" aria-label="Open the breathing space" title="Breathe"><span></span></button>
+<div class="breathe" id="breathe" hidden role="dialog" aria-modal="true" aria-label="Breathing space">
+  <button type="button" class="br-close" id="br-close" aria-label="Close">×</button>
+  <div class="br-ring" id="br-ring"><div class="br-core" id="br-core"></div><p class="br-word" id="br-word">Breathe</p></div>
+  <p class="br-sub" id="br-sub">Two inhales through the nose, one long exhale through the mouth.</p>
+  <div class="br-modes" id="br-modes"><button type="button" class="on" data-m="sigh">Cyclic sigh</button><button type="button" data-m="box">Box</button><button type="button" data-m="res">6 a minute</button></div>
+</div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 29 · Body &amp; mind</p>
+    <h1 id="title"><span class="t1">Still</span> <span class="t2">Water</span></h1>
+    <p class="sub">How to be calm in any situation</p>
+    <p class="deck">What actually happens in your body when you panic, the breathing techniques with real evidence behind them, how to talk yourself down, what Stoic philosophers and airline pilots know about staying composed, and how to build a life that starts from calm instead of returning to it.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-01">December 2026</time> · 55 min · 15 interactives</p>
+  </div>
+  <p class="hero-hint" aria-hidden="true">Stir the water. Then be still.</p>
+  <a class="hero-cue" href="#story">Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="The poster nobody saw">
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/keepcalm.jpg" alt="The red Keep Calm and Carry On poster with a white crown above the words" loading="lazy" width="604" height="850"><figcaption><b>Keep Calm and Carry On</b> · Printed in 1939, almost never displayed, and forgotten for sixty years.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In the summer of 1939, with war about to begin, the British government printed almost two and a half million copies of a poster. It had a crown at the top and five words in white on red: <em>Keep Calm and Carry On.</em></p>
+      <p>The plan was to put them up after the first heavy air raids, to steady a frightened country. But the raids didn't come as expected that autumn, and the poster was never officially displayed. In 1940 most of the stock was pulped for the paper salvage drive. For sixty years, almost nobody knew it existed.</p>
+      <p>Then in 2000, the owners of a second-hand bookshop in Northumberland found a copy at the bottom of a box of old books bought at auction. They framed it and hung it by the till. Customers kept asking to buy it. Within a decade it was on mugs, T-shirts and phone cases around the world.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>There's a lesson hidden in that story. Telling people to keep calm turns out to be the easy part. The poster is everywhere now, and the world doesn't seem noticeably calmer. Calm isn't something you can be told into. It's a skill, with mechanics you can understand and techniques you can practise, like any other.</p>
+    <p>That's what this guide is about. Not calm as a personality you either have or don't, and not calm as suppression, a lid clamped on a boiling pot. Real calm is the ability to feel strong emotions, even fear and fury, and still choose what you do next. Airline pilots have it, surgeons have it, the best cricket captains have it, and none of them were born with it.</p>
+    <p>We'll start with what's happening in your body when you lose your calm, because once you understand the machinery, you can work it. Then we'll go through techniques for the moment itself, ways of thinking that stop you getting rattled in the first place, lessons from people who stayed composed in genuinely terrifying situations, and finally the habits that set your everyday baseline.</p>
+  </div>
+  <aside class="callout"><b>Need a minute right now?</b> Tap the glowing circle in the corner of the screen at any time. It opens a breathing space that will guide you through one of the techniques from Chapter 4.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/lake.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Storm Inside</h2><p>What your body does when calm disappears</p></div>
+</section>
+
+<section class="sheet" id="ch-alarm" data-ch="The alarm system">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>The alarm system</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/cannon.jpg" alt="Black and white portrait of physiologist Walter Bradford Cannon in round glasses and a suit" loading="lazy" width="1100" height="1378"><figcaption><b>Walter Cannon</b> 1871–1945 · The Harvard physiologist who named the "fight or flight" response.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In the early 1900s, a Harvard physiologist named Walter Cannon was studying digestion in cats when he noticed something odd. Whenever an animal was frightened, its digestion simply stopped. Its heart sped up, its blood sugar rose, and its blood rushed away from its stomach toward its muscles.</p>
+      <p>In 1915 Cannon described what he'd found in a book about the body's response to "pain, hunger, fear and rage," and gave it a name that stuck: <b>fight or flight</b>. Faced with danger, the body prepares, in seconds, to either fight or run. Decades later, the Hungarian-Canadian scientist Hans Selye showed what happens when that alarm rings for weeks or months at a time, and popularised the word we still use for it: <b>stress</b>.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Here's the key fact about the alarm: it's ancient, fast and not very clever. It evolved to keep our ancestors alive when a predator appeared, and it can't tell the difference between a leopard and an angry email. It fires first and asks questions later.</p>
+    <p>The process starts deep in the brain. A small almond-shaped structure called the <b>amygdala</b> scans everything you see and hear for threats. When it spots one, it signals the hypothalamus, which triggers two systems at once:</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/selye.jpg" alt="Black and white photograph of Hans Selye in a white lab coat at his desk with a microscope" loading="lazy" width="1000" height="1013"><figcaption>Hans Selye in 1956, the year he published <em>The Stress of Life</em>. He borrowed the word "stress" from engineering, where it means a force that strains a material. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms">
+    <div><dt>The fast track: adrenaline</dt><dd>Within seconds, nerves trigger the adrenal glands to release adrenaline. Your heart pounds, you breathe faster, your pupils widen, your muscles tense, your hands may shake. This is the jolt you feel when you nearly trip on the stairs.</dd></div>
+    <div><dt>The slow track: cortisol</dt><dd>Over minutes, a chain of hormones leads the adrenal glands to release cortisol, which keeps blood sugar high and the body on alert. Cortisol takes longer to rise and much longer to fall, which is why you can feel shaky for an hour after a fright.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>All of this is controlled by the <b>autonomic nervous system</b>, which runs the body without your conscious input. It has two branches that work like an accelerator and a brake. The <b>sympathetic</b> branch is the accelerator: fight or flight. The <b>parasympathetic</b> branch is the brake, sometimes called "rest and digest," and its most important nerve is the long, wandering <b>vagus nerve</b>, which runs from the brainstem to the heart, lungs and gut. Calm, physiologically, is the brake working well.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-alarm">
+    <figcaption class="fig-head"><span class="fig-n">1</span> Ninety seconds of alarm</figcaption>
+    <p class="fig-intro">Someone shouts your name in an angry voice. Press play and watch what happens in your body, second by second, and how long it takes to settle.</p>
+    <canvas id="alarm" class="cv" width="1000" height="380"></canvas>
+    <div class="btns"><button type="button" class="btn" id="al-play">▶ Play the alarm</button><label class="chk"><input type="checkbox" id="al-breathe"> Use slow breathing after 20 seconds</label></div>
+    <p class="read" id="al-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Notice two things. First, the alarm arrives before you've had time to think. You can't stop the first jolt, and you shouldn't try: it's the system working. Second, what happens <em>after</em> the jolt is much more in your control than it feels. That's where all the techniques in this guide do their work.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-curve" data-ch="Too much, too little">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Too much, too little</h2>
+    <p class="dropcap">Being calm doesn't mean feeling nothing. If you felt no arousal at all before an exam, an interview or a big match, you'd probably do badly. You'd be flat, slow and unfocused. Some activation is fuel.</p>
+    <p>In 1908 two psychologists at Harvard, Robert Yerkes and John Dodson, published an experiment with mice. They trained mice to choose between two boxes, and gave them a mild electric shock for wrong choices. A small shock helped them learn faster. A big one made them worse, especially when the task was hard. The finding became known as the <b>Yerkes–Dodson law</b>: performance rises with arousal, up to a point, and then falls.</p>
+    <p>The original experiment was small, and modern researchers argue about the exact shape of the curve. But the basic idea has held up well, and you've almost certainly felt it: a little nervousness sharpens you; too much makes your mind go blank.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-yd">
+    <figcaption class="fig-head"><span class="fig-n">2</span> The performance curve</figcaption>
+    <p class="fig-intro">Drag your arousal level and pick a task. Simple tasks tolerate more arousal before performance drops; complex ones need you calmer.</p>
+    <div class="chalk-tabs" id="yd-task" role="group" aria-label="Task"><button type="button" class="on" data-v="0">Complex task (exam, negotiation)</button><button type="button" data-v="1">Simple task (sprint, lifting)</button></div>
+    <canvas id="yd" class="cv drag" width="1000" height="340"></canvas>
+    <div class="ctrl"><label for="r-ar">Arousal</label><input type="range" id="r-ar" min="0" max="100" step="1" value="78"><output id="o-ar"></output></div>
+    <p class="read" id="yd-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>The window of tolerance</h3>
+    <p>The psychiatrist Dan Siegel described a related idea in 1999 that therapists now use everywhere: the <b>window of tolerance</b>. Inside the window, you can feel stress and still think clearly, listen, and respond. Above it, you're in <em>hyperarousal</em>: panic, rage, racing thoughts, the urge to flee or attack. Below it, you're in <em>hypoarousal</em>: numb, frozen, shut down, foggy.</p>
+    <p>A calm person isn't someone who never leaves the window. It's someone whose window is wide, and who knows how to get back inside it quickly. Both of those can be trained.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-window">
+    <figcaption class="fig-head"><span class="fig-n">3</span> A day in the window</figcaption>
+    <p class="fig-intro">One person's arousal over a working day. Change how much sleep they got and whether they use a calming technique when something goes wrong, and watch the window widen or narrow.</p>
+    <canvas id="win" class="cv" width="1000" height="340"></canvas>
+    <div class="ctrl2">
+      <div class="ctrl col"><label for="r-sleep">Sleep last night</label><input type="range" id="r-sleep" min="4" max="9" step="0.5" value="6"><output id="o-sleep"></output></div>
+      <div class="ctrl col"><label for="r-tool">After each stressor</label><select id="r-tool"><option value="0">Do nothing, ruminate</option><option value="1" selected>Two minutes of slow breathing</option><option value="2">Breathing plus a short walk</option></select></div>
+    </div>
+    <p class="read" id="win-read"></p>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-breath" data-ch="Your breath is the remote control">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Your breath is the remote control</h2>
+    <p class="dropcap">Almost everything the autonomic nervous system does is out of your conscious reach. You can't decide to lower your blood pressure, slow your digestion or shrink your pupils. But there's one exception, one function that runs automatically and that you can also take over whenever you like: your breathing.</p>
+    <p>That makes breath the remote control for the whole system. And the button that matters most is the <b>exhale</b>.</p>
+    <p>Here's why. Every time you breathe in, your heart speeds up slightly; every time you breathe out, it slows down. This is a normal, healthy rhythm called <b>respiratory sinus arrhythmia</b>, and it happens because the vagus nerve's braking signal to the heart weakens during inhalation and strengthens during exhalation. Long, slow exhales mean more time with the brake on.</p>
+    <p>There's a sweet spot. When adults breathe at roughly <b>six breaths a minute</b>, about five seconds in and five seconds out, the heart-rate swings line up with the breath and become much larger. Researchers call this <b>resonance breathing</b>, and it's linked with lower blood pressure and a measurable shift toward the calming branch of the nervous system. Try it below.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-rsa">
+    <figcaption class="fig-head"><span class="fig-n">4</span> Heart and breath</figcaption>
+    <p class="fig-intro">A simulated heart rate (red) riding on your breathing (blue). Slow your breathing toward six a minute and watch the heart's rhythm swing in time. Faster, shallower breathing flattens it.</p>
+    <canvas id="rsa" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl"><label for="r-bpm">Breaths per minute</label><input type="range" id="r-bpm" min="4" max="20" step="0.5" value="14"><output id="o-bpm"></output></div>
+    <p class="read" id="rsa-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The reverse is true too. When you're anxious, you tend to breathe fast and high in the chest, sometimes without noticing. That can tip into <b>over-breathing</b>, which lowers the carbon dioxide in your blood and causes dizziness, tingling hands and a tight chest, which then feel like more reasons to panic. Many panic attacks are partly a breathing problem. Slowing the breath, especially the exhale, breaks the loop.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/zen.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>In the Moment</h2><p>What to do when calm is slipping away</p></div>
+</section>
+
+<section class="sheet" id="ch-tech" data-ch="Breathing that works">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>Breathing that works</h2>
+    <p class="dropcap">There are hundreds of breathing techniques, and a lot of wild claims about them. Here are the four with the best combination of evidence and practicality.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>The physiological sigh</dt><dd>Two inhales through the nose (a full breath, then a short top-up sniff), then one long, slow exhale through the mouth. It's what your body does naturally when you sob or sigh. The double inhale reopens collapsed air sacs in the lungs; the long exhale offloads carbon dioxide and engages the brake. One to three sighs work within seconds.</dd></div>
+    <div><dt>Cyclic sighing</dt><dd>The same pattern, repeated for five minutes. In a 2023 Stanford study published in <em>Cell Reports Medicine</em>, volunteers who did five minutes of cyclic sighing daily for a month improved their mood more, and lowered their resting breathing rate more, than those who did mindfulness meditation for the same time.</dd></div>
+    <div><dt>Box breathing</dt><dd>In for four, hold for four, out for four, hold for four. Popular with military and police trainers because it's easy to remember under stress, and the counting itself occupies the mind.</dd></div>
+    <div><dt>Resonance breathing</dt><dd>About five or six seconds in, five or six out: six breaths a minute. The best choice for a longer practice, before bed or before a big event, because it shifts the heart's rhythm the most.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>The common thread is a slow, unhurried exhale. You don't need to get the counts exactly right. Try each one below. Notice which one feels most natural; that's the one you'll actually use when you need it.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-pace">
+    <figcaption class="fig-head"><span class="fig-n">5</span> The breathing room</figcaption>
+    <p class="fig-intro">Choose a technique and follow the circle: breathe in as it grows, out as it shrinks. Try at least three cycles. Your shoulders should drop.</p>
+    <div class="chalk-tabs" id="bp-mode" role="group" aria-label="Technique"><button type="button" class="on" data-v="sigh">Physiological sigh</button><button type="button" data-v="box">Box (4-4-4-4)</button><button type="button" data-v="478">4-7-8</button><button type="button" data-v="res">Resonance (6 a minute)</button></div>
+    <div class="bp-stage">
+      <canvas id="bp" class="cv round" width="520" height="420"></canvas>
+      <div class="bp-side"><p class="bp-phase" id="bp-phase">Ready</p><p class="bp-count" id="bp-count">—</p><p class="bp-cycles" id="bp-cycles">0 cycles</p><div class="btns"><button type="button" class="btn" id="bp-go">Start</button></div></div>
+    </div>
+    <p class="read" id="bp-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>A warning: if you breathe too deeply and too fast while trying to "calm down," you can make yourself dizzy. Keep the inhales gentle and let the exhales do the work. And if you have a heart or lung condition, check with a doctor before doing long breath holds.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-name" data-ch="Name it to tame it">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>Name it to tame it</h2>
+    <p class="dropcap">In 2007 a team at UCLA led by Matthew Lieberman put volunteers in a brain scanner and showed them photographs of angry or frightened faces. Sometimes they just looked. Sometimes they chose a word to describe the emotion: "angry," "scared." When people named the emotion, activity in the amygdala, the brain's alarm, dropped, and activity rose in a region of the prefrontal cortex involved in regulating emotion.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/darwin.jpg" alt="Plate from Darwin's 1872 book showing photographs of people with expressions of fear and horror" loading="lazy" width="1100" height="1990"><figcaption>A plate from Charles Darwin's <em>The Expression of the Emotions in Man and Animals</em> (1872), one of the first scientific attempts to catalogue emotions by their faces. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>The researchers called it <b>affect labeling</b>. Dan Siegel's catchier phrase for it is "name it to tame it." Putting a feeling into words seems to move it from the alarm system into the thinking brain. It's one of the simplest calming tools there is, and you can do it silently, in the middle of a meeting.</p>
+    <p>It works better the more precise you are. The psychologist Lisa Feldman Barrett calls this <b>emotional granularity</b>: people who can tell apart "frustrated," "disappointed," "resentful" and "humiliated," instead of lumping them all as "upset," tend to regulate their emotions better. A precise label tells you what the feeling is <em>about</em>, and therefore what might help.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-wheel">
+    <figcaption class="fig-head"><span class="fig-n">6</span> Find the word</figcaption>
+    <p class="fig-intro">Start with the broad feeling, then narrow it down. Each precise word comes with what it usually signals, and one thing that tends to help.</p>
+    <canvas id="wheel" class="cv round" width="560" height="560"></canvas>
+    <p class="read" id="wheel-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Try saying it in the third person, or with distance: "I notice I'm feeling cornered," or even "Aditya is feeling cornered right now." Research by Ethan Kross at the University of Michigan suggests this kind of <b>self-distancing</b> language reduces emotional reactivity, much like giving advice to a friend is easier than taking it yourself.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-ground" data-ch="Back into your body">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Back into your body</h2>
+    <p class="dropcap">When you're overwhelmed, your attention collapses inward, onto the threat and the spinning thoughts about it. <b>Grounding</b> techniques work by deliberately pulling attention back out, into your senses and the room you're actually in. The present moment is almost always more manageable than the one in your head.</p>
+    <p>The most popular is the <b>5-4-3-2-1</b> exercise, widely used by therapists for anxiety and panic: name five things you can see, four you can feel, three you can hear, two you can smell and one you can taste. It's simple enough to remember in a panic, and it occupies just enough of the mind to interrupt the spiral.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-ground">
+    <figcaption class="fig-head"><span class="fig-n">7</span> 5-4-3-2-1</figcaption>
+    <p class="fig-intro">Do this one for real, wherever you are now. Tap each circle as you notice something. Take your time.</p>
+    <div class="ground" id="ground"></div>
+    <p class="read" id="ground-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Cold water and the diving reflex</h3>
+    <p>All mammals have a <b>diving reflex</b>: when cold water touches the face, especially around the eyes and nose, the heart slows down automatically to conserve oxygen. Therapists who teach dialectical behaviour therapy use this as an emergency tool for intense emotion: splash very cold water on your face, or hold a cold pack over your eyes and cheeks for half a minute while holding your breath. It's crude, and it works fast. (Don't do it if you have a heart condition.)</p>
+    <h3>Tense, then release</h3>
+    <p>In the 1920s an American physician named Edmund Jacobson noticed that anxious patients carried a lot of muscle tension they weren't aware of. He developed <b>progressive muscle relaxation</b>: tensing one muscle group hard for a few seconds, then letting it go and noticing the difference, working through the whole body. It's one of the most studied relaxation methods there is, and especially good for stress that lives in your shoulders and jaw, or for falling asleep.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-pmr">
+    <figcaption class="fig-head"><span class="fig-n">8</span> A two-minute body scan</figcaption>
+    <p class="fig-intro">Follow the highlighted area: tense it for five seconds, then release for ten and notice the difference. It moves from your feet up to your face.</p>
+    <div class="pmr-stage"><canvas id="pmr" class="cv round" width="300" height="440"></canvas><div class="pmr-side"><p class="pmr-part" id="pmr-part">Ready</p><p class="pmr-cue" id="pmr-cue">Press start, then get comfortable.</p><div class="btns"><button type="button" class="btn" id="pmr-go">Start</button></div></div></div>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-pause" data-ch="The pause">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>The pause</h2>
+    <p class="dropcap">There's a famous line that's usually attributed to the psychiatrist and Holocaust survivor Viktor Frankl: "Between stimulus and response there is a space. In that space is our power to choose our response." Frankl almost certainly didn't write it; nobody has found it in his books, and its origin is murky. But it has become famous because it describes something true.</p>
+    <p>Most of the damage done in moments of lost calm happens in the first few seconds: the email fired off, the shout, the slammed door, the thing you can never unsay. The alarm system wants an immediate response, and the immediate response is usually the worst one. Calm people aren't calmer inside, at least not at first. They're just better at creating a few seconds of space before they act.</p>
+    <p>Some practical ways to build the pause:</p>
+  </div>
+  <ul class="ticks">
+    <li><b>One physiological sigh before you speak.</b> It takes about five seconds, nobody notices, and it engages the brake.</li>
+    <li><b>Ask a question instead of making a statement.</b> "What do you mean by that?" buys time and often reveals you misunderstood.</li>
+    <li><b>Slow your voice down.</b> Speaking slowly and slightly lower calms you and the other person. Hostage negotiators call it the "late-night FM DJ voice."</li>
+    <li><b>Never send anything in anger.</b> Write it, then wait until morning. You'll rarely send it.</li>
+    <li><b>Name what's happening.</b> "I can feel myself getting angry; give me a minute." This is affect labeling, out loud.</li>
+  </ul>
+  <div class="prose">
+    <p>Try it in a situation everyone recognises: an angry customer, a furious relative, a colleague who's just blamed you in front of everyone. The other person's state is contagious. Your job is to make yours contagious instead.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-talk">
+    <figcaption class="fig-head"><span class="fig-n">9</span> The heated conversation</figcaption>
+    <p class="fig-intro">Your neighbour is shouting at you about your car blocking their gate. Choose each response and watch the temperature of the conversation.</p>
+    <div class="talk"><canvas id="thermo" class="cv round" width="120" height="360"></canvas><div class="talk-main"><div class="talk-log" id="talk-log"></div><div class="talk-opts" id="talk-opts"></div></div></div>
+  </figure>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/marcus.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>The Calm Mind</h2><p>Thinking that keeps the storm from starting</p></div>
+</section>
+
+<section class="sheet" id="ch-stoic" data-ch="What is up to you">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>What is up to you</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/epictetus.jpg" alt="An engraved portrait of the bearded philosopher Epictetus from a 1605 book" loading="lazy" width="750" height="1000"><figcaption><b>Epictetus</b> c. 50–135 CE · Born into slavery; taught that our freedom lies in how we respond.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">Two thousand years ago, a philosopher who had been born into slavery taught a lesson about calm that's still the foundation of modern therapy. Epictetus grew up enslaved in the Roman Empire, was eventually freed, and became one of the most influential teachers of Stoic philosophy.</p>
+      <p>His students wrote down his teachings in a short handbook, the <em>Enchiridion</em>, which opens with a sentence that's been quoted ever since: some things are up to us, and some things are not. Our opinions, intentions, desires and actions are up to us. Our bodies, reputations, possessions and what other people do are not.</p>
+      <p>Most of our distress, Epictetus argued, comes from treating things that aren't up to us as if they were: demanding that the traffic clears, that the boss approves, that the flight isn't delayed. Calm comes from putting your effort where it can actually do something, and letting the rest go.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The Roman emperor Marcus Aurelius, who read Epictetus closely, spent years writing private notes to himself on the same theme, collected after his death as the <em>Meditations</em>. And Seneca, a statesman who lived through plots, exile and Nero's court, put it memorably in a letter to a friend: we suffer more often in imagination than in reality.</p>
+    <p>Two thousand years later, the psychologists Albert Ellis and Aaron Beck built cognitive therapies on the same insight. Ellis often credited Epictetus directly. The idea is that it isn't events themselves that upset us, but what we tell ourselves about them.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-ctrl">
+    <figcaption class="fig-head"><span class="fig-n">10</span> The dichotomy of control</figcaption>
+    <p class="fig-intro">You're stuck in traffic on the way to an important meeting. Sort each worry into what's up to you and what isn't. Then see where your energy should go.</p>
+    <div class="ctrl-sort" id="ctrl-sort"></div>
+    <p class="read" id="ctrl-read"></p>
+  </figure>
+
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/marcus.jpg" alt="A marble head of the Roman emperor Marcus Aurelius with curly hair and a full beard" loading="lazy" width="1100" height="1690"><figcaption>Marcus Aurelius, emperor of Rome from 161 to 180 CE. His private notebooks, the <em>Meditations</em>, were never meant to be published. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/seneca.jpg" alt="A marble bust of an old, gaunt man with deep lines and unkempt hair, long thought to be Seneca" loading="lazy" width="1100" height="1652"><figcaption>The so-called "Pseudo-Seneca," a famous ancient head long believed to be Seneca. Scholars now doubt it, but the face of a man who has seen hardship fits his writing. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-catas" data-ch="The catastrophe machine">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>The catastrophe machine</h2>
+    <p class="dropcap">Your manager sends a message: "Can we talk tomorrow?" Within ten seconds, your mind has written the rest of the story. You're being fired. You won't find another job. You'll have to tell your family. You'll lose the flat.</p>
+    <p>Psychologists call this <b>catastrophising</b>, and it's one of a set of predictable thinking traps that Aaron Beck identified in the 1960s and that David Burns made famous in his 1980 book <em>Feeling Good</em>. Others include mind-reading ("they think I'm useless"), fortune-telling ("this will go badly"), all-or-nothing thinking ("if it's not perfect it's a failure") and personalising ("it's my fault they're upset").</p>
+    <p>These thoughts feel like facts. They're not; they're predictions, usually wildly pessimistic ones. The tool for handling them is called <b>cognitive reappraisal</b>: deliberately looking at the situation from another angle. The Stanford psychologist James Gross has spent decades showing that reappraisal reduces the emotional and physical stress response, and that it generally works better than <em>suppression</em>, simply trying not to show or feel the emotion, which tends to keep the body just as stressed.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-cat">
+    <figcaption class="fig-head"><span class="fig-n">11</span> Walk the catastrophe back</figcaption>
+    <p class="fig-intro">Climb down the ladder. For each step of the worst-case story, estimate how likely it really is. The chance of the whole chain happening is all the steps multiplied together.</p>
+    <div class="cat" id="cat"></div>
+    <canvas id="catbar" class="cv" width="1000" height="140"></canvas>
+    <p class="read" id="cat-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>"I am excited"</h3>
+    <p>Sometimes the best reappraisal isn't calming down at all. In 2014, Harvard Business School's Alison Wood Brooks asked people about to sing karaoke, give a speech or do a hard maths test to say one sentence out loud first. Some said "I am anxious," some "I am calm," and some "I am excited."</p>
+    <p>The "excited" groups did better on all three tasks: higher scores from the karaoke machine, speeches rated more persuasive and confident, and better maths results. Trying to force yourself from a racing heart to calm is a big jump that rarely works. Relabelling the racing heart as excitement keeps the energy and changes its meaning. Anxiety and excitement feel almost identical in the body; the difference is the story.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/hudson.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Under Pressure</h2><p>What the calmest people in the worst moments know</p></div>
+</section>
+
+<section class="sheet" id="ch-hudson" data-ch="Three and a half minutes over the Hudson">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>Three and a half minutes over the Hudson</h2>
+    <p class="dropcap">On the afternoon of 15 January 2009, US Airways Flight 1549 took off from LaGuardia Airport in New York with 155 people on board. Less than two minutes later, climbing through about 2,800 feet, it flew into a flock of Canada geese. Both engines lost power.</p>
+    <p>Captain Chesley "Sully" Sullenberger, a 57-year-old former fighter pilot, had roughly three and a half minutes to decide what to do with a powerless airliner over the most densely populated city in America. He considered returning to LaGuardia and diverting to Teterboro in New Jersey. He judged that he couldn't reach either. He landed the plane on the Hudson River. Everyone survived.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/sully.jpg" alt="Official portrait of Chesley Sullenberger, white-haired, in a dark suit and blue tie" loading="lazy" width="1100" height="1206"><figcaption><b>Chesley Sullenberger</b> · Captain of Flight 1549, a former fighter pilot with more than 19,000 flying hours.</figcaption></figure>
+    <div class="prose">
+      <p>Listen to the cockpit recording and what's striking isn't heroics. It's how ordinary the voices sound. Calm, clipped, procedural. The first officer, Jeff Skiles, immediately started working through the engine-restart checklist. Sullenberger flew the plane and talked to air traffic control in short, flat sentences.</p>
+      <p>Sullenberger has described a sickening, pit-of-the-stomach feeling and a surge of adrenaline when the engines went quiet. He was not calm inside, at least not at first. What he had was decades of flying, thousands of hours of training, and a habit of disciplined procedure that kicked in while his body was screaming. He later described his career as years of "small, regular deposits" in a bank of experience, and that afternoon as the day he made a very large withdrawal.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-hud">
+    <figcaption class="fig-head"><span class="fig-n">12</span> The 3½ minutes</figcaption>
+    <p class="fig-intro">The flight from bird strike to splashdown, reconstructed from the official investigation (times approximate). Step through it and notice what the crew did at each moment, and what they didn't do.</p>
+    <canvas id="hud" class="cv" width="1000" height="300"></canvas>
+    <div class="btns"><button type="button" class="btn ghost" id="hud-prev">‹ Back</button><button type="button" class="btn" id="hud-next">Next moment ›</button></div>
+    <div class="hud-card" id="hud-card"></div>
+  </figure>
+
+  <figure class="photo wide zoomable"><img src="img/hudson.jpg" alt="The US Airways Airbus floating in the Hudson River with passengers standing on its wings" loading="lazy" width="816" height="482"><figcaption>Flight 1549 in the Hudson, passengers standing on the wings waiting for ferries and rescue boats. All 155 people survived. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <div class="prose">
+    <h3>Calm is built before the crisis</h3>
+    <p>The lesson from the Hudson, and from almost every story of composure under pressure, is that calm in the moment is mostly made in advance. When the alarm fires and the thinking brain goes partly offline, you fall back on whatever you've practised. If what you've practised is a procedure, you follow it. If you've practised nothing, you panic.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/apollo13.jpg" alt="A replica of the improvised square-to-round carbon dioxide filter adapter from Apollo 13, made from duct tape, cardboard and plastic" loading="lazy" width="1800" height="1172"><figcaption><b>The "mailbox"</b> · The improvised carbon dioxide filter adapter that kept the Apollo 13 crew alive, built from duct tape, plastic and a manual cover.</figcaption></figure>
+    <div class="prose">
+      <p>In April 1970, an oxygen tank exploded on the way to the Moon, crippling Apollo 13. In Houston, flight director Gene Kranz and his team worked the problem for four days: power, water, navigation, and a carbon dioxide build-up that engineers solved by working out how to fit square filters into a round socket with materials on board. The crew came home.</p>
+      <p>The famous line "Failure is not an option," which Ed Harris says as Kranz in the 1995 film, was written by the screenwriters. It came from a flight controller, Jerry Bostick, describing the team's attitude to the writers; Kranz liked it so much he used it as the title of his memoir. The real room was quieter than any film: people methodically working through one problem at a time, which is the point.</p>
+    </div>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/kranz.jpg" alt="Black and white photograph of flight director Gene Kranz at his console in NASA Mission Control" loading="lazy" width="1800" height="1425"><figcaption>Flight director Gene Kranz at his console in Mission Control. During Apollo 13 his team worked the problem, one system at a time, for four days. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/dhoni.jpg" alt="Mahendra Singh Dhoni smiling, in a yellow team shirt" loading="lazy" width="585" height="439"><figcaption><b>M. S. Dhoni</b> · "Captain Cool." India's World Cup–winning captain was known for his calm in the tightest finishes.</figcaption></figure>
+    <div class="prose">
+      <p>Sport is full of the same lesson. Mahendra Singh Dhoni earned the nickname "Captain Cool" leading India to the 2007 T20 World Cup, the 2011 World Cup and the 2013 Champions Trophy, often finishing tense run-chases himself. He has described his approach as focusing on the process, the next ball, rather than the result, which he can't control. That's Epictetus, at the crease.</p>
+      <p>Elite athletes use <b>pre-performance routines</b> for the same reason: a fixed sequence of breaths, movements and words before every serve, kick or delivery. The routine gives the anxious mind a job and the body a familiar track, so that the shot in the World Cup final feels a little more like the thousand practice shots before it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-train" data-ch="Practising for pressure">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Practising for pressure</h2>
+    <p class="dropcap">Pilots train in simulators that throw engine failures at them over and over. Surgeons rehearse operations. Firefighters train in burning buildings. The psychologist Donald Meichenbaum formalised this in the 1980s as <b>stress inoculation training</b>: like a vaccine, small, controlled doses of stress build resistance to the real thing.</p>
+    <p>You can do the same for the situations that rattle you:</p>
+  </div>
+  <ol class="order">
+    <li><b>Rehearse the hard moment.</b> If presentations terrify you, practise in front of one friend, then three, then a small room. If you dread a difficult conversation, role-play it out loud, including the worst thing the other person might say.</li>
+    <li><b>Write an "if-then" plan.</b> "If my mind goes blank, then I'll take a sip of water and look at my first note." Researchers call these implementation intentions, and they make the right response more automatic.</li>
+    <li><b>Do a pre-mortem.</b> Imagine it's afterwards and things went badly. Why? Plan for each reason. It turns vague dread into specific preparations.</li>
+    <li><b>Build a routine for the minute before.</b> Three slow sighs, a steady posture, one sentence you say to yourself. Use it every time, so it's ready when it counts.</li>
+    <li><b>Practise calm when it's easy.</b> Use the breathing techniques when you're mildly annoyed in a queue. You're building the pathway you'll need when you're terrified.</li>
+  </ol>
+  <div class="prose">
+    <p>There's a saying among special forces and surgeons: <b>slow is smooth, and smooth is fast.</b> Under pressure, rushing causes mistakes that cost far more time than they save. Deliberate, practised calm is not the opposite of speed. It's what makes speed possible.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/forest.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>A Calmer Life</h2><p>Raising your baseline, so there's less to come back from</p></div>
+</section>
+
+<section class="sheet" id="ch-base" data-ch="Your calm baseline">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>Your calm baseline</h2>
+    <p class="dropcap">Everything so far is about handling the storm. But some people seem to have fewer storms in the first place. Part of that is temperament. A big part is the body's baseline state, which is shaped by a few everyday habits that are easy to underestimate.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Sleep</dt><dd>The single biggest lever. Sleep-deprived brains show a much more reactive amygdala and weaker connections to the regulating prefrontal cortex. A bad night genuinely shrinks your window of tolerance.</dd></div>
+    <div><dt>Caffeine</dt><dd>Caffeine blocks adenosine, the chemical that builds sleep pressure, and mimics some of the stress response: raised heart rate, jitteriness. Its half-life is around five hours in many adults, so an afternoon coffee is still partly in your system at bedtime.</dd></div>
+    <div><dt>Movement</dt><dd>Exercise burns off stress hormones and, over weeks, lowers resting stress reactivity. Even a brisk ten-minute walk measurably improves mood.</dd></div>
+    <div><dt>Alcohol</dt><dd>Relaxing at first, but as it wears off it causes a rebound of anxiety and disrupted sleep. "Hangxiety" is real.</dd></div>
+    <div><dt>The news and the phone</dt><dd>A constant stream of alarming headlines and notifications keeps the alarm system lightly triggered all day. Batch them.</dd></div>
+    <div><dt>Nature</dt><dd>Japan's forestry agency coined <em>shinrin-yoku</em>, "forest bathing," in 1982. Studies of time in green spaces generally find lower stress and better mood, though the effects are modest and the research varies in quality.</dd></div>
+  </dl>
+
+  <figure class="fig wide" id="fig-caf">
+    <figcaption class="fig-head"><span class="fig-n">13</span> When does your coffee wear off?</figcaption>
+    <p class="fig-intro">Add your cups for the day. The curve shows roughly how much caffeine is still in your body over time, assuming a typical half-life. People vary a lot: some clear it in three hours, others take eight or more.</p>
+    <canvas id="caf" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl col"><label for="r-c1">First cup (time)</label><input type="range" id="r-c1" min="6" max="12" step="0.5" value="8"><output id="o-c1"></output></div>
+      <div class="ctrl col"><label for="r-c2">Second cup (time)</label><input type="range" id="r-c2" min="10" max="21" step="0.5" value="15.5"><output id="o-c2"></output></div>
+      <div class="ctrl col"><label for="r-hl">Half-life</label><input type="range" id="r-hl" min="3" max="8" step="0.5" value="5"><output id="o-hl"></output></div>
+    </div>
+    <div class="btns"><label class="chk"><input type="checkbox" id="caf-2" checked> Include the second cup</label></div>
+    <p class="read" id="caf-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-med" data-ch="Meditation without the mystery">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Meditation without the mystery</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/kabatzinn.jpg" alt="Jon Kabat-Zinn, grey-haired, seated and speaking with a microphone" loading="lazy" width="1100" height="825"><figcaption><b>Jon Kabat-Zinn</b> · Founded Mindfulness-Based Stress Reduction at the University of Massachusetts in 1979.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1979, a molecular biologist named Jon Kabat-Zinn opened a stress-reduction clinic in the basement of the University of Massachusetts Medical Center. He took meditation practices from Buddhist traditions, stripped out the religious framework, and turned them into an eight-week course for patients with chronic pain and illness. He called it <b>Mindfulness-Based Stress Reduction</b>.</p>
+      <p>MBSR and its offshoots are now among the most studied psychological interventions in the world. A large 2014 review in <em>JAMA Internal Medicine</em> found moderate evidence that mindfulness programmes reduce anxiety, depression and pain. Not a miracle cure, and not better than other active treatments, but real.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Strip away the incense and the apps, and meditation is simply attention training. You choose something to focus on, usually the breath. Your mind wanders, as it will, constantly. You notice that it has wandered, without scolding yourself. You gently bring it back. That's it. The moment of noticing and returning is the exercise, the equivalent of one repetition at the gym.</p>
+    <p>What it trains, over time, is the ability to see a thought or feeling as an event in the mind rather than a command. "I'm going to fail" becomes "there's the I'm-going-to-fail thought again." That small distance is where calm lives. The Vietnamese monk Thich Nhat Hanh, who did more than anyone to bring mindfulness to the West, described it as being like the sky: weather passes through it, and the sky remains.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-note">
+    <figcaption class="fig-head"><span class="fig-n">14</span> Thoughts passing by</figcaption>
+    <p class="fig-intro">A one-minute taste of noting practice. Rest your attention on the breathing circle. When a thought bubble drifts in and catches your attention, tap it: "noted." Don't chase the bubbles; just notice when you've been pulled away.</p>
+    <canvas id="note" class="cv" width="1000" height="380"></canvas>
+    <div class="btns"><button type="button" class="btn" id="note-go">Begin one minute</button></div>
+    <p class="read" id="note-read"></p>
+  </figure>
+
+  <div class="gallery-2">
+    <figure class="photo zoomable"><img src="img/thich.jpg" alt="Thich Nhat Hanh, smiling, in brown monk's robes" loading="lazy" width="1100" height="885"><figcaption>Thich Nhat Hanh (1926–2022), the Vietnamese Zen teacher who taught "walking meditation" and brought mindfulness to millions. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <figure class="photo zoomable"><img src="img/buddha.jpg" alt="A stone sculpture of the Buddha seated cross-legged in meditation with hands in his lap" loading="lazy" width="1100" height="1375"><figcaption>The Buddha seated in meditation. The practices are 2,500 years old; the brain scanners are new. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="sheet" id="ch-help" data-ch="When it's more than stress">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>When it's more than stress</h2>
+    <p class="dropcap">Everyday stress and anxiety are part of being alive, and the techniques in this guide help most people most of the time. But sometimes anxiety becomes a condition rather than a feeling: constant worry that won't switch off, panic attacks that come out of nowhere, avoiding places and people, trouble sleeping for weeks, or a low mood that colours everything.</p>
+    <p>A <b>panic attack</b> in particular can be terrifying. A sudden surge of fear with a racing heart, chest tightness, breathlessness, dizziness and a sense of doom, often peaking within about ten minutes. Many people go to hospital convinced they're having a heart attack. (If you're not sure, get checked: chest pain should always be taken seriously.) Panic attacks are not dangerous in themselves, and they pass. Slow breathing, grounding and reminding yourself "this is panic, it will peak and pass" all help.</p>
+    <p>If anxiety is getting in the way of your life, talk to a doctor or a qualified therapist. Cognitive behavioural therapy has strong evidence for anxiety disorders, and medication helps many people. Seeking help is a calm, sensible decision, not a failure of calm.</p>
+  </div>
+  <aside class="callout"><b>In India,</b> the government's free <b>Tele-MANAS</b> mental health helpline is available 24 hours a day on <b>14416</b> or 1-800-891-4416, in many Indian languages. If you or someone else is in immediate danger, call 112.</aside>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="Still water">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>Still water</h2>
+    <p class="dropcap">There's an old image in meditation teaching: the mind is like a glass of muddy water. Shake it and it goes cloudy. Try to clean it by stirring and it gets worse. But set it down and leave it alone, and the mud settles by itself, and the water becomes clear.</p>
+    <p>Calm is less about doing something and more about stopping: stopping the stirring, the catastrophising, the shallow breathing, the immediate reaction. The techniques in this guide are ways of setting the glass down.</p>
+    <p>Build your own kit. Choose what you'll do in the moments that usually shake you, and keep it somewhere you'll see it.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-kit">
+    <figcaption class="fig-head"><span class="fig-n">15</span> Your calm card</figcaption>
+    <p class="fig-intro">Pick the situations that rattle you, and the tool you'll use for each. The card updates as you choose. Print it, or screenshot it for your phone's lock screen.</p>
+    <div class="kit" id="kit"></div>
+    <div class="card-out" id="card-out"></div>
+    <div class="btns"><button type="button" class="btn" id="kit-print">Print my card</button></div>
+  </figure>
+
+  <ol class="plan">
+    <li><b>Calm is a skill, not a personality.</b> Anyone can train it.</li>
+    <li><b>The first jolt isn't yours to stop.</b> What happens next is.</li>
+    <li><b>Breathe out slowly.</b> The long exhale is the brake.</li>
+    <li><b>Name the feeling precisely.</b> Naming turns the alarm down.</li>
+    <li><b>Come back to your senses.</b> Five things you can see.</li>
+    <li><b>Make space before you act.</b> One sigh, one question, one night.</li>
+    <li><b>Put your effort where it counts.</b> Some things are up to you; most aren't.</li>
+    <li><b>Treat catastrophes as predictions.</b> Then check the odds.</li>
+    <li><b>Prepare when it's easy.</b> Calm under pressure is built beforehand.</li>
+    <li><b>Guard your baseline.</b> Sleep, movement, less caffeine and fewer headlines.</li>
+  </ol>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Imperial War Museums and Bex Lewis, <em>Keep Calm and Carry On: The Truth Behind the Poster</em> (2017); Barter Books' account of the rediscovery.</li>
+      <li>Walter B. Cannon, <em>Bodily Changes in Pain, Hunger, Fear and Rage</em> (1915); Hans Selye, <em>The Stress of Life</em> (1956).</li>
+      <li>Robert Sapolsky, <em>Why Zebras Don't Get Ulcers</em> (3rd ed., 2004), the best general introduction to stress physiology.</li>
+      <li>Robert M. Yerkes and John D. Dodson, "The relation of strength of stimulus to rapidity of habit-formation," <em>Journal of Comparative Neurology and Psychology</em> (1908).</li>
+      <li>Daniel J. Siegel, <em>The Developing Mind</em> (1999), on the window of tolerance.</li>
+      <li>Paul Lehrer and Richard Gevirtz, "Heart rate variability biofeedback: how and why does it work?" <em>Frontiers in Psychology</em> (2014).</li>
+      <li>Melis Yilmaz Balban et al., "Brief structured respiration practices enhance mood and reduce physiological arousal," <em>Cell Reports Medicine</em> (2023).</li>
+      <li>Matthew D. Lieberman et al., "Putting feelings into words," <em>Psychological Science</em> (2007); Lisa Feldman Barrett, <em>How Emotions Are Made</em> (2017); Ethan Kross, <em>Chatter</em> (2021).</li>
+      <li>Edmund Jacobson, <em>Progressive Relaxation</em> (1929); Marsha Linehan, <em>DBT Skills Training Manual</em> (2nd ed., 2014), on the TIPP skills.</li>
+      <li>Epictetus, <em>Enchiridion</em>; Marcus Aurelius, <em>Meditations</em>; Seneca, <em>Letters to Lucilius</em> (Letter 13).</li>
+      <li>David D. Burns, <em>Feeling Good</em> (1980); James J. Gross, "Emotion regulation: affective, cognitive, and social consequences," <em>Psychophysiology</em> (2002).</li>
+      <li>Alison Wood Brooks, "Get excited: reappraising pre-performance anxiety as excitement," <em>Journal of Experimental Psychology: General</em> (2014).</li>
+      <li>NTSB, <em>Loss of Thrust in Both Engines After Encountering a Flock of Birds and Subsequent Ditching on the Hudson River</em> (AAR-10/03, 2010); Chesley Sullenberger, <em>Highest Duty</em> (2009); his interview with Katie Couric, CBS (2009).</li>
+      <li>Gene Kranz, <em>Failure Is Not an Option</em> (2000).</li>
+      <li>Donald Meichenbaum, <em>Stress Inoculation Training</em> (1985); Peter Gollwitzer, "Implementation intentions," <em>American Psychologist</em> (1999).</li>
+      <li>Madhav Goyal et al., "Meditation programs for psychological stress and well-being," <em>JAMA Internal Medicine</em> (2014); Jon Kabat-Zinn, <em>Full Catastrophe Living</em> (1990).</li>
+      <li>Matthew Walker, <em>Why We Sleep</em> (2017), and the underlying studies on sleep loss and amygdala reactivity (Yoo et al., <em>Current Biology</em>, 2007).</li>
+      <li>Ministry of Health and Family Welfare, Tele-MANAS national tele-mental health programme.</li>
+    </ul>
+    <p><b>Note:</b> this article is general education, not medical advice. If anxiety, panic or low mood are affecting your daily life, please speak to a doctor or a qualified mental health professional.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Keep-calm-and-carry-on.jpg">Keep-calm-and-carry-on</a> · <a href="https://commons.wikimedia.org/wiki/File:Reflection_Lake_(253523161).jpeg">Reflection Lake (253523161)</a> · <a href="https://commons.wikimedia.org/wiki/File:Walter_Bradford_Cannon_1934.jpg">Walter Bradford Cannon 1934</a> · <a href="https://commons.wikimedia.org/wiki/File:Dr._Hans_Selye_1956.jpg">Dr. Hans Selye 1956</a> · <a href="https://commons.wikimedia.org/wiki/File:Ninna-ji_and_Ryoan-ji,_Kyoto_-_Ryoanji7753.jpg">Ninna-ji and Ryoan-ji, Kyoto - Ryoanji7753</a> · <a href="https://commons.wikimedia.org/wiki/File:Expression_of_the_Emotions_Plate_VII.png">Expression of the Emotions Plate VII</a> · <a href="https://commons.wikimedia.org/wiki/File:Head_Marcus_Aurelius_archmus_Heraklion.jpg">Head Marcus Aurelius archmus Heraklion</a> · <a href="https://commons.wikimedia.org/wiki/File:Epictetus_from_L._Annaei_Senecae_philosophi_Opera,_1605,_title_page_detail.png">Epictetus from L. Annaei Senecae philosophi Opera, 1605, title page detail</a> · <a href="https://commons.wikimedia.org/wiki/File:Bust_of_Pseudo-Seneca,_Italian_c.1700,_Albertinum,_Dresden.jpg">Bust of Pseudo-Seneca, Italian c.1700, Albertinum, Dresden</a> · <a href="https://commons.wikimedia.org/wiki/File:US_Airways_Flight_1549_(N106US)_after_crashing_into_the_Hudson_River_(crop_2).jpg">US Airways Flight 1549 (N106US) after crashing into the Hudson River (crop 2)</a> · <a href="https://commons.wikimedia.org/wiki/File:C.B._Sullenberger,_U.S._Representative_(cropped).jpg">C.B. Sullenberger, U.S. Representative (cropped)</a> · <a href="https://commons.wikimedia.org/wiki/File:Apollo_13_Mailbox_at_Mission_Control.jpg">Apollo 13 Mailbox at Mission Control</a> · <a href="https://commons.wikimedia.org/wiki/File:Eugene_F._Kranz_at_his_console_at_the_NASA_Mission_Control_Center.jpg">Eugene F. Kranz at his console at the NASA Mission Control Center</a> · <a href="https://commons.wikimedia.org/wiki/File:MS_Dhoni_in_2011.jpg">MS Dhoni in 2011</a> · <a href="https://commons.wikimedia.org/wiki/File:KKS_3637.jpg">KKS 3637</a> · <a href="https://commons.wikimedia.org/wiki/File:Jon_Kabat-Zinn.jpg">Jon Kabat-Zinn</a> · <a href="https://commons.wikimedia.org/wiki/File:Thich_Nhat_Hanh_12_(headshot).jpg">Thich Nhat Hanh 12 (headshot)</a> · <a href="https://commons.wikimedia.org/wiki/File:Buddha_Shakyamuni_Seated_in_Meditation_(Dhyanamudra).jpg">Buddha Shakyamuni Seated in Meditation (Dhyanamudra)</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

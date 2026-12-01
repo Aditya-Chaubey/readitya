@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'calm',
+    title: 'Still Water: How to Be Calm in Any Situation',
+    deck: 'What stress does in your body, breathing techniques with real evidence, naming emotions, grounding, the pause, Stoic control, catastrophic thinking, lessons from the Hudson and Apollo 13, and the habits that set a calmer baseline.',
+    topic: 'Body & mind',
+    date: '2026-12-01',
+    minutes: 55,
+    interactives: 15,
+    cover: '/lrn/_covers/calm.svg',
+    bg: '#1d3340',
+    fg: '#f4f1ea',
+    accent: '#8fd3d1',
+  },
+  {
     slug: 'mystery-game',
     title: 'Whodunnit at Home: How to Make a Mystery Game',
     deck: 'Fair-play clues, means-motive-opportunity, the three-clue rule, solution graphs, characters with secrets, twist brainstorming, ciphers, locks and kitchen forensics, pacing and hints, a complete party blueprint, and a small crime hidden in the article itself.',
