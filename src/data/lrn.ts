@@ -26,6 +26,32 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'bikes',
+    title: 'Bike Lore: A Grown Man\'s Introduction to the Bicycle',
+    deck: 'Two hundred years of bicycle history from the running machine to carbon, why a moving bike stays up, gears and watts without the jargon, the ten tribes, picking and fitting your first proper bike, kit, braking, traffic and pack riding, fuel, fixing a flat, the noises and the lingo, and a ten-week plan to your first 100 km.',
+    topic: 'Hobbies',
+    date: '2026-12-02',
+    minutes: 65,
+    interactives: 22,
+    cover: '/lrn/_covers/bikes.svg',
+    bg: '#1c1e21',
+    fg: '#f4eee1',
+    accent: '#ffd400',
+  },
+  {
+    slug: 'organized',
+    title: 'Squared Away: How to Be an Organized Man',
+    deck: 'Why your head is a terrible filing cabinet, capture and next actions, urgent versus important, the planning fallacy, the 168-hour week, a place for everything, digital order, life admin, beating procrastination, if-then plans, habits, checklists, focus and the weekly review.',
+    topic: 'Life Skills',
+    date: '2026-12-02',
+    minutes: 60,
+    interactives: 20,
+    cover: '/lrn/_covers/organized.svg',
+    bg: '#2c5e4c',
+    fg: '#f3f0e8',
+    accent: '#ffd23f',
+  },
+  {
     slug: 'calm',
     title: 'Still Water: How to Be Calm in Any Situation',
     deck: 'What stress does in your body, breathing techniques with real evidence, naming emotions, grounding, the pause, Stoic control, catastrophic thinking, lessons from the Hudson and Apollo 13, and the habits that set a calmer baseline.',

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moto Lore: A Grown Man's Guide to Motorcycles — lrn</title>
+<meta name="description" content="Motorcycles explained simply: the history, how an engine works, every term on a spec sheet, the kinds of bikes, and the good ones to buy in India at every budget.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/lrn/_shared/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Chivo:ital,wght@0,400;0,500;0,700;0,800;0,900;1,800;1,900&family=Chivo+Mono:wght@400;600;700&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="moto.css">
+<script src="moto.js" defer></script>
+<script src="mfigs.js" defer></script>
+</head>
+<body>
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/"><img src="/lrn/_shared/mark.svg" alt="" width="26" height="26"><span>lrn<i>.</i></span></a>
+  <span class="mast-t">Moto Lore</span>
+  <button type="button" class="mute" id="mute" aria-pressed="false" title="Sound on/off"><span class="on">🔊</span><span class="off">🔇</span></button>
+</header>
+
+<button type="button" class="cluster" id="cluster" aria-label="Open the chapter list" aria-expanded="false">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#131417" stroke="#c9ced6" stroke-width="4"/><g id="cl-ticks"></g><path id="cl-fuel" d="" fill="none" stroke="#ffb000" stroke-width="5" stroke-linecap="round"/><line id="cl-needle" x1="60" y1="60" x2="60" y2="16" stroke="#ff4b2b" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#c9ced6"/></svg>
+  <b id="cl-gear">N</b><small id="cl-lbl">neutral</small>
+</button>
+<aside class="route" id="route" aria-label="Chapters"><div class="route-h"><b>Trip meter</b><button type="button" id="route-x" aria-label="Close">×</button></div><ol id="route-list"></ol></aside>
+
+<header class="hero" id="top">
+  <svg id="garage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-label="A motorcycle in a dark garage under a single bulb"></svg>
+  <div class="hero-txt">
+    <p class="kick">lrn · No. 32 · Hobbies</p>
+    <h1>Moto <em>Lore</em></h1>
+    <p class="sub">A grown man's guide to motorcycles</p>
+    <p class="dek">Where the motorcycle came from, how the engine between your knees actually works, every word on a spec sheet in plain language, the ten kinds of bike, and the good ones to buy in India at every budget, from the Splendor to the Hayabusa.</p>
+    <p class="by">By Aditya Chaubey · December 2026 · 60 min · 19 interactives</p>
+  </div>
+  <div class="hero-ctl">
+    <div class="tach"><svg viewBox="0 0 200 120" aria-hidden="true"><g id="tach-ticks"></g><line id="tach-n" x1="100" y1="104" x2="100" y2="24" stroke="#ff4b2b" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="104" r="8" fill="#c9ced6"/></svg><span><b id="tach-rpm">0</b> rpm</span></div>
+    <div class="hero-btns"><button type="button" class="ign" id="ign"><span>Start</span></button><button type="button" class="rev" id="rev" disabled>Hold to rev</button></div>
+    <p class="hero-hint">Sound on. Press start, then hold to twist the throttle (or hold R).</p>
+  </div>
+  <a class="hero-cue" href="#ch-open">Kick off ↓</a>
+</header>
+
+<main>
+<section class="ch" id="ch-open" data-ch="The bike under the tarpaulin" data-gear="N">
+  <p class="sign">Neutral</p>
+  <h2>The bike under the tarpaulin</h2>
+  <p class="drop">Aarav is 26, a junior architect in Jaipur, and for as long as he can remember there has been a shape under a grey tarpaulin in his grandfather's courtyard. Every Diwali someone lifts a corner to dust it, and every Diwali he sees the same thing: a maroon fuel tank with a gold stripe, a round headlamp, a long chrome exhaust. A 1971 Royal Enfield Bullet. It has not started since 2009.</p>
+  <p>This year Aarav has saved up and wants a motorcycle of his own. That should be the fun part. Instead he has spent three weekends on YouTube and in group chats, where his friends speak a language he doesn't. "Get the 350, the thump is everything." "No, the XSR revs to eleven thousand." "Dual-channel ABS or don't bother." "The Ronin has more torque than you think." "Wait for the 450, it's liquid-cooled." He nods along. He has no idea what half of it means, and he's too proud to ask.</p>
+  <p>If that's you too, this is the guide Aarav needed. It's long, but there is nothing in it you need a degree for. We'll start with where motorcycles came from, because the story explains a lot of the weirdness. Then we'll open up the engine and see how a few spoonfuls of petrol become a shove in your back. We'll name every part, decode a real spec sheet line by line, sort motorcycles into tribes, and then walk through the showroom: the good bikes in India at ₹1 lakh, ₹2 lakh, ₹3.5 lakh, and the dream bikes beyond. Finally, how to dress, how to ride your first kilometres, and how to talk to other riders without sounding like a brochure.</p>
+  <p>Along the way, things to play with. The one at the top of the page works already: press <b>Start</b>. That sound, a slow, round <i>thump-thump-thump</i>, is the sound of Aarav's grandfather's bike, and of about a million Royal Enfields sold in India every year. By the end of chapter seven you'll know exactly why it sounds like that, and why a Japanese sportbike sounds like an angry sewing machine.</p>
+  <aside class="note"><b>A word on prices.</b> All prices here are rough ex-showroom figures in Delhi after India's GST change of 22 September 2025, which cut the tax on bikes up to 350cc from 28% to 18% and raised it on everything bigger to 40%. (That one rule explains why so many bikes in India are exactly 349cc. More on that later.) Prices move every few months and the on-road price in your city will be 10 to 20% higher, so treat them as a map, not a quote.</aside>
+</section>
+
+<section class="part" id="part-1" data-part="1" data-ch="Gear 1 · The lore" data-gear="1" style="--img:url(img/part1.jpg)">
+  <div class="part-in"><p class="part-k">Gear 1</p><h2>The Lore</h2><p>A wooden bicycle with a petrol engine, a gun company in an English town, a Japanese scooter that sold a hundred million, and how India learned to ride.</p></div>
+</section>
+
+<section class="ch" id="ch-wood" data-ch="A horse made of wood" data-gear="1">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>01</b></div>
+  <h2>A horse made of wood</h2>
+  <p class="drop">In 1885, in a garden shed in Cannstatt, near Stuttgart, Gottlieb Daimler and Wilhelm Maybach had a problem. They had built a small, fast-running petrol engine, the first one light enough to put in something that moved, and they needed somewhere to test it. A carriage was too heavy. A boat came later. So they built the cheapest thing that would carry it: a wooden frame with two wooden wheels, an iron tyre on each, a saddle on top and the engine underneath, between the rider's legs.</p>
+  <p>They called it the <i>Reitwagen</i>, the "riding car". On 10 November 1885, Daimler's son Paul rode it about 12 kilometres from Cannstatt to Untertürkheim and back. It had two little outrigger wheels to stop it falling over, a top speed of about 11 km/h, and, legend says, a saddle that caught fire because it sat right above the hot engine. Daimler had no interest in motorcycles; it was a test bench with a seat. He went on to build cars, and his name ended up on Mercedes-Benz.</p>
+  <figure class="photo right"><img src="img/reitwagen.jpg" alt="A replica of the 1885 Daimler Reitwagen, a wooden-framed bicycle with an engine under the seat" loading="lazy"><figcaption>A replica of the 1885 Daimler Reitwagen. Wooden frame, iron tyres, engine between the knees: the first motorcycle was a test bench with a seat.</figcaption></figure>
+  <p>But the idea was out. Every inventor in Europe already had a bicycle, which, as you may remember from the bicycle story, had only just got its modern shape. Bolting an engine onto one was the obvious next step. In 1894 two Germans, Heinrich Hildebrand and Alois Wolfmüller, put the first motorcycle into proper production and gave the thing its German name: <i>Motorrad</i>, "motor wheel". Their machine had a 1,489cc two-cylinder engine (bigger than a Hayabusa's) and no gearbox, clutch or pedals for starting. You pushed it, jumped on, and hoped. It was too expensive and too unreliable, and within a few years the company was bust.</p>
+  <p>Across the Atlantic, two American companies were founded within two years of each other and are still fighting today. <b>Indian</b> (the name means the Native American, not the country) started in 1901 in Springfield, Massachusetts. <b>Harley-Davidson</b> started in 1903, when William Harley and Arthur Davidson built an engine in a shed in Milwaukee about three metres by five. Their first bikes were essentially heavy bicycles with an engine and a leather belt to drive the back wheel. Within a decade they had the shape that defines the American motorcycle to this day: a big, slow-revving V-twin engine that makes a sound like a heartbeat.</p>
+  <p>The early years were wild. There were no driving tests, no helmets, and brakes were a scraping pad on the tyre. Motorcycles were cheaper than cars, faster than horses, and immediately loved by two groups: young men who wanted to go fast, and armies that wanted messengers. Both of those turn out to matter for the next part of our story.</p>
+</section>
+
+<section class="ch" id="ch-gun" data-ch="Made like a gun" data-gear="1">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>02</b></div>
+  <h2>Made like a gun</h2>
+  <p class="drop">If you want to understand why a motorcycle company from a small English town is now the biggest name in Indian motorcycling, you have to start with rifles. In the 1880s the Royal Small Arms Factory, which built rifles for the British army, was in Enfield, north of London. A company in the town of Redditch, the Eadie Manufacturing Company, won a contract to supply precision parts to it, and in 1893 it renamed itself the <b>Enfield Manufacturing Company</b>, soon <b>Royal Enfield</b>. The badge still carries a cannon, and the old slogan, "Made like a gun", is still on some of its tanks.</p>
+  <p>Royal Enfield made bicycles, then motorcycles from 1901, and in 1932 it launched a sporty 350cc single-cylinder machine called the <b>Bullet</b>. Remember that name and that number. Nearly a century later, Royal Enfield still sells a Bullet 350, and it has the longest production run of any motorcycle model in history.</p>
+  <figure class="photo pair"><img src="img/bulletold.jpg" alt="A classic Royal Enfield Bullet from the 1950s" loading="lazy"><img src="img/brough.jpg" alt="A Brough Superior SS100, a 1920s British luxury motorcycle" loading="lazy"><figcaption>Left: an old-shape Royal Enfield Bullet, the design India kept building for half a century. Right: a Brough Superior SS100, the "Rolls-Royce of motorcycles", the kind of bike T. E. Lawrence (of Arabia) owned seven of, and died on in 1935.</figcaption></figure>
+  <p>Britain was the centre of the motorcycle world between the wars. Names like Norton, Triumph, BSA and Brough Superior meant speed and quality. A Brough Superior SS100 came with a written guarantee that it had been ridden at 100 miles per hour (160 km/h) before delivery, in the 1920s, on tyres no thicker than a bicycle's. T. E. Lawrence, "Lawrence of Arabia", owned a string of them. He crashed one on a country lane in Dorset in 1935, swerving to avoid two boys on bicycles, and died six days later. One of his doctors, the neurosurgeon Hugh Cairns, was so shaken that he began the research that led to crash helmets becoming standard for army dispatch riders. Your helmet has a little of T. E. Lawrence in it.</p>
+  <p>Now the Indian part. After independence, the Indian Army needed tough motorcycles for patrolling the borders. In 1952 it chose the Royal Enfield Bullet 350 and ordered 800 of them. To supply that order, and more to come, a Madras company set up <b>Enfield India</b> in 1955 and began assembling Bullets from British kits. By 1957 it had the tooling to make the whole bike in India.</p>
+  <p>Then the strange thing happened. In England, Royal Enfield, like nearly all the British makers, was flattened by the Japanese in the 1960s and closed in 1970. But in Madras, the Bullet carried on, almost unchanged, for decades. It became the bike of policemen, army officers, village headmen, and anyone who wanted to arrive somewhere and be noticed. It was heavy, slow, leaked oil, vibrated like a tractor and needed fiddling every week, and people loved it anyway. Aarav's grandfather bought his in 1971 and still talks about the first time he kicked it into life.</p>
+  <p>By the late 1990s the company was close to dying. The Eicher group had taken it over in 1994, and in 2000 the board seriously discussed shutting the motorcycle business down. A young executive named Siddhartha Lal asked for two years to turn it around. He fixed the quality, kept the soul, and in 2009 launched a bike that looked like the 1950s Bullet but started reliably and didn't leak: the <b>Classic 350</b>. It became one of the best-selling motorcycles in the country. Today Royal Enfield sells around a million bikes a year, more than Harley-Davidson, and its headquarters is in Chennai, not Redditch. It's one of the best comeback stories in business.</p>
+</section>
+
+<section class="ch" id="ch-cub" data-ch="You meet the nicest people" data-gear="1">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>03</b></div>
+  <h2>You meet the nicest people</h2>
+  <p class="drop">In 1958 a Japanese engineer named Soichiro Honda launched a small motorcycle that would change the world more than any superbike. It was called the <b>Super Cub</b>. It had a 50cc engine, a step-through frame so you could ride it in a skirt or a suit, plastic legshields to keep the mud off, and a clutch that worked by itself, so you never had to learn to use one. Honda's partner, Takeo Fujisawa, wanted something a soba-noodle delivery boy could ride with one hand while holding a tray in the other.</p>
+  <figure class="photo right"><img src="img/supercub.jpg" alt="An early Honda Super Cub C100" loading="lazy"><figcaption>A 1958 Honda Super Cub. More than 100 million have been built, which makes it the most-produced motor vehicle in history, ahead of any car.</figcaption></figure>
+  <p>In America, motorcycles at the time meant leather jackets and gangs. Honda's famous 1962 advertising campaign went the other way: smiling housewives, students and dads on Cubs, under the line "You meet the nicest people on a Honda". It worked. The Super Cub passed 100 million units in 2017 and it is still being made. No car, not the Model T, not the Corolla, not the Beetle, comes close.</p>
+  <p>Then, in 1969, Honda did the opposite and built the bike that started the modern era: the <b>CB750 Four</b>. It had four cylinders in a row, an electric starter, a disc brake at the front, and it was smooth, reliable and fast, about 200 km/h. Journalists invented a new word for it: the <i>superbike</i>. British bikes of the time leaked oil and needed constant tuning; the Honda just started every morning. Within ten years Honda, Yamaha, Suzuki and Kawasaki owned the world market, and most British makers were gone.</p>
+  <figure class="photo wide"><img src="img/cb750.jpg" alt="A 1969 Honda CB750 Four with four chrome exhaust pipes" loading="lazy"><figcaption>The 1969 Honda CB750 Four: four cylinders, four exhausts, an electric starter and a front disc brake. The first bike to be called a superbike.</figcaption></figure>
+  <p>The rest of the world caught up in its own ways. The Italians made beautiful, temperamental bikes: Ducati's 1993 <b>Monster</b> was a stripped-down bike with no fairing, the engine on show, and it more or less invented the "naked" motorcycle. The Germans made the sensible ones: in 1980 BMW put a big engine in a tall bike with long-travel suspension and created the <b>R 80 G/S</b>, the first "adventure" bike, built to ride across a continent on any road or none. In 1999 Suzuki made the <b>Hayabusa</b>, named after the peregrine falcon that eats blackbirds, and it was so fast (about 300 km/h) that the big makers quietly agreed to limit their bikes to 299 km/h, a gentlemen's agreement that still more or less holds.</p>
+  <p>And then there's the motorcycle as a symbol of freedom. In 1952 a 23-year-old Argentinian medical student named Ernesto Guevara rode across South America with his friend on a dying 1939 Norton 500 they called <i>La Poderosa</i>, "the mighty one". He wrote it up as <i>The Motorcycle Diaries</i>; you may know him better as Che. Every rider who has ever pointed a bike at the horizon has felt a bit of that.</p>
+</section>
+
+<section class="ch" id="ch-india" data-ch="How India learned to ride" data-gear="1">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>04</b></div>
+  <h2>How India learned to ride</h2>
+  <p class="drop">For decades after independence, buying a two-wheeler in India meant waiting. Imports were blocked, a handful of companies had licences, and you might wait years for a Bajaj scooter. The motorcycles you could buy were mostly old European designs made under licence: the Royal Enfield Bullet, the <b>Rajdoot</b> (a Polish design built by Escorts from 1962), and the <b>Jawa</b>, a Czech bike built in Mysore from 1961. In 1973 the Mysore Jawa became the <b>Yezdi</b>, and the Jawa 250 and Yezdi Roadking, with their two-stroke "ring-ding-ding" exhaust note, became the bikes of college heroes in the 1970s and 80s.</p>
+  <figure class="photo pair"><img src="img/rx100.jpg" alt="A Yamaha RX100" loading="lazy"><img src="img/yezdi.jpg" alt="A classic Yezdi motorcycle" loading="lazy"><figcaption>Two legends of India's two-stroke years. Left: the Yamaha RX100 (1985 to 1996), still the most wanted second-hand bike in India. Right: a Yezdi, the Mysore-made Czech design that ruled campuses in the 1970s.</figcaption></figure>
+  <p>The 1980s changed everything. India let Japanese makers in through joint ventures, and suddenly there were light, modern bikes. Escorts and Yamaha made the <b>RX100</b> from 1985: a 98cc two-stroke so light and quick that it embarrassed bikes twice its size. It was discontinued in 1996, and RX100s in good condition still sell for more than they cost new. Ask any uncle; he had one, or wanted one.</p>
+  <p>Hero Cycles of Ludhiana teamed up with Honda in 1984 to make <b>Hero Honda</b>, and their first bike, the CD100, came with one of the great advertising lines in Indian history: "<i>Fill it, shut it, forget it.</i>" The pitch was mileage. A four-stroke Hero Honda could do 80 kilometres on a litre of petrol, nearly double some two-strokes. For a country where every rupee counted, that was the whole game. In 1994 they launched the <b>Splendor</b>, a 97cc commuter so simple, cheap and unkillable that it became the best-selling motorcycle in the world. Hero and Honda split in 2011, but the Splendor carries on, still selling in the millions every year.</p>
+  <p>Two-strokes died out in India in the 2000s because they couldn't meet tighter pollution rules. In 2001 Bajaj launched the <b>Pulsar</b>, a 150cc bike that looked muscular and promised performance on a budget, and the young Indian man finally had a fun bike he could afford. TVS answered with the Apache, Yamaha brought the R15, and the "150cc sports commuter" became a whole category.</p>
+  <p>The last chapter of the story is the one we're living in. From about 2012, when KTM (Austrian, but part-owned and built by Bajaj in Pune) launched the little Duke 200, Indians started buying properly fun motorcycles in large numbers. Royal Enfield's Classic 350 boomed. In 2018 the <b>Interceptor 650</b> brought a smooth twin-cylinder bike for about ₹2.5 lakh, a price nobody else could touch. In 2023 Triumph (built by Bajaj) and Harley-Davidson (built by Hero) both launched 400cc-class bikes made in India. India is now the largest two-wheeler market in the world, about two crore bikes and scooters a year, and for the first time it has the full menu, from a ₹70,000 commuter to a ₹40 lakh touring bike. Aarav is shopping at the best time in history. Here's a quick ride through the whole story.</p>
+
+  <figure class="fig" id="fig-rail">
+    <span class="fig-tab">Fig. 1 · The garage of history</span>
+    <h3>140 years in twelve motorcycles</h3>
+    <p class="fig-d">Drag or scroll the rail. Tap a card to flip it for the one thing worth knowing.</p>
+    <div class="rail" id="rail"></div>
+    <div class="rail-ctl"><button type="button" class="btn ghost sm" id="rail-l" aria-label="Back">←</button><input type="range" id="rail-r" min="0" max="100" value="0" aria-label="Scroll the history rail"><button type="button" class="btn ghost sm" id="rail-rt" aria-label="Forward">→</button></div>
+  </figure>
+</section>
+
+<section class="part" id="part-2" data-part="2" data-ch="Gear 2 · How it works" data-gear="2" style="--img:url(img/part2.jpg)">
+  <div class="part-in"><p class="part-k">Gear 2</p><h2>How It Works</h2><p>Suck, squeeze, bang, blow. What "350" really means, why engines sound different, and the difference between torque and power, finally explained.</p></div>
+</section>
+
+<section class="ch" id="ch-stroke" data-ch="Suck, squeeze, bang, blow" data-gear="2">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>05</b></div>
+  <h2>Suck, squeeze, bang, blow</h2>
+  <p class="drop">Here is the whole secret of a motorcycle engine. Petrol, mixed with air and squeezed tight, burns very fast when you light it. Burning gas gets hot, and hot gas wants to expand. If you trap it in a tube with a plug that can slide, the gas shoves the plug. That's it. Everything else is detail about doing it fast, often, and without the engine melting.</p>
+  <p>The tube is the <b>cylinder</b>. The sliding plug is the <b>piston</b>. The piston is joined by a rod to a crank, a bent shaft that turns the piston's up-and-down push into round-and-round spin, the same way your knee and ankle turn a bicycle pedal. That spinning shaft, the <b>crankshaft</b>, eventually turns your back wheel.</p>
+  <p>Almost every motorcycle engine today is a <b>four-stroke</b>, which means the piston makes four moves, two up and two down, for every bang. Mechanics remember them as <i>suck, squeeze, bang, blow</i>:</p>
+  <ol class="steps">
+    <li><b>Suck (intake).</b> The piston slides down. A little door at the top, the <b>inlet valve</b>, opens, and the falling piston sucks in a mist of air and petrol.</li>
+    <li><b>Squeeze (compression).</b> The valve shuts and the piston comes back up, squeezing that mist into a space about a tenth of its size. Squeezed fuel burns much harder.</li>
+    <li><b>Bang (power).</b> The <b>spark plug</b> fires. The mixture burns in a flash, the pressure jumps, and the piston is slammed down. This is the only stroke that does any work.</li>
+    <li><b>Blow (exhaust).</b> A second door, the <b>exhaust valve</b>, opens, and the rising piston pushes the burnt gas out into the exhaust pipe. Then it starts again.</li>
+  </ol>
+  <p>Notice something: there's one bang for every <i>two</i> turns of the crankshaft. The other three strokes are just housekeeping, kept going by the weight of a spinning <b>flywheel</b>. At 3,000 revolutions per minute, a single-cylinder engine bangs 25 times a second. Try it yourself:</p>
+
+  <figure class="fig dark" id="fig-stroke">
+    <span class="fig-tab">Fig. 2 · Inside the cylinder</span>
+    <h3>Turn the crank, watch the four strokes</h3>
+    <p class="fig-d">Drag the crank slider, or press play. Watch the valves, the spark and the piston.</p>
+    <div class="stroke-wrap"><svg id="stroke-svg" viewBox="0 0 420 520" aria-label="A cutaway of a four-stroke engine"></svg>
+      <div class="stroke-side"><p class="mini-h">Stroke</p><div class="stroke-name" id="st-name">Suck</div><p id="st-txt" class="stroke-txt"></p>
+        <div class="stroke-bar"><span>Suck</span><span>Squeeze</span><span>Bang</span><span>Blow</span><i id="st-mark"></i></div>
+        <div class="ctl-row"><label>Crank angle <b id="st-a">0</b>° <input type="range" id="st-r" min="0" max="719" value="0"></label><button type="button" class="btn" id="st-play">Play</button></div>
+        <label class="chk"><input type="checkbox" id="st-two"> Show a two-stroke instead</label>
+      </div></div>
+  </figure>
+
+  <p>Older Indian riders will tell you about <b>two-strokes</b>: the RX100, the Yezdi, the Bajaj Chetak scooter. A two-stroke does the same four jobs in just two moves of the piston, using holes in the cylinder wall instead of valves, so it bangs on <i>every</i> turn of the crank. That's why a 98cc RX100 felt so lively: twice the bangs. The catch is that some fuel escapes unburnt with the exhaust, and the engine is lubricated by oil mixed into the petrol, which burns too. Two-strokes smoke, smell and pollute, and when India tightened its emission rules in the 2000s they disappeared from showrooms. Every new motorcycle you can buy in India today is a four-stroke.</p>
+  <p>One more piece of the puzzle: how do the petrol and air get mixed? On old bikes, a <b>carburettor</b> did it: a clever tube where rushing air sucks petrol out of a little jet, like a perfume spray. Carburettors are simple but fussy; they need tuning, and they struggle when it's cold or high up in the mountains. Every new bike now uses <b>fuel injection</b> (FI): a tiny computer reads sensors (air temperature, throttle position, oxygen left in the exhaust) and squirts exactly the right amount of petrol through a nozzle. That's why modern bikes start with one press of a button, cold or hot, in Jaipur or at Khardung La. India's current emission rule, <b>BS6</b> (Bharat Stage 6, and its 2023 update "OBD2", which makes the bike monitor its own emissions), is basically impossible to meet with a carburettor.</p>
+</section>
+
+<section class="ch" id="ch-cc" data-ch="What 350 actually means" data-gear="2">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>06</b></div>
+  <h2>What "350" actually means</h2>
+  <p class="drop">Motorcycles are named by numbers: the Classic <b>350</b>, the Interceptor <b>650</b>, the XSR<b>155</b>. That number is the engine's <b>displacement</b>, measured in cubic centimetres, <b>cc</b>. It's the volume the piston sweeps through as it slides from the top of the cylinder to the bottom. Add up all the cylinders and that's the engine's size.</p>
+  <p>A Classic 350 sweeps 349cc, which is 349 millilitres, a bit more than a can of Coke. On every "suck" stroke the engine breathes in roughly a can's worth of air. More air means you can burn more petrol, which means a bigger bang. So, all else being equal, bigger cc means more power. A Splendor is 97cc, a Pulsar 150, a Himalayan 452, a Hayabusa 1,340, and the biggest Harley engines are nearly 2,000cc, two litres, as big as a family car's.</p>
+  <p>Two numbers set the displacement: the <b>bore</b> (how wide the cylinder is) and the <b>stroke</b> (how far the piston travels). And here is where engines get personalities. A cylinder that's narrow and tall, a <b>long-stroke</b> engine, gives each bang a long lever to push on, so it pulls hard at low engine speed but doesn't like to spin fast. A cylinder that's wide and short, a <b>short-stroke</b> engine, can spin very fast, because the piston has less distance to travel, but feels weaker at low speed. Play with it:</p>
+
+  <figure class="fig" id="fig-cc">
+    <span class="fig-tab">Fig. 3 · The displacement lab</span>
+    <h3>Make your own engine size</h3>
+    <p class="fig-d">Change the bore, stroke and number of cylinders. Or load a real engine.</p>
+    <div class="chips" id="cc-pre"></div>
+    <div class="cc-wrap"><svg id="cc-svg" viewBox="0 0 520 300" aria-label="Cylinders drawn to scale"></svg>
+      <div><div class="ctl-row col"><label>Bore (width) <b id="cc-b">72</b> mm <input type="range" id="cc-br" min="50" max="105" step=".5" value="72"></label><label>Stroke (travel) <b id="cc-s">85.8</b> mm <input type="range" id="cc-sr" min="40" max="110" step=".1" value="85.8"></label><label>Cylinders <b id="cc-n">1</b> <input type="range" id="cc-nr" min="1" max="4" value="1"></label></div>
+      <div class="ro-row" id="cc-out"></div></div></div>
+  </figure>
+
+  <p>Royal Enfield's 350 engine has a bore of 72 mm and a stroke of 85.8 mm: long-stroke, on purpose. It makes its pulling power low down, at walking-pace engine speeds, and it does each bang slowly and heavily. Yamaha's 155 engine, shared by the R15, MT-15 and XSR155, is almost "square" (58 by 58.7 mm) and spins happily past 10,000 rpm. KTM's 390 is short-stroke (89 by 60 mm) and loves to rev. None of these is better. They're different flavours, and you'll feel the difference in the first hundred metres of a test ride.</p>
+  <p>Why do some bikes have more than one cylinder? Because there's a limit to how big one piston can sensibly be. A huge single piston is heavy, shakes the whole bike, and can't spin fast. Split the same displacement into two, three or four smaller pistons and each one is lighter, so the engine runs smoother and revs higher. That's why you'll mostly see:</p>
+  <ul class="tidy">
+    <li><b>Singles</b> (one cylinder): up to about 450cc. Simple, light, cheap, thumpy. Nearly every Indian bike.</li>
+    <li><b>Parallel twins</b> (two cylinders side by side): 400 to 1,200cc. The Interceptor 650, Triumph Bonneville, Kawasaki Ninja 650.</li>
+    <li><b>V-twins</b> (two cylinders in a V): Harley-Davidson, Ducati. Narrow, torquey, and the source of that famous lumpy sound.</li>
+    <li><b>Triples and fours</b> (three or four in a row): smooth, powerful, love high revs. Triumph's triples, Japanese superbikes, the Hayabusa.</li>
+  </ul>
+  <p>And a word on cooling, because spec sheets love it. Burning petrol makes a lot of heat, and the engine has to get rid of it. <b>Air-cooled</b> engines have fins on the cylinder, like a radiator built into the metal, and rely on wind. Simple and pretty, but they run hot in traffic. <b>Oil-cooled</b> engines (the Classic 350 is "air-oil cooled") add a little radiator for the engine oil. <b>Liquid-cooled</b> engines have a water jacket around the cylinder and a proper radiator with a fan, like a car. They can be tuned harder and stay calm in a Jaipur traffic jam in May, which is why the newer, more powerful bikes (the Himalayan 450, the KTM 390, the XSR155) are liquid-cooled.</p>
+</section>
+
+<section class="ch" id="ch-sound" data-ch="Thump, purr and scream" data-gear="2">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>07</b></div>
+  <h2>Thump, purr and scream</h2>
+  <p class="drop">Now you can understand the most romantic thing about motorcycles, the sound. An engine's sound is mostly the rhythm of its bangs, coming out of the exhaust pipe as pulses of hot gas. Change how many bangs there are and how evenly they're spaced, and you change the sound completely.</p>
+  <p>A single-cylinder engine bangs once every two turns of the crank. At idle, about 1,000 rpm, that's eight bangs a second, slow enough to hear each one: <i>thump, thump, thump</i>. That's the famous Royal Enfield "thump", and Indians are so attached to it that some riders fit louder exhausts to hear more of it. A four-cylinder sportbike at 12,000 rpm bangs four hundred times a second. Your ear can't hear separate bangs anymore; they blur into a howl, a musical note, the scream of a superbike.</p>
+  <p>Twins are where it gets interesting, because the designer gets to choose the gap. The Interceptor 650's two pistons are linked by a crank set at 270 degrees, which spaces the bangs unevenly: <i>bang... bang... ....... bang... bang</i>. It's a trick that makes a parallel twin sound and feel like a V-twin. A Harley's 45-degree V-twin fires so unevenly that its idle has a name, the "potato-potato" sound. Have a listen, and watch the bangs:</p>
+
+  <figure class="fig dark" id="fig-sound">
+    <span class="fig-tab">Fig. 4 · The sound lab</span>
+    <h3>Why every engine sounds different</h3>
+    <p class="fig-d">Pick an engine and press play. The strip shows one full cycle (two crank turns, 720°); each mark is a bang. The sounds are a rough synthetic imitation, built only from that rhythm.</p>
+    <div class="chips" id="snd-pick"></div>
+    <div class="snd-strip"><svg id="snd-svg" viewBox="0 0 720 150" preserveAspectRatio="none" aria-label="Firing pattern over one engine cycle"></svg></div>
+    <div class="ctl-row"><button type="button" class="btn" id="snd-play">Play</button><label>Engine speed <b id="snd-rpm">1,200</b> rpm <input type="range" id="snd-r" min="900" max="12000" step="50" value="1200"></label></div>
+    <div class="ro-row" id="snd-out"></div>
+    <p class="snd-txt" id="snd-txt"></p>
+  </figure>
+</section>
+
+<section class="ch" id="ch-torque" data-ch="Torque is the shove" data-gear="2">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>08</b></div>
+  <h2>Torque is the shove, power is how long you can keep shoving</h2>
+  <p class="drop">This is the argument Aarav's friends have most. "The Ronin has more torque." "Yes, but the XSR has more power." They're both right, and once you see what the two words mean, you'll never be confused again.</p>
+  <p><b>Torque</b> is a twisting force, how hard the engine turns the crankshaft. You know it from a spanner: push on the end of a spanner with your whole weight and you're putting a lot of torque on the nut. It's measured in newton-metres (<b>Nm</b>). On a bike, torque is the shove you feel in your back when you twist the throttle. A Classic 350 makes 27 Nm; an XSR155 makes 14.2 Nm. At the same engine speed, the Royal Enfield shoves almost twice as hard.</p>
+  <p><b>Power</b> is torque multiplied by how fast the engine is spinning. Think of pedalling a bicycle. A strong old uncle in a high gear pushes very hard, but slowly: lots of torque. A skinny racer in a low gear pushes lightly, but spins his legs very fast: little torque, lots of speed. They can produce the same power. That's exactly the Royal Enfield and the Yamaha. The Classic makes its peak power of about 20 bhp at only 6,100 rpm; the XSR makes about 18 bhp at 10,000 rpm. Nearly the same power, made in opposite ways.</p>
+  <p>Power is what decides your top speed and how fast you can accelerate when you're already going quickly, because the air pushes back harder and harder the faster you go, and power is what fights it. It's measured in <b>bhp</b> (brake horsepower), <b>PS</b> (the metric horsepower, about 1.4% smaller, so 20 PS is 19.7 bhp) or kilowatts (1 kW is 1.36 PS). Brochures pick whichever number looks biggest; don't worry about the difference.</p>
+  <p>Every engine has a speed it must not go above, the <b>redline</b>, marked in red on the rev counter (the <b>tachometer</b>). Long-stroke engines redline early, short-stroke ones late. A torquey engine lets you ride lazily, staying in a high gear and just rolling the throttle; a revvy engine wants you to change down and wring it out, which some people find exhausting and others find thrilling.</p>
+
+  <figure class="fig" id="fig-curve">
+    <span class="fig-tab">Fig. 5 · The dyno chart</span>
+    <h3>Torque and power, engine by engine</h3>
+    <p class="fig-d">Pick up to two bikes to compare. Solid lines are power, dashed lines torque. Peak numbers are the makers' figures; the curve shapes between them are illustrative.</p>
+    <div class="chips" id="cv-pick"></div>
+    <div class="cv-wrap"><canvas id="cv-c" aria-label="Power and torque curves"></canvas></div>
+    <div class="ctl-row"><label>Engine speed <b id="cv-rpm">4,000</b> rpm <input type="range" id="cv-r" min="1000" max="12000" step="100" value="4000"></label></div>
+    <div class="ro-row" id="cv-out"></div>
+  </figure>
+
+  <p>The number that really decides how fast a bike feels is <b>power-to-weight</b>: how much power there is for every kilo it has to push, including you. A Classic 350 makes 20 bhp and weighs 195 kg; with a 75 kg rider that's about 74 bhp per tonne. A Maruti Swift with a driver is around 85. So a Classic is roughly as quick as a small hatchback, which matches what it feels like. A KTM 390 Duke has about 190 bhp per tonne with a rider, quicker than most cars on Indian roads. A Hayabusa, with 187 bhp and 266 kg, has about 550 bhp per tonne, Ferrari territory, for the price of a mid-size SUV. That's why big bikes are so addictive, and so dangerous in the wrong hands.</p>
+</section>
+
+<section class="ch" id="ch-gears" data-ch="One down, four up" data-gear="2">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>09</b></div>
+  <h2>One down, four up</h2>
+  <p class="drop">An engine only makes useful power over a band of speeds, from maybe 2,000 to 7,000 rpm on a Classic. Your back wheel needs to turn anywhere from a crawl to 120 km/h. The <b>gearbox</b> connects the two, exactly like the gears on a bicycle: first gear for pulling away, top gear for cruising.</p>
+  <p>The controls on almost every motorcycle in the world are the same, so here they are once:</p>
+  <ul class="tidy">
+    <li><b>Right hand:</b> twist the grip towards you for throttle (more petrol), and squeeze the lever for the front brake.</li>
+    <li><b>Left hand:</b> the <b>clutch</b> lever. Squeeze it to disconnect the engine from the back wheel, so you can change gear or stop without stalling.</li>
+    <li><b>Right foot:</b> the rear brake pedal.</li>
+    <li><b>Left foot:</b> the gear lever. Press down for first; lift up through neutral to second, third, fourth, fifth. Riders call it "one down, four up" (or five up on a six-speed).</li>
+  </ul>
+  <p>Neutral sits in a half-click between first and second, which is why finding it at a red light is a beginner's rite of passage. A green "N" light on the dash tells you when you've got it. (A few old British bikes, and the old Bullet, had the gear lever on the <i>right</i> and the brake on the left. Aarav's grandfather still instinctively stamps on the wrong side.)</p>
+
+  <figure class="fig dark" id="fig-gears">
+    <span class="fig-tab">Fig. 6 · The gearbox</span>
+    <h3>Ride through the gears</h3>
+    <p class="fig-d">Click the gear lever up and down (or use the arrow keys after clicking the figure) and roll the throttle. Watch why first gear pulls hard but runs out quickly, and why top gear is for cruising. Gear ratios are typical for a 350 single.</p>
+    <div class="gx-wrap"><svg id="gx-svg" viewBox="0 0 640 260" aria-label="Gear lever pattern and speed for each gear"></svg>
+      <div><div class="ro-row" id="gx-out"></div><div class="ctl-row"><button type="button" class="btn ghost" id="gx-dn">Gear down ▼</button><button type="button" class="btn ghost" id="gx-up">Gear up ▲</button></div><div class="ctl-row"><label>Throttle (engine speed) <b id="gx-rpm">3,000</b> rpm <input type="range" id="gx-r" min="1000" max="6500" step="50" value="3000"></label></div></div></div>
+  </figure>
+
+  <p>Three gearbox words you'll meet in brochures. A <b>slipper clutch</b> lets the clutch slip a little if you change down too aggressively, so the back wheel doesn't lock and hop when the engine suddenly brakes it. An <b>assist clutch</b> uses the engine's own torque to clamp the clutch tighter, which means lighter springs and a lever you can pull with two fingers all day in traffic. Most new bikes, the Ronin, the XSR155, the Himalayan, have an "assist and slipper" clutch, and your left hand will thank you. A <b>quickshifter</b> is an electronic gadget, mostly on pricier bikes, that cuts the engine for a split second so you can change up (and sometimes down) without touching the clutch at all.</p>
+  <p>Finally, the power has to reach the back wheel. Most bikes use a <b>chain</b> and two <b>sprockets</b>, just like a bicycle: light, efficient, but it needs cleaning, oiling every 500 km or so, and adjusting as it stretches. Some cruisers use a toothed rubber <b>belt</b> (quiet and clean), and big touring bikes like the BMW GS use a <b>shaft</b>, a spinning rod with gears at each end that needs almost no maintenance but adds weight.</p>
+</section>
+
+<section class="part" id="part-3" data-part="3" data-ch="Gear 3 · The rest of the bike" data-gear="3" style="--img:url(img/part3.jpg)">
+  <div class="part-in"><p class="part-k">Gear 3</p><h2>The Rest of the Bike</h2><p>Every part named, the springs that keep you comfortable, the brakes that keep you alive, the tyres you never think about, and how to read a spec sheet like a menu.</p></div>
+</section>
+
+<section class="ch" id="ch-parts" data-ch="Name every part" data-gear="3">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>10</b></div>
+  <h2>Name every part</h2>
+  <p class="drop">When Aarav finally lifted the tarpaulin off his grandfather's Bullet, the old man walked him round it, pointing with a walking stick and naming things: tank, tappet cover, petrol tap, kick lever, tool box. It was the first time the motorcycle stopped being a single shape and became a collection of parts, each with a job. That's the moment you start to understand a machine.</p>
+  <p>A motorcycle is simpler than a car. There's a <b>frame</b>, a skeleton of steel tubes that everything bolts to. The engine hangs in the middle of it, often as part of the structure. At the front, the <b>forks</b> hold the front wheel and turn with the handlebars. At the back, a pivoting arm, the <b>swingarm</b>, holds the rear wheel and swings up and down on the shock absorbers. Fuel sits on top in the <b>tank</b>, where your knees grip it, and you sit just behind it. Tap through the rest:</p>
+
+  <figure class="fig" id="fig-anatomy">
+    <span class="fig-tab">Fig. 7 · Spot the part</span>
+    <h3>Tap a part, learn its name and its job</h3>
+    <p class="fig-d">A retro roadster, about the shape of a Classic 350 or an XSR. Tap a numbered dot, or step through.</p>
+    <div class="ana-wrap"><svg id="ana-svg" viewBox="-430 -880 2180 1230" aria-label="A motorcycle with numbered parts"></svg>
+      <div class="ana-card" id="ana-card"></div></div>
+    <div class="ctl-row"><button type="button" class="btn ghost" id="ana-prev">← Previous</button><button type="button" class="btn" id="ana-next">Next part →</button></div>
+  </figure>
+</section>
+
+<section class="ch" id="ch-susp" data-ch="Springs and stoppers" data-gear="3">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>11</b></div>
+  <h2>Springs and stoppers</h2>
+  <p class="drop">Indian roads are a test lab for suspension. A speed breaker every 200 metres, potholes that appear overnight in July, rumble strips before every toll. Suspension is what stands between those and your spine.</p>
+  <p>Every motorcycle has two jobs for its suspension: keep the tyres pressed onto the road, so you can steer and brake, and keep the bumps away from you. It does both with two parts working together. A <b>spring</b> squashes to soak up a bump. But a spring alone would keep bouncing like a pogo stick, so it's paired with a <b>damper</b>: a piston pushing through oil, which slows the movement down and kills the bounce. Spring plus damper, that's a suspension unit.</p>
+  <p>At the front, nearly every bike uses a <b>telescopic fork</b>: two tubes, one sliding inside the other, with a spring and oil inside each. Many newer bikes (the Ronin, the Himalayan 450, the KTM 390) use <b>upside-down</b> or <b>USD</b> forks, where the thick part is at the top and the thin part at the bottom. They're stiffer, so the front of the bike twists less under hard braking, and they look sporty, which is half of why they're on the spec sheet.</p>
+  <p>At the back there are two families. <b>Twin shocks</b>, one on each side of the rear wheel, are the classic look: the Classic 350, the Interceptor, the Bonneville. A <b>monoshock</b> is a single unit tucked under the seat, usually with a lever linkage, which can be tuned better and keeps weight central: the Ronin, the XSR155, the Himalayan. Two words you'll meet: <b>travel</b> is how far the wheel can move, in millimetres (about 130 mm front on a Classic, 200 mm on a Himalayan, which is why the Himalayan floats over broken roads); <b>preload</b> is how much the spring is squeezed before you even sit on it. You add preload when you carry a passenger or luggage, so the bike doesn't sag. Try a speed breaker:</p>
+
+  <figure class="fig dark" id="fig-susp">
+    <span class="fig-tab">Fig. 8 · The speed breaker</span>
+    <h3>Spring, damper and a Jaipur speed breaker</h3>
+    <p class="fig-d">Set the spring and the damping, then ride over the bump. The chart traces how your seat moves. You want it to rise gently and settle quickly.</p>
+    <div class="sp-wrap"><canvas id="sp-c" aria-label="Bike going over a speed breaker"></canvas></div>
+    <div class="ctl-row"><label>Spring stiffness <b id="sp-k">Medium</b> <input type="range" id="sp-kr" min="0" max="100" value="45"></label><label>Damping <b id="sp-c-l">Good</b> <input type="range" id="sp-cr" min="0" max="100" value="55"></label><label>Speed <b id="sp-v">25</b> km/h <input type="range" id="sp-vr" min="10" max="50" value="25"></label></div>
+    <div class="ctl-row"><button type="button" class="btn" id="sp-go">Ride over it</button><span class="sp-verdict" id="sp-out"></span></div>
+  </figure>
+
+  <p>Now the stoppers. Brakes on a motorcycle come in two kinds. A <b>drum brake</b> is a metal drum inside the wheel hub, with curved shoes that press outwards against it. Drums are cheap and fine for a 100cc commuter, but they're weaker and they fade when they get hot. A <b>disc brake</b> is a steel disc bolted to the wheel, squeezed by a <b>caliper</b> holding brake pads, like your fingers pinching a spinning coin. Discs are stronger, cool better, and give you much finer control.</p>
+  <p>Here's a fact that surprises every new rider: the front brake does most of the stopping, about 70% of it on a hard stop. When you brake, the bike's weight lurches forward onto the front tyre, pressing it into the road, while the back wheel goes light. Beginners are scared of the front brake and stamp on the rear, which locks the back wheel and slides. Good riders use both, mostly the front, squeezed progressively.</p>
+  <p>The problem with braking hard is that if a wheel stops turning and skids, you lose grip. A locked rear wheel slides; a locked <i>front</i> wheel usually means you're on the ground a second later. That's what <b>ABS</b> (anti-lock braking system) prevents. A sensor on each wheel watches its speed, and if a wheel starts to lock, a computer releases the brake pressure a little, many times a second, then reapplies it. You can squeeze as hard as you like in a panic and the wheel keeps turning. <b>Single-channel ABS</b> protects only the front wheel; <b>dual-channel ABS</b> protects both. Since 2019, every new bike above 125cc sold in India must have ABS; smaller bikes get <b>CBS</b>, a combined brake that applies some front brake when you press the rear pedal. Some newer bikes also add <b>traction control</b>, the same idea in reverse: if the rear wheel starts spinning on sand or wet paint when you accelerate, the computer cuts a bit of power.</p>
+
+  <figure class="fig dark" id="fig-brakes">
+    <span class="fig-tab">Fig. 9 · The emergency stop</span>
+    <h3>A cow steps onto the road 30 metres ahead</h3>
+    <p class="fig-d">Choose how you brake and whether the road is dry or wet. The model includes one second to react and simple tyre physics; the numbers are typical, not exact.</p>
+    <div class="br-wrap"><canvas id="br-c" aria-label="Braking simulation"></canvas></div>
+    <div class="chips" id="br-mode"></div>
+    <div class="ctl-row"><label>Speed <b id="br-s">50</b> km/h <input type="range" id="br-sr" min="20" max="90" value="50"></label><label class="chk"><input type="checkbox" id="br-wet"> Wet road</label><button type="button" class="btn" id="br-go">Brake!</button></div>
+    <div class="ro-row" id="br-out"></div>
+  </figure>
+</section>
+
+<section class="ch" id="ch-tyre" data-ch="The secret code on your tyre" data-gear="3">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>12</b></div>
+  <h2>The secret code on your tyre</h2>
+  <p class="drop">Everything your motorcycle does, it does through two patches of rubber each about the size of a credit card. Accelerating, braking, leaning into a corner: all of it passes through those two little patches. Tyres are the most important part of a motorcycle that nobody thinks about.</p>
+  <p>Every tyre carries a code on its sidewall, like <code>120/80-18 62P</code>. It looks like a password, but it's simple once someone explains it. Type one in, or load the tyres of a real bike:</p>
+
+  <figure class="fig" id="fig-tyre">
+    <span class="fig-tab">Fig. 10 · The tyre decoder</span>
+    <h3>Decode a tyre sidewall</h3>
+    <p class="fig-d">Type a code in the same format, or pick a bike.</p>
+    <div class="chips" id="ty-pre"></div>
+    <div class="ty-in"><input type="text" id="ty-code" value="120/80-18 62P" spellcheck="false" aria-label="Tyre code"><span id="ty-err"></span></div>
+    <div class="ty-wrap"><svg id="ty-svg" viewBox="0 0 400 400" aria-label="Tyre cross-section drawn to scale"></svg><div class="ty-parts" id="ty-parts"></div></div>
+  </figure>
+
+  <p>Two more tyre ideas worth knowing. <b>Tube-type</b> tyres have an inner tube, a separate rubber balloon, like a bicycle's. <b>Tubeless</b> tyres seal directly onto the rim and hold the air themselves. A tubeless tyre with a nail in it loses air slowly, giving you time to stop, and you can plug the hole by the roadside with a ₹300 kit. A tube-type tyre with a nail can go flat in seconds. Spoked wheels (the Classic, the Himalayan) traditionally need tubes, because the spokes poke through the rim and leak, while cast <b>alloy wheels</b> (the Hunter, the Ronin, the XSR155) are almost always tubeless. Some modern spoked wheels are built to run tubeless too; it's worth paying for.</p>
+  <p>And check your tyre pressure once a week, when the tyres are cold. The right number is on a sticker on the swingarm or in the manual, usually around 25 psi at the front and 30 to 33 at the back. Under-inflated tyres make the bike feel heavy and vague, wear out faster and drink more petrol. It costs nothing at the petrol pump and it's the single best thing you can do for your bike.</p>
+</section>
+
+<section class="ch" id="ch-spec" data-ch="Read a spec sheet like a menu" data-gear="3">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>13</b></div>
+  <h2>Read a spec sheet like a menu</h2>
+  <p class="drop">You now know almost every word that appears on a motorcycle brochure. Let's prove it. Here is the real spec sheet of the Royal Enfield Classic 350, roughly as the company prints it. Six chapters ago it would have been gibberish. Tap each line and see how much of it you can already read; the explanation tells you what it means for you on the road.</p>
+
+  <figure class="fig" id="fig-spec">
+    <span class="fig-tab">Fig. 11 · The spec sheet decoder</span>
+    <h3>Royal Enfield Classic 350, line by line</h3>
+    <p class="fig-d">Tap a row. Rows you've opened get ticked. Can you read them all?</p>
+    <div class="spec-score" id="spec-score"></div>
+    <div class="spec" id="spec"></div>
+  </figure>
+
+  <p>Three more numbers from the bottom of a spec sheet deserve a sentence each. <b>Kerb weight</b> is the bike's weight with all fluids and a nearly full tank, ready to ride; it's the honest number (some brochures quote "dry weight" without fuel and oil, which makes the bike look lighter). <b>Ground clearance</b> is the gap between the lowest part of the bike and the road; anything under 160 mm will scrape on Indian speed breakers with a passenger. <b>Wheelbase</b> is the distance between the two axles: longer is more stable on the highway, shorter turns more quickly in traffic.</p>
+  <p>And one that's on every Indian showroom poster: <b>mileage</b>, how many kilometres the bike goes on a litre of petrol. The official figures (often labelled ARAI, after the testing agency) are measured in a lab at a gentle steady pace, and real riders usually get 15 to 25% less. A Splendor really does about 60 to 70 km per litre; a Classic 350 about 35; a KTM 390 about 28; a Hayabusa about 15. In India, this number still matters as much as horsepower.</p>
+</section>
+
+<section class="part" id="part-4" data-part="4" data-ch="Gear 4 · The tribes" data-gear="4" style="--img:url(img/part4.jpg)">
+  <div class="part-in"><p class="part-k">Gear 4</p><h2>The Tribes</h2><p>Commuters, classics, café racers, cruisers, adventure bikes, sportbikes. What each one is for, how it makes you sit, and whether your feet will reach the ground.</p></div>
+</section>
+
+<section class="ch" id="ch-styles" data-ch="Ten kinds of motorcycle" data-gear="4">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>14</b></div>
+  <h2>Ten kinds of motorcycle</h2>
+  <p class="drop">Walk into a big motorcycle show and it looks like chaos: tall bikes with beaks, low bikes with long front forks, bikes wrapped in plastic like racing cars, bikes that look like 1965. But almost every motorcycle belongs to one of about ten tribes, and each tribe exists because of how it makes you sit and what it's built to do.</p>
+  <p>The easiest way to understand a tribe is to look at three points: where your hands are, where your bottom is, and where your feet are. Hands high and close with feet below you, and you sit upright like on a chair: comfortable, good visibility, but the wind hits your chest at speed. Hands low and far forward with feet high and back, and you lie on the tank like a jockey: terrible in traffic, perfect at 200 km/h, when the wind holds you up. Feet stretched forward and hands wide, and you lounge like in an armchair: the cruiser. Everything else is in between.</p>
+
+  <figure class="fig" id="fig-styles">
+    <span class="fig-tab">Fig. 12 · The field guide</span>
+    <h3>The ten tribes, side by side</h3>
+    <p class="fig-d">Tap a tribe to see how it makes you sit, what it's good and bad at, and the bikes you'll see in India.</p>
+    <div class="tribes" id="tribes"></div>
+    <div class="tribe-card" id="tribe-card"></div>
+  </figure>
+
+  <p>A few of these tribes have stories worth knowing. The <b>café racer</b> was born in London in the late 1950s, when young men called "rockers" stripped their British bikes down, fitted low handlebars, and raced from one café to another, famously trying to get to a point and back before a song finished on the jukebox. The <b>scrambler</b> is a road bike with high pipes and knobbly tyres, made for the off-road races called scrambles; Steve McQueen made it cool. The <b>bobber</b> was invented by American soldiers back from the Second World War, who "bobbed" (cut short) the mudguards and removed everything that wasn't needed. And the <b>neo-retro</b> (the XSR155, the Hunter, the Speed 400) is the fastest-growing tribe of all: modern engines, brakes and electronics wrapped in a shape that looks like the 1970s. Aarav, like most of his friends, is drawn to exactly these.</p>
+</section>
+
+<section class="ch" id="ch-seat" data-ch="Will your feet reach?" data-gear="4">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>15</b></div>
+  <h2>Will your feet reach?</h2>
+  <p class="drop">There's one number that decides whether you'll enjoy a motorcycle more than any horsepower figure: <b>seat height</b>, how high the seat is from the ground, in millimetres. If you can't put your feet down properly at a traffic signal, every stop becomes a small panic, and a 195 kg bike that starts to lean beyond your reach is going over.</p>
+  <p>The measurement that matters on your side is your <b>inseam</b>, the length of your inner leg from the crotch to the floor, in your riding shoes. Seats also sink about 2 cm when you sit on them. So a rough rule: if your inseam is at least the seat height minus 2 cm, you can get the balls of both feet down; 3 cm more than that and you can probably put both feet flat. Wide seats and wide tanks spread your legs apart and steal a centimetre or two, which is why two bikes with the same seat height can feel very different. Try your own height:</p>
+
+  <figure class="fig" id="fig-seat">
+    <span class="fig-tab">Fig. 13 · The flat-foot test</span>
+    <h3>Will you reach the ground at a red light?</h3>
+    <p class="fig-d">Set your height (or your inseam, if you know it). Seat heights are approximate makers' figures.</p>
+    <div class="ctl-row"><label>Your height <b id="se-h">172</b> cm <input type="range" id="se-hr" min="150" max="195" value="172"></label><label>Inseam <b id="se-i">81</b> cm <input type="range" id="se-ir" min="66" max="92" value="81"></label></div>
+    <div class="se-wrap"><svg id="se-svg" viewBox="0 0 400 300" aria-label="Rider sitting on the selected bike"></svg><div class="se-list" id="se-list"></div></div>
+  </figure>
+
+  <p>If a bike you love is a little tall, don't give up on it straight away. Dealers can fit a lower seat, softer springs can be swapped in, and good riders learn to slide off one side of the seat and put one foot firmly down. Plenty of short riders handle tall adventure bikes. But for your first motorcycle, being able to plant both feet makes the first thousand kilometres far less frightening, and fear is what makes beginners crash.</p>
+</section>
+
+<section class="part" id="part-5" data-part="5" data-ch="Gear 5 · The garage" data-gear="5" style="--img:url(img/part5.jpg)">
+  <div class="part-in"><p class="part-k">Gear 5</p><h2>The Garage</h2><p>The good motorcycles in India at every budget, from the bike that moves the country to the dream wall, and a few tools for choosing yours.</p></div>
+</section>
+
+<section class="ch" id="ch-price" data-ch="Why so many bikes are 349cc" data-gear="5">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>16</b></div>
+  <h2>Why so many bikes are 349cc</h2>
+  <p class="drop">Before the showroom, one piece of tax law, because it shapes the whole Indian market. Since 22 September 2025, a motorcycle up to 350cc pays 18% GST. One cubic centimetre more and it pays 40%. That cliff is why the Classic, Hunter, Bullet and Meteor are 349cc, why Honda's CB350 is 348cc, and why so many bikes cluster just under the line. It's also why a 400cc Triumph or a 450cc Himalayan jumped in price overnight, unless the maker chose to swallow the tax, as Bajaj did for a while with its Triumph and KTM bikes.</p>
+  <p>When a brochure says ₹1.5 lakh, that's the <b>ex-showroom</b> price: the bike, with GST, standing in the shop. What you actually pay is the <b>on-road</b> price, which adds the state's road tax and registration (it varies a lot by state), the number plates, and compulsory insurance, which for a new two-wheeler means five years of third-party cover up front. Expect the on-road price to be 10 to 20% higher than the ex-showroom figure. Dealers will also try to add "handling charges", extended warranties and accessories; you're entitled to say no to most of it. Ask for an itemised quote, and get one from a second dealer.</p>
+  <p>With that, let's walk through the garage. Prices below are approximate Delhi ex-showroom figures from late 2025 and will have moved by the time you read this. The point is the ladder, not the decimals.</p>
+</section>
+
+<section class="ch" id="ch-under1" data-ch="Under ₹1 lakh: the bikes that move India" data-gear="5">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>17</b></div>
+  <h2>Under ₹1 lakh: the bikes that move India</h2>
+  <p class="drop">Snobs skip this section. Don't. More than half of the motorcycles sold in India cost under a lakh, and they're engineering marvels of a different kind: bikes that run for a decade on almost no maintenance, carry a family of three and a gas cylinder, and do 60 km on a litre of petrol.</p>
+  <figure class="photo right"><img src="img/splendor.jpg" alt="A Hero Splendor Plus parked on a street" loading="lazy"><figcaption>The Hero Splendor, launched in 1994. Millions are still sold every year, and it has been the best-selling motorcycle in the world.</figcaption></figure>
+  <p><b>Hero Splendor+</b> (about ₹74,000). A 97cc single making 8 horsepower, a design that has barely changed in thirty years, and a reputation for being impossible to kill. It's the Toyota Corolla of motorcycles: nobody dreams about it, everybody trusts it. If the Royal Enfield is India's heart, the Splendor is its legs.</p>
+  <p><b>Honda Shine 125</b> and <b>TVS Raider 125</b> (about ₹80,000 to ₹85,000). A little more power for the highway. The Shine is the calm, grown-up choice with Honda's famous refinement; the Raider is the young one, with sharp styling, a digital dash and a surprisingly lively engine.</p>
+  <p><b>Bajaj Pulsar 150</b> (about ₹1 lakh) and <b>TVS Apache RTR 160</b> (a little over a lakh). The first bikes most Indian men call fun. Around 15 to 17 horsepower, sporty riding positions, disc brakes, and enough performance to keep up on a highway at 90. The Pulsar invented this category in 2001; the Apache has a racing pedigree from TVS's own race team and handles beautifully. If your budget ends at a lakh and you want to enjoy riding, start here.</p>
+</section>
+
+<section class="ch" id="ch-sweet" data-ch="₹1–2 lakh: the sweet spot" data-gear="5">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>18</b></div>
+  <h2>₹1–2 lakh: the sweet spot</h2>
+  <p class="drop">This is where most of Aarav's friends are shopping, and it's the most exciting place in Indian motorcycling: three completely different philosophies, all at about the same price. A light, clever Indian all-rounder. A Japanese rev-machine dressed up as a 1970s classic. And the Royal Enfield 350s, which have been selling in their lakhs every year on thump and feeling. Here they are properly.</p>
+
+  <div class="spot">
+    <figure><img src="img/ronin.jpg" alt="A TVS Ronin motorcycle" loading="lazy"></figure>
+    <div><p class="spot-k">The clever one</p><h3>TVS Ronin</h3><p class="spot-p">About ₹1.25–1.59 lakh · 225.9cc single, oil-cooled · 20.4 PS · 19.9 Nm · 159 kg · seat 795 mm</p>
+    <p>TVS launched the Ronin in 2022 and called it a "modern-retro", which mostly meant it didn't fit any category. It's a bit roadster, a bit scrambler, a bit cruiser. On paper it's modest: a 225cc engine and 20 horsepower. On the road it's one of the easiest, friendliest motorcycles you can buy. It's light, the seat is low, the engine pulls cleanly from low speed, and it comes with things you'd expect on a pricier bike: <b>USD forks</b>, a <b>monoshock</b>, an <b>assist and slipper clutch</b> and LED lights, with dual-channel ABS on the top versions. It's happiest below 100 km/h, and the five-speed gearbox gets busy on the highway. But for a city rider who wants something stylish that won't tire him out, it might be the smartest bike on this page.</p></div>
+  </div>
+
+  <div class="spot">
+    <figure><img src="img/xsr.jpg" alt="A Yamaha XSR155 motorcycle" loading="lazy"></figure>
+    <div><p class="spot-k">The rev-happy one</p><h3>Yamaha XSR155</h3><p class="spot-p">About ₹1.50 lakh · 155cc single, liquid-cooled, VVA · 18.4 PS · 14.2 Nm · 137 kg · seat 810 mm</p>
+    <p>Yamaha sold the XSR155 abroad for years before finally launching it in India in November 2025, and Indian enthusiasts had been asking for it the whole time. Underneath, it's the same engine and frame as the R15 and MT-15, among the best-handling small bikes ever made, wrapped in a round headlamp and a flat seat that look straight out of the 1970s. The engine has a trick called <b>VVA</b> (variable valve actuation): at around 7,400 rpm it switches to a second set of cam lobes that hold the valves open longer, so it pulls harder all the way to 10,000 rpm. It's the lightest bike in this group, with a six-speed gearbox, an assist and slipper clutch, dual-channel ABS and traction control. The catch is the other side of that rev-happy engine: there's not much shove below 6,000 rpm, so in traffic you'll change gear a lot. And its 120 mm ground clearance will scrape Indian speed breakers with a passenger. For a solo rider who loves the sound of an engine wound out, it's pure joy.</p></div>
+  </div>
+
+  <div class="spot">
+    <figure><img src="img/classic.jpg" alt="A Royal Enfield Classic 350 in red" loading="lazy"></figure>
+    <div><p class="spot-k">The one with the thump</p><h3>Royal Enfield Classic 350, Hunter 350 and Bullet 350</h3><p class="spot-p">Hunter about ₹1.38–1.67 lakh · Bullet about ₹1.62–2.0 lakh · Classic about ₹1.81–2.15 lakh · 349cc single, air-oil cooled · 20.2 bhp · 27 Nm · 181 to 195 kg</p>
+    <p>All three share Royal Enfield's "J-series" 349cc engine, launched in 2020: the long-stroke single from chapter six, quieter and smoother than the old ones, with a balancer shaft to calm the vibration, fuel injection and that famous slow thump. It makes 27 Nm of torque at just 4,000 rpm, which is the whole point. You don't rev a Royal Enfield; you short-shift into a high gear, sit back and roll along at 70 to 90 km/h with the engine ticking over like a heartbeat. They're heavy, they're not fast, and none of that matters to the people who buy them, which is a lot of people.</p>
+    <p>The <b>Hunter 350</b> is the lightest and cheapest: 17-inch alloy wheels with tubeless tyres, a shorter wheelbase, and a cheeky roadster style that makes it the best of the three in the city. The <b>Bullet 350</b> carries the oldest name in motorcycling, with hand-painted pinstripes on the tank and a long, flat seat. The <b>Classic 350</b> is the one that saved the company: the post-war look, a big round headlamp, deep mudguards, a 19-inch spoked front wheel, and the presence that makes people turn round at a petrol pump. If a motorcycle is partly a feeling, the Classic is the most efficient way in India to buy that feeling.</p></div>
+  </div>
+
+  <p>The rest of the sweet spot is strong too. The <b>Royal Enfield Meteor 350</b> (about ₹1.9–2.1 lakh) is the same engine in a laid-back cruiser, feet forward, for long highway days. The <b>Honda CB350 H'ness</b> (about ₹1.9 lakh) is the Japanese answer to the Classic: a 348cc single with a bit more torque, silkier manners and Honda's reputation for never breaking. The <b>Jawa 42</b> (about ₹1.6 lakh) revives the old Mysore name with a liquid-cooled 294cc engine that's punchier than it looks. The <b>Yamaha R15</b> (about ₹1.7 lakh) is the XSR155's sporty twin, with a fairing and low handlebars, the bike every 19-year-old wants. And the <b>Triumph Speed T4</b> (about ₹1.9 lakh) gives you a 400cc Triumph tuned for easy torque for Royal Enfield money.</p>
+  <figure class="photo pair"><img src="img/hunter.jpg" alt="A Royal Enfield Hunter 350" loading="lazy"><img src="img/cb350.jpg" alt="A Honda CB350 H'ness" loading="lazy"><figcaption>Left: the Royal Enfield Hunter 350, the lightest and most city-friendly of the 350s. Right: the Honda CB350 H'ness, Honda's answer to the Classic.</figcaption></figure>
+</section>
+
+<section class="ch" id="ch-mid" data-ch="₹2–4 lakh: big singles and the twins" data-gear="5">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>19</b></div>
+  <h2>₹2–4 lakh: the big singles and the twins</h2>
+  <p class="drop">Step past ₹2 lakh and the bikes change character. Engines go from 20 horsepower to 40 and more, liquid cooling becomes normal, and you get the kind of performance that makes a 120 km/h highway cruise feel relaxed rather than flat-out. Remember, this is above the 350cc line, so 40% GST.</p>
+  <figure class="photo pair"><img src="img/speed400.jpg" alt="A Triumph Speed 400" loading="lazy"><img src="img/himalayan.jpg" alt="A Royal Enfield Himalayan 450" loading="lazy"><figcaption>Left: the Triumph Speed 400, made by Bajaj near Pune. Right: the Royal Enfield Himalayan 450, built to ride to Ladakh.</figcaption></figure>
+  <p><b>Triumph Speed 400</b> (about ₹2.3–2.5 lakh). A 398cc liquid-cooled single with 40 horsepower in a handsome retro roadster weighing 176 kg, built by Bajaj near Pune. When it arrived in 2023 it reset what Indians expected for the money: quality, performance and a British badge.</p>
+  <p><b>Harley-Davidson X440</b> (about ₹2.4–2.8 lakh). Harley's first bike made in India, built by Hero. A 440cc air-oil cooled single with lots of low-down torque (38 Nm) and a chunky American look. Calm and comfortable rather than sporty.</p>
+  <p><b>Royal Enfield Himalayan 450</b> (about ₹3.05–3.19 lakh) and <b>Guerrilla 450</b> (about ₹2.6 lakh). Royal Enfield's new "Sherpa" engine: 452cc, liquid-cooled, 40 horsepower, ride-by-wire throttle (the throttle sends an electronic signal instead of pulling a cable). The Himalayan is a proper adventure bike: a 21-inch front wheel, 200 mm of suspension travel and 230 mm of ground clearance, a round touchscreen with Google Maps, and the bike you see at every Ladakh viewpoint. The Guerrilla is the same engine in a lighter, sharper roadster for the city.</p>
+  <p><b>KTM 390 Duke</b> (about ₹3 lakh). The hooligan. A 399cc short-stroke single with 46 horsepower in a 168 kg bike, a quickshifter, cornering ABS and a riding style that encourages bad behaviour. Austrian design, built by Bajaj in Chakan. It's thrilling and a bit much as a first bike.</p>
+  <p><b>Royal Enfield Interceptor 650</b> and <b>Continental GT 650</b> (about ₹3.3–3.8 lakh). The bikes that changed Royal Enfield's reputation worldwide. A 648cc parallel twin with the 270-degree crank from chapter seven, 47 horsepower, and a smoothness the singles can't match. The Interceptor is an upright 1960s roadster; the Continental GT is its café racer brother with low bars. They're the cheapest proper twin-cylinder bikes you can buy almost anywhere in the world, and lovely to ride.</p>
+  <figure class="photo pair"><img src="img/interceptor.jpg" alt="A Royal Enfield Interceptor 650 in blue" loading="lazy"><img src="img/duke.jpg" alt="A KTM 390 Duke" loading="lazy"><figcaption>Left: the Royal Enfield Interceptor 650, the twin that made the world take Royal Enfield seriously again. Right: the KTM 390 Duke, the hooligan.</figcaption></figure>
+</section>
+
+<section class="ch" id="ch-dream" data-ch="The dream wall" data-gear="5">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>20</b></div>
+  <h2>The dream wall</h2>
+  <p class="drop">Every rider has a wall, real or imagined, of bikes he'll own one day. These are the international icons, the ones that turn up in films and on posters. In India they're mostly imported or assembled from kits, and with 40% GST and import duties, they cost what a car does.</p>
+  <figure class="photo pair"><img src="img/bonnie.jpg" alt="A classic Triumph Bonneville" loading="lazy"><img src="img/monster.jpg" alt="A red Ducati Monster from the 1990s" loading="lazy"><figcaption>Left: a 1970 Triumph Bonneville T120, the British classic whose name is still on sale. Right: an early Ducati Monster, the bike that invented the naked style in 1993.</figcaption></figure>
+  <p><b>Triumph Bonneville T120</b> (around ₹12 lakh and up). The modern version of the 1959 British classic: a 1,200cc parallel twin, chrome, spokes, and everything the Interceptor imitates, done with more money. <b>Ducati Monster</b> (around ₹13 lakh and up). The naked Italian, still with that 1993 attitude and a red tank. <b>BMW R 1300 GS</b> (₹20 lakh and up). The great-grandson of the 1980 G/S, the king of adventure bikes, with a flat-twin "boxer" engine whose cylinders stick out sideways, and the bike you'd choose to ride from London to Mumbai. <b>Harley-Davidson Fat Boy</b> (₹25 lakh and up). A 1,868cc V-twin that makes 155 Nm of torque, and Arnold Schwarzenegger's bike in <i>Terminator 2</i>.</p>
+  <figure class="photo pair"><img src="img/busa.jpg" alt="A Suzuki Hayabusa" loading="lazy"><img src="img/gs.jpg" alt="A BMW GS adventure motorcycle" loading="lazy"><figcaption>Left: the Suzuki Hayabusa, the falcon, about 300 km/h. Right: a BMW GS, the adventure bike against which all others are measured.</figcaption></figure>
+  <p><b>Suzuki Hayabusa</b> (around ₹17 lakh). The falcon. 1,340cc, 190 horsepower, about 300 km/h, and a cult following in India. <b>Kawasaki Ninja ZX-10R</b> and <b>Ducati Panigale V4</b> (₹19 lakh to well over ₹30 lakh). Superbikes: race machines with number plates, over 200 horsepower, made for racetracks, which India now has a few of. <b>Honda Gold Wing</b> (around ₹40 lakh). A flat-six touring bike with a reverse gear, airbags and a sound system; a sofa that does 180 km/h.</p>
+  <p>Here is the whole garage on one chart. Look at how the price climbs much faster than the power at the top end, and at where the 350cc line falls.</p>
+
+  <figure class="fig" id="fig-garage">
+    <span class="fig-tab">Fig. 14 · The garage</span>
+    <h3>Every bike in this story, price against power</h3>
+    <p class="fig-d">Price is on a logarithmic scale, so ₹1 lakh to ₹2 lakh takes the same width as ₹20 lakh to ₹40 lakh. Tap a dot for the bike's card. Filter by tribe.</p>
+    <div class="chips" id="gg-f"></div>
+    <div class="gg-wrap"><canvas id="gg-c" aria-label="Chart of motorcycles by price and power"></canvas></div>
+    <div class="gg-card" id="gg-card"></div>
+  </figure>
+
+  <figure class="fig dark" id="fig-finder">
+    <span class="fig-tab">Fig. 15 · The matchmaker</span>
+    <h3>Five questions to your first motorcycle</h3>
+    <p class="fig-d">Answer honestly. This is for the bike you'll ride every week, not the poster on your wall.</p>
+    <div id="finder"></div>
+  </figure>
+
+  <p>And before you sign anything, do the sum riders forget: what the bike costs to <i>own</i>. The EMI is only part of it. Petrol, insurance renewals, servicing, tyres and the odd parking ticket add up, and a big bike's running costs can double a small bike's. Pick a bike and your riding:</p>
+
+  <figure class="fig" id="fig-cost">
+    <span class="fig-tab">Fig. 16 · The real monthly cost</span>
+    <h3>What will it cost you a month?</h3>
+    <p class="fig-d">Rough estimates: petrol at ₹105 a litre, an 11% bike loan, on-road price about 15% over ex-showroom, real-world mileage, typical service and insurance costs. Change the loan if you're not paying cash.</p>
+    <div class="ctl-row"><label>Bike <select id="co-b"></select></label><label>Riding per month <b id="co-km">800</b> km <input type="range" id="co-kr" min="200" max="3000" step="50" value="800"></label></div>
+    <div class="ctl-row"><label>Down payment <b id="co-dp">30</b>% <input type="range" id="co-dr" min="10" max="100" step="5" value="30"></label><label>Loan length <b id="co-y">3</b> years <input type="range" id="co-yr" min="1" max="5" value="3"></label></div>
+    <div class="co-wrap"><div class="co-bars" id="co-bars"></div><div class="co-tot" id="co-tot"></div></div>
+  </figure>
+</section>
+
+<section class="part" id="part-6" data-part="6" data-ch="Gear 6 · On the road" data-gear="6" style="--img:url(img/part6.jpg)">
+  <div class="part-in"><p class="part-k">Gear 6</p><h2>On the Road</h2><p>What to wear, how to get your licence, how to survive your first hundred kilometres, and how to talk to other riders.</p></div>
+</section>
+
+<section class="ch" id="ch-gear" data-ch="Dress for the slide, not the ride" data-gear="6">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>21</b></div>
+  <h2>Dress for the slide, not the ride</h2>
+  <p class="drop">On a motorcycle there is no steel box around you. If you come off at 50 km/h, your body slides along the road at 50 km/h, and the road behaves like a giant belt sander. Riders have an ugly saying for this: "Dress for the slide, not the ride." The good news is that proper gear is very effective, and in India you can now buy decent gear for less than the price of a phone.</p>
+  <p>Start with the <b>helmet</b>, and buy the best one you can afford. In India, every helmet sold must carry the <b>ISI</b> mark (the Bureau of Indian Standards test, IS 4151); better helmets also carry the European <b>ECE 22.06</b> or American <b>DOT</b> marks. Choose a <b>full-face</b> helmet, the kind with a chin bar. In crash studies, a large share of the hits to a rider's helmet land on the chin area, exactly where a half-face helmet has nothing. Make sure it fits snugly (it shouldn't rotate when you shake your head), always fasten the strap, and replace it after any real crash, even if it looks fine; the foam inside only works once.</p>
+  <p>Then a <b>jacket</b> with armour at the shoulders and elbows (look for "CE level 1 or 2"), <b>gloves</b> (your hands go out first in a fall, every time), and boots that cover your ankles. Riding trousers or knee guards finish the set. Riders call wearing everything every time <b>ATGATT</b>: all the gear, all the time. Mesh jackets keep you cool in Indian summers; you don't have to suffer to be safe. Build a starter kit:</p>
+
+  <figure class="fig" id="fig-kit">
+    <span class="fig-tab">Fig. 17 · The gear bag</span>
+    <h3>Kit yourself out for ₹20,000</h3>
+    <p class="fig-d">Tick what you'd buy. Your rider dresses up as you go, and the verdict at the bottom grades your choices: protection first, comfort next, toys last. Prices are rough Indian street prices.</p>
+    <div class="kit-wrap"><svg id="kit-svg" viewBox="0 0 220 360" aria-label="Your rider in the gear you picked"></svg><div class="kit" id="kit"></div></div>
+    <div class="kit-sum" id="kit-sum"></div>
+  </figure>
+</section>
+
+<section class="ch" id="ch-ride" data-ch="Your first hundred kilometres" data-gear="6">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>22</b></div>
+  <h2>Your first hundred kilometres</h2>
+  <p class="drop">First, the paperwork. In India you start with a <b>learner's licence</b>, which you can apply for online after a short test on road signs and rules. After 30 days you can take a riding test at the RTO for your full driving licence. Make sure the category says <b>MCWG</b>, "motorcycle with gear". A licence that only says MCWOG covers scooters and other gearless two-wheelers, not your new Classic.</p>
+  <p>Then find an empty place: a big parking lot on a Sunday morning, an empty college ground. Learn three things before you ride on a real road.</p>
+  <p><b>The friction zone.</b> Pull the clutch in, select first, and let the lever out very slowly. At some point, about halfway, you'll feel the bike start to creep forward. That's where the clutch begins to bite. Moving off smoothly, crawling in traffic and doing slow U-turns are all done in that zone, with a little throttle and your eyes up. Practise until you can creep forward at walking pace without touching the ground.</p>
+  <p><b>Look where you want to go.</b> A motorcycle goes where your eyes go, and this is not a metaphor. If you stare at the pothole, you'll hit the pothole. In a corner, turn your head and look at the exit. In an emergency, look at the gap, not the car.</p>
+  <p><b>Countersteering.</b> This is the strangest fact in motorcycling, and once you notice it you'll feel it every day. Above about 20 km/h, to turn right, you gently <i>push</i> the right handlebar forward, which is the opposite of what feels natural. For a split second the front wheel steers left, the bike tips right, and then it turns right. It's the same physics as the bicycle balancing story: you steer the wheels out from under you to lean. Every rider does it without realising. Doing it on purpose, firmly, is how you swerve around a sudden obstacle.</p>
+  <p>On real roads, ride as if you're invisible, because to many drivers you are. Assume the car at the junction will pull out, the bus will drift into your lane, and the dog will run. Keep your headlight on (every new bike in India has had it on permanently since 2017, for exactly this reason), stay out of blind spots, use your engine to slow down before corners by changing down a gear (<b>engine braking</b>), and remember the old corner rule: slow in, fast out. Brake before the bend, not in it. And before every ride, a one-minute check: tyres (pressure and nails), lights and horn, brakes, and chain. Aarav's grandfather does it with his walking stick, tapping each tyre like a doctor.</p>
+  <figure class="photo wide"><img src="img/khardung.jpg" alt="Riders with their Royal Enfields at the Khardung La pass sign in Ladakh, among prayer flags" loading="lazy"><figcaption>Riders and their Royal Enfields at the Khardung La sign in Ladakh. For many Indian riders, this ride is the dream; take it after a few thousand kilometres of experience, not before.</figcaption></figure>
+</section>
+
+<section class="ch" id="ch-lingo" data-ch="Talk like a rider" data-gear="6">
+  <div class="plate"><i>IND</i><span>RJ14 · ML</span><b>23</b></div>
+  <h2>Talk like a rider</h2>
+  <p class="drop">Every tribe has slang, and riders have a lot of it. Some of it you've already learned. The rest is the kind of thing you'll hear at a chai stop on a Sunday morning ride, and now you'll know what everyone is talking about.</p>
+  <figure class="fig" id="fig-lingo">
+    <span class="fig-tab">Fig. 18 · The chai-stop dictionary</span>
+    <h3>Twenty words, then the test</h3>
+    <p class="fig-d">Flip the cards, then see if you can pass the quiz at the bottom.</p>
+    <div class="lingo" id="lingo"></div>
+    <div class="quiz" id="quiz"></div>
+  </figure>
+</section>
+
+<section class="ch end" id="ch-end" data-ch="Nahargarh, at sunrise" data-gear="6">
+  <div class="checker" aria-hidden="true"></div>
+  <p class="sign">Destination</p>
+  <h2>Nahargarh, at sunrise</h2>
+  <p class="drop">Aarav test-rode three bikes in the end, the three his friends had argued about. The <b>Ronin</b> was the easiest: light, friendly, it felt like he'd been riding it for years after ten minutes. The <b>XSR155</b> made him laugh out loud; he wound it out to ten thousand in second gear on the bypass and understood, finally, what "revvy" means. Then he took his friend on the back and scraped the belly on the first speed breaker.</p>
+  <p>The <b>Classic 350</b> felt heavy in the showroom car park and slow away from the lights. Then, on the open road towards Ajmer, he put it in fifth at 80 km/h and the engine settled into that slow, round beat, and he stopped thinking about numbers. He measured the seat height against his inseam (he could get both feet flat), checked that the variant he wanted had dual-channel ABS, got two itemised on-road quotes, and booked it in maroon, with a gold pinstripe on the tank.</p>
+  <p>The week it was delivered, he and a mechanic from Johari Bazaar spent two Sundays on the bike under the tarpaulin. They cleaned out the carburettor, which was full of varnished old petrol, fitted a new battery and new tyres, and changed the oil. Then his grandfather, 82 years old, stood beside it, tickled the carburettor, set the kick lever with his foot the way he had in 1971, and kicked. Nothing. Again. A cough. The fourth kick, and the old engine caught, uneven at first, then steadier, <i>thump, thump, thump</i>, exactly the sound from the top of this page, fifty-five years older.</p>
+  <p>The next morning they rode up to Nahargarh Fort together before sunrise, the old Bullet and the new Classic side by side, the same thump fifty-five years apart. The city was still blue below them when they switched off the engines and listened to them tick as they cooled.</p>
+  <blockquote class="pull">"You don't stop riding because you get old. You get old because you stop riding."<cite>An old bikers' saying, often attributed to many people and certainly to Aarav's grandfather.</cite></blockquote>
+  <p>That's the lore. The rest you'll learn the way everyone does, one kilometre at a time. Ride safe.</p>
+</section>
+</main>
+
+<section class="sources" id="sources">
+  <h2>Sources and further riding</h2>
+  <ul>
+    <li>Mercedes-Benz Classic, "Daimler Reitwagen, 1885"; Deutsches Zweirad- und NSU-Museum, Hildebrand &amp; Wolfmüller (1894).</li>
+    <li>Royal Enfield, company history (Redditch, "Made like a gun", Bullet 1932, Enfield India 1955); Gordon May, <i>Royal Enfield: The Bullet</i>; coverage of Eicher's 2000 turnaround and the 2009 Classic 350.</li>
+    <li>T. E. Lawrence's crash and Hugh Cairns's helmet research: Maartens et al., "Lawrence of Arabia, Sir Hugh Cairns, and the origin of motorcycle helmets", <i>Neurosurgery</i> (2002).</li>
+    <li>Honda, "Super Cub series reaches 100 million units" (press release, October 2017); Honda CB750 history; "You meet the nicest people on a Honda" campaign (1962–63).</li>
+    <li>Ducati Monster (1993) and BMW R 80 G/S (1980) histories, manufacturer archives; the 299 km/h gentlemen's agreement after the 1999 Hayabusa (widely reported, e.g. <i>Cycle World</i>).</li>
+    <li>Ernesto Guevara, <i>The Motorcycle Diaries</i> (Norton 500, 1952).</li>
+    <li>Indian motorcycle history: Escorts Rajdoot and Yamaha RX100; Ideal Jawa and Yezdi (Mysore); Hero Honda CD100 and Splendor; Bajaj Pulsar (2001). Industry sales data: SIAM annual reports.</li>
+    <li>GST 2.0 rates from 22 September 2025 (18% up to 350cc, 40% above) and post-change prices: Autocar India, BikeDekho, Rushlane, Zigwheels and manufacturer announcements, September–November 2025. Yamaha XSR155 launch: Autocar India, 11 November 2025. TVS Ronin prices: Autocar India, November 2025.</li>
+    <li>Specifications: manufacturer websites for Royal Enfield (Classic/Hunter/Bullet 350, Himalayan/Guerrilla 450, Interceptor/Continental GT 650), TVS, Yamaha, Honda, Hero, Bajaj, Triumph, Harley-Davidson, KTM, BMW, Ducati, Suzuki, Kawasaki.</li>
+    <li>ABS/CBS mandate from April 2019 and Automatic Headlamp On from April 2017: Ministry of Road Transport and Highways notifications. Helmet standard IS 4151 (BIS, mandatory 2021). Long-term two-wheeler third-party insurance: IRDAI, 2018.</li>
+    <li>Braking and countersteering: Vittore Cossalter, <i>Motorcycle Dynamics</i>; MSF (Motorcycle Safety Foundation) rider course materials.</li>
+  </ul>
+  <h3>Photo credits</h3>
+  <ul class="credits" id="credits"></ul>
+</section>
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><span>lrn · long readable notes</span></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lb" id="lb" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+</body>
+</html>

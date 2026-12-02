@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squared Away: How to Be an Organized Man — lrn</title>
+<meta name="description" content="A practical, evidence-based guide to getting organized: emptying your head, capturing and clarifying, priorities, realistic planning, the weekly and daily plan, a place for everything, digital order, life admin, beating procrastination, if-then plans, habits, checklists, focus and the weekly review.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2c5e4c">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400;500;600&family=Nanum+Pen+Script&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="org.css">
+<script src="org.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Squared Away</span>
+  <span class="mast-count" id="mast-count" aria-live="polite"></span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="todo">Today's list</button>
+</header>
+
+<!-- the reading to-do list: fixed sidebar on wide screens, drawer elsewhere -->
+<aside class="todo" id="todo" aria-label="Contents">
+  <p class="todo-h">Today's list <span id="todo-n"></span></p>
+  <ol id="todo-list"></ol>
+</aside>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <div class="mat" id="mat" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 30 · Life Skills</p>
+    <h1 id="title" aria-label="Squared Away"><span class="t1" id="t1">Squared</span><span class="t2" id="t2">Away</span></h1>
+    <p class="sub">How to be an organized man</p>
+    <p class="deck">Why your head is a terrible filing cabinet, how to plan a week that actually fits into a week, where your keys should live, how to beat the stall, and the boring little systems that let a man keep every promise he makes, including the ones he makes to himself.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-02">December 2026</time> · 60 min · 20 interactives</p>
+  </div>
+  <div class="hero-ctl">
+    <button type="button" class="knoll-btn" id="knoll-btn">Mess it up</button>
+    <span class="hero-hint">Drag things around. Then square them away.</span>
+  </div>
+  <a class="hero-cue" href="#story">Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Kabir's Monday">
+  <div class="prose">
+    <p class="chap-n">Before we begin</p>
+    <h2>Kabir's Monday</h2>
+    <p class="dropcap">It's 8:52 on a Monday morning in Bengaluru, and Kabir is patting his pockets. Phone, yes. Wallet, yes. Keys, no. He checks the table, the sofa, the bathroom shelf, the fridge (it has happened before). He finds them twenty minutes later in the pocket of Saturday's jeans, at the bottom of the laundry basket. His cab has cancelled. He's late.</p>
+    <p>At 11 he gets a text from BESCOM: his electricity bill is overdue and the supply may be disconnected. He knew about that bill. He'd seen it twice and thought, both times, <em>I'll pay that later</em>. At lunch, his mother calls. She isn't angry, which is somehow worse. His cousin's engagement was on Saturday. He had said he'd come. He had meant it.</p>
+    <p>At 9:40 that night, his manager pings him: <em>"Hey, the deck you said you'd send by Monday?"</em> Kabir stares at the ceiling and wonders, not for the first time, what is wrong with him.</p>
+  </div>
+  <aside class="kabir">
+    <p class="kabir-h">Meet Kabir</p>
+    <p>27, product analyst, lives alone in a rented 1BHK in Indiranagar. Smart, kind, works hard. Has 43 browser tabs open, three email accounts, two half-filled notebooks, and a sticky note on his monitor that just says <em>"IMPORTANT!!"</em>. He doesn't remember what was important.</p>
+    <p class="kabir-f">Kabir is a composite, built from many real Monday mornings.</p>
+  </aside>
+  <div class="prose">
+    <p>Here's the thing: nothing is wrong with Kabir. He isn't lazy. He isn't stupid. He cares about his family and his work. His problem isn't effort. His problem is that he's running his entire life out of his head, and the human head was never designed for that job.</p>
+    <p>If that sounds familiar, you're in good company. Very good company, in fact.</p>
+  </div>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/franklin.jpg" alt="Oil portrait of Benjamin Franklin in later life, with grey hair and a brown coat" loading="lazy" width="960" height="1187"><figcaption><b>Benjamin Franklin</b> 1706–1790 · Printer, scientist, diplomat, inventor of bifocals and the lightning rod. Hopelessly messy.</figcaption></figure>
+    <div class="prose">
+      <p>Around 1728, in his early twenties, Benjamin Franklin decided to make himself morally perfect. (He was an ambitious young man.) He drew up a list of thirteen virtues and a little chart to track them, marking a black dot every time he failed one.</p>
+      <p>Virtue number three was <b>Order</b>: <em>"Let all your things have their places; let each part of your business have its time."</em></p>
+      <p>This was the man who would go on to help write the American Declaration of Independence, run a printing empire, found a university and a fire brigade, and prove that lightning is electricity. And yet, years later, he admitted in his autobiography: <em>"My scheme of Order gave me the most trouble."</em> In old age, he confessed he was still close to incorrigible about it.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>I find that wonderfully encouraging. If one of the most productive people who ever lived found order hard, then being organized clearly isn't a personality you're born with. It's not tidiness, either, and it's certainly not owning a fancy planner. It's a set of tools, and anyone can learn to use them.</p>
+    <p>So let me give you my definition, and we'll spend the rest of this guide unpacking it:</p>
+  </div>
+  <blockquote class="pull"><p>An organized man is someone his future self can trust.</p></blockquote>
+  <div class="prose">
+    <p>When you say "I'll pay that bill," it gets paid. When you say you'll be there, you're there. When you need your passport, you know exactly where it is. Not because you have a superhuman memory, but because you've built a few simple systems so you don't <em>need</em> one. The organized man doesn't remember everything. He doesn't have to.</p>
+    <p>We'll go in four parts. First, we'll get everything out of your head and into a system you trust. Second, we'll plan, from life direction down to tomorrow morning. Third, we'll sort out your physical and digital stuff. And fourth, the part most guides skip: actually following through, even when you don't feel like it.</p>
+  </div>
+  <aside class="callout"><b>This article is organized, obviously.</b> On a wide screen there's a to-do list on the left (on smaller screens, tap <b>Today's list</b> at the top). Each chapter ticks itself off as you finish reading it. Yes, it's a little smug. It also works, and by the end you'll know exactly why.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1" data-tab="1">
+  <div class="part-bg" style="background-image:url(img/part1.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>Clear the Head</h2><p>Your mind is for having ideas, not holding them</p></div>
+</section>
+
+<section class="sheet" id="ch-loops" data-ch="Your head is a terrible office">
+  <header class="chead"><span class="cnum">01</span><div><p class="ckick">Clear the head</p><h2>Your head is a terrible office</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">In the 1920s, a psychologist named Kurt Lewin was sitting in a Berlin café when he noticed something odd about the waiter. The man was taking big, complicated orders without writing anything down, and getting them all right. But once a table had paid, he seemed to forget the order completely. Ask him a few minutes later what those people had eaten and he'd draw a blank.</p>
+    <p>Lewin's student, Bluma Zeigarnik, took the idea into the lab. She gave people a series of small tasks, like puzzles and bead-stringing, and interrupted some of them halfway. Afterwards, people remembered the interrupted tasks far better than the ones they'd finished. Her 1927 paper gave us what's now called the <b>Zeigarnik effect</b>: unfinished business sticks in the mind.</p>
+    <p>(I should be honest: later attempts to repeat her exact experiment have given mixed results. But the everyday version, that unfinished things nag at you, is something you've almost certainly felt at 2 a.m.)</p>
+  </div>
+  <div class="prose">
+    <h3>The nagging has a purpose</h3>
+    <p>Here's where it gets interesting. In 2011, two psychologists, E. J. Masicampo and Roy Baumeister, ran a set of experiments on exactly this nagging. They had people think about an important goal they hadn't finished yet, then gave them an unrelated task, like reading a passage from a novel. Sure enough, the unfinished goal kept barging in. People's minds wandered to it, and they did worse on the task in front of them.</p>
+    <p>But then they tried something else. They let some people write down a specific plan for the unfinished goal: what they'd do, when and where. The goal was still unfinished. Nothing had actually been done. And yet the intrusive thoughts largely <b>disappeared</b>.</p>
+    <p>Think about what that means. Your brain isn't nagging you to <em>do</em> the thing. It's nagging you to make sure the thing <em>won't be forgotten</em>. It's like a smoke alarm that keeps beeping until someone acknowledges it. Once your brain trusts there's a plan written somewhere, it relaxes its grip. The paper's title says it perfectly: <em>Consider It Done!</em></p>
+  </div>
+  <div class="prose">
+    <h3>Four balls in the air</h3>
+    <p>There's a second reason your head is a bad office: it's tiny. Your <b>working memory</b>, the mental scratchpad where you hold things you're actively thinking about, can only juggle about four chunks of information at once, according to the psychologist Nelson Cowan. Four! That's your whole desk.</p>
+    <p>A computer analogy helps here. Your working memory is like a computer's RAM: fast, but small and wiped constantly. What you need is a hard disk, somewhere permanent and reliable, outside your head, where things can wait until you need them. Paper works. A phone works. What doesn't work is "I'll remember."</p>
+    <p>David Allen, the productivity consultant who wrote <em>Getting Things Done</em> in 2001, put it in one line that I'd tattoo on Kabir's forearm if he'd let me: your mind is for having ideas, not holding them.</p>
+    <p>Allen called the nagging things <b>open loops</b>: anything you've told yourself you'll do, should do or might do that isn't finished and isn't written down somewhere you trust. Most people have dozens. Let's count yours.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-sweep">
+    <figcaption class="fig-head"><span class="fig-n">FIG 01</span> The mind sweep</figcaption>
+    <p class="fig-intro">Tap everything that's currently rattling around in your head, unwritten. Be honest; nobody's watching. Then press the button.</p>
+    <div class="sweep">
+      <div class="sweep-head"><svg viewBox="0 0 220 240" id="sweep-svg" role="img" aria-label="A head filling with open loops"></svg><p class="sweep-count" id="sweep-count">0 open loops</p></div>
+      <div class="sweep-chips" id="sweep-chips"></div>
+    </div>
+    <div class="btns"><button type="button" class="btn" id="sweep-go">Write them all down</button><button type="button" class="btn ghost" id="sweep-reset">Reset</button></div>
+    <p class="read" id="sweep-read">Kabir, when he tried this, tapped 23.</p>
+  </figure>
+
+  <div class="prose">
+    <p>That feeling when the head empties out? That's what we're after. Doing this properly, with a pen and fifteen minutes and a list of prompts like the ones above, is one of the most calming things you can do for yourself. Allen calls it a <b>mind sweep</b>. You'll probably find thirty, fifty, even a hundred things. Don't panic. Writing them down doesn't add work. It just shows you the work that was already there, hiding.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-capture" data-ch="One bucket">
+  <header class="chead"><span class="cnum">02</span><div><p class="ckick">Clear the head</p><h2>One bucket, not eleven</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Once you've emptied your head, you need somewhere for new things to land. Ideas, tasks and reminders show up all day long, usually at the worst possible moment: in the shower, in a meeting, on a bike. The habit of grabbing them immediately, before they evaporate, is called <b>capture</b>, and the most organized people in history have been fanatical about it.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/leonardo.jpg" alt="A handwritten page from the Libro di Pittura, compiled from Leonardo da Vinci's notebooks" loading="lazy" width="960" height="673"><figcaption><b>Leonardo's notes</b> · A page of the <em>Libro di Pittura</em>, compiled from his notebooks by his pupil Francesco Melzi. More than 7,000 notebook pages survive.</figcaption></figure>
+    <div class="prose">
+      <p>Leonardo da Vinci carried a little notebook hanging from his belt and filled thousands of pages with sketches, observations and to-do lists. One of those lists, which his biographer Walter Isaacson loved, includes items like "get the master of arithmetic to show you how to square a triangle" and, my favourite, "describe the tongue of the woodpecker."</p>
+      <p>The German sociologist Niklas Luhmann went further. Over about forty years, he wrote roughly <b>90,000 index cards</b>, each holding a single idea, numbered and cross-linked in a wooden cabinet. He called the box his conversation partner. With its help, he published more than 500 books and articles. He wasn't a genius at remembering; he was a genius at not needing to.</p>
+    </div>
+  </div>
+  <figure class="photo zoomable"><img src="img/luhmann.jpg" alt="Niklas Luhmann's wooden card-index cabinets with rows of small drawers" loading="lazy" width="1400" height="700"><figcaption>Luhmann's <em>Zettelkasten</em> (slip box), now digitized by Bielefeld University. Every card got a number like 21/3d7a, so new thoughts could branch off old ones forever. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/cashlist.jpg" alt="Johnny Cash's handwritten to-do list on a notepad headed Things to do today" loading="lazy" width="640" height="930"><figcaption><b>Johnny Cash's to-do list</b> · Undated, probably from the 1970s. Includes "Kiss June," "Not kiss anyone else," and "Worry."</figcaption></figure>
+    <div class="prose">
+      <p>And then there's my favourite captured list of all time, written by Johnny Cash on a notepad headed <em>Things to do today</em>. It includes: "Not smoke," "Kiss June," "Not kiss anyone else," "Cough," "Eat," "Not eat too much," "Worry," "Go see Mama," and "Practice piano."</p>
+      <p>It's funny, but look closer: the Man in Black had the right instinct. Big things and small things, all in one place, written down so his head didn't have to carry them. (Whether "Worry" belongs on a to-do list is a separate question.)</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The three rules of capture</h3>
+  </div>
+  <ol class="rules">
+    <li><b>Capture everything, immediately.</b> If it crosses your mind and you can't deal with it right now, write it down within seconds. Keep a capture tool within reach at all times: a notes app on your phone's home screen, a small notebook in your pocket, a pad by the bed. Ideas are like dreams. They seem unforgettable, and are gone in four minutes.</li>
+    <li><b>Have as few inboxes as possible.</b> Every place you capture into is a place you have to check. Kabir, when he counted, had eleven: three email accounts, WhatsApp messages to himself, Google Keep, Apple Notes, sticky notes on his monitor, a screenshots folder, two notebooks and, occasionally, the back of his hand. No wonder things fell through.</li>
+    <li><b>Empty the inboxes regularly.</b> Capture is only half the trick. A list you never look at is just a fancier way of forgetting. Each inbox needs emptying, ideally daily, into the right place. That's the next chapter.</li>
+  </ol>
+
+  <figure class="fig" id="fig-inbox">
+    <figcaption class="fig-head"><span class="fig-n">FIG 02</span> Count your inboxes</figcaption>
+    <p class="fig-intro">Tap every place where tasks, reminders or ideas end up in your life right now.</p>
+    <div class="chips" id="inbox-chips"></div>
+    <p class="read" id="inbox-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The goal isn't one inbox (you'll always have email and a physical place where paper lands). The goal is a small, known number, maybe three to five, each of which you empty on a rhythm. Kabir got his down to four: one email account he actually checks, one notes app as his universal capture tool, one tray on his desk for paper, and his calendar.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-clarify" data-ch="What is this, really?">
+  <header class="chead"><span class="cnum">03</span><div><p class="ckick">Clear the head</p><h2>What is this, really?</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Here is a real to-do list, from Kabir's phone, before we started: <em>"Taxes. Car. Mom bday. Gym. Flat stuff. Deck."</em></p>
+    <p>Look at it. Every item makes you slightly tired just reading it. Why? Because none of them is actually a task. They're <b>topics</b>. "Taxes" isn't something you can do. It's a fog of a dozen things you might have to do, and every time Kabir reads the word, his brain has to re-think the whole fog from scratch: <em>Do I need Form 16? Is it the old regime or the new one? Where's my login?</em> So his brain does the sensible thing. It flinches, and moves on to something easier, like checking Instagram.</p>
+    <p>David Allen's big insight, the one I'd put above all the others, is the <b>next action</b>. For every item, ask: <em>what is the very next physical, visible thing I would do to move this forward?</em> Not "do taxes." Something like: "Email HR to ask for my Form 16." You can picture yourself doing that. It has a verb. It takes ten minutes. Your brain doesn't flinch at it.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/davidallen.jpg" alt="David Allen, author of Getting Things Done, smiling in a dark jacket" loading="lazy" width="815" height="1200"><figcaption><b>David Allen</b> b. 1945 · His 2001 book <em>Getting Things Done</em> turned "next action" and "open loops" into everyday words.</figcaption></figure>
+    <div class="prose">
+      <p>It's a bit like the way a physicist tackles a problem nobody knows how to solve. You don't sit down and "solve physics." You ask, what's the next thing I can actually calculate? And you calculate it. Then you ask again.</p>
+      <p>Allen also separates <b>projects</b> from <b>actions</b>. A project is any outcome that needs more than one step: "Get the car serviced," "Plan Goa trip," "File ITR." You keep a list of projects so you don't lose track of them, but you never <em>work</em> from that list. You work from your list of next actions.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-next">
+    <figcaption class="fig-head"><span class="fig-n">FIG 03</span> The next-action machine</figcaption>
+    <p class="fig-intro">Tap one of Kabir's foggy items to see it turned into a project and a real next action. Then try one of your own below.</p>
+    <div class="next-grid" id="next-grid"></div>
+    <div class="next-try">
+      <label for="next-in">Type a to-do item of yours:</label>
+      <div class="next-row"><input id="next-in" type="text" maxlength="80" placeholder="e.g. sort out insurance"><button type="button" class="btn" id="next-check">Check it</button></div>
+      <p class="read" id="next-read"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>The two-minute rule</h3>
+    <p>One more trick from Allen, and it's the most immediately useful thing in this whole article. When you're going through your captured stuff and you hit something that would take <b>less than two minutes</b>, do it right now. Reply to the landlord. Pay the BESCOM bill. Put the warranty card in the folder.</p>
+    <p>Why two minutes? Because writing it down, tracking it and reading it again later takes about that long anyway. For tiny things, the overhead of organizing them is bigger than the thing itself. Kabir's electricity bill would have taken ninety seconds to pay. It cost him a disconnection scare and a fair bit of dignity.</p>
+    <p>Put it all together and you get a simple decision tree for every single thing that lands in your inboxes. Try it.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-sort">
+    <figcaption class="fig-head"><span class="fig-n">FIG 04</span> Process the inbox</figcaption>
+    <p class="fig-intro">Here's what Kabir's inboxes held on Sunday evening. For each item, pick where it should go. The flowchart lights up the path.</p>
+    <div class="sort">
+      <div class="sort-card" id="sort-card"><p class="sort-k" id="sort-k">Item 1 of 8</p><p class="sort-item" id="sort-item"></p><div class="sort-opts" id="sort-opts"></div><p class="sort-fb" id="sort-fb"></p></div>
+      <svg class="flow" id="flow" viewBox="0 0 560 430" role="img" aria-label="Decision flowchart: is it actionable? If not, trash, someday or reference. If yes, under two minutes do it, otherwise delegate, calendar or next actions list."></svg>
+    </div>
+    <p class="read" id="sort-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Notice the three non-actionable boxes. <b>Trash</b> is self-explanatory, and wildly underused. <b>Someday/maybe</b> is a list of things you might want to do but aren't committing to now: learn salsa, visit Meghalaya, build a bookshelf. It's a parking lot that lets you say "not now" without saying "never." And <b>reference</b> is stuff you don't need to act on but might need to find: the rent agreement, the Wi-Fi password, a friend's recommendation of a good dentist.</p>
+    <p>Once everything lands in the right box, your lists become things you can actually trust. And trust is the whole game. A system you don't trust is a system your brain will refuse to hand things over to, and then we're back to 2 a.m.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2" data-tab="2">
+  <div class="part-bg" style="background-image:url(img/part2.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>Plan</h2><p>Decide before the day decides for you</p></div>
+</section>
+
+<section class="sheet" id="ch-why" data-ch="Organized for what?">
+  <header class="chead"><span class="cnum">04</span><div><p class="ckick">Plan</p><h2>Organized for what?</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">There's a trap in getting organized, and I want to warn you about it before we go further: it's possible to become extremely efficient at doing the wrong things. You can have a beautifully colour-coded calendar full of meetings that don't matter, and an inbox at zero while your health, friendships and savings quietly fall apart. Stephen Covey had an image for this: you can climb a ladder very quickly and discover at the top that it was leaning against the wrong wall.</p>
+    <p>So before planning days and weeks, it helps to know, roughly, what you're organizing <em>for</em>.</p>
+    <h3>Areas, not just goals</h3>
+    <p>Most of a man's life falls into a handful of areas that need ongoing attention. One useful list: <b>Health, Work, Money, Home, People, Mind</b> and <b>Fun</b>. Each area isn't a goal you finish. It's a standard you maintain. You never "complete" your health. You keep it at a level you're happy with, the way a ship's captain keeps the hull sound.</p>
+    <p>The writer James Clear makes a point I think is important here: goals and systems are different things. Every footballer in a final has the same goal, to win. What separates them is their training. You don't rise to the level of your goals; you fall to the level of your systems. A goal says "lose 8 kilos." A system says "walk 30 minutes after lunch, every weekday." The goal is where you want to go. The system is the road.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-wheel">
+    <figcaption class="fig-head"><span class="fig-n">FIG 05</span> The seven areas</figcaption>
+    <p class="fig-intro">Drag each slider to how on top of that area you honestly feel right now. The shape shows where your life is lopsided. The lowest area is where a little organization will pay off most.</p>
+    <div class="wheel">
+      <svg id="wheel-svg" viewBox="0 0 360 360" role="img" aria-label="Radar chart of seven life areas"></svg>
+      <div class="wheel-sl" id="wheel-sl"></div>
+    </div>
+    <p class="read" id="wheel-read"></p>
+  </figure>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/feynman.jpg" alt="Physicist Richard Feynman smiling in front of a blackboard" loading="lazy" width="870" height="1200"><figcaption><b>Richard Feynman</b> 1918–1988 · Nobel physicist, bongo player, safe-cracker, and a firm believer in saying no.</figcaption></figure>
+    <div class="prose">
+      <h3>The art of the missing yes</h3>
+      <p>Knowing what matters also tells you what to refuse. The physicist Richard Feynman took this seriously. He described cultivating what he called <b>"active irresponsibility"</b>, a seed he said John von Neumann planted in him at Los Alamos: you don't have to be responsible for everything around you. Feynman made sure he had a reputation for being hopeless at administration, so nobody asked him to sit on committees, and he protected his time for physics, teaching and fun.</p>
+      <p>You don't need to go that far. But every yes is a no to something else, usually something quiet and important. An organized man has fewer commitments, not more, and keeps all of them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-urgent" data-ch="Urgent is a liar">
+  <header class="chead"><span class="cnum">05</span><div><p class="ckick">Plan</p><h2>Urgent is a liar</h2></div></header>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/eisenhower.jpg" alt="Official portrait of Dwight D. Eisenhower in a dark suit" loading="lazy" width="960" height="1199"><figcaption><b>Dwight D. Eisenhower</b> 1890–1969 · Supreme Allied Commander in the Second World War, then US president. Famous for a schedule that ran like a train timetable.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1954, speaking in Evanston, Illinois, President Dwight Eisenhower quoted a former college president who had said that he had two kinds of problems, the urgent and the important. And then the punchline: <em>"The urgent are not important, and the important are never urgent."</em></p>
+      <p>That's an exaggeration, of course, but it points at something true. Decades later, Stephen Covey turned it into a simple grid in <em>The 7 Habits of Highly Effective People</em>. It's now called the <b>Eisenhower matrix</b>, and it's worth understanding properly.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Draw two lines. One axis asks: is this <b>urgent</b>, demanding attention right now? The other asks: is this <b>important</b>, does it actually matter to your life and goals? You get four boxes:</p>
+  </div>
+  <div class="quad-key">
+    <div class="qk q1"><b>Do</b><span>Urgent and important</span><p>Crises, real deadlines, the burning building. Handle them, but notice that many of them are Box 2 things you neglected until they caught fire.</p></div>
+    <div class="qk q2"><b>Schedule</b><span>Important, not urgent</span><p>Exercise, learning, relationships, planning, servicing the bike before it breaks down. Nobody will ever ping you about these. This is where a good life is built.</p></div>
+    <div class="qk q3"><b>Delegate or shrink</b><span>Urgent, not important</span><p>Most notifications, many meetings, other people's mini-emergencies. They feel important because they're loud.</p></div>
+    <div class="qk q4"><b>Drop</b><span>Neither</span><p>Doom-scrolling, reorganizing your apps for the third time, arguing in comment sections.</p></div>
+  </div>
+  <div class="prose">
+    <p>Here's why this matters so much. In 2018, the researchers Meng Zhu, Yang Yang and Christopher Hsee published a set of experiments showing what they called the <b>mere urgency effect</b>. People consistently chose to do tasks that felt urgent, with short deadlines, over tasks with bigger rewards that weren't time-pressured, even when the urgent option was objectively worse. Urgency hijacks us. It's a liar that sounds like a fire alarm.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-matrix">
+    <figcaption class="fig-head"><span class="fig-n">FIG 06</span> Sort Kabir's week</figcaption>
+    <p class="fig-intro">Tap a task, then tap the box you think it belongs in. When you've placed them all, check your answers.</p>
+    <div class="mx">
+      <div class="mx-tasks" id="mx-tasks"></div>
+      <div class="mx-grid" id="mx-grid">
+        <div class="mx-ax mx-ax-x"><span>Urgent</span><span>Not urgent</span></div>
+        <div class="mx-ax mx-ax-y"><span>Important</span><span>Not important</span></div>
+        <button type="button" class="mx-q q1" data-q="1"><b>Do</b></button>
+        <button type="button" class="mx-q q2" data-q="2"><b>Schedule</b></button>
+        <button type="button" class="mx-q q3" data-q="3"><b>Delegate</b></button>
+        <button type="button" class="mx-q q4" data-q="4"><b>Drop</b></button>
+      </div>
+    </div>
+    <div class="btns"><button type="button" class="btn" id="mx-check">Check my answers</button><button type="button" class="btn ghost" id="mx-reset">Start over</button></div>
+    <p class="read" id="mx-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The organized man's secret is boring: he spends more time in Box 2. He books the dentist before the toothache, renews the passport before the trip, calls his friend before the friendship fades. Do enough Box 2 and Box 1 gets smaller, because fewer things get the chance to catch fire.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-longer" data-ch="Everything takes longer">
+  <header class="chead"><span class="cnum">06</span><div><p class="ckick">Plan</p><h2>Everything takes longer than you think</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">In 1979, the cognitive scientist Douglas Hofstadter proposed a law about time estimates that is also a joke: <em>"It always takes longer than you expect, even when you take into account Hofstadter's Law."</em></p>
+    <p>The same year, the psychologists Daniel Kahneman and Amos Tversky gave the phenomenon its serious name: the <b>planning fallacy</b>. We are systematically, predictably bad at estimating how long our own tasks will take, and we're bad in one direction. We almost always guess too short.</p>
+    <p>In 1994, Roger Buehler, Dale Griffin and Michael Ross tested this on university students writing their final-year theses. They asked each student to predict when they'd finish. They also asked for a best-case date, if everything went perfectly, and a worst-case date, if everything went as badly as it reasonably could.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-thesis">
+    <figcaption class="fig-head"><span class="fig-n">FIG 07</span> The thesis students</figcaption>
+    <p class="fig-intro">Buehler, Griffin and Ross (1994), 37 students. Average days to finish their thesis, predicted versus actual. Press play.</p>
+    <canvas id="thesis" class="cv" width="1000" height="360"></canvas>
+    <div class="btns"><button type="button" class="btn" id="thesis-play">▶ Play</button></div>
+    <p class="read" id="thesis-read">The students' honest prediction was 33.9 days. Even their worst-case guess, 48.6 days, was too optimistic. They actually took 55.5 days on average, and only about 30% finished by the date they'd predicted.</p>
+  </figure>
+
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/opera63.jpg" alt="The Sydney Opera House under construction, with cranes over the half-built shells" loading="lazy" width="960" height="720"><figcaption><b>Sydney Opera House, under construction</b> · Planned to open in 1963 for about A$7 million. It opened in 1973, for about A$102 million.</figcaption></figure>
+    <div class="prose">
+      <p>Read that again: <b>their worst case was too optimistic</b>. That isn't carelessness. That's something deep in how we imagine the future.</p>
+      <p>Governments do it on a grand scale. The Sydney Opera House was supposed to open in 1963 at a cost of about seven million Australian dollars. It opened ten years late, a scaled-down version, at about 102 million: fourteen times the budget.</p>
+      <p>Why does this happen? When we plan, we take what Kahneman called the <b>inside view</b>. We picture the steps of this particular task going smoothly, one after another. What we don't picture is the flu, the client who changes their mind, the software update, the missing document, the forty minutes lost looking for keys. Each of these is unlikely on its own. But <em>something</em> like them almost always happens.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>How to plan like a pessimist and live like an optimist</h3>
+    <p>The fix is called the <b>outside view</b>, or reference-class forecasting. Instead of asking "how long will this take?", ask "how long did similar things take <em>last time</em>?" Your history is a much better guide than your imagination. Then:</p>
+    <ul class="ticks">
+      <li><b>Break it down.</b> Small tasks are easier to estimate than big ones, and breaking a task up reveals steps you'd forgotten.</li>
+      <li><b>Know your multiplier.</b> Most people have a fairly consistent personal fudge factor. Measure yours below, then use it.</li>
+      <li><b>Add buffers between things,</b> not just at the end. A day of back-to-back meetings with zero gaps is a day that will run late by 4 p.m.</li>
+      <li><b>But don't give work infinite time.</b> In 1955 the historian C. Northcote Parkinson wrote that work expands to fill the time available. Realistic deadlines beat loose ones.</li>
+    </ul>
+  </div>
+
+  <figure class="fig wide" id="fig-mult">
+    <figcaption class="fig-head"><span class="fig-n">FIG 08</span> Find your multiplier</figcaption>
+    <p class="fig-intro">Think of three recent tasks. For each, enter how long you <em>thought</em> it would take and how long it <em>actually</em> took (any unit, just be consistent). Then plan your next task with your real number.</p>
+    <div class="mult" id="mult"></div>
+    <div class="mult-plan"><label for="mult-est">My next task, my gut estimate:</label><input id="mult-est" type="number" min="1" max="999" value="4"><span>hours</span></div>
+    <p class="read" id="mult-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-week" data-ch="The week is the unit">
+  <header class="chead"><span class="cnum">07</span><div><p class="ckick">Plan</p><h2>The week is the unit</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">What's the right size for a plan? A day is too small. One bad day (a sick kid, a surprise deadline, a power cut) can wreck a daily plan, and you feel like a failure by noon. A month is too big. It's too far away to feel real, and too easy to postpone. But a week is just right. It has a natural rhythm, weekdays and weekends; it's short enough to see clearly and long enough to absorb a bad day.</p>
+    <p>And it has a fixed size: <b>168 hours</b>. No more, ever. Most of us carry around a fuzzy feeling that we have "no time," without ever actually doing the arithmetic. So let's do it.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-week">
+    <figcaption class="fig-head"><span class="fig-n">FIG 09</span> 168 hours</figcaption>
+    <p class="fig-intro">Each square is one hour of your week. Set the sliders to your real life and see what's actually left over.</p>
+    <div class="wk">
+      <div class="wk-grid" id="wk-grid" aria-hidden="true"></div>
+      <div class="wk-sl" id="wk-sl"></div>
+    </div>
+    <p class="read" id="wk-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Most people are surprised in one of two directions. Some discover they have far more free time than they thought, and that it's leaking away into scrolling. Others discover they've promised themselves a gym session, a side project, Spanish lessons and weekly calls to their grandparents in a week that simply doesn't have room for them. Both discoveries are useful.</p>
+    <h3>Big rocks first</h3>
+    <p>There's an old classroom demonstration, told in many versions. A teacher fills a jar with big rocks and asks if it's full. The students say yes. He pours in pebbles, which roll into the gaps. Full now? Then sand. Then water. The lesson most people take is "you can always fit more in," but that's the wrong lesson. The real lesson is: <b>if you don't put the big rocks in first, they'll never fit.</b></p>
+    <p>So, once a week, ideally Sunday evening or Monday morning, look at the week ahead and put your big rocks into your calendar first. The gym sessions. The two-hour block for the deck. Dinner with your parents. Then let the pebbles and sand (email, errands, chats) fill around them.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/franklinsched.jpg" alt="Benjamin Franklin's handwritten daily schedule from his autobiography, divided into hours from 5 a.m. to 4 a.m." loading="lazy" width="463" height="764"><figcaption><b>Franklin's daily scheme</b> · From his autobiography. 5 a.m.: "Rise, wash… What good shall I do this day?" 10 p.m.: "What good have I done to-day?"</figcaption></figure>
+    <div class="prose">
+      <h3>A calendar is where intentions meet reality</h3>
+      <p>A to-do list without a calendar is a wish list. It tells you what you want to do but not when, so everything competes for "later." The calendar is honest in a way lists aren't: it shows you that you can't fit nine hours of tasks into a day with six hours of meetings.</p>
+      <p>The computer scientist Cal Newport recommends <b>time blocking</b>: giving every hour of your workday a job, in advance. You will get it wrong. Things will run over. That's fine; you just redraw the blocks. Newport's point is that a day with a plan you keep adjusting beats a day with no plan every time. Franklin was doing a version of this in the 1700s.</p>
+    </div>
+  </div>
+  <aside class="callout"><b>Kabir's rule for the calendar:</b> if something has a specific day or time, it goes in the calendar. Meetings, deadlines, birthdays, bill due dates, "renew passport in March." If it doesn't have a day, it goes on a list. The calendar is sacred ground: only things that really must happen then.</aside>
+</section>
+
+<section class="sheet" id="ch-tonight" data-ch="Decide tonight">
+  <header class="chead"><span class="cnum">08</span><div><p class="ckick">Plan</p><h2>Decide tonight</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">There's a story, told in a thousand productivity blogs, about a consultant named Ivy Lee and Charles Schwab, the president of Bethlehem Steel, around 1918. Schwab wanted his executives to get more done. Lee offered to help for free, and gave each executive one instruction.</p>
+    <p>At the end of each workday, write down the six most important things you need to do tomorrow. No more than six. Rank them in order of importance. Tomorrow, start on number one and work on it until it's done before moving to number two. Anything unfinished moves to the next day's list. Repeat.</p>
+    <p>Supposedly, after three months, Schwab was so pleased that he sent Lee a cheque for $25,000, a fortune at the time. Nobody has ever found that cheque, and the story has probably grown in the telling. But the method is genuinely good, and I think I know why.</p>
+  </div>
+  <div class="prose">
+    <h3>Why the night before works</h3>
+    <p>At 6 p.m., your day is finished. You can see clearly what matters, you're not under fire, and nobody is waiting on you. At 9 a.m., you open your laptop and forty emails are shouting at once. If you haven't already decided what matters, the loudest thing will win, and the loudest thing is rarely the most important.</p>
+    <p>Deciding the night before also means you start the morning with no friction. You don't have to think. You just begin. And the order matters: the first item should be the hardest, most important thing, done while you're fresh. The motivational speaker Brian Tracy called this <b>eating the frog</b>: if your job is to eat a live frog, do it first thing, and the rest of the day can only get better.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-tomorrow">
+    <figcaption class="fig-head"><span class="fig-n">FIG 10</span> Tomorrow's card</figcaption>
+    <p class="fig-intro">Write tomorrow's list right now, Ivy Lee style. Six at most, ranked. Mark one as the frog. Your card saves in this browser, so come back tomorrow and tick things off.</p>
+    <div class="tm">
+      <div class="tm-card" id="tm-card">
+        <p class="tm-date" id="tm-date"></p>
+        <ol class="tm-list" id="tm-list"></ol>
+        <div class="tm-add"><input id="tm-in" type="text" maxlength="70" placeholder="Add a task (start with a verb)…"><button type="button" class="btn" id="tm-btn">Add</button></div>
+      </div>
+      <div class="tm-side">
+        <p><b>Rules of the card</b></p>
+        <ol><li>Six items, maximum. Three is often better.</li><li>Each one a real next action, with a verb.</li><li>Rank them. Use ↑ ↓.</li><li>🐸 marks the frog: hard, important, first.</li><li>Unfinished items roll over. No guilt.</li></ol>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The magic of a short list is that it forces you to choose. If six things must happen tomorrow, the seventh doesn't, and you can stop feeling guilty about it. That's not laziness. That's prioritising.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3" data-tab="3">
+  <div class="part-bg" style="background-image:url(img/part3.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>Space &amp; Stuff</h2><p>Let all your things have their places</p></div>
+</section>
+
+<section class="sheet" id="ch-place" data-ch="A place for everything">
+  <header class="chead"><span class="cnum">09</span><div><p class="ckick">Space &amp; stuff</p><h2>A place for everything</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">How much of your life do you spend looking for things? A 2016 survey of over 1,700 Americans, done for a company that sells item trackers (so take it with a pinch of salt), came up with an answer: about <b>two and a half days a year</b>. TV remotes, phones, keys, glasses, wallets. Sixty percent said they'd been late for work or school because of something they couldn't find.</p>
+    <p>Here's a thought that changed how I see this. Things don't get lost. They get <b>put down</b>. Your keys never wander off by themselves. At some point, distracted, you set them down somewhere that wasn't their place, because they didn't have one. Fix that, and the whole problem disappears.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/mise.jpg" alt="Small bowls of chopped vegetables, spices and sauces laid out neatly on a kitchen counter before cooking" loading="lazy" width="1400" height="933"><figcaption><b>Mise en place</b> · "Everything in its place." Every ingredient prepped and positioned before the first pan heats up.</figcaption></figure>
+    <div class="prose">
+      <h3>What chefs know</h3>
+      <p>Professional kitchens figured this out long ago. Before service, every cook sets up their <b>mise en place</b>: every ingredient chopped, every tool laid out exactly where their hand expects it. During a dinner rush, a chef can't afford to spend even five seconds looking for the salt. The late chef Anthony Bourdain called mise en place "the religion of all good line cooks."</p>
+      <p>The principle is simple: <b>a home for everything, and everything returned home immediately after use.</b> Not "later," not "on the chair for now." The chair is where organization goes to die.</p>
+    </div>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/knolling.jpg" alt="Tools laid out at right angles on a flat surface, an example of knolling" loading="lazy" width="1200" height="782"><figcaption><b>Knolling</b> · Arranging objects in parallel or at 90°. The hero of this page did it to your stuff.</figcaption></figure>
+    <div class="prose">
+      <h3>Knolling, and other strange satisfactions</h3>
+      <p>In 1987, a janitor named Andrew Kromelow, working in Frank Gehry's furniture workshop in Los Angeles, started tidying up at night by arranging all the loose tools at right angles to each other. Gehry was designing chairs for the furniture company Knoll at the time, whose pieces had that same squared-off look, so Kromelow called it <b>knolling</b>. The artist Tom Sachs, who worked there too, made "Always Be Knolling" a rule in his studio.</p>
+      <p>Knolling works because you can see everything at a glance. If something's missing, the gap is obvious. It's the same reason surgeons count instruments on a tray and why a toolboard has outlines painted behind each tool.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The launch pad</h3>
+    <p>If you take one physical change from this whole article, make it this one. Pick a spot right by your front door: a small bowl, a tray, a hook, a shelf. This is your <b>launch pad</b>. Keys, wallet, watch, office ID and earphones live there, and nowhere else. Put your phone charger there too. Every time you walk in, everything goes into the bowl. Every time you leave, you grab everything from the bowl.</p>
+    <p>It sounds almost too simple to work. It works because it takes the decision out of the moment. You don't have to remember where you put your keys, because you never decided where to put them; the bowl decided. Let's test it.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-keys">
+    <figcaption class="fig-head"><span class="fig-n">FIG 11</span> Where are my keys?</figcaption>
+    <p class="fig-intro">Round one: find the keys in Kabir's old flat. Round two: find them in his new one, with a launch pad. Tap the keys as fast as you can.</p>
+    <div class="keys-stage" id="keys-stage"><div class="keys-cover" id="keys-cover"><button type="button" class="btn big" id="keys-go">Start round one</button></div></div>
+    <p class="read" id="keys-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>Why clutter wears you out</h3>
+    <p>There's some evidence that mess costs more than time. In 2011, neuroscientists at Princeton, Stephanie McMains and Sabine Kastner, showed that when there are lots of objects in your visual field, they compete for your brain's attention, making it harder to focus on any one of them. A cluttered desk is a desk where everything is quietly shouting.</p>
+    <p>And in 2010, the psychologists Darby Saxbe and Rena Repetti studied 60 working couples in Los Angeles. They had each person give a video tour of their home, and analysed the words they used. Wives who described their homes with words like "cluttered" or "unfinished" had stress-hormone patterns that stayed flatter through the day, a pattern linked to chronic stress, and their mood worsened as the evening went on. That's a correlation, not proof that mess causes stress. But it rhymes with what most of us feel walking into a tidy room versus a chaotic one.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/mcraven.jpg" alt="Admiral William McRaven in dress uniform with medals" loading="lazy" width="960" height="1200"><figcaption><b>Admiral William H. McRaven</b> b. 1955 · Former commander of US Special Operations. Famous for a speech about bed-making.</figcaption></figure>
+    <div class="prose">
+      <h3>Make your bed</h3>
+      <p>In 2014, Admiral William McRaven, a former Navy SEAL, gave a commencement speech at the University of Texas whose most famous line was about something tiny: if you want to change the world, start off by making your bed.</p>
+      <p>His argument was that it's the first task of the day, done. It gives you a small sense of pride and nudges you into doing the next task, and the next. And if you have a terrible day, you come home to a bed that's made. It's the smallest possible unit of order, and it's a fine place to start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-fewer" data-ch="Fewer, better things">
+  <header class="chead"><span class="cnum">10</span><div><p class="ckick">Space &amp; stuff</p><h2>Fewer, better things</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Here's a law of organization that sounds obvious and isn't: every object you own is something you have to store, clean, maintain, find and eventually get rid of. Owning things has a running cost, paid in attention. The easiest thing to organize is a thing you don't have.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/obama.jpg" alt="Barack Obama in a dark suit standing in the Oval Office with his arms folded" loading="lazy" width="713" height="1200"><figcaption><b>Barack Obama</b> · "You'll see I wear only gray or blue suits. I'm trying to pare down decisions."</figcaption></figure>
+    <div class="prose">
+      <p>In 2012, the writer Michael Lewis spent six months following Barack Obama for <em>Vanity Fair</em>. At one point Obama explained his wardrobe: only grey or blue suits. "I'm trying to pare down decisions," he said. "I don't want to make decisions about what I'm eating or wearing. Because I have too many other decisions to make."</p>
+      <p>Obama connected this to research on "decision fatigue," the idea that willpower is a tank that empties with each choice. I should tell you that the most famous version of that research, called ego depletion, has had serious trouble replicating; a large 2016 study across 23 labs found almost no effect. But you don't need the theory. Every decision takes a little time and attention, and good defaults remove friction. A man who knows what he's wearing tomorrow simply gets out of the door faster.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The wardrobe that runs itself</h3>
+    <p>You don't need a uniform, but a wardrobe where everything goes with everything is a quiet superpower. Think a few neutral colours (navy, grey, white, olive, brown), fewer but better pieces, and a rule that something must leave when something new arrives. If you want the full treatment, <a href="/lrn/off-duty/">Off Duty</a> and <a href="/lrn/gentleman/">Well Suited</a> cover it.</p>
+    <h3>Tidy by category, not by room</h3>
+    <p>The Japanese tidying consultant Marie Kondo made one genuinely clever observation in <em>The Life-Changing Magic of Tidying Up</em>: tidy by <b>category</b>, not by location. If you tidy room by room, you never see how much of one thing you own, because it's scattered everywhere. Instead, gather <em>every</em> T-shirt (or cable, or pen, or bag) in your home onto one pile. The size of the pile is usually a shock. Kabir found 31 charging cables, of which he could identify the purpose of nine.</p>
+    <p>(Kondo's other famous rule, keep only what "sparks joy," is lovely for clothes and books. It works less well for your PAN card and your plunger. Use judgement.)</p>
+    <h3>The ten-minute reset</h3>
+    <p>Organization isn't a one-time event; entropy wins if you let it. The fix is a tiny daily ritual: ten minutes before bed, put everything back in its place. Dishes in the sink washed, clothes off the chair, desk cleared, launch pad stocked. It's not cleaning; it's resetting the stage for tomorrow. Ten minutes a day prevents the four-hour Sunday disaster.</p>
+  </div>
+  <aside class="callout"><b>A gentler idea from Sweden:</b> <em>döstädning</em>, "death cleaning," popularised by Margareta Magnusson in 2017. It's less grim than it sounds: the habit of clearing out things so nobody else has to sort through them someday. The question she asks of each object is a good one at any age: <em>will anyone be happier if I keep this?</em></aside>
+</section>
+
+<section class="sheet" id="ch-digital" data-ch="Digital order">
+  <header class="chead"><span class="cnum">11</span><div><p class="ckick">Space &amp; stuff</p><h2>Digital order</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Your phone and laptop are rooms too, and for most men they're messier than any physical room. The trouble is that digital clutter is invisible. Nobody trips over your Downloads folder. So it grows, quietly, until the day you need your rent agreement for a visa application and spend forty minutes searching for a file called <em>scan0003.pdf</em>.</p>
+    <h3>Files: name them so they sort themselves</h3>
+    <p>The single best trick for files is a naming convention that starts with the date, written year first: <b>YYYY-MM-DD</b>. This is an international standard called ISO 8601, and it has a beautiful property: when your computer sorts files alphabetically, they also sort chronologically. Follow the date with a short category and a description, and you'll never need to open a file to know what it is.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-files">
+    <figcaption class="fig-head"><span class="fig-n">FIG 12</span> The file name fixer</figcaption>
+    <p class="fig-intro">Here's a slice of Kabir's Downloads folder. Press the button to rename every file using the convention, and watch the folder sort itself.</p>
+    <div class="files">
+      <div class="files-win"><div class="files-bar"><i></i><i></i><i></i><span>~/Downloads</span></div><ul id="files-list"></ul></div>
+    </div>
+    <div class="btns"><button type="button" class="btn" id="files-go">Rename everything</button></div>
+    <div class="files-make">
+      <p><b>Build a name:</b></p>
+      <div class="fm-row"><input id="fm-date" type="date"><select id="fm-cat"><option>money</option><option>home</option><option>health</option><option>work</option><option>id</option><option>travel</option><option>car</option></select><input id="fm-desc" type="text" maxlength="40" placeholder="rent agreement indiranagar"></div>
+      <p class="fm-out" id="fm-out"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>Folders: shallow and boring</h3>
+    <p>Keep folders few and shallow, three levels deep at most. A neat trick is to use the same areas you use for your life (Health, Work, Money, Home, and so on) so there's only one way of thinking about everything. Treat your Downloads folder and your desktop as <em>inboxes</em>, not storage. Empty them once a week.</p>
+    <h3>Email: zero is about time, not messages</h3>
+    <p>The writer Merlin Mann coined <b>Inbox Zero</b> around 2006, and it's usually misunderstood as "always have zero emails." Mann said the zero referred to how much of your brain sits in your inbox. The method is just the decision tree from Chapter 3, applied to email: delete or archive it, reply if it takes under two minutes, or turn it into a task and archive it. An inbox is a place for things to arrive, not to live.</p>
+    <p>Two habits make this bearable. First, check email at set times instead of all day; notifications are the urgent-not-important box, delivered to your pocket. Second, unsubscribe ruthlessly. Every newsletter you never read costs you a second of attention each time it arrives, for years.</p>
+    <h3>The digital safety net</h3>
+  </div>
+  <ul class="cards3">
+    <li><b>A password manager</b><p>One strong master password, and every other password long, random and different. You stop reusing "Kabir@1997" on forty sites. Turn on two-factor authentication for email, bank and anything with money.</p></li>
+    <li><b>The 3-2-1 backup</b><p>A rule popularised by the photographer Peter Krogh: three copies of anything important, on two different kinds of storage, with one copy somewhere else (the cloud counts). Your phone falling in a lake should be an inconvenience, not a tragedy.</p></li>
+    <li><b>A calm home screen</b><p>First screen: only tools (calendar, notes, maps, camera, banking). Social apps go on the second screen or into a folder. Every icon on your home screen is an invitation, so only invite things you want.</p></li>
+  </ul>
+</section>
+
+<section class="sheet alt" id="ch-admin" data-ch="Life admin">
+  <header class="chead"><span class="cnum">12</span><div><p class="ckick">Space &amp; stuff</p><h2>Life admin, done like a grown-up</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">The legal scholar Elizabeth Emens wrote a whole book, <em>Life Admin</em> (2019), about the invisible paperwork of being alive: the forms, bills, renewals, appointments and phone calls that nobody teaches you and everybody has to do. It's unglamorous, and it's exactly the stuff that causes the worst surprises: the expired passport the week before a wedding abroad, the insurance claim rejected because the nominee was never updated, the late fee, the disconnection notice.</p>
+    <p>The good news is that life admin is mostly the same few things, over and over. Which means it can be systematized. Here's the playbook for a man in India:</p>
+  </div>
+  <div class="admin-rules">
+    <div><b>Automate the predictable.</b><p>Set up auto-debit for credit card bills (the full amount, not the minimum), electricity, internet, SIPs and insurance premiums. A payment you never have to remember is a payment you'll never miss.</p></div>
+    <div><b>One home for documents.</b><p>A single folder (physical) and a single cloud folder (digital) for IDs, certificates, policies and agreements. Use DigiLocker for Aadhaar, PAN, driving licence and vehicle papers.</p></div>
+    <div><b>Put every deadline in the calendar.</b><p>Passport expiry (renew well ahead; many countries want six months' validity left), ITR filing (31 July for most salaried people), vehicle insurance and PUC, rent renewal. Add a reminder two weeks early.</p></div>
+    <div><b>An admin hour, monthly.</b><p>The first Sunday of each month, one hour, a cup of chai, and the list below. That's it. Life admin feels endless because it's done in panicked scraps. Batched, it's an hour.</p></div>
+  </div>
+
+  <figure class="fig wide" id="fig-admin">
+    <figcaption class="fig-head"><span class="fig-n">FIG 13</span> The life admin audit</figcaption>
+    <p class="fig-intro">Tick what's already sorted. Whatever's left is your list for the next admin hour. Saved in this browser.</p>
+    <div class="admin">
+      <div class="admin-score"><svg viewBox="0 0 120 120" id="admin-ring"><circle cx="60" cy="60" r="50" class="ar-bg"/><circle cx="60" cy="60" r="50" class="ar-fg" id="admin-arc"/></svg><p id="admin-pct">0%</p></div>
+      <div class="admin-cols" id="admin-cols"></div>
+    </div>
+  </figure>
+
+  <aside class="callout"><b>The "if something happens to me" note.</b> This one's not fun, but it's one of the kindest things an organized man can do. A single document, kept somewhere your family knows about, listing your bank accounts, policies, investments, the nominee details, and how to access your password manager in an emergency. You hope nobody ever reads it.</aside>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4" data-tab="4">
+  <div class="part-bg" style="background-image:url(img/part4.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Follow Through</h2><p>A plan is a promise. Here's how to keep it.</p></div>
+</section>
+
+<section class="sheet" id="ch-stall" data-ch="Why plans die">
+  <header class="chead"><span class="cnum">13</span><div><p class="ckick">Follow through</p><h2>Why plans die</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Everything so far has been about planning. And planning, honestly, is the easy part. Anybody can write "go to the gym" on a list. The hard part is the moment, at 6:45 on a cold morning, when you actually have to put your shoes on.</p>
+    <p>Psychologists call the space between meaning to and doing the <b>intention–behaviour gap</b>, and it's big. In 2002, Paschal Sheeran pooled dozens of studies and found that people's intentions explained only about a quarter of the variation in what they actually did. Good intentions are necessary. They are nowhere near sufficient.</p>
+    <h3>Procrastination isn't about time</h3>
+    <p>Here's the most useful thing I learned while researching this guide. For most of the last century, procrastination was treated as a time-management problem: if you just had a better schedule, you'd stop putting things off. The psychologists Tim Pychyl and Fuschia Sirois, who've spent careers studying it, argue that's wrong. <b>Procrastination is an emotion problem.</b></p>
+    <p>We don't avoid tasks. We avoid the <em>feelings</em> the tasks give us: boredom, anxiety, frustration, confusion, resentment, the fear of doing it badly. Putting it off makes the bad feeling go away right now, which feels like relief. That relief is the reward that trains us to do it again. Procrastination is, in a sense, mood repair at the expense of your future self.</p>
+    <p>Which means the fix isn't a better calendar. The fix is to figure out which feeling you're dodging, and shrink it. Pychyl lists seven features that make a task more likely to be put off. See which one you're facing.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-stall">
+    <figcaption class="fig-head"><span class="fig-n">FIG 14</span> The stall doctor</figcaption>
+    <p class="fig-intro">Think of one thing you've been putting off. Which of these describes it best? Tap one for the diagnosis and the prescription.</p>
+    <div class="stall-opts" id="stall-opts"></div>
+    <div class="stall-rx" id="stall-rx"><p class="stall-empty">Pick a symptom.</p></div>
+  </figure>
+
+  <div class="prose">
+    <h3>Forgive yourself (it's practical)</h3>
+    <p>One more finding, because it surprised me. In 2010, Michael Wohl, Tim Pychyl and Shannon Bennett followed university students through their exams. Students who forgave themselves for procrastinating before the first exam procrastinated <em>less</em> before the next one. Beating yourself up doesn't toughen you up; it makes the task feel even worse, so you avoid it more. Treat your past self like a friend who messed up. Then make a better plan.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-ifthen" data-ch="If this, then that">
+  <header class="chead"><span class="cnum">14</span><div><p class="ckick">Follow through</p><h2>If this, then that</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">If I could teach Kabir only one follow-through technique, it would be this one, because it has some of the strongest evidence of anything in behaviour science, and it takes thirty seconds.</p>
+    <p>The German psychologist Peter Gollwitzer calls it an <b>implementation intention</b>. Most of us set goals like "I'll exercise more." Gollwitzer's trick is to add a specific trigger, in a sentence of the form: <em>"If [situation], then I will [action]."</em></p>
+    <ul class="ticks">
+      <li>"If it's 7 a.m. on a weekday, then I'll put on my running shoes before I look at my phone."</li>
+      <li>"If I get my salary SMS, then I'll move ₹10,000 to my savings account the same day."</li>
+      <li>"If someone asks me to take on a new project, then I'll say 'let me check my week and get back to you.'"</li>
+    </ul>
+    <p>In 2006, Gollwitzer and Paschal Sheeran pooled 94 independent tests involving more than 8,000 people. Adding if-then plans to ordinary goals had a medium-to-large effect on actually reaching them, across everything from exercise and diet to studying and recycling.</p>
+    <h3>Why it works</h3>
+    <p>An ordinary intention leaves the decision for later: <em>when</em> will I exercise? Later, you're tired, and the decision goes the easy way. An if-then plan makes the decision now and hands it to the situation. When 7 a.m. arrives, you don't decide anything; the cue triggers the action, almost automatically, like a habit you haven't formed yet. You've pre-loaded the choice.</p>
+    <p>The psychologist Gabriele Oettingen (who happens to be married to Gollwitzer) adds a useful twist. Her research found that simply fantasising about a goal can actually sap your energy to pursue it; your brain enjoys the dream as if it were real. So she pairs if-then planning with honest thinking about obstacles. Her method is called <b>WOOP</b>: Wish, Outcome, Obstacle, Plan. Name the wish, imagine the best outcome, then name the main <em>internal</em> obstacle, and make an if-then plan for that obstacle.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-woop">
+    <figcaption class="fig-head"><span class="fig-n">FIG 15</span> Build an if-then plan</figcaption>
+    <p class="fig-intro">Work through it step by step. Your plans are saved in this browser.</p>
+    <div class="woop">
+      <div class="woop-steps">
+        <label><span>W</span>Wish<input id="w-w" maxlength="60" placeholder="Run 5 km without stopping"></label>
+        <label><span>O</span>Best outcome<input id="w-o" maxlength="80" placeholder="Feel strong and proud, sleep better"></label>
+        <label><span>O</span>Main obstacle (inside you)<input id="w-ob" maxlength="80" placeholder="I hit snooze when it's cold"></label>
+        <label><span>P</span>If…<input id="w-if" maxlength="80" placeholder="the alarm goes off"></label>
+        <label><span></span>…then I will<input id="w-then" maxlength="80" placeholder="put my feet on the floor and my shoes on"></label>
+      </div>
+      <div class="woop-out">
+        <p class="woop-sent" id="woop-sent"></p>
+        <div class="btns"><button type="button" class="btn" id="woop-save">Save this plan</button></div>
+        <ul class="woop-list" id="woop-list"></ul>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <h3>Make the good thing tempting</h3>
+    <p>One more trick for the boring tasks. In a 2014 study, the economist Katherine Milkman and her colleagues gave gym-goers iPods loaded with gripping audiobooks, like <em>The Hunger Games</em>, that they could only listen to at the gym. At first, they went to the gym about 51% more often than a control group. (The effect faded after a holiday break, as these things do.) Milkman calls it <b>temptation bundling</b>: pair something you should do with something you love. Ironing with a podcast. Admin hour with your favourite chai and an album. Cleaning the kitchen with a phone call to a friend.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-habit" data-ch="Make it automatic">
+  <header class="chead"><span class="cnum">15</span><div><p class="ckick">Follow through</p><h2>Make it automatic</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">The best-organized people don't actually use much willpower. That surprised me when I first learned it, but it makes sense. They've made most of their good behaviour automatic, so there's nothing to resist. They don't decide to brush their teeth, put their keys in the bowl or do the weekly review. They just do it, the way you don't decide to look both ways before crossing the road.</p>
+    <p>How long does it take for something to become automatic? You may have heard "21 days." That number traces back to a 1960 book by a plastic surgeon, Maxwell Maltz, who noticed patients took about three weeks to get used to their new faces. It has nothing to do with habits.</p>
+    <p>The real research is more interesting. In 2010, Phillippa Lally and colleagues at University College London asked 96 volunteers to pick a new daily habit, like drinking a glass of water at lunch or doing fifty sit-ups after morning coffee, and tracked how automatic it felt over twelve weeks.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-habit">
+    <figcaption class="fig-head"><span class="fig-n">FIG 16</span> The habit curve</figcaption>
+    <p class="fig-intro">Each line shows how automatic a habit feels, day by day, following the shape Lally found. Choose a habit, then try skipping a day.</p>
+    <div class="seg" id="habit-seg"><button type="button" class="on" data-v="easy">Glass of water</button><button type="button" data-v="mid">10-min walk</button><button type="button" data-v="hard">50 sit-ups</button></div>
+    <canvas id="habit" class="cv" width="1000" height="380"></canvas>
+    <div class="btns"><button type="button" class="btn" id="habit-miss">Skip a day</button><button type="button" class="btn ghost" id="habit-reset">Reset</button></div>
+    <p class="read" id="habit-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Lally found it took a median of about <b>66 days</b> for a habit to reach its peak automaticity, with enormous variation: from 18 days for some people up to a predicted 254 days for one. Simple habits got there faster. Two encouraging lessons: it's longer than three weeks, so don't quit at day 22 thinking you've failed; and <b>missing one day didn't materially affect the process</b>. Missing once is a blip. The writer James Clear's rule is a good one: never miss twice.</p>
+    <h3>Three ways to build a habit faster</h3>
+  </div>
+  <ol class="rules">
+    <li><b>Stack it.</b> The Stanford researcher BJ Fogg recommends anchoring a new habit to an existing one: "After I pour my morning coffee, I will write tomorrow's top three." The old habit becomes the trigger. It's an if-then plan wearing comfortable shoes.</li>
+    <li><b>Make it tiny.</b> Start with a version so small it's almost silly: one push-up, one line in the journal, put one thing away. You're not building fitness yet; you're building the identity of someone who shows up. You can grow it once it's automatic.</li>
+    <li><b>Design the room.</b> Make good habits obvious and easy, and bad ones invisible and awkward. Gym bag packed by the door. Book on your pillow. Phone charging in the kitchen, not by the bed. Environment beats willpower nearly every time.</li>
+  </ol>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/hemingway.jpg" alt="Ernest Hemingway typing at a portable typewriter on a table outdoors" loading="lazy" width="960" height="1199"><figcaption><b>Ernest Hemingway</b> 1899–1961 · Stopped writing each day while he still knew what came next.</figcaption></figure>
+    <div class="prose">
+      <h3>Bookend the day</h3>
+      <p>The two most powerful routines are the ones at either end of the day. A <b>morning launch</b>: same few steps, same order (bed made, water, look at today's card, start the frog). And an <b>evening shutdown</b>: Cal Newport ends each workday by checking every inbox, updating his lists, planning tomorrow and then saying, out loud, "Shutdown complete." It sounds silly. It tells his brain the loops are safely closed, so it can stop chewing on work at dinner. Masicampo and Baumeister would approve.</p>
+      <p>And here's a trick Ernest Hemingway used, which turns the Zeigarnik effect into a friend. He said he always stopped work at a point when he knew what was going to happen next. Leaving a task slightly unfinished, with the next step obvious, makes it easy and even tempting to restart tomorrow.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-check" data-ch="Checklists and pointing">
+  <header class="chead"><span class="cnum">16</span><div><p class="ckick">Follow through</p><h2>Point and call</h2></div></header>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/model299.jpg" alt="The wreckage of the Boeing Model 299 bomber after its crash at Wright Field in 1935" loading="lazy" width="960" height="621"><figcaption><b>Boeing Model 299, 30 October 1935</b> · The crash that gave pilots the checklist.</figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">On 30 October 1935, at Wright Field in Ohio, the US Army was testing a revolutionary new bomber, the Boeing Model 299. It had four engines, was faster than any bomber before it, and was so complex that flying it meant managing far more controls than earlier planes. It took off, climbed steeply, stalled and crashed. Two of the crew, including the Army's test pilot, Major Ployer Hill, died.</p>
+      <p>The cause was a simple oversight. The plane had a new locking mechanism to stop its control surfaces flapping in the wind on the ground, and nobody had released it. One of the most experienced pilots in the Army had forgotten one small step.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The Army's answer was not more training or better pilots. It was a card: a short list of checks for takeoff, flight, landing and taxiing. With it, the plane flew safely, and went on to become the B-17 "Flying Fortress." The pilot's checklist became standard in aviation, and it still is.</p>
+    <p>In 2009 the surgeon Atul Gawande and his colleagues brought the idea into operating theatres. The World Health Organization's 19-item surgical safety checklist (confirm the patient, the site, the procedure; introduce the team by name; count the instruments) was tested in eight hospitals around the world, from Toronto to New Delhi. Across 7,688 patients, deaths after surgery fell from 1.5% to 0.8%, and complications from 11% to 7%. A piece of paper.</p>
+    <p>Checklists work because experts don't fail from ignorance. They fail from routine. The more often you do something, the more likely you are to skip a step on autopilot. A checklist catches the stupid mistakes, so your brain can handle the hard ones.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/pointcall.jpg" alt="A Japanese railway worker in uniform pointing along a train platform" loading="lazy" width="960" height="720"><figcaption>A Japanese station worker points and calls. It looks theatrical. It cuts errors dramatically. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>The Japanese railway trick</h3>
+    <p>If you've ever watched a train driver in Japan, you may have seen something strange: they point at signals, at the speedometer, at the platform, and call out what they see. "Signal, green!" It's called <b>shisa kanko</b>, pointing and calling, and it goes back more than a century.</p>
+    <p>In 1994, Japan's Railway Technical Research Institute tested it. People doing a simple task made 2.38 errors per 100 actions when they just did it. When they pointed <em>and</em> called, the rate fell to 0.38: a cut of about 85%. Moving your arm and saying the word out loud forces your attention onto the thing, instead of letting your eyes glide over it.</p>
+    <p>You can steal this for the most error-prone moment of an ordinary man's day: leaving the house. Point at the stove: "Gas, off." Touch your pocket: "Keys." It's slightly ridiculous. You'll never again sit in a cab wondering whether you left the iron on.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-point">
+    <figcaption class="fig-head"><span class="fig-n">FIG 17</span> The door check</figcaption>
+    <p class="fig-intro">Build your leaving-the-house checklist (tap to add or remove items), then run it. Say each one out loud as you tap. Really. Nobody can hear you.</p>
+    <div class="pt">
+      <div class="pt-build"><p class="pt-k">My checklist</p><div class="chips" id="pt-chips"></div></div>
+      <div class="pt-run" id="pt-run"><p class="pt-k">Run it</p><ol id="pt-list"></ol><button type="button" class="btn" id="pt-go">Start the check</button></div>
+    </div>
+    <canvas id="pt-chart" class="cv" width="1000" height="260"></canvas>
+  </figure>
+
+  <div class="prose">
+    <p>Good personal checklists are short (five to nine items), cover only the steps that actually get missed, and live where you'll use them. Some worth writing: <b>leaving the house</b>, <b>packing for a trip</b>, <b>the weekly review</b>, the <b>monthly admin hour</b>, and <b>before an important meeting</b> (agenda, documents, charger, the name of the person you're meeting).</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-focus" data-ch="One thing at a time">
+  <header class="chead"><span class="cnum">17</span><div><p class="ckick">Follow through</p><h2>One thing at a time</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">You can be perfectly organized on paper and still get nothing done, if your attention is in shreds. And for most of us, it is. We switch between email, chat, the actual task, a news alert, the task again, a WhatsApp group, back to the task, dozens of times an hour, and call it multitasking.</p>
+    <p>There's no such thing, for anything that needs thought. Your brain doesn't do two thinking tasks at once; it switches between them, quickly, and each switch has a cost. Try it for yourself.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-switch">
+    <figcaption class="fig-head"><span class="fig-n">FIG 18</span> The switching tax</figcaption>
+    <p class="fig-intro">Tap the tiles in the order shown, as fast as you can. Round one: letters, then numbers. Round two: alternate them, A 1 B 2 C 3… Same tiles. Same total taps.</p>
+    <div class="sw-top"><p class="sw-task" id="sw-task">Round one: A B C D E F G H, then 1 2 3 4 5 6 7 8</p><p class="sw-time" id="sw-time">0.0 s</p></div>
+    <div class="sw-grid" id="sw-grid"></div>
+    <div class="btns"><button type="button" class="btn" id="sw-go">Start round one</button></div>
+    <p class="read" id="sw-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Most people are noticeably slower and make more mistakes on round two, though it's the same amount of work. That extra time is the switching tax, and you pay it every time you glance at a notification.</p>
+    <p>It gets worse. In 2009, the management researcher Sophie Leroy showed that when you switch away from an unfinished task, part of your attention stays stuck on it. She called this <b>attention residue</b>. You're on the new task, but some of your mind is still on the old one, and you perform worse. The University of California researcher Gloria Mark, who has spent decades watching people work, found that interrupted work was typically resumed after about 23 minutes, often with a couple of other tasks in between.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/pomodoro.jpg" alt="A red tomato-shaped kitchen timer" loading="lazy" width="500" height="398"><figcaption><b>The pomodoro</b> · Italian for tomato. Francesco Cirillo's student timer gave its name to a method used by millions.</figcaption></figure>
+    <div class="prose">
+      <h3>The tomato on the desk</h3>
+      <p>In the late 1980s, an Italian university student named Francesco Cirillo was struggling to focus on his studies. He grabbed a tomato-shaped kitchen timer and challenged himself to work for just one short burst without distraction. That became the <b>Pomodoro Technique</b>: 25 minutes of single-minded work, a 5-minute break, repeat, with a longer break every four rounds.</p>
+      <p>The genius of it is that 25 minutes is short enough that you can resist anything for that long. The urge to check your phone becomes "not now, in 14 minutes." And when the break comes, you take it, guilt-free.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>How an organized man protects his attention</h3>
+    <ul class="ticks">
+      <li><b>Batch the shallow stuff.</b> Email and messages at set times, maybe three times a day, not as they arrive.</li>
+      <li><b>Kill most notifications.</b> Allow calls and messages from real people you care about. Everything else can wait for you to visit it.</li>
+      <li><b>Phone out of sight.</b> In 2017, a study suggested that even a phone face-down on the desk drains attention; later attempts to replicate it have been mixed. Either way, out of reach is out of temptation.</li>
+      <li><b>Leave a breadcrumb.</b> If you must switch, take ten seconds to write where you were and what's next. Leroy found a quick "ready-to-resume" plan reduces attention residue.</li>
+    </ul>
+  </div>
+  <aside class="focus" id="focus">
+    <div class="focus-tomato" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="66" r="44" fill="#e63b2e"/><path d="M60 22c-6 8-18 8-24 6 6 4 10 10 10 10s8-4 14-2c6-2 14 2 14 2s4-6 10-10c-6 2-18 2-24-6z" fill="#2f8f5b"/><circle id="focus-arc" cx="60" cy="66" r="36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 60 66)"/></svg><p id="focus-t">25:00</p></div>
+    <div><p class="focus-h">Try one pomodoro now</p><p>Pick one task from tomorrow's card. Close every other tab. Press start.</p><div class="btns"><button type="button" class="btn" id="focus-go">Start 25 minutes</button><button type="button" class="btn ghost" id="focus-stop">Reset</button></div></div>
+  </aside>
+</section>
+
+<section class="sheet alt" id="ch-review" data-ch="Review, repair, repeat">
+  <header class="chead"><span class="cnum">18</span><div><p class="ckick">Follow through</p><h2>Review, repair, repeat</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Here's a secret nobody tells you about organization systems: they all break. Every single one. You'll set everything up beautifully, it'll hum along for three weeks, then a busy fortnight or a holiday or a bout of flu will knock it flat, and you'll find yourself back at Kabir's Monday morning, patting your pockets.</p>
+    <p>This is not a sign you've failed. It's physics. Left alone, order decays. The question isn't whether your system will drift; it's whether you have a habit that pulls it back. That habit is the <b>weekly review</b>.</p>
+    <p>David Allen calls it the critical success factor of his whole method, and after trying it myself, I agree. Once a week, for 30 to 60 minutes, you sit down and bring everything back up to date: empty every inbox, update every list, look at the calendar behind and ahead, and decide your big rocks for the coming week. It's the maintenance that keeps the machine trustworthy. And remember: the moment your brain stops trusting the system, it takes the job back, and the 2 a.m. thoughts return.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/eisenhower2.jpg" alt="General Dwight Eisenhower speaking with paratroopers before D-Day in June 1944" loading="lazy" width="960" height="746"><figcaption><b>5 June 1944</b> · Eisenhower with American paratroopers the evening before D-Day, the most planned operation in history, which still didn't go to plan.</figcaption></figure>
+    <div class="prose">
+      <h3>Plans are worthless</h3>
+      <p>Eisenhower, who planned D-Day, said something in 1957 that every organized man should keep in his wallet: <em>"Plans are worthless, but planning is everything."</em></p>
+      <p>He meant that no plan survives contact with reality unchanged. Weather, enemies, flu and clients will see to that. But the act of planning, of thinking through what matters and what could go wrong, prepares you to adapt when things change. You don't review your week to check whether you followed the plan perfectly. You review it to re-plan, with fresh information.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-review">
+    <figcaption class="fig-head"><span class="fig-n">FIG 19</span> The weekly review</figcaption>
+    <p class="fig-intro">Here's a weekly review you can actually do, in three stages. Tick as you go. It saves in this browser and resets each week.</p>
+    <div class="rv-cols" id="rv-cols"></div>
+    <p class="read" id="rv-read"></p>
+  </figure>
+
+  <div class="prose">
+    <h3>When it all falls apart</h3>
+    <p>For the times the system crashes completely, three ideas help:</p>
+  </div>
+  <ol class="rules">
+    <li><b>Never miss twice.</b> Remember Lally: one missed day barely matters. The danger is the second miss, because two misses start a new pattern. Skipped the review this week? Do a fifteen-minute version tomorrow.</li>
+    <li><b>Use fresh starts.</b> In 2014, Hengchen Dai, Katherine Milkman and Jason Riis found that people are more likely to start working on goals after "temporal landmarks": the start of a week, a month, a new year, even a birthday. Gym visits and goal-related searches spiked. You can borrow this: Monday is a fresh start. So is the first of the month. Use them to reboot.</li>
+    <li><b>Run a pre-mortem.</b> Before a big project or a new system, the psychologist Gary Klein suggests imagining it's six months later and the thing has failed. Now explain why. Imagining the failure as already real makes people come up with noticeably more reasons than just asking "what might go wrong?" Then fix the top three before they happen.</li>
+  </ol>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet ink" id="ch-end" data-ch="Kabir's Monday, again">
+  <header class="chead"><span class="cnum">✓</span><div><p class="ckick">Epilogue</p><h2>Kabir's Monday, again</h2></div></header>
+  <div class="prose">
+    <p class="dropcap">Three months later. It's 8:52 on a Monday morning in Bengaluru, and Kabir is walking out of his front door. He didn't pat his pockets. Keys, wallet and ID were in the bowl by the door, where they always are. He pointed at the stove on the way out and said "gas off" to an empty flat, and felt only slightly silly.</p>
+    <p>His electricity bill paid itself on the 5th. His cousin's wedding is in his calendar, with a reminder to book train tickets two weeks before. Last night, before bed, he wrote tomorrow's card: four items, the first one the deck, blocked in his calendar from 9:30 to 11:30. He did a weekly review on Sunday, with chai and a Prateek Kuhad album, and it took 35 minutes.</p>
+    <p>He isn't perfect. His someday/maybe list is longer than it should be, and he still skips the review about one week in four. His Downloads folder is, by his own admission, "a work in progress." But something important has changed. When he tells someone he'll do something, he does it. When he lies down at night, his head is quiet. His future self, for the first time in a while, trusts him.</p>
+  </div>
+  <blockquote class="pull light"><p>The organized man doesn't remember everything. He doesn't have to.</p></blockquote>
+
+  <div class="prose">
+    <h3>The whole system on one page</h3>
+    <p>If you remember nothing else, remember this card. Print it, screenshot it, stick it inside a cupboard door.</p>
+  </div>
+  <div class="card1" id="card1">
+    <p class="c1-h">Squared Away <span>the one-page system</span></p>
+    <ol>
+      <li><b>Capture</b> everything, immediately, into 3–5 inboxes you trust.</li>
+      <li><b>Clarify</b> every item: trash, someday, reference, or a next action with a verb. Under two minutes? Do it now.</li>
+      <li><b>Calendar</b> anything with a date. Big rocks in first, every week.</li>
+      <li><b>Decide tonight:</b> tomorrow's top 3–6, ranked, frog first.</li>
+      <li><b>A home for everything.</b> Launch pad by the door. Ten-minute reset before bed.</li>
+      <li><b>Automate</b> the predictable: bills, savings, renewals in the calendar.</li>
+      <li><b>If–then</b> plans for anything you keep putting off. Shrink the scary feeling.</li>
+      <li><b>Checklists</b> for routines that matter. Point and call at the door.</li>
+      <li><b>One thing at a time.</b> Notifications off, 25-minute blocks.</li>
+      <li><b>Weekly review.</b> When it breaks, never miss twice.</li>
+    </ol>
+    <div class="btns"><button type="button" class="btn" id="print-card">Print this card</button></div>
+  </div>
+
+  <figure class="fig wide dark" id="fig-plan">
+    <figcaption class="fig-head"><span class="fig-n">FIG 20</span> Your first 30 days</figcaption>
+    <p class="fig-intro">Don't try to do everything at once (that's how systems die). One small thing a day, roughly in this order. Tick them off; it saves in this browser.</p>
+    <div class="plan" id="plan"></div>
+    <p class="read" id="plan-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Franklin, by the way, never did master Order. In his autobiography, written in old age, he admits he fell far short of the perfection he'd hoped for. But he said the attempt was worth it anyway, because he was, by the endeavour, <em>"a better and a happier man than I otherwise should have been."</em></p>
+    <p>That's the right spirit. You don't have to become a different person, or a neat freak, or a productivity robot. You just have to build a few small systems, and keep pulling them back when they drift. Start with the bowl by the door. Tonight.</p>
+    <p class="signoff">Now go tick off the last item on your list.</p>
+  </div>
+</section>
+
+<!-- ═════════ SOURCES ═════════ -->
+<section class="sheet sources" id="sources">
+  <div class="prose">
+    <h2>Sources &amp; further reading</h2>
+    <ul class="src">
+      <li>Franklin, B. <em>The Autobiography of Benjamin Franklin</em> (written 1771–1790). The thirteen virtues, the Order confession and the daily scheme.</li>
+      <li>Zeigarnik, B. (1927). On finished and unfinished tasks. <em>Psychologische Forschung</em>, 9.</li>
+      <li>Masicampo, E. J. &amp; Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. <em>Journal of Personality and Social Psychology</em>, 101(4).</li>
+      <li>Cowan, N. (2001). The magical number 4 in short-term memory. <em>Behavioral and Brain Sciences</em>, 24.</li>
+      <li>Allen, D. (2001, rev. 2015). <em>Getting Things Done</em>. Penguin.</li>
+      <li>Isaacson, W. (2017). <em>Leonardo da Vinci</em>. Simon &amp; Schuster.</li>
+      <li>Niklas Luhmann Archive, Bielefeld University. The Zettelkasten, digitized.</li>
+      <li>Covey, S. R. (1989). <em>The 7 Habits of Highly Effective People</em>. Free Press.</li>
+      <li>Clear, J. (2018). <em>Atomic Habits</em>. Avery.</li>
+      <li>Feynman, R. P. (1985). <em>"Surely You're Joking, Mr. Feynman!"</em> W. W. Norton.</li>
+      <li>Eisenhower, D. D. (1954). Address at the Second Assembly of the World Council of Churches, Evanston, Illinois.</li>
+      <li>Zhu, M., Yang, Y. &amp; Hsee, C. K. (2018). The mere urgency effect. <em>Journal of Consumer Research</em>, 45(3).</li>
+      <li>Buehler, R., Griffin, D. &amp; Ross, M. (1994). Exploring the "planning fallacy." <em>Journal of Personality and Social Psychology</em>, 67(3).</li>
+      <li>Kahneman, D. &amp; Tversky, A. (1979). Intuitive prediction: biases and corrective procedures. <em>TIMS Studies in Management Science</em>, 12.</li>
+      <li>Flyvbjerg, B. &amp; Gardner, D. (2023). <em>How Big Things Get Done</em>. Currency.</li>
+      <li>Parkinson, C. N. (1955). Parkinson's law. <em>The Economist</em>, 19 November.</li>
+      <li>Newport, C. (2016). <em>Deep Work</em>. Grand Central.</li>
+      <li>Pixie (2017). Lost and Found survey (US, n ≈ 1,700, fielded Oct 2016).</li>
+      <li>Bourdain, A. (2000). <em>Kitchen Confidential</em>. Bloomsbury.</li>
+      <li>McMains, S. &amp; Kastner, S. (2011). Interactions of top-down and bottom-up mechanisms in human visual cortex. <em>Journal of Neuroscience</em>, 31(2).</li>
+      <li>Saxbe, D. E. &amp; Repetti, R. (2010). No place like home: home tours correlate with daily patterns of mood and cortisol. <em>Personality and Social Psychology Bulletin</em>, 36(1).</li>
+      <li>McRaven, W. H. (2014). University of Texas at Austin commencement address.</li>
+      <li>Lewis, M. (2012). Obama's way. <em>Vanity Fair</em>, October.</li>
+      <li>Hagger, M. S. et al. (2016). A multilab preregistered replication of the ego-depletion effect. <em>Perspectives on Psychological Science</em>, 11(4).</li>
+      <li>Kondo, M. (2014). <em>The Life-Changing Magic of Tidying Up</em>. Ten Speed Press.</li>
+      <li>Magnusson, M. (2017). <em>The Gentle Art of Swedish Death Cleaning</em>. Scribner.</li>
+      <li>Emens, E. F. (2019). <em>Life Admin</em>. Houghton Mifflin Harcourt.</li>
+      <li>Sheeran, P. (2002). Intention–behavior relations. <em>European Review of Social Psychology</em>, 12.</li>
+      <li>Pychyl, T. A. (2013). <em>Solving the Procrastination Puzzle</em>. TarcherPerigee. Sirois, F. &amp; Pychyl, T. (2013). Procrastination and the priority of short-term mood regulation. <em>Social and Personality Psychology Compass</em>, 7(2).</li>
+      <li>Wohl, M. J. A., Pychyl, T. A. &amp; Bennett, S. H. (2010). I forgive myself, now I can study. <em>Personality and Individual Differences</em>, 48(7).</li>
+      <li>Gollwitzer, P. M. &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis. <em>Advances in Experimental Social Psychology</em>, 38.</li>
+      <li>Oettingen, G. (2014). <em>Rethinking Positive Thinking</em>. Current.</li>
+      <li>Milkman, K. L., Minson, J. A. &amp; Volpp, K. G. M. (2014). Holding the Hunger Games hostage at the gym. <em>Management Science</em>, 60(2).</li>
+      <li>Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. <em>European Journal of Social Psychology</em>, 40(6).</li>
+      <li>Fogg, B. J. (2019). <em>Tiny Habits</em>. Houghton Mifflin Harcourt.</li>
+      <li>Gawande, A. (2009). <em>The Checklist Manifesto</em>. Metropolitan. Haynes, A. B. et al. (2009). A surgical safety checklist to reduce morbidity and mortality in a global population. <em>NEJM</em>, 360.</li>
+      <li>National Museum of the US Air Force. Model 299 crash fact sheet.</li>
+      <li>Railway Technical Research Institute (1994), as reported by <em>The Japan Times</em> (2008) and others: pointing and calling.</li>
+      <li>Leroy, S. (2009). Why is it so hard to do my work? <em>Organizational Behavior and Human Decision Processes</em>, 109(2).</li>
+      <li>Mark, G. (2006). Interview, <em>Gallup Business Journal</em>; Mark, G. (2023). <em>Attention Span</em>. Hanover Square.</li>
+      <li>Ward, A. F. et al. (2017). Brain drain. <em>Journal of the Association for Consumer Research</em>, 2(2).</li>
+      <li>Cirillo, F. (2018). <em>The Pomodoro Technique</em>. Currency.</li>
+      <li>Dai, H., Milkman, K. L. &amp; Riis, J. (2014). The fresh start effect. <em>Management Science</em>, 60(10).</li>
+      <li>Klein, G. (2007). Performing a project premortem. <em>Harvard Business Review</em>, September. Mitchell, D. J., Russo, J. E. &amp; Pennington, N. (1989). Back to the future. <em>Journal of Behavioral Decision Making</em>, 2.</li>
+    </ul>
+    <h3>Image credits</h3>
+    <p id="credits"></p>
+    <p class="fine">Kabir is a composite character. Studies are described as accurately as I could; where a famous story is shaky (Ivy Lee's cheque, the jar of rocks), I've said so.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/lrn/"><img src="../_shared/mark.svg" alt="" width="22" height="22">lrn<span>.</span></a>
+  <p>No. 30 · Squared Away · <a href="#top">Back to top ↑</a></p>
+</footer>
+</body>
+</html>

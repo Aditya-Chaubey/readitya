@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike Lore: A Grown Man's Introduction to the Bicycle — lrn</title>
+<meta name="description" content="An introduction to the hobby of cycling: two hundred years of bicycle history, why a bike stays up, how gears and watts work, the tribes of bikes, choosing and fitting your first one, riding skills, group riding, fuel, maintenance, the culture, the lingo and the goals worth chasing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1f22">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@500;600;700;800&family=Bitter:ital,wght@0,400;0,500;0,600;1,400&family=Martian+Mono:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bike.css">
+<script src="bike.js" defer></script>
+<script src="figs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Bike Lore</span>
+  <span class="mast-km" id="mast-km" aria-live="off">km 0.0</span>
+  <button type="button" class="route-btn" id="route-btn" aria-expanded="false" aria-controls="route">Route card</button>
+</header>
+
+<aside class="route" id="route" aria-label="Contents">
+  <p class="route-h">Route card <span>100 km · 6 climbs</span></p>
+  <ol id="route-list"></ol>
+</aside>
+
+<!-- stage profile: the whole article is a 100 km ride -->
+<nav class="stage" id="stage" aria-label="Reading progress">
+  <svg id="stage-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <span class="stage-rider" id="stage-rider" aria-hidden="true"></span>
+  <span class="stage-km" id="stage-km">0.0 km</span>
+</nav>
+
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <svg class="hero-scene" id="scene" aria-hidden="true"></svg>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 31 · Hobbies</p>
+    <h1 id="title"><span>Bike</span> <span>Lore</span></h1>
+    <p class="sub">A grown man's introduction to the bicycle</p>
+    <p class="deck">Two hundred years of stories, the physics of why you don't fall over, gears and watts without the jargon, how to pick, fit and look after your first proper bike, how to ride with a pack, and the strange, lovely culture you're about to join.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-02">December 2026</time> · 65 min · 22 interactives</p>
+  </div>
+  <div class="hero-ctl" id="hero-ctl">
+    <div class="computer" aria-live="off">
+      <div><b id="hc-spd">0.0</b><span>km/h</span></div>
+      <div><b id="hc-cad">0</b><span>rpm</span></div>
+      <div><b id="hc-gear">50×17</b><span>gear</span></div>
+      <div><b id="hc-dist">0</b><span>metres</span></div>
+    </div>
+    <div class="hero-btns">
+      <button type="button" class="gbtn" id="g-down" aria-label="Easier gear">−</button>
+      <button type="button" class="pedal" id="pedal">Hold to pedal</button>
+      <button type="button" class="gbtn" id="g-up" aria-label="Harder gear">+</button>
+    </div>
+    <p class="hero-hint">Or hold the space bar. Change gear with − and +.</p>
+  </div>
+  <a class="hero-cue" href="#story">Clip in ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="The bike in the parking">
+  <div class="prose">
+    <p class="chap-n paint">Neutral start</p>
+    <h2>The bike in the parking</h2>
+    <p class="dropcap">On a warm Friday afternoon in January 2026, Vikram is standing on JM Road in Pune with a cutting chai going cold in his hand, because a hundred-odd professional cyclists are about to come through his city at fifty kilometres an hour.</p>
+    <p>It's the last stage of the Bajaj Pune Grand Tour, the first multi-stage professional road race India has ever hosted on the international calendar: 437 kilometres over five days, through the ghats of Mulshi and Maval and the flat cane country out towards Baramati. Vikram is 31, a QA lead at a software company in Hinjewadi, and he has not thought about bicycles in years. He came because the office emptied out to watch.</p>
+    <p>Then the race arrives, and it is not what he expected. First a wall of noise: motorbikes, a helicopter, whistles. Then a sound he has never heard before, a sort of hissing whoosh, like a flock of very large birds passing very low. That's a hundred freewheels and two hundred tyres. The riders are packed so tight that their elbows almost touch, shoulders down, legs turning in a smooth blur, and they are gone in eleven seconds.</p>
+    <figure class="photo wide">
+      <img src="img/pgt.jpg" alt="A pack of professional cyclists sprinting for the line under a Pune Grand Tour banner, one rider with his arm raised" width="1400" height="1050" loading="lazy">
+      <figcaption>The Bajaj Pune Grand Tour, January 2026. New Zealand's Luke Mudgway won two stages and the overall title; India's Harshveer Singh Sekhon took the jersey for the best Indian rider. <span class="cr">Photo: Pune Grand Tour</span></figcaption>
+    </figure>
+    <p>Vikram goes home and does something he hasn't done since 2020. He goes down to the basement parking of his society and finds his bicycle.</p>
+    <p>He bought it in the summer of the lockdown, like a lot of people. Between May and September 2020, Indians bought about 4.2 million bicycles, more than double the usual number, and shops ran out of stock. His was a ₹14,000 "mountain bike" with 21 gears, a springy front fork and knobbly tyres. It weighed about as much as a sack of rice. He rode it six times. Now both tyres are flat, the chain is orange with rust, and somebody's child has put a Spider-Man sticker on the crossbar.</p>
+    <p>He pumps up the tyres, which promptly go soft again. He looks up "best bike for beginners" and falls straight into a world with its own language: <i>groupsets, gravel, clinchers, tubeless, cadence, FTP, Zone 2, N+1, chamois, bonk</i>. It's like walking into a pub where everyone has known each other for two hundred years.</p>
+    <p>This article is the friend who walks in with you. We'll do it the way you'd learn anything properly: first the stories, because they explain why bikes look the way they do; then how the machine actually works, from why it stays up to where your effort goes; then how to choose, fit and kit out your first real bike; then how to ride it on Indian roads and with other people; then how to keep it alive; and finally the culture, the lingo and the goals worth chasing.</p>
+    <aside class="callout">
+      <p class="callout-h">How this ride works</p>
+      <p>This article is a 100-kilometre stage. The profile along the bottom of your screen shows where you are; each part is a climb. Get to the end and you'll have done your first century, at least on paper. There are 22 things to play with along the way, starting with the bike at the top of the page, which you can pedal.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ═════════ PART 1 ═════════ -->
+<section class="part" id="part-1" data-ch="Part 1 · The lore" data-part="1" style="--img:url(img/drais.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 1 · Climb 1 · Côte de Mannheim <span class="cat">Cat 4</span></p>
+    <h2>The lore</h2>
+    <p>Where the bicycle came from, why it took seventy years to get the shape right, and what it did to the world once it did.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-drais" data-ch="A horse that eats nothing">
+  <div class="prose">
+    <p class="bib"><span>01</span></p>
+    <h2>A horse that eats nothing</h2>
+    <p class="dropcap">In April 1815 a volcano called Tambora, on an island in what is now Indonesia, exploded with such force that it threw enough ash and sulphur into the sky to dim the sun for the whole planet. The next year, 1816, Europe got a "year without a summer". It snowed in June. Crops failed. Oats, which is what horses eat, became horribly expensive, and horses starved or were slaughtered.</p>
+    <p>In the German town of Mannheim, a forestry official and tinkerer called Karl Drais was thinking about how to get around without a horse. On 12 June 1817 he wheeled out his answer: two wooden wheels in a line, a wooden beam to sit on, and a steerable front wheel with a little handle. No pedals. You sat on it and pushed the ground away with your feet, in long running strides, like a child on a balance bike.</p>
+    <p>He rode it from Mannheim out to a coaching inn on the Schwetzingen road and back, about 14 kilometres, in a little over an hour. That's roughly 13 kilometres an hour, faster than the mail coach. He called it the <i>Laufmaschine</i>, the "running machine". Everyone else called it the <i>draisine</i>, or, in England, the "dandy horse".</p>
+    <figure class="photo pair">
+      <img src="img/drais.jpg" alt="A wooden running machine from about 1820 with two spoked wooden wheels and a padded seat on a beam" width="1300" height="975" loading="lazy">
+      <img src="img/draisnews.jpg" alt="A clipping in old German blackletter type from an 1817 newspaper describing Drais's ride" width="1300" height="496" loading="lazy">
+      <figcaption>A running machine from around 1820, and the 1817 newspaper notice of Drais's ride: the first ride on two wheels anyone wrote down. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Now here's the thing worth stopping on, because it's the whole secret of the bicycle. <b>Nobody thought you could balance on two wheels in a line.</b> A cart has four wheels, a chair has four legs; things with two points of contact fall over. Drais found, more or less by accident, that a machine with two wheels in a line is perfectly balanceable, as long as it's moving and you can steer it. You're not balancing like a tightrope walker. You're steering the wheels back under yourself, over and over, too small and too fast to notice. (We'll see in chapter 06 that a bike can even do some of this steering by itself.)</p>
+    <p>The draisine was a craze for about two years. Dandies raced them in parks; cartoonists mocked them; several cities banned them from pavements, because riders kept knocking down pedestrians. Then it faded, mostly because the roads were terrible and pushing with your feet was hard work uphill. But the idea of two wheels in a line was out, and it never went back in.</p>
+    <aside class="lore">
+      <p class="lore-h"><span>Lore check</span> Did a volcano invent the bicycle?</p>
+      <p><b class="v shaky">Plausible, unproven.</b> The Tambora-to-horses-to-Drais link is a popular story, and German historians and the state of Baden-Württemberg tell it. Drais certainly built his machine in the hungry years right after 1816, when oats were dear. But he'd been designing horseless carriages for years before that, so "the volcano invented the bicycle" is a good pub line, not a proven fact.</p>
+    </aside>
+  </div>
+  <figure class="fig wide" id="fig-evo">
+    <p class="fig-tab">Fig. 1 · Two hundred years in one slider</p>
+    <h3 class="fig-h">Watch the bicycle grow up</h3>
+    <p class="fig-sub">Drag through the years. Notice what changes (pedals, the drive, the wheels, the frame) and what never does: two wheels in a line, steered at the front.</p>
+    <div class="evo-stage"><svg id="evo-svg" viewBox="0 0 1000 470" role="img" aria-label="Side view drawing of a bicycle from the selected year"></svg></div>
+    <input type="range" id="evo-r" min="0" max="9" step="1" value="0" aria-label="Year">
+    <div class="evo-ticks" id="evo-ticks"></div>
+    <div class="evo-info" id="evo-info" aria-live="polite"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-penny" data-ch="Bigger wheels, worse falls">
+  <div class="prose">
+    <p class="bib"><span>02</span></p>
+    <h2>Bigger wheels, worse falls</h2>
+    <p class="dropcap">It took almost fifty years for someone to work out that you could put cranks and pedals on the thing. In the 1860s, in Paris, the Michaux family and a mechanic called Pierre Lallement (who argued for the rest of their lives about who was first) bolted pedals straight onto the hub of the front wheel. The <i>vélocipède</i> was born. In England it got a better name: the <b>boneshaker</b>. It had iron tyres on wooden wheels, no springs, and roads made of cobbles and mud. You can guess the rest.</p>
+    <figure class="photo right">
+      <img src="img/bone.jpg" alt="A wooden velocipede from 1867 with pedals fixed to the front wheel hub" width="1300" height="1090" loading="lazy">
+      <figcaption>A Swedish-built velocipede from 1867. Pedals on the front hub, wooden wheels, iron tyres. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Now think about what "pedals on the hub" means. One turn of the pedals is exactly one turn of the wheel. Your legs can comfortably turn about 60 to 90 times a minute, and they won't go much faster than that. So the only way to go faster is to make each turn of the wheel cover more ground, which means a bigger wheel.</p>
+    <p>And so, through the 1870s, the front wheel grew, and grew, and grew, and the back wheel shrank to a little trailing caster. By 1880 a serious rider sat on top of a front wheel 50 or even 60 inches tall, as high as his own inseam allowed. The British called it the "ordinary", and later, mockingly, the <b>penny-farthing</b>, after the big penny and tiny farthing coins.</p>
+    <p>It was fast, it was elegant and it was lethal. You sat almost directly above the front axle. Hit a stone or a rut and the wheel stopped, but you didn't: the whole machine pivoted over its front axle and threw you face-first onto the road. Riders called it "taking a header". Experienced men learned to ride downhill with their legs hooked over the handlebars, so that at least they'd land on their feet.</p>
+    <p>Even so, people did astonishing things on them. In April 1884 a 29-year-old Englishman living in America, Thomas Stevens, set off from San Francisco on a 50-inch Columbia penny-farthing with a change of socks, a raincoat that doubled as a tent, and a revolver. He rode across America, Europe, Persia, Afghanistan (where he was arrested and thrown out), then India and China, and reached Yokohama in December 1886: about 13,500 miles actually ridden, the first trip round the world by bicycle.</p>
+    <figure class="photo pair">
+      <img src="img/stevens.jpg" alt="Engraved portrait of Thomas Stevens with a moustache, standing with his high-wheel bicycle" width="842" height="1300" loading="lazy">
+      <img src="img/penny.jpg" alt="An 1887 painting of men riding penny-farthings down an autumn country lane" width="887" height="1228" loading="lazy">
+      <figcaption>Thomas Stevens, the first man to ride round the world (he crossed India on his penny-farthing in 1886), and Hy Sandham's painting <i>Bicycling</i>, 1887. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+  </div>
+  <figure class="fig" id="fig-penny">
+    <p class="fig-tab">Fig. 2 · The penny-farthing problem</p>
+    <h3 class="fig-h">Grow the wheel, go faster, fall harder</h3>
+    <p class="fig-sub">Pedals bolted to the hub: one turn of your legs is one turn of the wheel. Make the wheel bigger to go faster. Then hit the pothole.</p>
+    <div class="penny-wrap"><svg id="penny-svg" viewBox="0 0 640 380" role="img" aria-label="A penny-farthing whose front wheel size you control"></svg></div>
+    <div class="ctl-row">
+      <label>Front wheel <b id="pn-d">50</b> inches <input type="range" id="pn-r" min="30" max="62" value="50"></label>
+      <button type="button" class="btn" id="pn-hit">Hit a pothole</button>
+    </div>
+    <div class="readouts" id="pn-out"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-safety" data-ch="The safety, the tyre and the boom">
+  <div class="prose">
+    <p class="bib"><span>03</span></p>
+    <h2>The safety, the tyre and the boom</h2>
+    <p class="dropcap">The fix, when it came, was so obvious in hindsight that it's almost funny. Don't drive the front wheel directly. Put the pedals low, between two wheels of equal size, and send the power to the back wheel with a <b>chain</b>. Now the wheel can be any size you like, because the chain can be geared up: put a big sprocket at the pedals and a small one at the wheel, and one turn of your legs becomes two or three turns of the wheel. Suddenly a modest wheel goes as fast as a giant one, and you sit low, behind the front axle, where a pothole can't throw you over the bars.</p>
+    <p>Several people built these "safety bicycles" in the early 1880s. The one that won was the <b>Rover</b>, made by John Kemp Starley in Coventry and shown in London in early 1885. Look at the photograph below. Apart from the solid rubber tyres and a few curved tubes, it's the bike in your parking. The basic shape hasn't changed in 140 years.</p>
+    <figure class="photo pair">
+      <img src="img/rover.jpg" alt="An 1885 Rover safety bicycle with equal-sized wheels and chain drive, hanging in a museum" width="1300" height="975" loading="lazy">
+      <img src="img/roverad.jpg" alt="An 1885 advertisement for the Rover Safety bicycle by Starley and Sutton of Coventry" width="500" height="672" loading="lazy">
+      <figcaption>The Rover of 1885 and an advert for it: equal wheels, chain to the back, rider low and behind the front axle. Everything since is detail. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>The last missing piece arrived three years later from an unlikely person. John Boyd Dunlop was a Scottish vet working in Belfast, and his young son complained that his tricycle rattled his teeth on the cobbles. In 1888 Dunlop wrapped the wheels in a tube of rubber pumped full of air. It worked so well that he patented it. A cushion of air, it turns out, isn't just comfortable. It's faster too, because a hard tyre bounces over every bump, wasting energy, while an air-filled one swallows the bump and keeps rolling.</p>
+    <p>Safety frame plus chain plus air tyre: that was it. The 1890s became the decade of the great <b>bicycle boom</b>. In America and Europe, millions of ordinary people bought bicycles, and something remarkable happened. For the first time in history, an ordinary working person could travel 30 or 40 kilometres in a day under his own power, for free, whenever he liked. Young people from different villages started meeting and marrying. The geneticist Steve Jones has argued, only half joking, that the bicycle was the most important event in recent human evolution, because it let young people find partners beyond the next village.</p>
+    <figure class="photo right">
+      <img src="img/dunlop.jpg" alt="Portrait of John Boyd Dunlop, an elderly man with a long white beard" width="1054" height="1300" loading="lazy">
+      <figcaption>John Boyd Dunlop, who invented the air tyre in 1888 so his son's tricycle would stop rattling. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>And it was women, above all, for whom the bicycle meant freedom. A woman on a bicycle didn't need a chaperone, a horse, a husband or a timetable. She also couldn't ride in a corset and floor-length skirts, so the bicycle helped kill both. In February 1896 the journalist Nellie Bly interviewed the 76-year-old campaigner for women's votes, Susan B. Anthony, who told her that she thought bicycling had "done more to emancipate women than anything else in the world." A year earlier, a Latvian-born mother of three in Boston, Annie Londonderry, had become the first woman to ride round the world, partly for a bet and partly as an advertising stunt.</p>
+    <figure class="photo pair">
+      <img src="img/anthony.jpg" alt="Susan B. Anthony, seated, in a dark dress with a lace collar" width="960" height="1227" loading="lazy">
+      <img src="img/londonderry.jpg" alt="Annie Londonderry in a studio portrait standing with her bicycle, around 1896" width="841" height="1300" loading="lazy">
+      <figcaption>Susan B. Anthony, and Annie Londonderry with her bicycle, around 1896. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Here's one more thing the bicycle did that nobody expected. To build millions of them cheaply, factories had to master <b>ball bearings, steel tubes, spoked wire wheels, chain drives, pneumatic tyres and mass production</b>. Those happen to be exactly the technologies you need to build cars and aeroplanes. Many early car makers started as bicycle makers. And in Dayton, Ohio, two brothers called Wilbur and Orville Wright ran a bicycle shop, the Wright Cycle Company, from 1892. They sold, repaired and eventually built bicycles, and used the profits, the tools and the know-how to build the first powered aeroplane, which flew in 1903. They learned a lot from the bicycle. Above all, they learned that a flying machine, like a bicycle, wouldn't be stable on its own. It would have to be steered and balanced by its rider.</p>
+    <figure class="photo wide">
+      <img src="img/wright.jpg" alt="The two-storey brick building of the Wright Cycle Company in Dayton, Ohio, with a sign above the shop window" width="1300" height="938" loading="lazy">
+      <figcaption>The Wright Cycle Company building on West Third Street, Dayton: a bicycle shop that built an aeroplane. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sheet" id="ch-india" data-ch="India on two wheels">
+  <div class="prose">
+    <p class="bib"><span>04</span></p>
+    <h2>India on two wheels</h2>
+    <p class="dropcap">If you grew up in India before about 2000, you didn't need anyone to tell you about bicycles. You knew the black roadster: heavy, upright, with rod brakes, a chain guard, a carrier at the back and a bell you rang with your thumb. The milkman rode one with two aluminium cans hanging off the sides. The postman rode one. The <i>dhobi</i> rode one with a mountain of clothes on the carrier. Your father probably rode one to the office, and gave you rides on the crossbar on a little seat.</p>
+    <figure class="photo pair">
+      <img src="img/milkman.jpg" alt="A black roadster bicycle loaded with two steel milk cans parked against a wall" width="1300" height="899" loading="lazy">
+      <img src="img/atlas.jpg" alt="A vintage Atlas Cycles advertisement showing a woman in a pink sari standing beside a bicycle" width="736" height="948" loading="lazy">
+      <figcaption>A milkman's bicycle, and an old Atlas advertisement ("the finest bicycle of to-day"). <span class="cr">Milkman: Wikimedia Commons. Ad: Atlas Cycle Industries, via vishytheknight.wordpress.com</span></figcaption>
+    </figure>
+    <p>Those bicycles were made at home. After Partition, the four Munjal brothers moved their bicycle-parts business from Amritsar to Ludhiana, and in 1956 they started making complete bicycles under the name <b>Hero</b>: 639 of them in the first year. Their trick was a network of small suppliers around Ludhiana, each making one part very cheaply and very well. By 1986 Hero was in the Guinness Book of Records as the biggest bicycle maker in the world. Atlas (from 1951, in Sonipat), Avon, and Hercules and BSA from TI Cycles in Chennai made up the rest of a home-grown industry that put India on wheels.</p>
+    <p>For a few decades, some Indian cities were bicycle cities. Pune was famous for it. In the 1960s and 70s "Poona" was often called the cycle capital of India, and one count puts the bicycle's share of daily trips there at about 45 per cent as late as the 1980s. Then came the scooter, the motorcycle and the car, the roads got wider and faster and more frightening, the city spread out, and by that same count the bicycle's share fell to about 3 per cent. Bicycles became something you rode until you could afford a scooter.</p>
+    <p>But the bicycle never stopped doing quiet, important work, and one of the best pieces of evidence for that comes from Bihar. In 2006 the state started giving every girl who enrolled in Class 9 money for a bicycle. The economists Karthik Muralidharan and Nishith Prakash studied what happened, and found that the scheme raised girls' age-appropriate enrolment in secondary school by about 30 per cent and cut the gender gap by about 40 per cent. Almost all the effect was in villages a long way from a secondary school. A bicycle turned a dangerous one-hour walk into a fifteen-minute ride, often in a group, and that was enough to keep thousands of girls in school.</p>
+    <figure class="photo wide">
+      <img src="img/bihar.jpg" alt="A long line of schoolgirls in blue uniforms riding bicycles along a road in Bihar" width="1280" height="720" loading="lazy">
+      <figcaption>Schoolgirls in Bihar riding bicycles from the state scheme. Most of the effect was in villages far from a secondary school. <span class="cr">Photo: The Times of India</span></figcaption>
+    </figure>
+    <p>Then something new happened. In the 1990s the first "sports" bicycles appeared in Indian showrooms: imported-looking machines with gears and fat tyres, advertised with lots of exclamation marks. Somewhere around 2010, a new kind of rider appeared on the roads of Bengaluru, Mumbai, Pune and Delhi: an office-goer in Lycra, out at 5:30 a.m. on a light road bike, riding 50 kilometres before work for fun. Clubs formed. Weekend groups grew from five riders to fifty. Audax India Randonneurs started running long-distance events called brevets (more on these in chapter 22), and thousands of Indians now ride them every year. The lockdown boom of 2020 brought in millions more, most of whom, like Vikram, stopped after a few weeks. And in January 2026 the pros came to Pune.</p>
+    <figure class="photo right">
+      <img src="img/heroimpact.jpg" alt="A 1992 Hero Impact advertisement showing a rider in red leaping a mountain bike against a painted sky" width="1166" height="692" loading="lazy">
+      <figcaption>A 1992 Hero advertisement: the moment the Indian bicycle stopped being a roadster and started being a toy. <span class="cr">Hero Cycles, via noshtradamus.com</span></figcaption>
+    </figure>
+    <p>So that's where Vikram is joining: a sport and a hobby that's new in India and two hundred years old everywhere else. Now let's open the machine up and see how it actually works.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART 2 ═════════ -->
+<section class="part" id="part-2" data-ch="Part 2 · How it works" data-part="2" style="--img:url(img/ganna.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 2 · Climb 2 · Col de la Physique <span class="cat hc">HC</span></p>
+    <h2>How it works</h2>
+    <p>The hardest climb of the day, and the most rewarding. Why the bicycle is the most efficient way to travel ever invented, why it doesn't fall over, what all the bits are called, and where your effort actually goes.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-efficient" data-ch="The most efficient machine">
+  <div class="prose">
+    <p class="bib"><span>05</span></p>
+    <h2>The most efficient machine</h2>
+    <p class="dropcap">In March 1973, an Oxford engineering lecturer called S. S. Wilson wrote an article for <i>Scientific American</i> called "Bicycle Technology". In it was a chart that has become famous. Along one axis, the weight of a moving thing; along the other, how much energy it uses to move one gram of itself one kilometre. On it were mice, pigeons, salmon, horses, people, cars, helicopters and jet planes.</p>
+    <p>The most efficient animal was the condor, a huge bird that glides. A walking human came somewhere in the unimpressive middle. But then Wilson added one more dot: a human on a bicycle. It used about a fifth of the energy of a walking human, which put it ahead of the condor, ahead of the salmon, ahead of every animal and every machine on the chart. With a bicycle, Wilson wrote, man becomes the most efficient moving creature of all.</p>
+    <p>A young Steve Jobs read about that chart, and it stayed with him. Years later, explaining what he wanted personal computers to be, he kept coming back to it: a human alone is ordinary, but a human with the right tool is extraordinary. A computer, he said, should be "a bicycle for our minds."</p>
+    <p>Why is a bicycle so good? Think about walking. With every step you lift your whole body up a few centimetres and drop it again, and you swing each leg forward, stop it, and swing it back. Most of that energy is simply thrown away. On a bicycle, your body sits still. Your legs go round in circles instead of starting and stopping, your muscles work at a comfortable speed thanks to the gears, and you're carried on two wheels that lose almost nothing to the road. A good tyre on smooth tarmac loses so little energy that a bike will coast for hundreds of metres after you stop pedalling. Try coasting after you stop walking.</p>
+  </div>
+  <figure class="fig" id="fig-samosa">
+    <p class="fig-tab">Fig. 3 · The samosa engine</p>
+    <h3 class="fig-h">How far will one snack take you?</h3>
+    <p class="fig-sub">Pick a snack. Each bar shows how far its energy would move a 75 kg man by different means. These are rough, honest estimates; the point is the size of the gaps.</p>
+    <div class="chips" id="sm-food" role="radiogroup" aria-label="Snack"></div>
+    <div class="bars" id="sm-bars"></div>
+    <p class="fig-note" id="sm-note"></p>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-balance" data-ch="Why doesn't it fall over?">
+  <div class="prose">
+    <p class="bib"><span>06</span></p>
+    <h2>Why doesn't it fall over?</h2>
+    <p class="dropcap">Ask ten people why a moving bicycle stays upright and nine will say "gyroscopic effect": the spinning wheels act like a spinning top, which resists being tipped. It sounds clever. It is mostly wrong.</p>
+    <p>In 1970 a chemist called David Jones decided to test it the way a good scientist should, by trying to break it. He built a bicycle with an extra wheel mounted beside the front wheel, spinning the opposite way, to cancel out the gyroscope. If gyroscopes held bikes up, it should have been impossible to ride. He rode it without much trouble. He tried bike after bike, trying to build one that couldn't be ridden, and wrote it all up in <i>Physics Today</i> as "The stability of the bicycle".</p>
+    <p>So what does hold it up? Mostly, <b>you do, by steering</b>. Balancing a bicycle is like balancing a broom upright on your palm. When the broom starts to tip left, you move your hand left, under it. On a bike, when you start to fall left, you steer a little to the left, the wheels run out under you, and you're upright again. You make hundreds of these little corrections a minute without knowing. That's why it's easier to balance when you go faster: each small steer moves the wheels under you more quickly.</p>
+    <p>That also explains the strangest fact about steering a bike, which every rider does and almost none can describe: <b>to turn left, you first steer slightly right</b>. The quick flick to the right tips your body to the left (the wheels go right, out from under you), and only then do you steer left into the lean and go round the corner. Motorcyclists call this countersteering. Try it gently next time: push the left end of the handlebar forward a tiny bit, and you'll find yourself leaning and turning left.</p>
+    <p>Here's the deeper surprise. A bicycle can do some of that steering <i>by itself</i>. Push an empty bicycle along at a jogging pace and let go, and it will roll on for a surprisingly long way, wobbling, correcting and staying up. Why? Because of the way the bike is built, when it leans, the front wheel turns into the lean on its own, and that steers the bike back under its own weight.</p>
+    <p>For more than a century people argued about exactly why. Then, in 2011, a team from Delft and Cornell (Jodi Kooijman, Jaap Meijaard, Jim Papadopoulos, Andy Ruina and Arend Schwab) published a paper in <i>Science</i> with the delightful title "A bicycle can be self-stable without gyroscopic or caster effects". They built a strange little bicycle with tiny counter-spinning wheels (no gyroscope) and a front wheel that touched the ground slightly <i>ahead</i> of the steering axis (no caster). By the old explanations it should have fallen straight over. It rolled along and balanced itself. The real reason, it turns out, is a mixture of effects, and one of the biggest is simply <b>where the weight sits</b>: put the mass of the front end in the right place, and leaning makes it steer into the fall.</p>
+    <figure class="photo right">
+      <img src="img/tms.jpg" alt="A small experimental bicycle with tiny wheels and weights mounted on poles, built at TU Delft" width="1280" height="960" loading="lazy">
+      <figcaption>The "two-mass-skate" bicycle from the 2011 <i>Science</i> paper: no gyroscopic effect, no caster effect, and it still balances itself. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Their maths (a famous set of equations for an idealised bike, known as the Whipple model) predicts something you can feel on a real bike. Below a certain speed the bike wobbles and falls; inside a certain speed range it balances itself; and above it the bike leans over very, very slowly, so slowly that the gentlest touch from a rider fixes it. Try it yourself below. It's a real simulation of that idealised bicycle, with nobody riding it.</p>
+  </div>
+  <figure class="fig dark wide" id="fig-balance">
+    <p class="fig-tab">Fig. 4 · The ghost rider</p>
+    <h3 class="fig-h">A riderless bicycle, pushed sideways</h3>
+    <p class="fig-sub">Set a speed, then give the bike a sideways shove. Watch the lean and the steering. This is the standard benchmark bicycle from the research literature (Meijaard et al., 2007), simulated live.</p>
+    <div class="bal-grid">
+      <div class="bal-view"><svg id="bal-svg" viewBox="0 0 300 300" role="img" aria-label="Rear view of a riderless bicycle leaning and steering"></svg><p class="bal-verdict" id="bal-v" aria-live="polite"></p></div>
+      <div class="bal-plot"><canvas id="bal-cv" aria-label="Plot of lean angle and steer angle over time"></canvas></div>
+    </div>
+    <div class="ctl-row">
+      <label>Speed <b id="bal-s">5.0</b> m/s (<span id="bal-k">18</span> km/h) <input type="range" id="bal-r" min="0" max="10" step="0.1" value="5"></label>
+      <button type="button" class="btn" id="bal-push">Shove it</button>
+    </div>
+    <div class="bal-zones" aria-hidden="true"><span class="z1">falls over</span><span class="z2">balances itself</span><span class="z3">leans over very slowly</span></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-anatomy" data-ch="The anatomy of a bike">
+  <div class="prose">
+    <p class="bib"><span>07</span></p>
+    <h2>The anatomy of a bike</h2>
+    <p class="dropcap">Half the confusion in a bike shop is vocabulary. Here's the good news: a bicycle has only five systems, and once you can name them, every spec sheet starts to make sense.</p>
+    <p><b>The frame and fork.</b> The skeleton. Most frames are still the "diamond" shape the Rover settled on: two triangles, front and rear. What they're made of changes how they ride and what they cost:</p>
+    <ul class="ticks">
+      <li><b>Steel</b>: heavy-ish, springy, comfortable, repairable by any welder in the world, and nearly indestructible. Touring riders love it. "Steel is real" is a slogan, a joke and a religion.</li>
+      <li><b>Aluminium</b>: light, stiff, cheap to make well. Most good entry-level bikes in India are aluminium, often with a carbon fork to take the buzz out of the road.</li>
+      <li><b>Carbon fibre</b>: the lightest and stiffest for its weight, and it can be moulded into any shape. Also the most expensive, and a bad crash can crack it invisibly.</li>
+      <li><b>Titanium</b>: light, springy, never rusts, costs a fortune. A bike for your fifties.</li>
+    </ul>
+    <p><b>The drivetrain.</b> Everything that turns your legs into motion: pedals, cranks, chainrings at the front, the chain, the cassette (the stack of sprockets on the back wheel) and the derailleurs that shove the chain from sprocket to sprocket. The drivetrain, brakes and shifters together are sold as a set called a <b>groupset</b>, and three companies make most of them: Shimano from Japan, SRAM from the USA and Campagnolo from Italy. Shimano's road groupsets go up a ladder from cheap to exotic (Claris, Sora, Tiagra, 105, Ultegra, Dura-Ace), and the honest advice almost every bike shop will give you is that <b>105 is the sweet spot</b>: it works nearly as well as the pro stuff, at a fraction of the price. Sora and Tiagra are perfectly good places to start.</p>
+    <p><b>The wheels and tyres.</b> The single biggest upgrade you can make to almost any bike. A wheel is a beautiful piece of engineering: a rim held in tension by 20 to 36 thin steel spokes, each pulling inwards, so that the hub actually <i>hangs</i> from the spokes above it. Tyres come with an inner tube (clinchers), without one (tubeless, sealed with liquid latex that plugs small holes by itself) or glued on (tubulars, for racers and masochists). A confusing bit of lore: the standard road wheel is called "700c" and the big mountain-bike wheel is called a "29er", and they're the same rim, 622 mm across. The names come from different countries and different decades.</p>
+    <p><b>The brakes.</b> Rim brakes squeeze the wheel's rim; disc brakes squeeze a steel disc at the hub, like a motorbike. Discs work far better in the wet, and hydraulic discs (moved by oil rather than a cable) need only one finger. On Indian roads in the monsoon, discs are worth having.</p>
+    <p><b>The cockpit and contact points.</b> Handlebars, stem, saddle, seatpost and pedals: the parts you actually touch. They decide whether you're comfortable, and chapter 12 is all about getting them right.</p>
+  </div>
+  <figure class="fig wide" id="fig-anatomy">
+    <p class="fig-tab">Fig. 5 · Spot the part</p>
+    <h3 class="fig-h">Tap a part, learn its name</h3>
+    <p class="fig-sub">Every numbered dot is a part you'll hear about in a bike shop. Tap one, or step through them all.</p>
+    <div class="ana-grid">
+      <div class="ana-view"><svg id="ana-svg" viewBox="-80 -830 1180 940" role="img" aria-label="Labelled side view of a road bicycle"></svg></div>
+      <div class="ana-card" id="ana-card" aria-live="polite"></div>
+    </div>
+    <div class="ctl-row"><button type="button" class="btn ghost" id="ana-prev">← Previous</button><button type="button" class="btn" id="ana-next">Next part →</button></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-gears" data-ch="Gears, explained">
+  <div class="prose">
+    <p class="bib"><span>08</span></p>
+    <h2>Gears, explained</h2>
+    <p class="dropcap">Remember the penny-farthing, whose wheel got bigger and bigger because one turn of the pedals was one turn of the wheel? Gears are just a way of choosing your own wheel size as you ride.</p>
+    <p>The chain wraps round a big sprocket at the pedals (the chainring) and a small one on the back wheel (the cog). If the chainring has 50 teeth and the cog has 17, then every time you turn the pedals once, 50 links of chain go past, which turns the back wheel 50 ÷ 17 ≈ 2.9 times. That's the whole idea. Big ring and small cog: each pedal stroke covers lots of road, and it's heavy to push. That's for flat roads, tailwinds and downhills. Small ring and big cog: each stroke covers very little road, and it's light to push. That's for climbing.</p>
+    <p>Here's a lovely bit of lore. Cyclists in Britain and America still describe gears in <b>gear inches</b>: the size of penny-farthing wheel that would go the same distance for each turn of the pedals. A typical road bike's top gear is about 120 gear inches. In other words, when you're in top gear you're pedalling a penny-farthing with a front wheel ten feet tall, while sitting safely a metre off the ground.</p>
+    <p>Why have so many gears? Because your legs have a favourite speed. Muscles are strong and efficient at a moderate pedalling rate (cyclists call it <b>cadence</b>, measured in revolutions per minute). Push too slowly and hard and you burn out your muscles; spin too fast and you waste energy whirling your legs around. New riders almost always pedal too slowly, grinding a big gear at 50 or 60 rpm. Most experienced riders settle somewhere between 80 and 95. The gears let you keep that comfortable rhythm whether you're crawling up Sinhagad at 8 km/h or flying down it at 50.</p>
+    <aside class="tips">
+      <p class="tips-h">Five shifting habits</p>
+      <ol>
+        <li><b>Shift before the hill, not on it.</b> Changing gear under heavy load is how chains snap and derailleurs complain.</li>
+        <li><b>Ease off for half a stroke while you shift.</b> Keep pedalling, but lightly.</li>
+        <li><b>Front for big changes, back for small ones.</b> The front changes are big jumps; the rear fine-tunes.</li>
+        <li><b>Don't cross the chain.</b> Big ring with the biggest cog, or small ring with the smallest cog, bends the chain sideways. It's noisy and wears everything out.</li>
+        <li><b>Shift down before you stop.</b> Starting from a traffic light in your top gear is like starting a car in fifth.</li>
+      </ol>
+    </aside>
+  </div>
+  <figure class="fig dark" id="fig-gears">
+    <p class="fig-tab">Fig. 6 · Gear lab</p>
+    <h3 class="fig-h">Pick a chainring and a cog</h3>
+    <p class="fig-sub">Watch how far the back wheel turns for each turn of the pedals, and what that means for your speed at a comfortable cadence.</p>
+    <div class="gear-view"><svg id="gear-svg" viewBox="0 0 620 300" role="img" aria-label="Animated chainring, chain and rear cog"></svg></div>
+    <div class="gear-ctl">
+      <label>Chainring <b id="gr-f">50</b>T <input type="range" id="gr-fr" min="30" max="53" value="50"></label>
+      <label>Cog <b id="gr-r">17</b>T <input type="range" id="gr-rr" min="11" max="34" value="17"></label>
+      <label>Cadence <b id="gr-c">85</b> rpm <input type="range" id="gr-cr" min="40" max="120" value="85"></label>
+    </div>
+    <div class="readouts" id="gr-out"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-watts" data-ch="Where your watts go">
+  <div class="prose">
+    <p class="bib"><span>09</span></p>
+    <h2>Where your watts go</h2>
+    <p class="dropcap">Your legs are an engine, and like any engine they have a power output, measured in watts. A healthy beginner can hold roughly 100 to 150 watts for an hour. A fit, trained amateur might hold 250, about a third of a horsepower. A Tour de France rider can hold over 400 for an hour, and when Filippo Ganna set the world hour record in Grenchen in 2022, riding 56.792 kilometres in sixty minutes, he was putting out more than that, for the whole hour.</p>
+    <p>Where does all that power go? Into fighting exactly three things.</p>
+    <ul class="ticks">
+      <li><b>Air.</b> You are shoving a person-shaped hole through the atmosphere. Air resistance grows with the <i>square</i> of your speed, and the power needed to beat it grows with the <i>cube</i>. Go twice as fast and you need about eight times the power. Above about 25 km/h on the flat, air takes most of your effort. That's why racers crouch, wear tight clothes and ride in packs.</li>
+      <li><b>Gravity.</b> On a climb you're lifting yourself and the bike. Here weight matters enormously, and air hardly matters at all, because you're going slowly.</li>
+      <li><b>Rolling resistance.</b> Tyres squash and unsquash as they roll, losing a little energy as heat. Small on good tarmac, bigger on rough roads and with knobbly tyres. A surprising fact: on real roads, a slightly wider tyre at a slightly lower pressure is usually <i>faster</i>, because it soaks up the bumps instead of bouncing your whole body off them. That's why pro racers moved from 23 mm tyres to 28 mm and wider.</li>
+    </ul>
+    <p>Play with the calculator below and you'll find the two big lessons that save beginners a fortune. First, on the flat, <b>how you sit</b> matters more than almost anything you can buy: getting low is worth more than a lighter bike. Second, on climbs, <b>losing a kilo off your belly</b> is exactly as good as losing a kilo off the bike, and much cheaper.</p>
+  </div>
+  <figure class="fig dark wide" id="fig-watts">
+    <p class="fig-tab">Fig. 7 · The power meter</p>
+    <h3 class="fig-h">How fast does your effort go?</h3>
+    <p class="fig-sub">The real physics of a bike (air, gravity and tyres) solved for your speed. Change how you sit, the road and the slope.</p>
+    <div class="w-grid">
+      <div class="w-ctl">
+        <label>Power <b id="w-p">150</b> W <input type="range" id="w-pr" min="50" max="450" step="5" value="150"></label>
+        <label>Rider + bike <b id="w-m">85</b> kg <input type="range" id="w-mr" min="55" max="130" value="85"></label>
+        <label>Gradient <b id="w-g">0</b>% <input type="range" id="w-gr" min="-4" max="12" step="0.5" value="0"></label>
+        <p class="mini-h">How you sit</p>
+        <div class="chips" id="w-pos" role="radiogroup" aria-label="Riding position"></div>
+        <p class="mini-h">Tyres and road</p>
+        <div class="chips" id="w-tyre" role="radiogroup" aria-label="Tyre and road"></div>
+      </div>
+      <div class="w-out">
+        <p class="w-speed"><b id="w-v">0</b><span>km/h</span></p>
+        <div class="w-split" id="w-split" aria-label="Where the power goes"></div>
+        <div class="w-legend"><span class="la">Air</span><span class="lg">Gravity</span><span class="lr">Tyres</span><span class="ld">Drivetrain</span></div>
+        <p class="w-tip" id="w-tip"></p>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ═════════ PART 3 ═════════ -->
+<section class="part" id="part-3" data-ch="Part 3 · Your bike" data-part="3" style="--img:url(img/mtb.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 3 · Climb 3 · Montée du Showroom <span class="cat">Cat 2</span></p>
+    <h2>Your bike</h2>
+    <p>The tribes of bicycles, how to choose your first proper one without wasting money, how to make it fit your body, and the kit that actually matters.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-tribes" data-ch="The tribes">
+  <div class="prose">
+    <p class="bib"><span>10</span></p>
+    <h2>The tribes</h2>
+    <p class="dropcap">Walk into a proper bike shop and you'll find that "a bicycle" has split into a dozen species, each with its own look, its own riders and, honestly, its own slightly different personality. Here's a quick field guide. You don't need to pick a tribe for life (cyclists famously don't stop at one bike), but knowing them tells you what you're looking at.</p>
+    <p><b>Road bikes</b> are the thoroughbreds: drop handlebars, light frames, narrow-ish tyres, built to go fast on tarmac for a long time. They're the bikes of the Tour de France, of Sunday-morning club rides, and of most of the lore in this article. <b>Gravel bikes</b> are road bikes that went to the gym: the same drop bars, but fatter tyres, disc brakes and a more relaxed shape, so they're happy on broken roads, dirt tracks and potholes. Many Indian riders think a gravel bike is the best single bike for Indian roads, and they have a point.</p>
+    <p><b>Mountain bikes</b> were invented by a gang of long-haired Californians in Marin County in the 1970s, who bombed down a fire road on Mount Tamalpais on old 1930s bicycles. The descent was so steep that they had to repack their hub brakes with grease after every run, so they called the race "Repack". In 1977 one of them, Joe Breeze, built the first frame designed for the job; in 1981 Specialized started selling the Stumpjumper, the first mountain bike made in large numbers. Today's mountain bikes come as <b>hardtails</b> (front suspension only) or <b>full suspension</b>, and as cross-country, trail, enduro and downhill bikes, in order of how steep and rocky things get.</p>
+    <figure class="photo pair">
+      <img src="img/breezer.jpg" alt="An early mountain bike with balloon tyres and flat handlebars displayed at the Marin Museum of Bicycling" width="1300" height="975" loading="lazy">
+      <img src="img/brompton.jpg" alt="A Brompton folding bicycle folded into a compact package on a wooden deck" width="1300" height="973" loading="lazy">
+      <figcaption>Two tribes: an early mountain bike at the Marin Museum of Bicycling, and a Brompton folded into a package the size of a suitcase. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p><b>Hybrids</b> (or flat-bar bikes) are the sensible ones: road-ish wheels, a straight handlebar and an upright position. They're great for commuting, fitness and errands, and most people's best first bike. <b>Folding bikes</b>, like the British Brompton, fold small enough to carry onto a train or under a desk. <b>Touring bikes</b> are long, steel, steady pack-mules with racks for luggage, the descendants of Thomas Stevens. <b>Fixies</b> and track bikes have a single gear with no freewheel, so the pedals turn whenever the wheel does: you can't coast, and on the velodrome you can't brake either. <b>BMX</b> bikes, with their 20-inch wheels, came from Californian kids in the 1970s imitating motocross riders. And <b>e-bikes</b> add a motor that helps when you pedal. In India, an e-bike with a motor of up to 250 watts that stops helping at 25 km/h doesn't need a registration or a licence.</p>
+    <aside class="lore">
+      <p class="lore-h"><span>Warning</span> The bike-shaped object</p>
+      <p>Vikram's lockdown bike belongs to a tribe no bike shop will name: the "MTB-styled" bicycle. Fat knobbly tyres, a "suspension" fork that is basically a pair of pogo springs, 21 gears that never quite shift, and 16 kilos of weight. It looks tough. It's slow on roads, too weak for real trails, and it's the reason so many people try cycling, find it miserable and give up. If you remember one thing from this chapter: <b>a cheap bike with a fake suspension fork is worse than a cheap bike with a rigid one.</b></p>
+    </aside>
+  </div>
+  <figure class="fig wide" id="fig-tribes">
+    <p class="fig-tab">Fig. 8 · Field guide</p>
+    <h3 class="fig-h">Ten tribes, side by side</h3>
+    <p class="fig-sub">Tap a bike to see what it's for, what it's bad at, and roughly what a decent one costs in India (street prices, late 2026).</p>
+    <div class="tribes" id="tribes"></div>
+    <div class="tribe-card" id="tribe-card" aria-live="polite"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-choose" data-ch="Choosing your first proper bike">
+  <div class="prose">
+    <p class="bib"><span>11</span></p>
+    <h2>Choosing your first proper bike</h2>
+    <p class="dropcap">Here is how Vikram nearly wasted ₹60,000. He found a beautiful second-hand carbon road bike on a marketplace site, in exactly the colour he liked, at a price that seemed too good to be true. He was about to transfer the money when a friend from a riding group asked one question: "What size is it?" It was a 58. Vikram is five foot seven. On a 58 he'd have been stretched out like a man doing push-ups on a table.</p>
+    <p>That's lesson one, and it's the one people ignore. <b>Fit beats everything.</b> A ₹40,000 bike that fits you will be faster, more comfortable and more fun than a ₹2 lakh bike that doesn't. Every brand publishes a size chart by height; use it, then test-ride. Lesson two: <b>buy for the riding you'll actually do</b>, not the riding you dream of. If you'll ride to work and on weekend loops, a road-ish bike beats a downhill monster. Lesson three: <b>keep money aside</b>. Budget roughly ₹8,000 to ₹15,000 for a helmet, lights, pump, shorts and the basics. A bike you can't ride safely is a sculpture.</p>
+    <p>Roughly, in India in 2026, the money buys you this:</p>
+    <ul class="ticks">
+      <li><b>₹15,000 to ₹30,000</b>: a decent hybrid or a simple rigid bike from a real brand. An excellent first bike for fitness and commuting.</li>
+      <li><b>₹40,000 to ₹80,000</b>: an entry-level aluminium road or gravel bike with a proper groupset (Shimano Claris, Sora or Tiagra), or a real hardtail mountain bike with a working air fork. This is where most people who get hooked end up.</li>
+      <li><b>₹1 lakh to ₹2 lakh</b>: Shimano 105, hydraulic disc brakes, often a carbon frame. Wonderful, but each extra rupee buys less and less.</li>
+    </ul>
+    <p>Where to buy? A good <b>local bike shop</b> is worth paying a little more for: they'll size you properly, set the bike up, and fix it when it squeaks. Big sports chains are good value and let you test-ride. Second-hand bikes from riding-club groups can be bargains, but check for cracks (especially on carbon), a worn chain (chapter 20), wobbly wheels, and a bill, so you know it wasn't stolen. And whatever you buy, take it for a ride first. Ten minutes on a bike tells you more than ten hours of reviews.</p>
+  </div>
+  <figure class="fig" id="fig-finder">
+    <p class="fig-tab">Fig. 9 · Bike finder</p>
+    <h3 class="fig-h">Five questions to your first bike</h3>
+    <p class="fig-sub">Answer honestly. It's not about the bike you'd look best on.</p>
+    <div class="quiz" id="finder"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-fit" data-ch="Make it fit">
+  <div class="prose">
+    <p class="bib"><span>12</span></p>
+    <h2>Make it fit</h2>
+    <p class="dropcap">Most beginners ride with the saddle far too low. It feels safe, because your feet can touch the ground while you sit. But it makes your knees bend too much at the bottom of every stroke, which wastes power and, over a few hundred kilometres, makes your knees hurt in front. A saddle that's too high is just as bad the other way: your hips rock from side to side and the backs of your knees ache.</p>
+    <p>Here's the simple version of what a professional bike fitter does. In the early 1980s the French coach Cyrille Guimard worked out a formula for his rider Greg LeMond (later a three-time Tour de France winner), and it's still the best place to start. Stand barefoot against a wall with a hardback book pushed up firmly between your legs, like a saddle, and measure from the floor to the top of the book. That's your cycling inseam. Multiply it by <b>0.883</b>. The answer is the distance from the centre of the crank axle (the bottom bracket) to the top of the saddle, measured along the seat tube.</p>
+    <p>Then check it on the bike. Sit on the saddle, put your <b>heel</b> on the pedal at the very bottom of the stroke: your leg should be just straight. When you pedal normally, on the ball of your foot, that leaves a slight bend at the knee, about 25 to 35 degrees short of straight. Raise or lower the saddle a few millimetres at a time. Your body will tell you.</p>
+    <p>A few more fit rules that are worth knowing:</p>
+    <ul class="ticks">
+      <li><b>Keep the saddle level</b> to start with. Tilt it nose-down only slightly if it presses where you'd rather it didn't.</li>
+      <li><b>Reach</b>: with your hands on the bars, your elbows should be slightly bent and your shoulders relaxed, not locked straight. If you're stretched, a shorter stem fixes it cheaply.</li>
+      <li><b>Pain is information</b>. Front of the knee hurts: saddle too low or too far forward. Back of the knee: too high. Numb hands: too much weight on them, so bring the bars up or closer. Numbness where you sit: saddle tilt, width or the wrong shorts.</li>
+      <li>If you ride a lot, a <b>professional bike fit</b> costs less than a good set of wheels and does more for you.</li>
+    </ul>
+  </div>
+  <figure class="fig dark wide" id="fig-fit">
+    <p class="fig-tab">Fig. 10 · Fit lab</p>
+    <h3 class="fig-h">Set your saddle height</h3>
+    <p class="fig-sub">Enter your inseam for the LeMond starting point, then move the saddle and watch the knee at the bottom of the stroke. Aim for the green zone.</p>
+    <div class="fit-grid">
+      <div class="fit-view"><svg id="fit-svg" viewBox="-120 -980 1140 1120" role="img" aria-label="A rider on a bicycle, showing knee angle at the bottom of the pedal stroke"></svg></div>
+      <div class="fit-ctl">
+        <label>Your inseam <b id="fit-i">80</b> cm <input type="range" id="fit-ir" min="66" max="96" value="80"></label>
+        <p class="fit-start">LeMond start: <b id="fit-l">70.6</b> cm</p>
+        <label>Saddle height <b id="fit-s">70.6</b> cm <input type="range" id="fit-sr" min="55" max="90" step="0.5" value="70.6"></label>
+        <div class="fit-gauge"><div class="fg-bar"><span class="fg-low">too low</span><span class="fg-ok">sweet spot</span><span class="fg-high">too high</span><i id="fit-m"></i></div></div>
+        <p class="fit-verdict" id="fit-v" aria-live="polite"></p>
+        <button type="button" class="btn ghost" id="fit-reset">Snap to LeMond</button>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-kit" data-ch="The kit that matters">
+  <div class="prose">
+    <p class="bib"><span>13</span></p>
+    <h2>The kit that matters</h2>
+    <p class="dropcap">Cycling has a reputation for expensive costumes, and it's partly deserved. But most of the kit exists for a reason, and a few things matter far more than the rest.</p>
+    <p><b>A helmet</b> comes first, and it isn't optional. Buy one that's certified, fits snugly without wobbling, and sits level just above your eyebrows. Replace it after any crash where you hit your head, even if it looks fine; the foam inside is designed to crush once. <b>Lights</b> come second, and in India they matter even in daylight: a flashing red light on the back makes you visible to drivers hundreds of metres away, and most serious rides start before sunrise. Then <b>padded cycling shorts</b>, and here's a piece of lore every new rider learns the hard way: you wear them with <b>nothing underneath</b>. The pad (called a chamois, pronounced "shammy", because it was once made of chamois leather) is designed to sit against skin. Underwear adds seams exactly where you don't want them.</p>
+    <p>After that, the essentials for not getting stranded: a <b>spare tube, tyre levers and a mini pump</b> (or a CO₂ inflator) in a saddle bag, a <b>floor pump with a gauge</b> at home, a <b>bottle and cage</b>, <b>gloves</b> and <b>glasses</b> (Indian roads throw grit, insects and the occasional stone). A <b>jersey</b> is not just Lycra vanity: it has three pockets across the back, which is where cyclists keep a phone, a banana and a rain jacket, and it doesn't flap in the wind.</p>
+    <p>Later, you'll be tempted by <b>clipless pedals</b>, which (confusingly) are the ones you <i>clip into</i> with a cleat on your shoe. They're called clipless because they replaced old toe clips and straps. They make pedalling smoother and more powerful, and every single rider who switches to them falls over at least once, at a traffic light, in front of an audience, still attached to the bike. It's a rite of passage. Start with mountain-bike style pedals (Shimano's SPD), which are easier to get out of and come with shoes you can walk in.</p>
+  </div>
+  <figure class="fig" id="fig-kit">
+    <p class="fig-tab">Fig. 11 · Kit bag</p>
+    <h3 class="fig-h">Spend your first ₹15,000</h3>
+    <p class="fig-sub">Tick what you'd buy. The bag grades your choices: safety first, then comfort, then toys. Prices are rough Indian street prices.</p>
+    <div class="kit" id="kit"></div>
+    <div class="kit-sum" id="kit-sum" aria-live="polite"></div>
+  </figure>
+</section>
+
+<!-- ═════════ PART 4 ═════════ -->
+<section class="part" id="part-4" data-ch="Part 4 · Riding" data-part="4" style="--img:url(img/part5.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 4 · Climb 4 · Ghat de la Route <span class="cat">Cat 1</span></p>
+    <h2>Riding</h2>
+    <p>The skills nobody teaches you, how to survive Indian traffic, how to ride in a group without causing a pile-up, and how to eat so you don't run out of fuel.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-skills" data-ch="Skills nobody teaches you">
+  <div class="prose">
+    <p class="bib"><span>14</span></p>
+    <h2>Skills nobody teaches you</h2>
+    <p class="dropcap">Everyone learns to ride a bicycle as a child, and almost nobody is ever taught to ride one well. So here are the handful of skills that separate a confident rider from a nervous one. Each takes ten minutes to understand and a few weeks to make automatic.</p>
+    <p><b>Braking: the front brake is your real brake.</b> Most Indians grow up afraid of the front brake, because we've all heard of someone who squeezed it and went over the handlebars. But physics is clear. When you brake, your weight shifts forward onto the front wheel. The harder you brake, the more weight is on the front and the less on the back, until the back wheel barely touches the road and skids uselessly. The front wheel, pressed hard into the road, can do most of the stopping. Good riders use both brakes, with more on the front, squeezing progressively (not grabbing), with arms braced and hips pushed back. Practise it in an empty car park until it's boring. The chart below shows why it matters.</p>
+    <p><b>Cornering: look where you want to go.</b> Your bike goes where your eyes go. Stare at the pothole and you'll hit it; stare at the gap beside it and you'll ride through the gap. In a corner, look through the bend to where you're going to come out. Do your braking <i>before</i> the corner, while you're upright, not in it. Put your outside pedal down and press your weight onto it, and lean the bike more than your body.</p>
+    <p><b>Climbing: sit and spin.</b> Shift into an easy gear early, sit down, and keep your cadence up. Stand up on the pedals for short, steep bits or to stretch, but standing costs more energy. The secret of climbing, which every experienced rider will tell you, is to start slower than you think you need to. The climb is longer than it looks from the bottom.</p>
+    <p><b>Descending: relax.</b> Hands in the drops (the lower curve of a road handlebar), fingers covering the brakes, weight back, elbows and knees loose so the bike can move under you. Tense riders crash; loose riders float.</p>
+  </div>
+  <figure class="fig dark wide" id="fig-brakes">
+    <p class="fig-tab">Fig. 12 · Emergency stop</p>
+    <h3 class="fig-h">A child steps out 12 metres ahead</h3>
+    <p class="fig-sub">You're doing 25 km/h. Choose how you brake. The physics accounts for weight shifting forward: the rear wheel skids early, and the front can stop you hard until you'd tip over the bars.</p>
+    <div class="brk-view"><svg id="brk-svg" viewBox="0 0 900 220" role="img" aria-label="A bicycle braking towards an obstacle"></svg></div>
+    <div class="chips" id="brk-mode" role="radiogroup" aria-label="How you brake"></div>
+    <div class="ctl-row"><label>Speed <b id="brk-s">25</b> km/h <input type="range" id="brk-sr" min="10" max="40" value="25"></label><button type="button" class="btn" id="brk-go">Brake!</button></div>
+    <div class="readouts" id="brk-out"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-traffic" data-ch="Riding in Indian traffic">
+  <div class="prose">
+    <p class="bib"><span>15</span></p>
+    <h2>Riding in Indian traffic</h2>
+    <p class="dropcap">Let's be honest: Indian roads are not designed for bicycles. There are buses that swerve to the kerb without warning, autos that stop wherever a passenger waves, unmarked speed breakers, open drains, people driving the wrong way, cows, and dogs. Plenty of people ride in this traffic every day, though, and they survive by following a few rules.</p>
+    <ul class="ticks">
+      <li><b>Be seen.</b> Lights front and back, day and night. Bright colours. Most drivers who hit cyclists say they "didn't see him".</li>
+      <li><b>Be predictable.</b> Ride in a straight line. Don't weave in and out of parked cars, because each time you pop out you surprise someone. Signal before you turn.</li>
+      <li><b>Don't hug the gutter.</b> Ride about a metre from the edge, away from the gravel, glass and drain covers, and away from car doors opening. When the road is too narrow for a car to pass you safely, ride in the middle of the lane so nobody tries.</li>
+      <li><b>Watch the left.</b> Buses and autos pull left to stop. Pass them on the right, or wait.</li>
+      <li><b>Assume nobody has seen you</b>, especially at junctions. Make eye contact with drivers, and if you can't, slow down.</li>
+      <li><b>Ride early.</b> Most club rides in Indian cities leave between 5 and 6 a.m., and there's a reason: the roads are empty, the air is cool, and you're home before the city wakes up.</li>
+      <li><b>Dogs.</b> Dogs chase things that move. Don't kick, and don't try to outrun a determined dog uphill. Slow down, talk to it calmly, and if it keeps coming, stop and get off, keeping the bike between you. A dog that's chasing a bicycle often loses interest in a man standing still.</li>
+    </ul>
+    <p>When you ride with others, you also need a shared language of signals, because shouting doesn't carry and nobody can hear you behind a bus. Here are the essential ones.</p>
+  </div>
+  <figure class="fig" id="fig-signals">
+    <p class="fig-tab">Fig. 13 · Sign language</p>
+    <h3 class="fig-h">Hand signals every rider knows</h3>
+    <p class="fig-sub">Tap a card to see what it means and when to use it. India drives on the left, so these are mirrored from the American versions you'll see on YouTube.</p>
+    <div class="signals" id="signals"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-pack" data-ch="Riding with others">
+  <div class="prose">
+    <p class="bib"><span>16</span></p>
+    <h2>Riding with others</h2>
+    <p class="dropcap">Remember the whoosh that Vikram heard on JM Road, and how tightly the riders were packed? That isn't showing off. It's aerodynamics. A rider moving through the air leaves a pocket of slower, swirling air behind him, and a second rider sitting in that pocket a few centimetres off his back wheel has far less air to push through. This is <b>drafting</b>, and it's the single biggest reason cycling is a team sport.</p>
+    <p>How much does it help? A lot. Computer simulations and wind-tunnel tests by Bert Blocken's group at Eindhoven found that a rider directly behind another uses about a third less energy fighting the air. In the middle and back of a big professional peloton, a rider can face as little as 5 to 10 per cent of the air resistance he'd face riding alone. That's why a breakaway of five riders, sharing the work, is almost always caught by a peloton of 150: it's a race between five engines and a hundred and fifty. Strangely, the rider in front gains a tiny bit too, because the rider behind smooths out the turbulent wake that drags on him.</p>
+    <figure class="photo pair">
+      <img src="img/peloton.jpg" alt="A team in matching kit riding in a tight line at the front of the Tour de France peloton on a climb" width="1300" height="867" loading="lazy">
+      <img src="img/coppi.jpg" alt="Black and white photo of two Italian racers, Fausto Coppi and Gino Bartali, side by side in 1952" width="951" height="1300" loading="lazy">
+      <figcaption>A team riding in a line at the front of the 2024 Tour de France peloton, each rider sheltering the next; and Fausto Coppi and Gino Bartali, bitter rivals, in 1952, the year of the famous photograph of the two of them sharing a water bottle on a climb in the Tour. Italians still argue about who handed it to whom. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Riding a few centimetres from someone else's wheel at 35 km/h only works if everyone follows the same unwritten rules, and every club in the world teaches the same ones:</p>
+    <ul class="ticks">
+      <li><b>Hold your line.</b> No sudden swerves, no sudden braking. The rider behind you is trusting you with his face.</li>
+      <li><b>Never overlap wheels.</b> If your front wheel is beside the back wheel of the rider ahead and he moves sideways, he takes your front wheel away, and you go down. Stay directly behind, or clearly beside.</li>
+      <li><b>Point out the danger.</b> You can see the pothole; the rider behind you can't. Point at it.</li>
+      <li><b>Take your turn, smoothly.</b> When you come to the front, don't speed up. Keep the same speed, do your turn, then drift back.</li>
+      <li><b>Don't half-wheel.</b> Riding half a wheel ahead of your partner, so he keeps having to speed up to stay level, is the most annoying thing a cyclist can do. Everyone has a friend who does it.</li>
+      <li><b>Nobody gets dropped.</b> On a social ride, the group waits at the top of the hill. Today it's somebody else. One day it'll be you.</li>
+    </ul>
+  </div>
+  <figure class="fig dark wide" id="fig-draft">
+    <p class="fig-tab">Fig. 14 · The paceline</p>
+    <h3 class="fig-h">Same legs, more speed</h3>
+    <p class="fig-sub">Pick a group size. Riders take turns at the front for 30 seconds each. Compare how fast the group can go for the same effort per rider. Numbers are approximate, based on published wind-tunnel and simulation work.</p>
+    <div class="draft-view"><svg id="draft-svg" viewBox="0 0 900 200" role="img" aria-label="A line of cyclists rotating turns at the front"></svg></div>
+    <div class="ctl-row"><label>Riders <b id="dr-n">4</b> <input type="range" id="dr-nr" min="1" max="10" value="4"></label><label>Each rider's power <b id="dr-p">180</b> W <input type="range" id="dr-pr" min="100" max="300" step="10" value="180"></label></div>
+    <div class="readouts" id="dr-out"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-fuel" data-ch="Fuel, or the bonk">
+  <div class="prose">
+    <p class="bib"><span>17</span></p>
+    <h2>Fuel, or the bonk</h2>
+    <p class="dropcap">Somewhere around the 70th kilometre of his first long ride, Vikram met the bonk. One moment he was fine, chatting at the back of the group. The next, his legs turned to wet sand, his hands started shaking, his head went foggy, and he became quite sure that cycling was stupid, his friends were stupid, and he would sell the bike the moment he got home. A friend handed him two bananas and a packet of glucose biscuits. Fifteen minutes later he was laughing and back on the bike.</p>
+    <p>Here's what happened. Your muscles run mostly on a mixture of fat and a stored sugar called <b>glycogen</b>. You have an enormous amount of fat, enough for days, but your body can only burn it slowly. Glycogen burns fast, but you only store about 400 to 500 grams of it, in your muscles and liver: roughly 1,600 to 2,000 calories. Ride hard for 90 minutes or so without eating and you run out. Your brain, which runs on blood sugar, panics. Runners call it "hitting the wall". Cyclists call it the <b>bonk</b>, and everybody gets it once.</p>
+    <p>The rules for avoiding it are simple: <b>eat before you're hungry, and drink before you're thirsty</b>. For a ride under an hour, water is enough. For one to two and a half hours, aim for about 30 to 60 grams of carbohydrate an hour. For longer rides, 60 to 90 grams an hour, which is more than most people expect. In Indian heat you'll also sweat out a lot of salt, so drink something salty: nimbu pani with salt and sugar, coconut water, or ORS. And then there's the best part of any long ride, the <b>café stop</b>. Elsewhere it's an espresso and a cake; on an Indian club ride it's cutting chai, poha or idli at a highway <i>tapri</i> at 7 a.m., forty sweaty riders in Lycra, and the best breakfast of the week.</p>
+  </div>
+  <figure class="fig" id="fig-fuel">
+    <p class="fig-tab">Fig. 15 · Fuel planner</p>
+    <h3 class="fig-h">Pack your pockets</h3>
+    <p class="fig-sub">Set the ride. The planner tells you how much to eat and drink, in food you can actually buy at a petrol pump or a tapri.</p>
+    <div class="ctl-row wrap">
+      <label>Ride length <b id="fu-h">2.5</b> hours <input type="range" id="fu-hr" min="0.5" max="8" step="0.5" value="2.5"></label>
+      <label>Effort <b id="fu-e">steady</b> <input type="range" id="fu-er" min="0" max="2" value="1"></label>
+      <label>Temperature <b id="fu-t">30</b>°C <input type="range" id="fu-tr" min="15" max="42" value="30"></label>
+    </div>
+    <div class="fuel-out" id="fu-out" aria-live="polite"></div>
+  </figure>
+</section>
+
+<!-- ═════════ PART 5 ═════════ -->
+<section class="part" id="part-5" data-ch="Part 5 · Keep it alive" data-part="5" style="--img:url(img/repair.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 5 · Climb 5 · Côte du Garage <span class="cat">Cat 3</span></p>
+    <h2>Keep it alive</h2>
+    <p>A bicycle is the most fixable machine you will ever own. Ten minutes of care a week, one roadside repair you can do in your sleep, and an ear for the noises it makes when something's wrong.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-abc" data-ch="The ten-minute bike">
+  <div class="prose">
+    <p class="bib"><span>18</span></p>
+    <h2>The ten-minute bike</h2>
+    <p class="dropcap">Before every ride, good riders do a check that takes thirty seconds and is easy to remember, because it's literally the ABC. <b>A is for air</b>: squeeze the tyres, or better, check them with a pump gauge. Tyres lose air slowly through the rubber itself, so a tyre that was perfect last Sunday is soft this Sunday. <b>B is for brakes</b>: squeeze both levers; they should bite firmly well before the lever touches the handlebar. <b>C is for chain and cranks</b>: is the chain clean and oiled, do the cranks wobble side to side? Then the <b>quick check</b>: are the wheel quick-releases or axles done up tight? Finally, lift the bike a few centimetres and drop it. Anything that rattles is loose.</p>
+    <p>The other habit worth having is <b>keeping the chain clean</b>. In Indian dust, an oily chain becomes a black paste of oil and grit within a week, and that paste is grinding compound: it wears out the chain and sprockets like sandpaper. Wipe the chain with a rag after dusty or wet rides; every few hundred kilometres, clean it properly with a degreaser, then put one small drop of lube on each roller, spin the cranks, and <i>wipe off the extra</i>. The lube needs to be inside the chain, not on the outside collecting dirt. A clean chain is silent and fast. A noisy chain is asking for help.</p>
+    <p>And once a year, or every few thousand kilometres, take it to a good shop for a full service: bearings, cables, brake pads, wheel truing. Make friends with your mechanic. Bring him a box of sweets at Diwali. You'll be amazed how quickly your bike gets fixed.</p>
+  </div>
+  <figure class="fig wide" id="fig-abc">
+    <p class="fig-tab">Fig. 16 · Pre-ride check</p>
+    <h3 class="fig-h">Thirty seconds before every ride</h3>
+    <p class="fig-sub">Tap each glowing checkpoint on the bike to inspect it. Get them all and you're cleared to roll.</p>
+    <div class="abc-grid">
+      <div class="abc-view"><svg id="abc-svg" viewBox="-80 -830 1180 940" role="img" aria-label="A bicycle with checkpoints to inspect"></svg></div>
+      <div class="abc-list" id="abc-list" aria-live="polite"></div>
+    </div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-flat" data-ch="Fixing a flat">
+  <div class="prose">
+    <p class="bib"><span>19</span></p>
+    <h2>Fixing a flat</h2>
+    <p class="dropcap">You will get a puncture. On Indian roads you'll get quite a few: thorns from babul trees, shards of glass, and, the great Indian speciality, the tiny steel wires that shed from worn-out truck tyres and lie on every highway shoulder waiting for you. Every cyclist should be able to fix a flat by the side of the road in ten or fifteen minutes. It's not hard. It just has a few steps, and one of them most people skip.</p>
+    <p>The step people skip is <b>finding what caused it</b>. If you put a new tube into a tyre that still has a thorn stuck in it, you'll have a second flat in five minutes. Before you fit the new tube, run your fingers very carefully round the inside of the tyre (carefully: the thing that punctured your tube will happily puncture your finger), and look at the outside of the tyre for the culprit. The old tube can help: pump it up, find the hole, and it tells you roughly where on the tyre to look.</p>
+    <p>There's one other kind of flat worth knowing about, called a <b>pinch flat</b> or snakebite: two little parallel slits in the tube, like a snake bite. It happens when a tyre with too little air hits a pothole or a kerb hard, so the rim squashes the tube against the road. The cure is simple: keep your tyres properly pumped up. Many riders now use <b>tubeless</b> tyres, which have no tube to pinch and are filled with a liquid sealant that plugs small holes by itself, often before you even notice. On Indian roads full of thorns and wire, tubeless is a strong argument.</p>
+  </div>
+  <figure class="fig" id="fig-flat">
+    <p class="fig-tab">Fig. 17 · Roadside repair</p>
+    <h3 class="fig-h">Fix a flat in eight steps</h3>
+    <p class="fig-sub">Step through it once here, then practise once at home, on the balcony, with no time pressure. Your first real one will be easy.</p>
+    <div class="flat" id="flat"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-noise" data-ch="Noises and wear">
+  <div class="prose">
+    <p class="bib"><span>20</span></p>
+    <h2>Noises and wear</h2>
+    <p class="dropcap">A well-kept bicycle is almost silent. All you hear is the hiss of the tyres and the tick of the freewheel when you coast. So any other noise means something, and learning to read them is like a doctor learning to read a cough. A click on every turn of the pedals is different from a tick on every turn of the wheel, and both are different from a squeal when you brake. Most noises are cheap to fix if you catch them early.</p>
+    <p>And then there's the chain, which wears out in a sneaky way. People say a chain "stretches", but the steel doesn't stretch. What happens is that the pins and rollers in each of its hundred-odd links wear a tiny bit, so each link gets a fraction of a millimetre longer, and over the whole chain that adds up. A worn chain no longer fits the teeth of the sprockets properly, so it rides up on them and wears <i>them</i> into a new, wrong shape. Replace the chain in time and it costs you a chain. Leave it too long and you have to replace the chain, the cassette and maybe the chainrings, all at once. A chain checker tool costs a few hundred rupees and tells you in five seconds.</p>
+  </div>
+  <figure class="fig dark" id="fig-noise">
+    <p class="fig-tab">Fig. 18 · Bike doctor</p>
+    <h3 class="fig-h">What's that noise?</h3>
+    <p class="fig-sub">Pick when it happens and what it sounds like. Press play to hear a rough imitation, then get the diagnosis.</p>
+    <div class="noise" id="noise"></div>
+  </figure>
+  <figure class="fig" id="fig-chain">
+    <p class="fig-tab">Fig. 19 · Chain check</p>
+    <h3 class="fig-h">The chain that grew</h3>
+    <p class="fig-sub">Twelve links of a new chain measure exactly 12 inches (304.8 mm). Ride some kilometres on dusty roads and see how long the same twelve links get, and what it ends up costing you.</p>
+    <div class="chain-view"><svg id="chain-svg" viewBox="0 0 700 170" role="img" aria-label="Twelve chain links against a ruler"></svg></div>
+    <div class="ctl-row wrap"><label>Ridden <b id="ch-k">0</b> km <input type="range" id="ch-kr" min="0" max="9000" step="100" value="0"></label><label class="chk"><input type="checkbox" id="ch-care" checked> Cleaned and lubed regularly</label></div>
+    <div class="readouts" id="ch-out"></div>
+  </figure>
+</section>
+
+<!-- ═════════ PART 6 ═════════ -->
+<section class="part" id="part-6" data-ch="Part 6 · The culture" data-part="6" style="--img:url(img/part3.jpg)">
+  <div class="part-in">
+    <p class="part-n">Part 6 · Climb 6 · Finish at Sinhagad <span class="cat">Cat 1</span></p>
+    <h2>The culture</h2>
+    <p>The lingo, the legends, and the goals that get grown men out of bed at 4:30 on a Sunday.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-lingo" data-ch="Speak cyclist">
+  <div class="prose">
+    <p class="bib"><span>21</span></p>
+    <h2>Speak cyclist</h2>
+    <p class="dropcap">Every tribe has a language, and cycling's is borrowed from French, Italian, Flemish, racing and the internet, all at once. Half of it comes from the Tour de France, which began in 1903, when the newspaper <i>L'Auto</i> and its editor Henri Desgrange organised a race of about 2,400 kilometres in six stages to sell more papers. A chimney sweep called Maurice Garin won it. He won the next year too, until he and the other three top finishers were disqualified for, among other things, allegedly taking a train. Cycling has had colourful relationships with the rules ever since.</p>
+    <figure class="photo right">
+      <img src="img/garin.jpg" alt="Maurice Garin with a sash and moustache, holding his bicycle surrounded by men in hats, 1903" width="1300" height="1092" loading="lazy">
+      <figcaption>Maurice Garin, winner of the first Tour de France in 1903. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Then there's the modern lore. In 2009 a group of riders started a website called Velominati and wrote down, half seriously, "The Rules" of being a cyclist. Rule #12 is the one every cyclist's spouse knows: <i>the correct number of bikes to own is n+1</i>, where n is the number you currently own. (Rule #5 can't be printed here, but it roughly translates as "toughen up".) In 2010 a British market research firm coined the word MAMIL, for "middle-aged man in Lycra", and by 2015 it was in the Oxford English Dictionary. And a fitness app called Strava turned every hill in the world into a leaderboard, with a crown for whoever holds the fastest time, and gave cyclists a new proverb: <i>if it's not on Strava, it didn't happen</i>.</p>
+    <aside class="lore">
+      <p class="lore-h"><span>Lore check</span> Shaved legs</p>
+      <p><b class="v">Mostly tribal.</b> Racers say they shave their legs so that road rash is easier to clean and dress after a crash, and so that massages don't pull hair. Both are true. Wind-tunnel tests have even found a small aerodynamic gain. But for most club riders, the real reason is simpler: it's what cyclists do, like a uniform. Nobody will make you.</p>
+    </aside>
+  </div>
+  <figure class="fig wide" id="fig-lingo">
+    <p class="fig-tab">Fig. 20 · Phrasebook</p>
+    <h3 class="fig-h">Learn the lingo, then take the test</h3>
+    <p class="fig-sub">Flip the cards to learn twenty words you'll hear on your first group ride. Then see if you can survive the café-stop quiz.</p>
+    <div class="lingo" id="lingo"></div>
+    <div class="lquiz" id="lquiz"></div>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-goals" data-ch="Goals worth chasing">
+  <div class="prose">
+    <p class="bib"><span>22</span></p>
+    <h2>Goals worth chasing</h2>
+    <p class="dropcap">Cycling is unusual among sports because the goals are so personal and so far apart. Your first goal might be riding 20 kilometres without stopping. Somebody else in your club is training to ride 1,200 kilometres in under 90 hours. You'll both be welcome at the same chai stop.</p>
+    <p>For most new riders, the first big milestone is the <b>century</b>: 100 kilometres in a day. It sounds absurd when you start, and with a few months of steady riding, it isn't. Beyond that lies the world of <b>randonneuring</b>: long rides called brevets, ridden at your own pace but within a time limit, with checkpoints along the way. Audax India Randonneurs runs them all over the country: 200 kilometres in 13½ hours, 300 in 20, 400 in 27, and 600 in 40. Complete all four in one season and you're a <b>Super Randonneur</b>, and you've qualified to ride the oldest cycling event still running.</p>
+    <p>That event is <b>Paris–Brest–Paris</b>. It began in 1891 as a 1,200-kilometre race from Paris to the tip of Brittany and back, and the winner, Charles Terront, rode for about 71 hours without sleeping. Since 1931 it's been ridden by amateurs too, and today every four years thousands of riders from all over the world, including a large and growing contingent from India, try to finish it inside 90 hours.</p>
+    <figure class="photo pair">
+      <img src="img/terront.jpg" alt="A French newspaper cover showing Charles Terront on his bicycle" width="500" height="738" loading="lazy">
+      <img src="img/khardung.jpg" alt="A mountain bike leaning against a signboard on a high Himalayan pass in Ladakh" width="960" height="640" loading="lazy">
+      <figcaption>Charles Terront, winner of the first Paris–Brest–Paris in 1891, and a bike on a high pass in Ladakh, where many Indian riders head for the ultimate climb. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+    <p>Other riders chase height. Many Indian cyclists dream of riding from Manali to Leh and up to <b>Khardung La</b>. (A lore check: the famous signboard calls it the world's highest motorable pass, at 18,380 feet. Proper GPS surveys put it closer to 17,600 feet, and there are higher roads elsewhere in Ladakh. It's still an extraordinary climb.) Some chase an even stranger goal called <b>Everesting</b>: riding up and down a single hill, again and again, until you've climbed 8,848 metres, the height of Everest, in one ride. It began in 1994, when a man called George Mallory, grandson of the Everest mountaineer of the same name, rode up Mount Donna Buang in Australia eight times in a day as training.</p>
+    <p>And then there's the purest test in the sport: the <b>hour record</b>. One rider, one track, one hour, and how far can you go? Henri Desgrange, the man who founded the Tour, set the first recognised record in 1893: 35.325 kilometres. In 1972 the great Belgian Eddy Merckx, the "Cannibal", went to the thin air of Mexico City and rode 49.431 kilometres, then said it was the hardest ride of his life. In 2022 Filippo Ganna rode 56.792. In 2023 Vittoria Bussi became the first woman to pass 50. You can compare yourself below.</p>
+    <figure class="photo right">
+      <img src="img/merckx.jpg" alt="Eddy Merckx surrounded by officials and photographers after his hour record in Mexico City, 1972" width="500" height="349" loading="lazy">
+      <figcaption>Eddy Merckx after his hour record in Mexico City, 1972. <span class="cr">Wikimedia Commons</span></figcaption>
+    </figure>
+  </div>
+  <figure class="fig dark" id="fig-hour">
+    <p class="fig-tab">Fig. 21 · The hour</p>
+    <h3 class="fig-h">How far can you ride in sixty minutes?</h3>
+    <p class="fig-sub">Enter your best one-hour distance (or a guess) and see where you sit among the legends, starting with Karl Drais on his running machine.</p>
+    <div class="ctl-row"><label>Your hour <b id="hr-y">25</b> km <input type="range" id="hr-yr" min="5" max="50" step="0.5" value="25"></label></div>
+    <div class="hour" id="hour"></div>
+  </figure>
+  <figure class="fig wide" id="fig-plan">
+    <p class="fig-tab">Fig. 22 · Training plan</p>
+    <h3 class="fig-h">From the parking to your first 100 km in ten weeks</h3>
+    <p class="fig-sub">Three rides a week: two short, one long. Tick them off as you go; your progress is saved in this browser. Miss a week? Repeat it. Nobody's watching except Strava.</p>
+    <div class="plan" id="plan"></div>
+  </figure>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet finish" id="ch-end" data-ch="Sinhagad, 5:40 a.m.">
+  <div class="prose">
+    <p class="chap-n paint">Flamme rouge</p>
+    <h2>Sinhagad, 5:40 a.m.</h2>
+    <p class="dropcap">It's a Sunday in December 2026, and it's still dark when Vikram leaves the city. There are four of them, lights blinking red, rolling out past Khadakwasla with the reservoir black and flat on the right. Nobody talks much. At the foot of the ghat road up to Sinhagad fort, they nod to each other and settle in.</p>
+    <p>The lockdown bike is gone. He sold it to a schoolboy in his society, who rides it to tuition and has, wisely, removed the Spider-Man sticker. In its place is a ₹55,000 aluminium gravel bike, sized properly this time, its saddle set to his inseam times 0.883 and then nudged up four millimetres after his knees told him to. He's had three punctures this year and fixed all of them himself, one in the rain. He rode his first century in June. Last month he finished his first 200-kilometre brevet, in 11 hours and 20 minutes, and ate six bananas.</p>
+    <figure class="photo">
+      <img src="img/part6.jpg" alt="A bicycle resting on a quiet road in the hills near Sinhagad, with green slopes and a flat-topped ridge behind" width="591" height="444" loading="lazy">
+      <figcaption>A quiet morning in the hills near Sinhagad. <span class="cr">Photo: Brad Beaman</span></figcaption>
+    </figure>
+    <p>Halfway up, as the sky goes grey and then pink over the Sahyadris, he realises he's doing everything this article told you to do without thinking about it. He shifted down before the climb. He's sitting, spinning at a steady 80, and he started slower than he felt like. He's sipping before he's thirsty. When the gradient kicks up at the hairpins, he stands for a few strokes and sits back down. He's not the fastest of the four. He doesn't need to be. At the top they'll wait for each other, and then there will be <i>kanda bhaji</i> and hot tea at the fort, and the whole city spread out below in the haze, and then the long, glorious descent home.</p>
+    <p>What changed wasn't really the bike. It was everything this article has been about: knowing the machine, trusting it, fitting it to himself, riding it well, keeping it alive, and finding his people. Two hundred years ago a forestry official in Mannheim discovered that you can balance on two wheels in a line, as long as you keep moving. It's been true of bicycles ever since, and a few people have noticed it's true of more than bicycles.</p>
+    <blockquote class="pull">
+      <p>"Life is like riding a bicycle. To keep your balance you must keep moving."</p>
+      <cite>Albert Einstein, in a letter to his son Eduard, 5 February 1930 (as translated in Walter Isaacson's biography)</cite>
+    </blockquote>
+    <aside class="lore">
+      <p class="lore-h"><span>Lore check</span> Two famous bicycle quotes</p>
+      <p><b class="v">Einstein: real. Wells: probably not.</b> Einstein really did write something like this to his son Eduard, then 20 and struggling, in 1930; the wording varies by translation, and the viral versions that date it to 1900 are wrong. The other famous one ("every time I see an adult on a bicycle, I no longer despair for the future of the human race"), usually credited to H. G. Wells, has never been found in anything Wells wrote. The researchers at Quote Investigator traced it no further back than 1988, long after his death. He did, at least, say that cycle tracks would abound in Utopia.</p>
+    </aside>
+    <p>So go down to the parking. Pump up the tyres. If they go soft again, you now know exactly what to do.</p>
+    <p class="sign">See you at the chai stop.</p>
+  </div>
+</section>
+
+<!-- ═════════ SOURCES ═════════ -->
+<section class="sheet sources" id="sources" data-ch="Sources and credits">
+  <div class="prose">
+    <h2>Sources and further riding</h2>
+    <ul class="srcs">
+      <li>Karl Drais and the 1817 ride: DPMA (German Patent and Trade Mark Office), "200 years ago: the running machine"; Technoseum Mannheim; Cycling UK, "Draisienne 1817–2017"; Baden-Württemberg Ministry of Transport background paper on the bicycle jubilee (Tambora and horse feed).</li>
+      <li>Thomas Stevens: <i>Around the World on a Bicycle</i> (1887–88); Adventure Cycling Association; Porter &amp; Taylor, <i>World History Connected</i>.</li>
+      <li>Rover safety bicycle: Science Museum Group collection; road.cc, "Where it all began". Dunlop: Science Museum; National Museums NI.</li>
+      <li>Susan B. Anthony: interview with Nellie Bly, <i>New York World</i>, 2 February 1896.</li>
+      <li>Wright brothers: National Park Service, Dayton Aviation Heritage; The Henry Ford.</li>
+      <li>Hero Cycles: company history; <i>The Tribune</i>; <i>Business Standard</i>, "Hero celebrates 50 years" (2006).</li>
+      <li>Pune cycling share: Punekar News (2026) and UN-Habitat <i>Global Report on Human Settlements</i> 2013, Pune case study. Lockdown sales: AICMA figures reported by Business Today, October 2020.</li>
+      <li>Muralidharan, K. &amp; Prakash, N. (2017). Cycling to school: increasing secondary school enrollment for girls in India. <i>American Economic Journal: Applied Economics</i> (NBER WP 19305).</li>
+      <li>Bajaj Pune Grand Tour 2026: Free Press Journal; The Bridge; tuttobiciweb.</li>
+      <li>Wilson, S. S. (1973). Bicycle technology. <i>Scientific American</i>, 228(3), 81–91. Jobs's "bicycle for our minds": widely recorded interviews, 1980 onwards; Scientific American, 2025 redrawing of the chart.</li>
+      <li>Jones, D. E. H. (1970). The stability of the bicycle. <i>Physics Today</i>, 23(4). Kooijman, J. D. G. et al. (2011). A bicycle can be self-stable without gyroscopic or caster effects. <i>Science</i>, 332, 339–342. Meijaard, J. P. et al. (2007). Linearized dynamics equations for the balance and steer of a bicycle: a benchmark and review. <i>Proc. R. Soc. A</i>, 463, 1955–1982 (source of the simulation in Fig. 4).</li>
+      <li>Repack, Breezer and the Stumpjumper: Smithsonian National Museum of American History; Marin Museum of Bicycling; California State Parks.</li>
+      <li>Saddle height: LeMond, G. &amp; Gordis, K., <i>Greg LeMond's Complete Book of Bicycling</i> (1987); RoadBikeRider, "The LeMond formula".</li>
+      <li>Drafting: Blocken, B. et al. (2018). Aerodynamic drag in cycling pelotons. <i>Journal of Wind Engineering and Industrial Aerodynamics</i>; Blocken et al. (2013), aerodynamic interaction between two cyclists. Velo, "The best and most surprising places to get a draft".</li>
+      <li>Fuelling: Jeukendrup, A. (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. <i>Sports Medicine</i>, 44(S1).</li>
+      <li>Randonneuring and PBP: Audax Club Parisien; Audax UK, "History of Paris–Brest–Paris"; Randonneurs USA; Audax India Randonneurs.</li>
+      <li>Hour record: UCI; Cycling Weekly, "Hour Record timeline". Everesting: everesting.cc; Wikipedia. MAMIL: BBC News (2010), Oxford English Dictionary. Velominati, "The Rules".</li>
+      <li>Einstein letter: Quote Investigator (2015); Isaacson, W., <i>Einstein: His Life and Universe</i> (2007), p. 367. H. G. Wells misattribution: Quote Investigator (2022).</li>
+    </ul>
+    <h3>Image credits</h3>
+    <p class="credits-note">Photographs from Wikimedia Commons are used under their stated licences (public domain, CC BY or CC BY-SA); click through for authors and terms. Other photographs belong to their owners and are used here for a personal, non-commercial reading page.</p>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="brand" href="/lrn/"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <p>No. 31 · Bike Lore · Long readable notes, one hobby at a time.</p>
+  <a href="#top" class="top-link">Back to the start ↑</a>
+</footer>
+</body>
+</html>
