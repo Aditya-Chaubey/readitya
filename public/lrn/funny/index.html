@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tight Five: How to Be Funny, Witty and Fun to Be Around — lrn</title>
+<meta name="description" content="How to be funny and witty, and have a sense of humour people are drawn to: why we laugh, how jokes are built, timing, callbacks, wit in conversation, improv, banter, reading the room, what the attraction research says, and how to practise.">
+<link rel="icon" href="/lrn/_shared/mark.svg">
+<script>try{const t=localStorage.getItem('lrn-funny-theme');document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Yellowtail&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="funny.css">
+</head>
+<body>
+<header class="mast">
+  <a class="mast-l" href="/lrn/"><img src="/lrn/_shared/mark.svg" alt="" width="26" height="26"><b>lrn.</b></a>
+  <span class="mast-c">No.34 · Tight Five</span>
+  <span class="mast-r"><span id="mast-ch">Intro</span>
+    <button class="switch" id="theme" aria-label="Switch between light and dark mode" title="House lights"><span class="sw-plate"><span class="sw-tog"></span></span><span class="sw-lbl" id="sw-lbl">Lights down</span></button>
+    <button class="pill" id="mast-toc" type="button">Contents</button>
+  </span>
+</header>
+
+<section class="hero" id="hero">
+  <svg id="hero-svg" viewBox="0 0 1600 900" aria-label="Rohan at the microphone on a small comedy club stage, with an audience in the foreground"></svg>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="kicker">lrn · No. 34 · Character</p>
+    <h1><span class="h1a">Tight</span> <span class="h1b">Five</span></h1>
+    <p class="sub">How to be funny, witty and fun to be around</p>
+    <p class="dek">Where laughter comes from, how jokes are built, how to be quick in conversation, and the kind of sense of humour people are genuinely drawn to. Told through Rohan, a Pune accountant who signs up for his first open mic.</p>
+    <p class="byline">By Aditya Chaubey · December 2026 · 40 min · 17 interactives</p>
+    <button class="warm" id="warm" type="button"><span class="warm-dot"></span>Warm up with Rohan: pick his punchlines</button>
+  </div>
+  <div class="hero-ctl" id="hero-ctl" hidden>
+    <div class="ctl-top"><p class="hero-q" id="hero-setup-n">Bit 1 of 6 · pick the punchline:</p><button class="ctl-x" id="ctl-x" type="button" aria-label="Close the warm-up">✕</button></div>
+    <div class="hero-opts" id="hero-opts"></div>
+    <p class="hero-hint">In a comedy club, a "tight five" is a comic's best five minutes, with no flab. Help Rohan find his.</p>
+  </div>
+  <a class="cta" href="#c-intro">Start the set ↓</a>
+</section>
+
+<main>
+<section class="ch intro" data-ch="Intro" id="c-intro">
+  <p class="lede">Rohan is twenty-six, a chartered accountant in Pune, and he is fairly sure he is not funny. At parties he is the guy who laughs at everyone else's jokes and then, three hours later, in the auto home, thinks of the perfect comeback. When he tries to tell a story, it goes on too long and ends with "you had to be there". His friend Kabir, meanwhile, can make a whole table cry laughing by describing a traffic jam.</p>
+  <button class="mama" data-m="1"></button>
+  <p>Rohan assumes Kabir was born like that. He's mostly wrong. Some people do start with more natural playfulness, the way some people start with longer legs. But being funny is mostly a set of skills: noticing, exaggerating, timing, listening, and being brave enough to say the silly thing out loud. Comedians practise those skills for years. Very few of them were the funniest kid in school.</p>
+  <p>This guide is Rohan's crash course, and yours. It has five parts, like a comic's five-minute set:</p>
+  <ol class="setlist">
+    <li><b>Why we laugh.</b> Jesters, court wits and what scientists found when they followed people around listening for laughs.</li>
+    <li><b>How jokes work.</b> The machinery: setups, punchlines, the rule of three, specifics, timing and callbacks.</li>
+    <li><b>Wit.</b> Being funny live, in conversation, without a script: reframes, "yes, and", banter and reading the room.</li>
+    <li><b>Attractive funny.</b> What the research says about humour and attraction, and the difference between charming and try-hard.</li>
+    <li><b>Your tight five.</b> How to practise, every day, until it stops feeling like practice.</li>
+  </ol>
+  <p>First, a quick check-up. Not everyone's funny in the same way, and the fastest way to get funnier is to lean into the kind of funny you already are.</p>
+
+  <figure class="fig" id="fig-quiz">
+    <figcaption><span class="fn">Fig. 1</span> What kind of funny are you? Six quick questions. There are no wrong answers, only different styles.</figcaption>
+    <div class="quiz" id="quiz"></div>
+  </figure>
+</section>
+
+<div class="part" id="p1"><span class="pn">Part one</span><h2 class="pt">Why We Laugh</h2><p class="ptag">Jesters, court wits and the science of the giggle</p></div>
+
+<section class="ch" data-ch="Jesters and wits" id="c-lore">
+  <h2>A short history of funny people</h2>
+  <p>Every society that has left records has left jokes. The oldest one we can read is a Sumerian proverb from around 1900 BC, and it's a fart joke. Since then, the people who make others laugh have had an odd and special place: often low in status, sometimes very close to power, and allowed to say things nobody else could.</p>
+  <p>Medieval and Renaissance courts in Europe kept <b>fools and jesters</b>, some of them professional entertainers, some of them simply people the court found amusing. The best of them had licence to mock the king himself. An unsettling painting from around 1510, attributed to the Flemish artist Quentin Massys, shows a fool with a finger to his lips and the words <i>Mondeken toe</i>: "keep your little mouth shut". Even then, people knew that the joker's freedom had limits.</p>
+  <figure class="photo right"><img src="img/folly.jpg" alt="A painted fool in a hood with a rooster on his head, holding a finger to his lips" width="900" height="1143" loading="lazy"><figcaption><i>Allegory of Folly</i>, c. 1510, attributed to Quentin Massys. The words beside him say "keep your little mouth shut".</figcaption></figure>
+  <p>India has its own court wits, and they're more fun. <b>Birbal</b> was a real minister at the court of the Mughal emperor Akbar in the 16th century; the hundreds of Akbar–Birbal stories are mostly later folklore, but they share a shape. The emperor sets an impossible puzzle, the courtiers flounder, and Birbal solves it with a sideways bit of logic that makes everyone laugh. In the south, <b>Tenali Ramakrishna</b>, a poet at the Vijayanagara court of Krishnadevaraya, became the hero of a similar set of tales. Both are remembered less for jokes than for <em>wit</em>: the quick reframe that turns a trap into a punchline.</p>
+  <p>In 16th-century Italy, troupes of <b>commedia dell'arte</b> actors toured with stock characters (the servant Arlecchino, the miser Pantalone, the boastful Capitano) and no fixed script. They improvised scenes from a plot outline, dropping in rehearsed comic bits called <i>lazzi</i>. Four hundred years later, improv comedians still work the same way.</p>
+  <p>Then came the professional wits. <b>Oscar Wilde</b> built whole plays out of turned-around sentences. <b>Mark Twain</b> perfected the deadpan. In 1920s New York, a lunch group of writers at the Algonquin Hotel, the "Round Table", including Dorothy Parker and Alexander Woollcott, became famous simply for the things they said to each other over lunch. <b>P. G. Wodehouse</b> wrote ninety-odd books of silly, perfect sentences. And on screen, <b>Charlie Chaplin</b> and <b>Groucho Marx</b> showed two opposite routes to a laugh: one without words, one with nothing but.</p>
+
+  <figure class="fig" id="fig-hall">
+    <figcaption><span class="fn">Fig. 2</span> The hall of wits. Each of these people is famous for a different trick. Tap a card to flip it and see the move, and how you might use it at dinner.</figcaption>
+    <div class="hall" id="hall"></div>
+  </figure>
+  <figure class="photo wide"><img src="img/algonquin.gif" alt="Five members of the Algonquin Round Table posing in an archway, in 1920s clothes" width="760" height="712" loading="lazy"><figcaption>Algonquin Round Table regulars, around 1919: Art Samuels, Charles MacArthur, Harpo Marx, Dorothy Parker and Alexander Woollcott.</figcaption></figure>
+  <p>Notice that none of these tricks needs a microphone. Each one is something you could do at a chai stall. That's the theme of this whole guide: the techniques comedians use on stage are the same ones funny people use with their friends, just sharpened.</p>
+</section>
+
+<section class="ch" data-ch="Theories" id="c-why">
+  <h2>Why anything is funny</h2>
+  <p>Philosophers have argued about this for over two thousand years, and they have mostly landed on three big ideas. Each explains some jokes well and others badly.</p>
+  <div class="cards3">
+    <div class="card"><p class="card-k">Superiority</p><p>Thomas Hobbes, in 1651, called laughter a "sudden glory" at seeing someone else's weakness, or our own past foolishness. It explains why we laugh at a man slipping on a banana peel. It doesn't explain puns.</p></div>
+    <div class="card"><p class="card-k">Relief</p><p>Herbert Spencer and later Sigmund Freud saw laughter as nervous energy escaping: tension builds, then the joke lets it out. It explains why we laugh hardest at the forbidden and the awkward, and why funerals can produce helpless giggles.</p></div>
+    <div class="card"><p class="card-k">Incongruity</p><p>Immanuel Kant described laughter as "a strained expectation" suddenly turning to nothing. You expect one thing; you get another that still, somehow, makes sense. This is the theory most researchers now build on.</p></div>
+  </div>
+  <p>The incongruity idea got sharpened in the 1970s and 80s. The psychologist Jerry Suls described jokes as a two-step puzzle: the punchline surprises you (the incongruity), and then you work out how it fits (the resolution). The linguist Victor Raskin argued that a joke carries two different "scripts" at once, two ways of reading the same situation, and the punchline flips you from one to the other. And as the <a href="/lrn/easy/#c-play">calm-and-fun guide</a> explains, the benign violation theory adds a final condition: the surprise has to feel <em>safe</em>.</p>
+  <p>Put all that together and you get a working definition you can actually use: <b>funny is a safe surprise that makes sense a second later.</b> Keep that sentence in your pocket. Every technique in Part two is a different way of manufacturing one.</p>
+</section>
+
+<section class="ch" data-ch="Laughter is social" id="c-social">
+  <h2>Most laughter has nothing to do with jokes</h2>
+  <p>In the 1990s, the neuroscientist <b>Robert Provine</b> did something no philosopher had bothered to do. He and his students went out into malls, campuses and city streets and simply listened to people talking, noting down what was said just before someone laughed. They collected over 1,200 "laugh episodes".</p>
+  <p>What they found surprised everybody. Most of the lines that triggered laughter weren't funny at all. They were things like "I'll see you guys later," "It was nice meeting you too," and "Are you sure?" Formal jokes were rare. Laughter, Provine concluded, is mostly not a response to humour. It's a social signal: a way of saying <em>we're friends, we're relaxed, this is a good moment</em>.</p>
+  <p>He found three more things worth knowing:</p>
+  <ul class="facts">
+    <li><b>We laugh about 30 times more often with other people than alone.</b> Alone, people are more likely to smile or talk to themselves than to laugh.</li>
+    <li><b>Speakers laugh more than their listeners</b>, by around 46 percent in his samples. The person telling the story laughs along with it; that's normal, and it invites everyone else in.</li>
+    <li><b>Laughter punctuates speech.</b> People almost never laugh in the middle of a phrase. It lands at the pauses, like a comma or a full stop.</li>
+  </ul>
+
+  <figure class="fig" id="fig-spot">
+    <figcaption><span class="fn">Fig. 3</span> Spot the laugh. Rohan and his friends at the chai stall after work. Tap every line you think got a laugh, then press Reveal.</figcaption>
+    <div class="spot" id="spot"></div>
+    <div class="ctl-row"><button class="btn" id="spot-go">Reveal</button><span class="read" id="spot-read"></span></div>
+  </figure>
+
+  <p>Laughter is so social that people can hear friendship in it. In 2016, Gregory Bryant and a team of researchers played short clips of two people laughing together to 966 listeners in 24 societies, from Tanzanian hunter-gatherers to Dutch students. With just a second or two of audio, people could tell better than chance whether the laughers were old friends or strangers who had just met. Friends laugh differently: looser, more in sync, more spontaneous.</p>
+  <button class="mama" data-m="2"></button>
+  <p>This is the most freeing fact in the whole guide. <b>You don't need to be a joke machine to be fun.</b> Most of the laughter in your life will come from a warm, playful mood, a willingness to be silly and a genuine interest in the people around you. The craft in Part two makes you funnier. But the mood comes first.</p>
+</section>
+
+<div class="part" id="p2"><span class="pn">Part two</span><h2 class="pt">How Jokes Work</h2><p class="ptag">Setups, punchlines and the machinery underneath</p></div>
+
+<section class="ch" data-ch="Anatomy of a joke" id="c-anatomy">
+  <h2>The anatomy of a joke</h2>
+  <p>A joke has two parts. The <b>setup</b> leads you down one path and quietly gets you to assume something. The <b>punchline</b> reveals that there was a second path all along, and you were on the wrong one. The laugh is the moment you jump tracks.</p>
+  <p>Here's a famous one from the Marx Brothers film <i>Animal Crackers</i> (1930), which became public domain in 2026:</p>
+  <blockquote class="pull">"One morning I shot an elephant in my pajamas. How he got into my pajamas I'll never know."<cite>Groucho Marx</cite></blockquote>
+  <p>The first sentence gets you to assume <em>I</em> was wearing the pajamas. The second sentence reveals the other reading, the one the grammar allowed all along: the elephant was. The surprise is absurd but makes perfect sense a second later. Safe surprise, quick resolution, laugh.</p>
+  <figure class="photo right"><img src="img/groucho.jpg" alt="Groucho Marx in a tailcoat, crouching mid-stride with a cigar, surrounded by dancing chorus girls" width="960" height="625" loading="lazy"><figcaption>Groucho Marx in <i>Duck Soup</i> (1933). His jokes were built almost entirely from misdirection.</figcaption></figure>
+  <p>Comedians call the hidden assumption the <b>target assumption</b>, and the trick is making it feel natural. If your audience can see the second track coming, there's no jump, and no laugh. That's why jokes die when they're explained, and why a punchline you've heard before only gets a polite smile.</p>
+
+  <figure class="fig" id="fig-tracks">
+    <figcaption><span class="fn">Fig. 4</span> Two tracks. Step through each joke one beat at a time and watch where your brain goes. The top track is what you assume; the bottom is what was really happening.</figcaption>
+    <div class="tracks" id="tracks"></div>
+  </figure>
+  <p>You can find this shape everywhere, not just in jokes. "I've been married for ten years. Ten wonderful years. Then there's the other two." "My dad's a man of few words. Unfortunately, he says them constantly." Once you can see the two tracks, you start noticing chances to build them yourself.</p>
+</section>
+
+<section class="ch" data-ch="Punch it up" id="c-punch">
+  <h2>Punch it up: shorter, and the funny word last</h2>
+  <p>Comedy writers spend most of their time doing two things: cutting words and moving words. They're not being fussy. Both make the jump between tracks faster and sharper.</p>
+  <p><b>Cut everything that isn't needed.</b> Every extra word is a moment for your listener to get ahead of you, or get bored. "So the other day, I was, like, at my cousin's place and basically..." has burned three seconds before anything has happened.</p>
+  <p><b>Put the funny word at the very end.</b> The word that flips the track should be the last thing out of your mouth, so the laugh has a clean place to land. Remember Provine's punctuation effect: people laugh at pauses. If you say the funny word and then keep talking, you're talking over your own laugh. Compare "My gym is so far away that I've been driving there for six months and still haven't gone in" with "I've been going to the gym for six months. Mostly the car park."</p>
+  <p><b>Use concrete, sound-y words.</b> Words with hard consonants, the "k" and "p" sounds, tend to sound funnier than soft ones. Pickle is funnier than cucumber. Kanpur is funnier than Nashik. Nobody fully knows why, but comedians have sworn by it for a century. Sounds really do matter: in a 2016 study led by the psychologist Chris Westbury, people agreed remarkably well on which made-up nonsense words were funny ("snunkoople" did very well), and the less a word looked like a real one, the funnier it seemed.</p>
+
+  <figure class="fig" id="fig-punch">
+    <figcaption><span class="fn">Fig. 5</span> The punch-up desk. Here's a flabby joke. Apply each edit and watch it tighten. Which edit helps the most?</figcaption>
+    <div class="punch" id="punch"></div>
+  </figure>
+  <button class="mama" data-m="3"></button>
+</section>
+
+<section class="ch" data-ch="Rule of three" id="c-three">
+  <h2>The rule of three</h2>
+  <p>The single most reliable structure in comedy is the list of three. The first item sets a pattern. The second confirms it. The third breaks it.</p>
+  <p>"My uncle has three hobbies: gardening, cricket, and telling the neighbours what their children did wrong." Two items is too few to make a pattern; four is too many and the rhythm sags. Three is the smallest number that makes the brain think <em>ah, I see where this is going</em>, which is exactly when you can surprise it.</p>
+  <p>The trick is that the third item has to <em>belong</em> in the list in some way, just not the way the listener expected. A completely random third item ("gardening, cricket, and the moon") is merely odd. The best third items are true, and slightly too honest.</p>
+
+  <figure class="fig" id="fig-three">
+    <figcaption><span class="fn">Fig. 6</span> Build a three. Each list has a setup. Pick the third item that breaks the pattern best, then see how the audience took it.</figcaption>
+    <div class="three" id="three"></div>
+  </figure>
+</section>
+
+<section class="ch" data-ch="Specific and big" id="c-specific">
+  <h2>Be specific. Then exaggerate.</h2>
+  <p>"My uncle's car is old" is a fact. "My uncle drives a 2004 Maruti 800 with one working wiper and a cassette of Kishore Kumar hits stuck in the player since the Vajpayee government" is a picture. Pictures are funnier than facts because the listener's imagination does half the work, and because specific details signal that this really happened.</p>
+  <p>Specificity has a cousin: <b>exaggeration</b>, or hyperbole. Push something past what's true until it's obviously impossible, and the obviousness itself becomes the joke. The danger zone is the middle. If your exaggeration is believable ("the traffic took two hours"), people just think you're complaining. If it's clearly impossible ("the traffic was so bad I aged"), they know you're playing.</p>
+
+  <figure class="fig" id="fig-dials">
+    <figcaption><span class="fn">Fig. 7</span> The two dials. Rohan is complaining about his uncle's driving. Turn up specificity and exaggeration and watch the line change. Where does it get funny?</figcaption>
+    <div class="dials" id="dials"></div>
+  </figure>
+  <p>Notice the top-right corner isn't always the best. Maximum specific and maximum exaggerated can turn into a performance. The sweet spot is usually <b>very specific, moderately exaggerated</b>: real details, with one thing blown up.</p>
+  <button class="mama" data-m="4"></button>
+</section>
+
+<section class="ch" data-ch="Timing" id="c-timing">
+  <h2>Timing is a pause</h2>
+  <p>Ask comedians what timing means and most of them will talk about one thing: the <b>pause</b>. A tiny beat of silence just before the punchline gives the setup a moment to settle and lets the target assumption harden. Then the punchline breaks it. Too little pause and the punchline gets trampled. Too much and the room gets uncomfortable, and starts wondering if you forgot the ending.</p>
+  <p>Twain, who made his living on lecture tours, wrote about this in an 1895 essay, "How to Tell a Story". He said the pause was the most important feature of the whole business, and that if it's the wrong length, by even a fraction, the effect is lost. He also noted that the humorous storyteller tells it gravely, as if he doesn't know it's funny. That deadpan delivery is still the most reliable way to tell a story.</p>
+  <figure class="photo right"><img src="img/twain.jpg" alt="Mark Twain with white hair and moustache in a light suit" width="756" height="1061" loading="lazy"><figcaption>Mark Twain, photographed by A. F. Bradley in 1907. He treated the pause as a precision instrument.</figcaption></figure>
+
+  <figure class="fig" id="fig-pause">
+    <figcaption><span class="fn">Fig. 8</span> The pause. Set the length of the pause before the punchline, then press Play to hear the joke read aloud. The meter shows how a typical room might react. (Turn your sound on.)</figcaption>
+    <div class="pause" id="pause"></div>
+  </figure>
+  <p>The same applies in conversation. When you've got a funny line, don't rush it out the second there's a gap. Let the other person finish. Take a breath. Then say it, plainly, and stop talking. Stopping is half the joke.</p>
+</section>
+
+<section class="ch" data-ch="Callbacks" id="c-callback">
+  <h2>The callback</h2>
+  <p>A <b>callback</b> is a reference to something funny from earlier. It's the most powerful laugh in comedy, because it's a joke the listener is <em>in on</em>. Only people who were there get it, so it makes everyone who gets it feel like part of a club.</p>
+  <p>You've been the target of one already. Have you noticed Chintu Mama?</p>
+
+  <figure class="fig" id="fig-mama">
+    <figcaption><span class="fn">Fig. 9</span> Chintu Mama is Rohan's uncle, and he forwards everything. He's been popping up in the margins of this article since the start. How many of his forwards did you spot? Tap any you missed (scroll back up, they're still there).</figcaption>
+    <div class="mama-board" id="mama-board"></div>
+  </figure>
+
+  <p>That's a <b>running gag</b>: a repeated bit that gets funnier with each return, because the pattern itself becomes the joke. The third or fourth time Chintu Mama appears, you're not laughing at the forward, you're laughing because <em>of course</em> it's him again.</p>
+  <p>In conversation, callbacks are easy and devastating. Something funny happened an hour ago at dinner? Bring it back, lightly, in a new context. "Should we ask the waiter? He seemed confident about the paneer." A callback to the first date, on the fifth date, is one of the most romantic things you can say, because it says <em>I remember, and we have a history now.</em> Researchers who study couples' private language (pet names, made-up words, in-jokes) have found that having more of it tends to go with feeling closer.</p>
+  <div class="tips">
+    <p class="tips-h">Callback rules</p>
+    <ol>
+      <li><b>Wait.</b> A callback needs time to ripen. Ten minutes later is good. The next week is better.</li>
+      <li><b>Change the context.</b> The same line in a new situation is the whole trick.</li>
+      <li><b>Don't explain it.</b> If they don't get it, let it go. Explaining a callback turns an inside joke into an outside lecture.</li>
+      <li><b>Know when it's done.</b> Running gags have a natural lifespan. Three or four returns, then retire it.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="part" id="p3"><span class="pn">Part three</span><h2 class="pt">Wit</h2><p class="ptag">Being funny live, with no script</p></div>
+
+<section class="ch" data-ch="Reframes" id="c-wit">
+  <h2>Wit is a reframe</h2>
+  <p>Jokes are prepared. Wit is live. It's the line that comes out of the conversation itself, which is why it feels like magic: it couldn't have been written in advance. The Birbal stories, the Algonquin lunches and the best friend in your group chat all run on the same move. Somebody says something, and the witty person looks at it from an angle nobody else had considered.</p>
+  <p>Oscar Wilde was the master of the simplest version, the <b>inversion</b>: take a familiar idea and turn it around. In <i>Lady Windermere's Fan</i> (1892), a character says, "I can resist everything except temptation." In <i>The Importance of Being Earnest</i> (1895): "The truth is rarely pure and never simple." You expect a moral; you get its mirror image, and it's oddly truer.</p>
+  <figure class="photo right"><img src="img/wilde.jpg" alt="Oscar Wilde seated in a velvet jacket with long hair, photographed in 1882" width="900" height="1382" loading="lazy"><figcaption>Oscar Wilde, photographed by Napoleon Sarony in New York in 1882, during the lecture tour that made him famous in America.</figcaption></figure>
+  <p>There are a handful of these angles, and once you know them, you can practise them on anything. Here are six:</p>
+  <ul class="facts">
+    <li><b>Understatement.</b> Describe something huge as small. Your flat floods: "Bit of a damp week."</li>
+    <li><b>Overstatement.</b> Describe something small as huge. The canteen runs out of samosas: "Today we lost something precious."</li>
+    <li><b>Take it literally.</b> Answer the words, not the meaning. "Can you give me a hand?" "I need both, sorry."</li>
+    <li><b>The wrong expert.</b> Describe the situation as if you were a news anchor, a cricket commentator or a wildlife presenter.</li>
+    <li><b>Mock-formal.</b> Treat something trivial with enormous ceremony. "I'd like to formally lodge a complaint about this biscuit."</li>
+    <li><b>The analogy.</b> Compare it to something from a totally different world. Wodehouse built a career on similes like this.</li>
+  </ul>
+
+  <figure class="fig" id="fig-lens">
+    <figcaption><span class="fn">Fig. 10</span> The wit lenses. Pick a situation, then look at it through each lens. Same moment, six different funny lines. Which lens suits you?</figcaption>
+    <div class="lens" id="lens"></div>
+  </figure>
+  <p>The secret of wit is that most witty people aren't faster than you. They've just practised a few angles so often that they reach for them automatically. Pick one or two lenses that suit you, and try them in your head on everything that happens for a week. You'll start saying them out loud without meaning to.</p>
+</section>
+
+<section class="ch" data-ch="Yes, and" id="c-yesand">
+  <h2>"Yes, and": what improv teaches</h2>
+  <p>Improvised comedy has one central rule, usually summed up as <b>"yes, and"</b>. Whatever your scene partner says, you accept it as true (yes) and add something to it (and). If they say "Captain, the ship is sinking," you don't say "We're not on a ship." You say "Then grab the parrot, it knows the way to shore."</p>
+  <p>The idea comes from the teachers who built modern improv: Viola Spolin, whose <i>Improvisation for the Theater</i> (1963) grew from games she created for children, and Keith Johnstone, whose book <i>Impro</i> (1979) described every line in a scene as an "offer" that the other actor can accept or "block". Blocking kills scenes. Accepting builds them.</p>
+  <p>Conversation works the same way. When a friend makes a playful remark, you have three choices:</p>
+  <div class="cards3">
+    <div class="card"><p class="card-k">Block</p><p>"That's not even true." Accurate, maybe. Also the end of the fun.</p></div>
+    <div class="card"><p class="card-k">Yes, but</p><p>"Ha, yeah, but anyway..." Polite acknowledgement, then you change the subject. The bit dies quietly.</p></div>
+    <div class="card"><p class="card-k">Yes, and</p><p>You accept their silly idea and build on it. Now you're both playing, and the joke belongs to both of you.</p></div>
+  </div>
+
+  <figure class="fig" id="fig-yesand">
+    <figcaption><span class="fn">Fig. 11</span> The scene. Rohan's friend Neha starts a silly bit. Choose how he responds and watch the scene grow, or die.</figcaption>
+    <div class="yesand" id="yesand"></div>
+  </figure>
+  <p>"Yes, and" is the most underrated humour skill there is, because it doesn't require you to be the source of the funny. You just have to be a good partner. Many of the people everyone describes as "so much fun" aren't telling jokes at all. They're the ones who build on everybody else's.</p>
+</section>
+
+<section class="ch" data-ch="Banter" id="c-banter">
+  <h2>Banter is a rally</h2>
+  <p>Banter is playful back-and-forth: light teasing, mock arguments, silly challenges. Think of it as a friendly rally in table tennis. Nobody's trying to win the point. The fun is in keeping the ball in the air.</p>
+  <p>Which means the worst thing you can do in banter is smash. A brutal comeback that "wins" ends the rally, and often the mood. So does the opposite mistake: getting defensive and taking the tease seriously. The returns that keep a rally going are the ones that give the other person something to hit back:</p>
+  <ul class="facts">
+    <li><b>Agree and amplify.</b> She says you're always late. "Late? I'm early for tomorrow."</li>
+    <li><b>Playful misreading.</b> Deliberately take what she said as a compliment.</li>
+    <li><b>Turn it around, gently.</b> Return the tease with a smile, not a sting.</li>
+    <li><b>Sincere with a wink.</b> Sometimes the best return is honest, said lightly.</li>
+  </ul>
+
+  <figure class="fig" id="fig-banter">
+    <figcaption><span class="fn">Fig. 12</span> The rally. Rohan is on a second date with Ira, who likes to tease. She serves; you choose his return. How long can you keep the ball in play?</figcaption>
+    <div class="banter" id="banter"></div>
+  </figure>
+  <button class="mama" data-m="5"></button>
+</section>
+
+<section class="ch" data-ch="Reading the room" id="c-room">
+  <h2>Reading the room</h2>
+  <p>The same joke can kill at a friend's bachelor party and get you a meeting with HR on Monday. Funny people aren't just good at jokes; they're good at knowing <em>which</em> joke, for <em>whom</em>, and <em>when</em>. Comedians call this reading the room.</p>
+  <p>Three questions do most of the work:</p>
+  <ol class="rules">
+    <li><b>How well do these people know me?</b> The more trust, the more violation people can take. Strangers get gentle, observational humour. Best friends can take a roast.</li>
+    <li><b>What's the mood right now?</b> If someone just shared bad news, jokes about it are almost always a mistake, however clever. Wait until <em>they</em> joke about it first.</li>
+    <li><b>Who's the target?</b> Joking about the situation, or about yourself, is nearly always safe. Joking about someone in the room is risky. Joking about someone's identity, body or misfortune is a loss even when it gets a laugh.</li>
+  </ol>
+
+  <figure class="fig" id="fig-room">
+    <figcaption><span class="fn">Fig. 13</span> The room map. Rows are situations; columns are kinds of humour. Tap a square to see whether it tends to land, and why.</figcaption>
+    <div class="roommap" id="roommap"></div>
+  </figure>
+</section>
+
+<div class="part" id="p4"><span class="pn">Part four</span><h2 class="pt">Attractive Funny</h2><p class="ptag">Charming, not try-hard</p></div>
+
+<section class="ch" data-ch="The research" id="c-attract">
+  <h2>What the research says about humour and attraction</h2>
+  <p>"A good sense of humour" turns up on nearly every list of what people want in a partner. But it can mean two different things: being <em>funny</em> (producing humour) or <em>getting</em> humour (appreciating it). Researchers have found that the difference matters.</p>
+  <p>In a 2006 study, Eric Bressler, Rod Martin and Sigal Balshine at McMaster University in Canada asked people to choose between potential partners described as either funny or appreciative of humour. Women tended to prefer men who <b>produced</b> humour. Men tended to prefer women who were <b>receptive</b> to theirs. A later study found the same pattern. Put simply: on average, women are attracted to men who make them laugh, and men are attracted to women who laugh at their jokes.</p>
+  <p>Why would that be? One answer comes from the evolutionary psychologist Geoffrey Miller, who has argued that humour works partly as a display of intelligence and creativity, because it's hard to fake. In 2011, Gil Greengross and Miller tested 400 university students. They asked them to write funny captions for cartoons, had others rate the captions, and gave everyone intelligence tests. People with higher verbal intelligence wrote funnier captions, and people who wrote funnier captions reported more dating success.</p>
+  <p>But here's the part the internet usually leaves out. Being funny is not mainly about showing off. In studies of first meetings, humour makes people like each other more because it makes the conversation more <em>enjoyable</em>, and makes each person feel the other likes them. Shelly Treger, Susan Sprecher and Ralph Erber found exactly that in 2013. Jeffrey Hall's 2015 study found that what predicted a woman's romantic interest wasn't just a man trying to be funny; it was the two of them <b>laughing together</b>. And Laura Kurtz and Sara Algoe found in 2015 that couples who laughed together more during a conversation felt closer and more supported.</p>
+  <p>So the attractive sense of humour isn't a stand-up routine. It's a shared one.</p>
+
+  <figure class="fig" id="fig-sort">
+    <figcaption><span class="fn">Fig. 14</span> Charming or try-hard? Each card is something a guy might do on a date. Sort it, and see why.</figcaption>
+    <div class="sorter" id="sorter"></div>
+  </figure>
+</section>
+
+<section class="ch" data-ch="Make her funny" id="c-audience">
+  <h2>Be a great audience</h2>
+  <p>Here's the most useful sentence in this section: <b>people don't remember whether you were funny; they remember whether they had fun.</b> And one of the best ways to make someone have fun is to make them feel funny.</p>
+  <p>That means laughing, genuinely, when something amuses you. It means picking up her joke and running with it ("yes, and" again) instead of topping it with a better one. It means remembering her funny story from last week and calling back to it. The man who's always trying to get the next laugh is competing. The man who builds on hers is playing.</p>
+
+  <figure class="fig" id="fig-build">
+    <figcaption><span class="fn">Fig. 15</span> Top it or build it? Ira tells Rohan a funny story about her office. For each beat, pick his response and watch two meters: how funny he seems, and how much fun she's having.</figcaption>
+    <div class="build" id="build"></div>
+  </figure>
+
+  <h3>When not to be funny</h3>
+  <p>A sense of humour includes knowing when to put it away. If someone tells you something painful, the funny response is almost never the right one. If every serious question gets a joke, people start to suspect there's nobody home behind the jokes, that humour has become a shield. Rod Martin's research on humour styles found that using humour to deflect or hide tends to go with worse well-being, not better.</p>
+  <p>The most attractive version is someone who can be very silly <em>and</em> completely sincere, and can tell which moment needs which. A man who can make you laugh at a terrible day, then also sit with you when it's genuinely bad, is rare. Be him.</p>
+  <div class="tips">
+    <p class="tips-h">Humour that works on a date</p>
+    <ol>
+      <li><b>Observational beats prepared.</b> Joke about what's in front of you both: the menu, the music, the very serious waiter.</li>
+      <li><b>Laugh at yourself, lightly.</b> A bit of self-deprecation shows confidence. Constant self-deprecation sounds like you need reassurance.</li>
+      <li><b>Tease choices, never looks.</b> Her questionable taste in films: fair game. Her body, her family, her job: off limits.</li>
+      <li><b>Leave room.</b> Ask questions. The funniest material is usually in her answers.</li>
+      <li><b>Follow up with sincerity.</b> Funny gets you in the door. Being genuinely interested is what keeps you there.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="part" id="p5"><span class="pn">Part five</span><h2 class="pt">Your Tight Five</h2><p class="ptag">Practise until it stops feeling like practice</p></div>
+
+<section class="ch" data-ch="Practice" id="c-practice">
+  <h2>How to practise being funny</h2>
+  <p>Can a sense of humour actually be trained? The psychologist Paul McGhee thought so, and designed a programme called the <b>7 Humor Habits</b>: a step-by-step course that starts with simply surrounding yourself with humour, then moves on to playfulness, telling jokes, finding humour in everyday life, laughing at yourself and finally using humour under stress. Researchers including Willibald Ruch in Zurich have since tested it with groups of adults. People who went through the training rated their own sense of humour as higher, and in some studies reported feeling more cheerful and satisfied with life.</p>
+  <p>Comedians practise in a less scientific way, but the core is the same: notice more, write it down, try it out, keep what works. Here's how to start:</p>
+  <ol class="rules">
+    <li><b>Keep a funny notebook.</b> Every comedian has one. Whenever something strikes you as odd, absurd or annoying, write it down. Annoyances are gold; most observational comedy is just complaining, done well.</li>
+    <li><b>Consume more comedy, actively.</b> Watch stand-up and ask: what was the setup? Where was the target assumption? Why did that get a laugh? Read Wodehouse. Notice which comedians you love, and why.</li>
+    <li><b>Do one silly thing a day.</b> Playfulness is a muscle. Narrate your commute like a nature documentary. Answer the phone in a terrible accent (with people who know you).</li>
+    <li><b>Tell a story twice.</b> If a story got a laugh, tell it again to someone else, tighter. Cut the boring bits. Move the funny word to the end.</li>
+    <li><b>Take an improv class.</b> Many cities in India now have improv groups that run beginner workshops. Nothing teaches "yes, and" faster.</li>
+  </ol>
+
+  <figure class="fig" id="fig-gym">
+    <figcaption><span class="fn">Fig. 16</span> The funny gym. Twenty-one small drills, one a day. Tick them off as you go; your progress is saved on this device. Below, a notebook for your own observations.</figcaption>
+    <div class="gym" id="gym"></div>
+    <div class="notebook" id="notebook"></div>
+  </figure>
+</section>
+
+<section class="ch end" data-ch="Curtain" id="c-end">
+  <h2>Curtain</h2>
+  <p>Six months later, Rohan is still a chartered accountant. He has not quit his job to do stand-up, which is good, because his tight five is still more of a loose three. But something has shifted. He notices things. He has a notebook full of observations about Pune traffic, his office's coffee machine and, inevitably, Chintu Mama. He's stopped trying to win conversations and started playing them. Last weekend, at a friend's birthday, he told the story about his uncle's Maruti, and the table laughed so hard Kabir had to put down his drink.</p>
+  <p>He's not the funniest guy in the room. He doesn't need to be. He's the guy people have fun with, and that turns out to be the thing people were looking for all along.</p>
+  <p>Twain once wrote that the secret source of humour is not joy but sorrow, and that there is no humour in heaven. Maybe. But down here, where the traffic is terrible and the uncles forward everything, it helps an awful lot.</p>
+  <button class="mama" data-m="6"></button>
+</section>
+
+<section class="ch sources" data-ch="Sources" id="c-src">
+  <h2>Sources and further reading</h2>
+  <ul class="src-list">
+    <li>Provine, R. R. (2000). <i>Laughter: A Scientific Investigation</i>. Viking; and Provine, R. R. (1993). Laughter punctuates speech. <i>Ethology</i>, 95(4), 291–298.</li>
+    <li>Provine, R. R. (2000). The science of laughter. <i>Psychology Today</i>, November 2000.</li>
+    <li>Bryant, G. A., Fessler, D. M. T., Fusaroli, R., et al. (2016). Detecting affiliation in colaughter across 24 societies. <i>PNAS</i>, 113(17), 4682–4687.</li>
+    <li>Hobbes, T. (1651). <i>Leviathan</i>, ch. 6; Kant, I. (1790). <i>Critique of Judgment</i>, §54; Spencer, H. (1860). The physiology of laughter. <i>Macmillan's Magazine</i>.</li>
+    <li>Suls, J. M. (1972). A two-stage model for the appreciation of jokes and cartoons. In J. Goldstein &amp; P. McGhee (Eds.), <i>The Psychology of Humor</i>. Academic Press.</li>
+    <li>Raskin, V. (1985). <i>Semantic Mechanisms of Humor</i>. Reidel.</li>
+    <li>McGraw, A. P., &amp; Warren, C. (2010). Benign violations: Making immoral behavior funny. <i>Psychological Science</i>, 21(8), 1141–1149.</li>
+    <li>Westbury, C., Shaoul, C., Moroschan, G., &amp; Ramscar, M. (2016). Telling the world's least funny jokes: On the quantification of humor as entropy. <i>Journal of Memory and Language</i>, 86, 141–156.</li>
+    <li>Twain, M. (1895). How to tell a story. Collected in <i>How to Tell a Story and Other Essays</i> (1897); and <i>Following the Equator</i> (1897), on humour and sorrow.</li>
+    <li>Bell, R. A., Buerkel-Rothfuss, N. L., &amp; Gore, K. E. (1987). "Did you bring the yarmulke for the cabbage patch kid?" The idiomatic communication of young lovers. <i>Human Communication Research</i>, 14(1), 47–67.</li>
+    <li>Spolin, V. (1963). <i>Improvisation for the Theater</i>. Northwestern University Press; Johnstone, K. (1979). <i>Impro: Improvisation and the Theatre</i>. Faber.</li>
+    <li>Bressler, E. R., Martin, R. A., &amp; Balshine, S. (2006). Production and appreciation of humor as sexually selected traits. <i>Evolution and Human Behavior</i>, 27, 121–130.</li>
+    <li>Greengross, G., &amp; Miller, G. (2011). Humor ability reveals intelligence, predicts mating success, and is higher in males. <i>Intelligence</i>, 39, 188–192.</li>
+    <li>Treger, S., Sprecher, S., &amp; Erber, R. (2013). Laughing and liking: Exploring the interpersonal effects of humor use in initial social interactions. <i>European Journal of Social Psychology</i>, 43, 532–543.</li>
+    <li>Hall, J. A. (2015). Sexual selection and humor in courtship: A case for warmth and extroversion. <i>Evolutionary Psychology</i>, 13(3).</li>
+    <li>Kurtz, L. E., &amp; Algoe, S. B. (2015). Putting laughter in context: Shared laughter as behavioral indicator of relationship well-being. <i>Personal Relationships</i>, 22(4), 573–590.</li>
+    <li>Martin, R. A., Puhlik-Doris, P., Larsen, G., Gray, J., &amp; Weir, K. (2003). Individual differences in uses of humor and their relation to psychological well-being. <i>Journal of Research in Personality</i>, 37, 48–75.</li>
+    <li>McGhee, P. E. (2010). <i>Humor as Survival Training for a Stressed-Out World: The 7 Humor Habits Program</i>. AuthorHouse; Ruch, W., Hofmann, J., Rusch, S., &amp; Stolz, H. (2018). Training the sense of humor with the 7 Humor Habits Program and satisfaction with life. <i>HUMOR</i>, 31(2), 287–309.</li>
+  </ul>
+  <p class="credits"><b>Pictures</b> (Wikimedia Commons, all public domain): <i>Allegory of Folly</i>, attributed to Quentin Massys · Algonquin Round Table, c. 1919 · Groucho Marx in <i>Duck Soup</i>, Paramount, 1933 · Mark Twain by A. F. Bradley, 1907 · Oscar Wilde by Napoleon Sarony, 1882 · Charlie Chaplin, c. 1916 · P. G. Wodehouse, early 1900s · Jacques Callot, <i>Balli di Sfessania</i>, c. 1621. All illustrations are original. Jokes not credited to someone else were written for this guide.</p>
+  <p class="credits">Related on lrn: <a href="/lrn/easy/">Easy Does It</a> (how to be calm and fun) · <a href="/lrn/conversation/">Good Company</a> (the art of conversation) · <a href="/lrn/calm/">Still Water</a>.</p>
+</section>
+</main>
+
+<button class="micbtn" id="micbtn" aria-label="Set list and progress"><svg viewBox="0 0 64 64" id="mic-svg"></svg><span class="mic-pc" id="mic-pc">0%</span></button>
+<nav class="drawer" id="drawer" hidden><p class="dr-h">Tonight's set list <button id="dr-x" aria-label="Close">×</button></p><ol id="dr-list"></ol><p class="dr-mama" id="dr-mama"></p></nav>
+<div class="toast" id="toast"></div>
+
+<script src="funny.js"></script>
+<script src="ffigs.js"></script>
+</body>
+</html>

@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'funny',
+    title: 'Tight Five: How to Be Funny, Witty and Fun to Be Around',
+    deck: 'Jesters, Birbal and the Algonquin wits, why most laughter has nothing to do with jokes, the two tracks inside every joke, punch words, the rule of three, specifics, the pause, callbacks and a running gag, wit lenses, "yes, and", banter as a rally, reading the room, what attraction research says about humour, and a 21-day funny gym. With a lights-down mode.',
+    topic: 'Character',
+    date: '2026-12-03',
+    minutes: 40,
+    interactives: 17,
+    cover: '/lrn/_covers/funny.svg',
+    bg: '#13101a',
+    fg: '#f1e8da',
+    accent: '#ff6fae',
+  },
+  {
     slug: 'easy',
     title: 'Easy Does It: How to Be a Calm, Fun Man',
     deck: 'Itutu, sprezzatura and Lester Young\'s "I\'m cool", why bottling it up and blowing up both backfire, the thermostat in a tense room, the volume knob between feeling and outburst, play and the funny zone, teasing without being a jerk, what women actually rank highest, needy versus easy over text, secure attachment, and five fights a calm boyfriend handles well.',
