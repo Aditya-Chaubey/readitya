@@ -90,7 +90,7 @@ function sidSVG(cx, top, o = {}) {
   const CX = 1120, TOP = 360, WY = TOP + 340;
   const b = [];
   b.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a55"/><stop offset=".45" stop-color="#f4b35f"/><stop offset=".75" stop-color="#fbd38a"/><stop offset="1" stop-color="#fde6b0"/></linearGradient><radialGradient id="hsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".6" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffd06a"/></radialGradient><radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0" stop-opacity=".8"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient><pattern id="brick" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 40h80M0 20h80M40 0v20M0 20v20M80 20v20" stroke="#a9502f" stroke-width="2.5" opacity=".45"/></pattern></defs>`);
-  b.push(`<rect width="1600" height="900" fill="url(#hsky)"/>`);
+  b.push(`<rect x="-1200" width="4000" height="900" fill="url(#hsky)"/>`);
   b.push(`<circle cx="640" cy="560" r="330" fill="url(#hglow)"/><circle cx="640" cy="580" r="120" fill="url(#hsun)"/>`);
   // clouds
   b.push(`<g fill="#fff3d6" opacity=".55"><path d="M180 250q20 -40 70 -30q30 -30 70 0q50 -6 50 30z"/><path d="M1240 180q16 -30 56 -24q26 -26 60 0q40 -4 40 24z"/><path d="M820 300q14 -24 44 -18q22 -20 48 0q32 -4 32 18z"/></g>`);
@@ -98,25 +98,25 @@ function sidSVG(cx, top, o = {}) {
   b.push(`<g stroke="#5b3a2e" stroke-width="4" fill="none" stroke-linecap="round" id="birds"><path d="M760 360q12 -10 24 0q12 -10 24 0"/><path d="M820 330q9 -8 18 0q9 -8 18 0"/><path d="M700 400q8 -7 16 0q8 -7 16 0"/></g>`);
   // far skyline (plum) and near skyline (rose-brown)
   const far = [[0, 560], [60, 560], [60, 500], [120, 500], [120, 470], [170, 470], [170, 530], [230, 530], [230, 440], [260, 420], [290, 440], [290, 520], [380, 520], [380, 480], [440, 480], [440, 540], [520, 540], [520, 600], [760, 600], [760, 520], [820, 520], [820, 450], [870, 450], [870, 500], [960, 500], [960, 420], [1010, 420], [1010, 470], [1100, 470], [1100, 520], [1180, 520], [1180, 400], [1240, 400], [1240, 460], [1330, 460], [1330, 510], [1420, 510], [1420, 440], [1480, 440], [1480, 530], [1600, 530], [1600, 720], [0, 720]];
-  b.push(`<path d="M${far.map(p => p.join(' ')).join('L')}Z" fill="#c9756b" opacity=".75"/>`);
+  const farD = far.map(p => p.join(' ')).join('L'); b.push([-1600, 0, 1600].map(dx => `<path transform="translate(${dx} 0)" d="M${farD}Z" fill="#c9756b" opacity=".75"/>`).join(''));
   const near = [[0, 640], [90, 640], [90, 570], [110, 570], [110, 550], [150, 550], [150, 570], [200, 570], [200, 610], [300, 610], [300, 560], [330, 540], [360, 560], [360, 620], [470, 620], [470, 590], [560, 590], [560, 640], [700, 640], [700, 600], [800, 600], [800, 560], [820, 560], [820, 545], [860, 545], [860, 560], [900, 560], [900, 620], [1010, 620], [1010, 580], [1090, 580], [1090, 630], [1240, 630], [1240, 570], [1270, 570], [1270, 555], [1310, 555], [1310, 570], [1350, 570], [1350, 610], [1460, 610], [1460, 580], [1600, 580], [1600, 720], [0, 720]];
-  b.push(`<path d="M${near.map(p => p.join(' ')).join('L')}Z" fill="#8f4a4a"/>`);
+  const nearD = near.map(p => p.join(' ')).join('L'); b.push([-1600, 0, 1600].map(dx => `<path transform="translate(${dx} 0)" d="M${nearD}Z" fill="#8f4a4a"/>`).join(''));
   // windows twinkle
-  let win = ''; for (let i = 0; i < 46; i++) { const x = (i * 97 + 31) % 1560 + 10, y = 600 + (i * 53) % 90; win += `<rect x="${x}" y="${y}" width="9" height="12" rx="1.5" fill="#ffd37a" opacity="${(.35 + (i % 4) * .15).toFixed(2)}" class="${i % 5 ? '' : 'tw'}"/>`; }
+  let win = ''; for (let i = 0; i < 120; i++) { const x = (i * 97 + 31) % 4000 - 1200, y = 600 + (i * 53) % 90; win += `<rect x="${x}" y="${y}" width="9" height="12" rx="1.5" fill="#ffd37a" opacity="${(.35 + (i % 4) * .15).toFixed(2)}" class="${i % 5 ? '' : 'tw'}"/>`; }
   b.push(`<g>${win}</g>`);
   // palms
   const palm = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#6e3a3f"><path d="M-6 0q10 -120 4 -230l8 0q10 110 -2 230z"/><path d="M0 -230q-60 -20 -110 20q50 -40 110 -10zM0 -230q60 -24 116 14q-56 -34 -110 -4zM0 -232q-30 -50 -90 -60q56 20 84 64zM0 -232q34 -50 96 -56q-58 18 -88 60zM0 -230q-10 -60 0 -100q4 50 6 100z"/></g>`;
-  b.push(palm(160, 640, .9), palm(1500, 610, .75));
+  b.push(palm(-420, 620, .8), palm(160, 640, .9), palm(1500, 610, .75), palm(2150, 630, .85));
   // string lights
-  let bulbs = ''; for (let i = 0; i <= 18; i++) { const t = i / 18, x = -20 + t * 1640, y = 70 + Math.sin(t * Math.PI) * 90 + Math.sin(t * Math.PI * 4) * 14; bulbs += `<path d="M${x.toFixed(0)} ${(y - 4).toFixed(0)}v10" stroke="#3b2a22" stroke-width="3"/><circle cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" r="9" fill="#fff1b8" stroke="#3b2a22" stroke-width="2.5" class="bulb" style="animation-delay:${(i * .37 % 2).toFixed(2)}s"/>`; }
-  let wire = 'M-20 70'; for (let i = 1; i <= 36; i++) { const t = i / 36, x = -20 + t * 1640, y = 70 + Math.sin(t * Math.PI) * 90 + Math.sin(t * Math.PI * 4) * 14; wire += `L${x.toFixed(0)} ${(y - 4).toFixed(0)}`; }
+  let bulbs = ''; for (let i = -18; i <= 36; i++) { const t = i / 18, x = -20 + t * 1640, y = 70 + Math.abs(Math.sin(t * Math.PI)) * 90 + Math.sin(t * Math.PI * 4) * 14; bulbs += `<path d="M${x.toFixed(0)} ${(y - 4).toFixed(0)}v10" stroke="#3b2a22" stroke-width="3"/><circle cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" r="9" fill="#fff1b8" stroke="#3b2a22" stroke-width="2.5" class="bulb" style="animation-delay:${(i * .37 % 2).toFixed(2)}s"/>`; }
+  let wire = 'M-1660 70'; for (let i = -35; i <= 72; i++) { const t = i / 36, x = -20 + t * 1640, y = 70 + Math.abs(Math.sin(t * Math.PI)) * 90 + Math.sin(t * Math.PI * 4) * 14; wire += `L${x.toFixed(0)} ${(y - 4).toFixed(0)}`; }
   b.push(`<path d="${wire}" stroke="#3b2a22" stroke-width="3" fill="none"/>${bulbs}`);
   // thermometer (Sid's temperature)
   b.push(`<g id="thermo" transform="translate(1380 420)"><rect x="-22" y="-10" width="44" height="236" rx="22" fill="#fff8ea" stroke="${OUT}" stroke-width="5"/><rect id="th-fill" x="-11" y="150" width="22" height="60" rx="11" fill="#8fb39a"/><circle cx="0" cy="226" r="30" fill="#8fb39a" stroke="${OUT}" stroke-width="5" id="th-bulb"/><path d="M14 30h8M14 70h8M14 110h8M14 150h8" stroke="${OUT}" stroke-width="3"/><text x="0" y="-26" text-anchor="middle" font-family="DM Mono" font-size="20" font-weight="500" fill="#3a1f12">Sid °</text></g>`);
   // Sid
   b.push(`<g id="sid">${sidSVG(CX, TOP)}</g>`);
   // wall
-  b.push(`<rect x="-10" y="${WY}" width="1620" height="${900 - WY + 10}" fill="#c96a46"/><rect x="-10" y="${WY}" width="1620" height="${900 - WY + 10}" fill="url(#brick)"/><rect x="-10" y="${WY - 18}" width="1620" height="34" rx="6" fill="#e48d5f" stroke="${OUT}" stroke-width="5"/>`);
+  b.push(`<rect x="-1200" y="${WY}" width="4000" height="${900 - WY + 10}" fill="#c96a46"/><rect x="-1200" y="${WY}" width="4000" height="${900 - WY + 10}" fill="url(#brick)"/><rect x="-1200" y="${WY - 18}" width="4000" height="34" rx="6" fill="#e48d5f" stroke="${OUT}" stroke-width="5"/>`);
   // plant pot on wall
   b.push(`<g transform="translate(1500 ${WY - 18})"><path d="M-46 0l8 -70h76l8 70z" fill="#a8452a" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/><rect x="-46" y="-80" width="92" height="16" rx="5" fill="#c4583a" stroke="${OUT}" stroke-width="5"/><g fill="#6f9a6b" stroke="${OUT}" stroke-width="4"><path d="M0 -84q-50 -40 -60 -110q40 30 60 110z"/><path d="M0 -84q40 -60 30 -140q-40 50 -30 140z"/><path d="M0 -84q50 -20 80 -80q-60 10 -80 80z"/></g></g>`);
   // overlay layers
@@ -126,7 +126,14 @@ function sidSVG(cx, top, o = {}) {
   st.textContent = `.bulb{animation:gl 2.6s ease-in-out infinite alternate}@keyframes gl{from{fill:#fff1b8}to{fill:#ffd36a}}.tw{animation:tw 3s steps(2) infinite}@keyframes tw{50%{opacity:.15}}#birds{animation:fly 30s linear infinite}@keyframes fly{from{transform:translate(-300px,0)}to{transform:translate(900px,-120px)}}.sid-shake{animation:shk .12s linear 6}@keyframes shk{25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}#sid .sid-body{transform-origin:${CX}px ${WY}px;animation:br 4.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.012,1.018)}}#sid #sid-steam{animation:stm 3s ease-in-out infinite}@keyframes stm{50%{transform:translateY(-8px);opacity:.3}}.skin{transition:fill .5s}#th-fill{transition:y .7s cubic-bezier(.3,1.3,.5,1),height .7s cubic-bezier(.3,1.3,.5,1),fill .5s}#th-bulb{transition:fill .5s}#hcard,#hbub{transition:opacity .3s}.puff{animation:puff 1.4s ease-out forwards}@keyframes puff{to{transform:translate(var(--x),-120px) scale(1.8);opacity:0}}.rdrop{animation:dr .7s linear infinite}@keyframes dr{to{transform:translateY(900px)}}`;
   document.head.appendChild(st);
 
-  const fitHero = () => { if (innerWidth < 820) { svg.setAttribute('viewBox', '750 150 760 570'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); } else { svg.setAttribute('viewBox', '0 0 1600 900'); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); } };
+  const fitHero = () => {
+    if (innerWidth < 820) { svg.setAttribute('viewBox', '750 150 760 570'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); return; }
+    // always keep Sid whole: show at least y 120..900 (string lights to wall), widen sideways on wide screens
+    const r = svg.getBoundingClientRect(), ar = (r.width || innerWidth) / (r.height || innerHeight);
+    const h = Math.min(900, Math.max(780, 1600 / ar)), w = h * ar;
+    let x = 800 - w / 2; if (w < 1600) x = Math.min(x, 1560 - w);
+    svg.setAttribute('viewBox', `${x.toFixed(0)} ${(900 - h).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`); svg.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+  };
   fitHero(); addEventListener('resize', fitHero);
 
   const face = $('#sid-face'), skins = () => $$('#sid .skin'), fx = $('#hfx'), card = $('#hcard'), bub = $('#hbub');
