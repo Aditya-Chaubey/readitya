@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'easy',
+    title: 'Easy Does It: How to Be a Calm, Fun Man',
+    deck: 'Itutu, sprezzatura and Lester Young\'s "I\'m cool", why bottling it up and blowing up both backfire, the thermostat in a tense room, the volume knob between feeling and outburst, play and the funny zone, teasing without being a jerk, what women actually rank highest, needy versus easy over text, secure attachment, and five fights a calm boyfriend handles well.',
+    topic: 'Character',
+    date: '2026-12-03',
+    minutes: 40,
+    interactives: 19,
+    cover: '/lrn/_covers/easy.svg',
+    bg: '#133c40',
+    fg: '#f7efe1',
+    accent: '#f4b942',
+  },
+  {
     slug: 'moto',
     title: 'Moto Lore: A Grown Man\'s Guide to Motorcycles',
     deck: 'From the Daimler Reitwagen to the Bullet, how a four-stroke breathes, what 350cc really means, torque versus power, the parts of a bike, tyres and spec sheets decoded, the ten tribes, whether your feet will reach, the best bikes in India at every budget from the Splendor to the Ronin and XSR, what to wear, your first hundred kilometres and the lingo.',
