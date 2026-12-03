@@ -45,13 +45,67 @@ const STY = {
   tourer:   { rr: 318, fr: 318, wb: 1690, rake: 29, hb: 900, sh: 780, spoke: 0, tank: 'tour', seat: 'king', bar: 'tour', lamp: 'tour', exh: 'long', eng: 'twin', guard: 'hug', fork: 'tele', shock: 'mono', lean: 4, col: '#4b5563', acc: '#c9ced6' },
   scooter:  { rr: 220, fr: 230, wb: 1300, rake: 27, hb: 900, sh: 770, spoke: 0, scooter: 1, lean: 0, col: '#7fc8c0', acc: '#f4ecdb' },
 };
-function wheelSVG(cx, cy, r, o = {}) {
-  const tw = o.tw || r * .26, rim = r - tw, sp = [];
-  if (o.spoke) for (let i = 0; i < 36; i++) { const a = i / 36 * 6.283, b = a + (i % 2 ? .5 : -.5); sp.push(`M${P(cx + 34 * Math.cos(b), cy + 34 * Math.sin(b))}L${P(cx + (rim - 8) * Math.cos(a), cy + (rim - 8) * Math.sin(a))}`); }
-  const alloy = o.spoke ? '' : [0, 1, 2, 3, 4].map(i => { const a = i / 5 * 6.283 - 1.57, b = a + .2; return `<path d="M${P(cx + 40 * Math.cos(a), cy + 40 * Math.sin(a))}L${P(cx + (rim - 10) * Math.cos(a - .09), cy + (rim - 10) * Math.sin(a - .09))}L${P(cx + (rim - 10) * Math.cos(b), cy + (rim - 10) * Math.sin(b))}Z" fill="${o.wc || '#2b2e33'}"/>`; }).join('');
-  const knobs = o.knob ? [...Array(28)].map((_, i) => { const a = i / 28 * 6.283; return `<rect x="${(cx + r * Math.cos(a) - 9).toFixed(1)}" y="${(cy + r * Math.sin(a) - 9).toFixed(1)}" width="18" height="18" rx="3" fill="#141414" transform="rotate(${(a * 57.3).toFixed(0)} ${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)})"/>`; }).join('') : '';
-  return `<g class="whl">${knobs}<circle cx="${cx}" cy="${cy}" r="${r - tw / 2}" fill="none" stroke="#141414" stroke-width="${tw}"/><circle cx="${cx}" cy="${cy}" r="${rim}" fill="none" stroke="${o.spoke ? '#b9bec5' : (o.wc || '#2b2e33')}" stroke-width="${o.spoke ? 12 : 16}"/>${o.spoke ? `<path d="${sp.join('')}" stroke="#c9ced6" stroke-width="3"/>` : alloy}${o.disc ? `<circle cx="${cx}" cy="${cy}" r="${r * .45}" fill="none" stroke="#8f959c" stroke-width="16"/>` : `<circle cx="${cx}" cy="${cy}" r="${r * .3}" fill="#8f959c" opacity=".9"/>`}<circle cx="${cx}" cy="${cy}" r="30" fill="#5d6269" stroke="#222" stroke-width="5"/></g>`;
+const OUT = '#141414';
+const rp = (o, a, x, y) => { const c = Math.cos(a), s = Math.sin(a); return [o[0] + x * c - y * s, o[1] + x * s + y * c]; };
+const pts = a => a.map((p, i) => (i ? 'L' : 'M') + P(p[0], p[1])).join('');
+function band(cx, cy, r1, r2, a0, a1) { // annular sector, degrees clockwise (y down), a1 > a0
+  const p = (r, a) => P(cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)), lg = a1 - a0 > 180 ? 1 : 0;
+  return `M${p(r2, a0)}A${r2} ${r2} 0 ${lg} 1 ${p(r2, a1)}L${p(r1, a1)}A${r1} ${r1} 0 ${lg} 0 ${p(r1, a0)}Z`;
 }
+function limb(a, b, w1, w2, fill) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  return `<path d="M${P(a[0] + nx * w1 / 2, a[1] + ny * w1 / 2)}L${P(b[0] + nx * w2 / 2, b[1] + ny * w2 / 2)}L${P(b[0] - nx * w2 / 2, b[1] - ny * w2 / 2)}L${P(a[0] - nx * w1 / 2, a[1] - ny * w1 / 2)}Z" fill="${fill}"/><circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="${(w1 / 2).toFixed(1)}" fill="${fill}"/><circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="${(w2 / 2).toFixed(1)}" fill="${fill}"/>`;
+}
+const limbO = (a, b, w1, w2, fill, o = 13) => limb(a, b, w1 + o, w2 + o, OUT) + limb(a, b, w1, w2, fill);
+const tube = (d, c, w, o = 10) => `<path d="${d}" stroke="${OUT}" stroke-width="${w + o}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const shape = (d, fill, sw = 7) => `<path d="${d}" fill="${fill}" stroke="${OUT}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+function spring(a, b, n, amp, c, w = 9) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; let d = `M${P(a[0], a[1])}`; for (let i = 1; i <= n * 2; i++) { const t = i / (n * 2 + 1), s = i % 2 ? amp : -amp; d += `L${P(a[0] + dx * t + nx * s, a[1] + dy * t + ny * s)}`; } d += `L${P(b[0], b[1])}`; return `<path d="${d}" stroke="${OUT}" stroke-width="${w + 6}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`; }
+
+function wheelSVG(cx, cy, r, o = {}) {
+  const tw = o.tw || r * .25, rim = r - tw; let s = '<g class="whl">';
+  if (o.knob) for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, x = cx + (r - 4) * Math.cos(a), y = cy + (r - 4) * Math.sin(a); s += `<rect x="${(x - 12).toFixed(1)}" y="${(y - 10).toFixed(1)}" width="24" height="20" rx="4" fill="${OUT}" transform="rotate(${(a * 57.3).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }
+  s += `<circle cx="${cx}" cy="${cy}" r="${(r - tw / 2).toFixed(1)}" fill="none" stroke="#1b1b1b" stroke-width="${tw.toFixed(1)}"/><circle cx="${cx}" cy="${cy}" r="${(r - tw * .45).toFixed(1)}" fill="none" stroke="#2e2e2e" stroke-width="${(tw * .22).toFixed(1)}"/><circle cx="${cx}" cy="${cy}" r="${r - 3}" fill="none" stroke="${OUT}" stroke-width="6"/>`;
+  if (o.spoke) {
+    let d = ''; for (let i = 0; i < 36; i++) { const a = i / 36 * 6.283, b = a + (i % 2 ? .42 : -.42); d += `M${P(cx + 52 * Math.cos(b), cy + 52 * Math.sin(b))}L${P(cx + (rim - 8) * Math.cos(a), cy + (rim - 8) * Math.sin(a))}`; }
+    s += `<path d="${d}" stroke="#d6dadf" stroke-width="3.4"/><circle cx="${cx}" cy="${cy}" r="${rim.toFixed(1)}" fill="none" stroke="#c6cbd1" stroke-width="17"/><circle cx="${cx}" cy="${cy}" r="${(rim - 9).toFixed(1)}" fill="none" stroke="#7d838b" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${(rim + 9).toFixed(1)}" fill="none" stroke="${OUT}" stroke-width="3"/>`;
+  } else {
+    const wc = o.wc || '#24272c'; s += `<circle cx="${cx}" cy="${cy}" r="${rim.toFixed(1)}" fill="none" stroke="${wc}" stroke-width="20"/>`;
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 - 1.57; const q = (rr, aa) => P(cx + rr * Math.cos(aa), cy + rr * Math.sin(aa)); s += `<path d="M${q(44, a - .34)}L${q(rim - 6, a - .07)}L${q(rim - 6, a + .07)}L${q(44, a + .34)}Z" fill="${wc}"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="${(rim - 10).toFixed(1)}" fill="none" stroke="#4a4f57" stroke-width="3"/>`;
+  }
+  if (o.disc) { s += `<circle cx="${cx}" cy="${cy}" r="${(r * .47).toFixed(1)}" fill="none" stroke="#a7adb4" stroke-width="22"/><circle cx="${cx}" cy="${cy}" r="${(r * .47 + 11).toFixed(1)}" fill="none" stroke="#6c727a" stroke-width="2.5"/>`; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; s += `<circle cx="${(cx + r * .47 * Math.cos(a)).toFixed(1)}" cy="${(cy + r * .47 * Math.sin(a)).toFixed(1)}" r="4.5" fill="#5a5f66"/>`; } }
+  else if (o.spoke) s += `<circle cx="${cx}" cy="${cy}" r="72" fill="#aab0b7" stroke="${OUT}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="48" fill="#888e96"/>`;
+  return s + `<circle cx="${cx}" cy="${cy}" r="28" fill="#5d6269" stroke="#222" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="10" fill="#c9ced6"/></g>`;
+}
+
+function engineSVG(g) {
+  const [cx, cy] = g.C, tankB = g.seatY + 140; let s = '';
+  s += shape(`M${P(cx - 210, cy - 70)}Q${P(cx - 240, cy + 105)} ${P(cx - 120, cy + 120)}L${P(cx + 115, cy + 120)}Q${P(cx + 198, cy + 108)} ${P(cx + 192, cy + 10)}Q${P(cx + 186, cy - 78)} ${P(cx + 100, cy - 92)}L${P(cx - 150, cy - 96)}Q${P(cx - 205, cy - 92)} ${P(cx - 210, cy - 70)}Z`, '#7d838b');
+  const cyl = (B, tilt, w, fins) => {
+    const a = tilt * Math.PI / 180, h = Math.max(150, (B[1] - tankB) / Math.cos(a)), bh = h - 104, x = B[0] - w / 2, y = B[1];
+    let q = `<g transform="rotate(${tilt} ${B[0].toFixed(1)} ${B[1].toFixed(1)})"><rect x="${x.toFixed(1)}" y="${(y - bh).toFixed(1)}" width="${w}" height="${bh.toFixed(1)}" fill="#8d939a" stroke="${OUT}" stroke-width="6"/>`;
+    if (fins) { const n = Math.max(3, Math.round(bh / 25)); for (let i = 0; i < n; i++) q += `<rect x="${(x - 16).toFixed(1)}" y="${(y - bh + 7 + i * bh / n).toFixed(1)}" width="${w + 32}" height="11" rx="5" fill="#b5bbc2" stroke="#3a3e46" stroke-width="2.5"/>`; }
+    else q += `<path d="M${P(x, y - bh * .4)}h${w}M${P(x, y - bh * .75)}h${w}" stroke="#5f656d" stroke-width="4"/>`;
+    q += `<rect x="${(x - 20).toFixed(1)}" y="${(y - bh - 72).toFixed(1)}" width="${w + 40}" height="76" rx="14" fill="#9ea4ab" stroke="${OUT}" stroke-width="6"/>${fins ? `<path d="M${P(x - 20, y - bh - 46)}h${w + 40}M${P(x - 20, y - bh - 22)}h${w + 40}" stroke="#6c727a" stroke-width="4"/>` : ''}<rect x="${(x + 6).toFixed(1)}" y="${(y - bh - 106).toFixed(1)}" width="${w - 12}" height="40" rx="17" fill="#c4c9cf" stroke="${OUT}" stroke-width="6"/></g>`;
+    return { q, port: rp(B, a, w / 2 + 4, -bh - 30), back: rp(B, a, -w / 2 - 4, -bh - 30) };
+  };
+  const covers = `<circle cx="${cx - 70}" cy="${cy + 15}" r="76" fill="#a5abb2" stroke="${OUT}" stroke-width="5"/><circle cx="${cx - 70}" cy="${cy + 15}" r="50" fill="none" stroke="#d0d4d9" stroke-width="6"/><circle cx="${cx - 92}" cy="${cy - 8}" r="14" fill="#d0d4d9" opacity=".6"/><circle cx="${cx + 112}" cy="${cy + 32}" r="44" fill="#979da5" stroke="${OUT}" stroke-width="5"/>`;
+  let c, port, port2;
+  switch (g.eng) {
+    case 'small': c = cyl([cx + 60, cy - 84], 30, 118, 1); break;
+    case 'twin': c = cyl([cx + 30, cy - 92], 6, 210, 1); break;
+    case 'liquid': c = cyl([cx + 40, cy - 92], 10, 150, 0); break;
+    case 'four': c = cyl([cx + 50, cy - 92], 30, 200, 0); break;
+    case 'vtwin': { const r = cyl([cx - 55, cy - 92], -26, 124, 1), f = cyl([cx + 75, cy - 92], 26, 124, 1); s += r.q + f.q; port = f.port; port2 = r.back; break; }
+    default: c = cyl([cx + 40, cy - 92], 8, 150, 1);
+  }
+  if (c) { s += c.q; port = c.port; port2 = c.back; }
+  if (g.eng === 'single' || g.eng === 'twin') s += `<rect x="${(port2[0] - 46).toFixed(1)}" y="${(port2[1] + 6).toFixed(1)}" width="56" height="44" rx="12" fill="#3a3e46" stroke="${OUT}" stroke-width="5"/>`; // carb / throttle body
+  s += covers;
+  if (g.eng === 'liquid' || g.eng === 'four') { const t = g.seatY + 150, x0 = cx + 210; s += shape(`M${P(x0, t)}L${P(x0 + 90, t + 24)}L${P(x0 + 64, cy - 56)}L${P(x0 - 22, cy - 66)}Z`, '#26292e', 6) + `<path d="${[1, 2, 3, 4, 5, 6].map(i => { const k = i / 7; return `M${P(x0 - 22 * k + 4, t + (cy - 66 - t) * k)}L${P(x0 + 90 - 26 * k - 4, t + 24 + (cy - 56 - t - 24) * k)}`; }).join('')}" stroke="#4a4f57" stroke-width="4"/>`; }
+  return { s, port, port2 };
+}
+
 function geo(st, ov = {}) {
   const g = Object.assign({}, STY[st], ov); const a = g.rake * Math.PI / 180, dir = [-Math.sin(a), -Math.cos(a)];
   const F = [g.wb, g.rr - g.fr], fl = (F[1] - (g.rr - g.hb)) / Math.cos(a);
@@ -67,138 +121,152 @@ function geo(st, ov = {}) {
 }
 function moto(st, o = {}) {
   const g = geo(st, o.g || {}); const col = o.col || g.col, acc = o.acc || g.acc; const { rr, fr, wb, F, Hb, Ht, seatY, C, sf } = g;
-  const out = [], frameC = '#1d1f23', chrome = '#c9ced6';
   if (g.scooter) return scooterSVG(g, col, acc, o);
-  const rearW = wheelSVG(0, 0, rr, { spoke: g.spoke, knob: g.knob, disc: !g.spoke || st === 'adventure', tw: st === 'cruiser' ? 100 : null });
-  const frontW = wheelSVG(F[0], F[1], fr, { spoke: g.spoke, knob: g.knob, disc: st !== 'commuter', tw: st === 'adventure' ? 70 : st === 'cruiser' ? 95 : null });
-  // exhaust (behind)
-  const hx = C[0] + 60, hy = C[1] - 150;
-  const ex = {
-    pea: `<path d="M${P(hx + 40, hy + 20)}C${P(hx + 70, C[1] + 60)} ${P(C[0] - 60, C[1] + 130)} ${P(C[0] - 260, C[1] + 115)}L${P(-60, 60)}" stroke="${chrome}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M${P(330, 92)}L${P(-90, 58)}" stroke="${chrome}" stroke-width="48" stroke-linecap="round"/>`,
-    pea2: `<path d="M${P(hx + 40, hy + 20)}C${P(hx + 70, C[1] + 60)} ${P(C[0] - 60, C[1] + 130)} ${P(C[0] - 260, C[1] + 115)}L${P(-40, 70)}" stroke="${chrome}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M${P(320, 98)}L${P(-60, 66)}" stroke="${chrome}" stroke-width="44" stroke-linecap="round"/><path d="M${P(300, 40)}L${P(-60, 10)}" stroke="#aeb4bc" stroke-width="40" stroke-linecap="round"/>`,
-    comm: `<path d="M${P(hx + 20, hy + 40)}C${P(hx + 40, C[1] + 70)} ${P(C[0] - 80, C[1] + 110)} ${P(C[0] - 240, C[1] + 80)}" stroke="#555" stroke-width="28" fill="none"/><path d="M${P(360, 60)}L${P(60, 10)}" stroke="#2b2e33" stroke-width="56" stroke-linecap="round"/><path d="M${P(330, 40)}L${P(150, 10)}" stroke="#9aa0a8" stroke-width="30" stroke-linecap="round"/>`,
-    stub: `<path d="M${P(hx + 30, hy + 30)}C${P(hx + 50, C[1] + 80)} ${P(C[0] - 40, C[1] + 140)} ${P(C[0] - 150, C[1] + 130)}" stroke="#444" stroke-width="30" fill="none"/><path d="M${P(C[0] - 120, C[1] + 120)}L${P(C[0] - 330, C[1] + 70)}" stroke="#2b2e33" stroke-width="80" stroke-linecap="round"/>`,
-    high: `<path d="M${P(hx + 40, hy + 20)}C${P(hx + 60, C[1] - 20)} ${P(C[0] - 40, C[1] - 90)} ${P(C[0] - 200, C[1] - 190)}L${P(120, -300)}" stroke="${chrome}" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M${P(330, -250)}L${P(60, -330)}" stroke="#aeb4bc" stroke-width="54" stroke-linecap="round"/><path d="M${P(300, -230)}L${P(110, -290)}" stroke="#2b2e33" stroke-width="14" stroke-dasharray="14 10"/>`,
-    long: `<path d="M${P(hx + 30, hy + 60)}C${P(hx + 80, C[1] + 80)} ${P(C[0] - 100, C[1] + 150)} ${P(-40, 110)}" stroke="${chrome}" stroke-width="36" fill="none" stroke-linecap="round"/><path d="M${P(hx - 120, hy + 40)}C${P(hx - 60, C[1] + 40)} ${P(C[0] - 120, C[1] + 100)} ${P(-80, 60)}" stroke="#b1b7be" stroke-width="34" fill="none" stroke-linecap="round"/>`,
-    adv: `<path d="M${P(hx + 30, hy + 40)}C${P(hx + 50, C[1] + 100)} ${P(C[0] - 120, C[1] + 120)} ${P(C[0] - 240, C[1])}L${P(220, -220)}" stroke="#666" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M${P(330, -170)}L${P(80, -250)}" stroke="#3a3e46" stroke-width="78" stroke-linecap="round"/>`,
-    side: `<path d="M${P(hx + 20, hy + 60)}C${P(hx + 40, C[1] + 120)} ${P(C[0] - 120, C[1] + 140)} ${P(C[0] - 230, C[1] + 60)}" stroke="#555" stroke-width="30" fill="none"/><path d="M${P(380, -20)}L${P(140, -170)}" stroke="#3a3e46" stroke-width="84" stroke-linecap="round"/>`,
-  }[g.exh] || '';
-  // swingarm + shocks
-  const piv = [wb * .37, C[1] - 40];
-  out.push(ln([0, 0], piv, frameC, 38));
-  if (g.shock === 'twin') { out.push(ln([90, -30], [250, seatY + 60], '#3a3e46', 30), ln([95, -40], [235, seatY + 110], '#d0391f', 12, 'stroke-dasharray="10 9"')); }
-  else out.push(ln([piv[0] - 90, piv[1] - 20], [piv[0] - 30, seatY + 120], '#d0391f', 22));
+  const frameC = st === 'roadster' ? '#b8322a' : '#1d1f23', chrome = '#d3d7dc', dark = '#2b2e33', S = [], add = x => S.push(x);
+  const piv = [wb * .36, C[1] - 55];
+  const tailX = { saddle: -190, bench: -230, step: -250, hump: sf - 560, flat: -175, low: -200, tall: -250, sport: -210, king: -320 }[g.seat] ?? -200;
+  const Bk = [sf - 20, seatY + 100], Tail = [tailX + 50, seatY + 72];
+  const rearW = wheelSVG(0, 0, rr, { spoke: g.spoke, knob: g.knob, disc: !g.spoke, tw: st === 'cruiser' ? 96 : null });
+  const fDisc = !(st === 'commuter');
+  const frontW = wheelSVG(F[0], F[1], fr, { spoke: g.spoke, knob: g.knob, disc: fDisc, tw: st === 'adventure' ? 66 : st === 'cruiser' ? 90 : null });
+  // chain, sprocket, swingarm
+  const fsp = [piv[0] + 50, piv[1] + 20];
+  add(`<circle cx="0" cy="0" r="100" fill="#4a4f57" stroke="${OUT}" stroke-width="5"/><circle cx="0" cy="0" r="106" fill="none" stroke="#3a3e46" stroke-width="12" stroke-dasharray="9 7"/>`);
+  add(`<path d="M${P(0, -106)}L${P(fsp[0], fsp[1] - 40)}M${P(0, 106)}L${P(fsp[0], fsp[1] + 40)}" stroke="${OUT}" stroke-width="16"/><path d="M${P(0, -106)}L${P(fsp[0], fsp[1] - 40)}M${P(0, 106)}L${P(fsp[0], fsp[1] + 40)}" stroke="#6c727a" stroke-width="9" stroke-dasharray="10 5"/>`);
+  add(limbO(piv, [0, 0], 60, 44, g.shock === 'mono' ? '#3a3e46' : dark));
+  add(`<rect x="-34" y="-20" width="68" height="40" rx="8" fill="#8a9097" stroke="${OUT}" stroke-width="5"/>`);
+  // rear fender
+  const fen = { deep: shape(band(0, 0, rr + 16, rr + 62, 160, 300), col, 6) + tube(pts([[-rr * .55, -rr * .45], [-rr * .82, -rr * .66]]), chrome, 12, 6),
+    short: shape(band(0, 0, rr + 14, rr + 44, 205, 290), dark, 6), high: shape(band(0, 0, rr + 18, rr + 48, 210, 292), dark, 6),
+    hug: shape(band(0, 0, rr + 10, rr + 34, 235, 300), dark, 6), beak: shape(band(0, 0, rr + 16, rr + 46, 212, 292), dark, 6) }[g.guard] || '';
+  add(fen);
+  if (g.guard === 'hug' || g.guard === 'beak' || g.guard === 'short' || g.guard === 'high') { const pl = [tailX - 30, seatY + 200]; add(tube(pts([[Tail[0] - 10, Tail[1] + 10], pl]), dark, 16, 6) + `<rect x="${(pl[0] - 70).toFixed(1)}" y="${(pl[1] - 10).toFixed(1)}" width="120" height="70" rx="8" fill="#f2efe6" stroke="${OUT}" stroke-width="5" transform="rotate(-12 ${pl[0].toFixed(1)} ${pl[1].toFixed(1)})"/>`); }
   // frame
-  const tankBot = seatY + 80;
-  out.push(ln(Hb, [C[0] + 170, C[1] - 40], frameC, 30)); // down tube
-  out.push(ln([C[0] + 170, C[1] - 40], [C[0] + 120, C[1] + 110], frameC, 26), ln([C[0] + 120, C[1] + 110], [piv[0] - 20, C[1] + 70], frameC, 26), ln([piv[0] - 20, C[1] + 70], piv, frameC, 26));
-  out.push(ln([Ht[0] - 30, Ht[1] + 60], [sf - 20, tankBot], frameC, 30), ln([sf - 20, tankBot], piv, frameC, 28), ln([sf - 20, tankBot], [120, seatY + 50], frameC, 22));
-  // engine
-  out.push(engineSVG(g));
-  // rear fender / tail
-  const fen = {
-    deep: `<path d="M${P(-rr - 40, 40)}A${rr + 50} ${rr + 50} 0 0 1 ${P(220, -rr + 30)}" stroke="${col}" stroke-width="44" fill="none"/>`,
-    short: `<path d="M${P(-rr * .55, -rr * .95)}A${rr + 45} ${rr + 45} 0 0 1 ${P(200, -rr - 10)}" stroke="#1d1f23" stroke-width="28" fill="none"/>`,
-    hug: `<path d="M${P(-60, -rr - 40)}L${P(-260, seatY - 10)}" stroke="#1d1f23" stroke-width="22" stroke-linecap="round"/>`,
-    high: `<path d="M${P(-rr * .5, -rr - 40)}L${P(200, -rr - 60)}" stroke="#1d1f23" stroke-width="22" stroke-linecap="round"/>`,
-    beak: `<path d="M${P(-rr * .5, -rr - 60)}L${P(200, -rr - 70)}" stroke="#1d1f23" stroke-width="22" stroke-linecap="round"/>`,
-  }[g.guard] || '';
-  out.push(fen);
+  const Df = [C[0] + 205, C[1] - 30], Cr1 = [C[0] + 150, C[1] + 140], Cr2 = [piv[0] + 10, C[1] + 140];
+  add(tube(pts([Bk, Tail]) + pts([[piv[0] - 30, piv[1] - 50], [Tail[0] + 210, Tail[1] + 12]]), frameC, 20, 8));
+  add(tube(pts([[Ht[0] - 10, Ht[1] + 38], Bk, piv]), frameC, 28, 8));
+  add(tube(pts([[Hb[0] - 6, Hb[1] + 4], Df, Cr1, Cr2, piv]), frameC, 26, 8));
+  add(tube(pts([Hb, Ht]), frameC, 54, 8));
+  // engine + exhaust
+  const E = engineSVG(g); add(E.s);
+  const pp = E.port, hdr = d => tube(d, chrome, 30, 10) + `<path d="${d}" stroke="#fff" stroke-width="5" opacity=".55" fill="none" stroke-linecap="round" transform="translate(-4 -7)"/>`;
+  const can = (a, b, w1, w2, c = chrome, tip = '#3a3e46') => limbO(a, b, w1, w2, c) + `<circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="${(w2 / 2 - 8).toFixed(1)}" fill="${tip}"/>` + limb([lerp(a[0], b[0], .08), lerp(a[1], b[1], .08) - w1 * .22], [lerp(a[0], b[0], .9), lerp(a[1], b[1], .9) - w2 * .22], 7, 7, 'rgba(255,255,255,.5)');
+  const under = [C[0] + 40, C[1] + 168], ex = {
+    pea: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 90, pp[1] + 90)} ${P(C[0] + 230, C[1] + 150)} ${P(under[0], under[1])}L${P(C[0] - 160, C[1] + 152)}`) + can([C[0] - 160, C[1] + 152], [-160, 40], 46, 64),
+    pea2: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 90, pp[1] + 90)} ${P(C[0] + 230, C[1] + 150)} ${P(under[0], under[1])}L${P(C[0] - 160, C[1] + 152)}`) + can([C[0] - 160, C[1] + 152], [-130, 50], 44, 58) + can([C[0] - 200, C[1] + 90], [-110, -20], 40, 54),
+    comm: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 60, pp[1] + 110)} ${P(C[0] + 160, C[1] + 160)} ${P(under[0], under[1])}L${P(C[0] - 150, C[1] + 145)}`) + can([C[0] - 150, C[1] + 145], [40, -10], 66, 72, '#2b2e33', '#141414') + limb([C[0] - 200, C[1] + 110], [140, 40], 30, 30, '#b9bec5'),
+    stub: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 50, pp[1] + 110)} ${P(C[0] + 150, C[1] + 170)} ${P(under[0], under[1])}`) + can([C[0] + 20, C[1] + 168], [C[0] - 250, C[1] + 120], 92, 100, '#2b2e33', '#141414'),
+    high: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 70, pp[1] + 150)} ${P(C[0] + 90, C[1] - 40)} ${P(C[0] - 60, C[1] - 76)}L${P(piv[0] - 30, C[1] - 112)}`) + can([piv[0] - 30, C[1] - 112], [-60, seatY + 225], 64, 70) + `${limb([lerp(piv[0] - 30, -60, .12), lerp(C[1] - 112, seatY + 225, .12) - 6], [lerp(piv[0] - 30, -60, .55), lerp(C[1] - 112, seatY + 225, .55) - 6], 40, 44, '#2b2e33')}`,
+    long: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 80, pp[1] + 120)} ${P(C[0] + 120, C[1] + 170)} ${P(C[0] - 40, C[1] + 160)}L${P(-90, 110)}`) + hdr(`M${P(E.port2[0], E.port2[1])}C${P(E.port2[0] - 60, E.port2[1] + 120)} ${P(C[0] - 100, C[1] + 100)} ${P(C[0] - 200, C[1] + 100)}L${P(-130, 50)}`) + `<circle cx="-90" cy="110" r="14" fill="#3a3e46"/><circle cx="-130" cy="50" r="14" fill="#3a3e46"/>`,
+    adv: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 60, pp[1] + 130)} ${P(C[0] + 160, C[1] + 170)} ${P(under[0], under[1])}L${P(C[0] - 170, C[1] + 130)}L${P(piv[0] - 60, C[1] + 30)}L${P(piv[0] - 150, seatY + 270)}`) + can([piv[0] - 150, seatY + 270], [-30, seatY + 205], 76, 82, '#3a3e46', '#141414'),
+    side: hdr(`M${P(pp[0], pp[1])}C${P(pp[0] + 50, pp[1] + 130)} ${P(C[0] + 160, C[1] + 170)} ${P(under[0], under[1])}L${P(C[0] - 200, C[1] + 110)}`) + can([C[0] - 180, C[1] + 112], [C[0] - 430, C[1] + 20], 84, 92, '#3a3e46', '#141414'),
+  }[g.exh] || '';
+  add(ex);
+  // shocks
+  const springC = st === 'classic' || st === 'cafe' || st === 'cruiser' ? chrome : st === 'scrambler' ? acc : '#d0391f';
+  if (g.shock === 'twin') { const L = [55, -55], U = [Math.max(170, piv[0] * .42), seatY + 112], M = [lerp(L[0], U[0], .38), lerp(L[1], U[1], .38)]; add(limbO(L, M, 40, 36, dark) + spring(M, [lerp(L[0], U[0], .92), lerp(L[1], U[1], .92)], 5, 24, springC) + limbO([lerp(L[0], U[0], .9), lerp(L[1], U[1], .9)], U, 34, 30, dark)); }
+  else { const a = [piv[0] - 40, piv[1] - 70], b = [piv[0] - 140, seatY + 190]; add(limbO(a, b, 34, 30, dark) + spring([lerp(a[0], b[0], .15), lerp(a[1], b[1], .15)], [lerp(a[0], b[0], .8), lerp(a[1], b[1], .8)], 4, 20, '#d0391f')); }
   // side panel
-  out.push(`<path d="M${P(sf - 260, seatY + 70)}L${P(sf - 30, seatY + 70)}L${P(sf - 60, seatY + 230)}L${P(sf - 250, seatY + 210)}Z" fill="${['classic', 'cruiser', 'cafe', 'scrambler'].includes(st) ? col : '#2b2e33'}" stroke="#141414" stroke-width="6"/>`);
-  // seat
-  const sr = { saddle: -40, bench: -60, step: -170, hump: 60, flat: -40, low: 60, tall: -60, sport: -180, king: -120 }[g.seat] ?? -60;
-  const seat = {
-    saddle: `<path d="M${P(sf + 10, seatY + 18)}C${P(sf - 80, seatY - 30)} ${P(sf - 260, seatY - 40)} ${P(sf - 330, seatY + 10)}L${P(sf - 300, seatY + 45)}L${P(sf, seatY + 48)}Z" fill="#3b2418"/><path d="M${P(sf - 330, seatY + 10)}L${P(sf - 300, seatY + 110)}M${P(sf - 260, seatY + 40)}L${P(sf - 240, seatY + 110)}" stroke="${chrome}" stroke-width="12"/><path d="M${P(sf - 380, seatY + 30)}Q${P(sf - 470, seatY)} ${P(sf - 600, seatY + 40)}L${P(sf - 590, seatY + 70)}L${P(sf - 380, seatY + 66)}Z" fill="#3b2418"/>`,
-    bench: `<path d="M${P(sf + 30, seatY + 20)}Q${P(sf - 40, seatY - 22)} ${P(sf - 200, seatY - 20)}L${P(sr, seatY - 10)}Q${P(sr - 30, seatY + 10)} ${P(sr - 20, seatY + 46)}L${P(sf + 20, seatY + 50)}Z" fill="#1c1c1c"/>`,
-    step: `<path d="M${P(sf + 40, seatY + 20)}Q${P(sf - 40, seatY - 20)} ${P(sf - 220, seatY - 10)}L${P(sf - 260, seatY - 60)}L${P(sr - 60, seatY - 70)}L${P(sr - 90, seatY - 30)}L${P(sf + 30, seatY + 50)}Z" fill="#1c1c1c"/>`,
-    hump: `<path d="M${P(sf + 20, seatY + 10)}Q${P(sf - 100, seatY - 20)} ${P(sf - 300, seatY - 10)}Q${P(sf - 380, seatY - 120)} ${P(sf - 520, seatY - 60)}L${P(sf - 530, seatY + 40)}L${P(sf + 10, seatY + 45)}Z" fill="${col}"/><path d="M${P(sf + 20, seatY + 10)}Q${P(sf - 100, seatY - 20)} ${P(sf - 300, seatY - 10)}L${P(sf - 300, seatY + 30)}L${P(sf + 10, seatY + 40)}Z" fill="#2a1c14"/>`,
-    flat: `<path d="M${P(sf + 30, seatY + 10)}L${P(sf - 520, seatY - 10)}L${P(sf - 530, seatY + 35)}L${P(sf + 20, seatY + 46)}Z" fill="#3b2418"/><path d="M${P(sf - 40, seatY + 15)}L${P(sf - 500, seatY + 2)}" stroke="#5a3a28" stroke-width="5" stroke-dasharray="20 14"/>`,
-    low: `<path d="M${P(sf + 40, seatY + 10)}Q${P(sf - 120, seatY + 40)} ${P(sf - 260, seatY - 20)}Q${P(sf - 330, seatY - 60)} ${P(sf - 400, seatY - 20)}L${P(sf - 380, seatY + 50)}L${P(sf + 20, seatY + 60)}Z" fill="#1c1c1c"/>`,
-    tall: `<path d="M${P(sf + 40, seatY + 10)}L${P(sf - 260, seatY - 10)}L${P(sf - 320, seatY - 40)}L${P(sf - 560, seatY - 50)}L${P(sf - 560, seatY)}L${P(sf + 30, seatY + 50)}Z" fill="#1c1c1c"/><rect x="${sf - 640}" y="${seatY - 70}" width="220" height="22" rx="8" fill="#3a3e46"/>`,
-    sport: `<path d="M${P(sf + 40, seatY + 30)}Q${P(sf - 40, seatY + 5)} ${P(sf - 200, seatY + 5)}L${P(sf - 300, seatY - 60)}L${P(sf - 560, seatY - 120)}L${P(sf - 570, seatY - 80)}L${P(sf + 30, seatY + 60)}Z" fill="#1c1c1c"/><path d="M${P(sf - 240, seatY - 10)}L${P(sf - 600, seatY - 110)}L${P(sf - 560, seatY + 30)}Z" fill="${col}"/>`,
-    king: `<path d="M${P(sf + 40, seatY + 10)}Q${P(sf - 140, seatY + 10)} ${P(sf - 260, seatY - 30)}Q${P(sf - 420, seatY - 60)} ${P(sf - 520, seatY - 40)}L${P(sf - 580, seatY - 170)}L${P(sf - 640, seatY - 170)}L${P(sf - 620, seatY + 40)}L${P(sf + 30, seatY + 55)}Z" fill="#1c1c1c"/>`,
-  }[g.seat] || '';
+  const sideCol = ['classic', 'cruiser', 'cafe', 'scrambler'].includes(st) ? col : '#2b2e33';
+  add(shape(`M${P(sf - 30, seatY + 80)}L${P(sf - 250, seatY + 78)}Q${P(sf - 290, seatY + 150)} ${P(sf - 245, seatY + 224)}L${P(sf - 62, seatY + 230)}Q${P(sf - 18, seatY + 160)} ${P(sf - 30, seatY + 80)}Z`, sideCol, 6) + (st === 'classic' || st === 'cafe' ? `<ellipse cx="${sf - 150}" cy="${seatY + 155}" rx="46" ry="28" fill="none" stroke="${acc}" stroke-width="6"/>` : ''));
   // tourer luggage
-  if (st === 'tourer') out.push(`<rect x="-300" y="${seatY + 40}" width="420" height="260" rx="40" fill="${col}" stroke="#141414" stroke-width="8"/><rect x="${sf - 760}" y="${seatY - 220}" width="300" height="200" rx="40" fill="${col}" stroke="#141414" stroke-width="8"/>`);
-  if (st === 'adventure') out.push(`<path d="M${P(-140, seatY - 40)}L${P(sf - 560, seatY - 40)}" stroke="#2b2e33" stroke-width="20"/>`);
-  out.push(seat);
+  if (st === 'tourer') add(shape(`M${P(-310, seatY + 70)}h430a40 40 0 0 1 40 40v180a40 40 0 0 1 -40 40h-430a40 40 0 0 1 -40 -40v-180a40 40 0 0 1 40 -40z`, col) + shape(`M${P(sf - 800, seatY - 150)}h280a40 40 0 0 1 40 40v110a30 30 0 0 1 -30 30h-300a30 30 0 0 1 -30 -30v-110a40 40 0 0 1 40 -40z`, col) + tube(pts([[sf - 840, seatY + 40], [sf - 500, seatY + 40]]), '#3a3e46', 14, 6) + `<path d="M${P(-300, seatY + 150)}h420" stroke="${acc}" stroke-width="8"/>`);
+  if (st === 'adventure') add(tube(pts([[Tail[0] + 120, seatY - 10], [tailX - 40, seatY - 10]]), dark, 22, 8));
+  // seat
+  const brown = '#4a2c1c', blk = '#232323';
+  const seat = {
+    saddle: shape(`M${P(sf + 22, seatY + 34)}C${P(sf - 40, seatY - 30)} ${P(sf - 230, seatY - 42)} ${P(sf - 300, seatY + 4)}Q${P(sf - 315, seatY + 42)} ${P(sf - 272, seatY + 50)}L${P(sf + 10, seatY + 56)}Z`, brown) + spring([sf - 262, seatY + 50], [sf - 250, seatY + 106], 3, 14, chrome, 6) + tube(pts([[sf - 320, seatY + 80], [tailX + 10, seatY + 62]]), chrome, 12, 6) + shape(`M${P(sf - 345, seatY + 46)}Q${P(sf - 420, seatY + 8)} ${P(sf - 545, seatY + 24)}Q${P(sf - 575, seatY + 48)} ${P(sf - 548, seatY + 70)}L${P(sf - 350, seatY + 74)}Z`, brown) + `<path d="M${P(sf - 10, seatY + 30)}C${P(sf - 60, seatY - 8)} ${P(sf - 220, seatY - 18)} ${P(sf - 280, seatY + 14)}" stroke="#6b4430" stroke-width="5" stroke-dasharray="14 10" fill="none"/>`,
+    bench: shape(`M${P(sf + 34, seatY + 44)}Q${P(sf - 20, seatY - 12)} ${P(sf - 190, seatY - 16)}L${P(tailX + 40, seatY - 6)}Q${P(tailX, seatY + 4)} ${P(tailX + 8, seatY + 48)}L${P(sf + 20, seatY + 62)}Z`, blk),
+    step: shape(`M${P(sf - 220, seatY + 70)}L${P(sf - 270, seatY - 20)}L${P(tailX - 10, seatY - 60)}L${P(tailX + 50, seatY + 40)}Z`, col) + shape(`M${P(sf + 40, seatY + 44)}Q${P(sf - 30, seatY - 4)} ${P(sf - 200, seatY)}L${P(sf - 245, seatY - 42)}L${P(tailX + 70, seatY - 62)}L${P(tailX + 80, seatY - 30)}L${P(sf - 210, seatY + 40)}L${P(sf + 30, seatY + 62)}Z`, blk),
+    hump: shape(`M${P(sf - 290, seatY + 64)}L${P(sf - 300, seatY - 4)}Q${P(sf - 380, seatY - 120)} ${P(sf - 520, seatY - 60)}Q${P(sf - 572, seatY - 20)} ${P(sf - 562, seatY + 64)}Z`, col) + `<path d="M${P(sf - 315, seatY - 30)}Q${P(sf - 390, seatY - 105)} ${P(sf - 515, seatY - 48)}" stroke="${acc}" stroke-width="10" fill="none"/>` + shape(`M${P(sf + 32, seatY + 40)}Q${P(sf - 60, seatY - 12)} ${P(sf - 300, seatY - 2)}L${P(sf - 300, seatY + 62)}L${P(sf + 20, seatY + 62)}Z`, brown),
+    flat: shape(`M${P(sf + 34, seatY + 22)}L${P(tailX, seatY + 6)}Q${P(tailX - 22, seatY + 32)} ${P(tailX + 2, seatY + 58)}L${P(sf + 22, seatY + 62)}Z`, brown) + `<path d="${[1, 2, 3, 4, 5, 6, 7].map(i => { const x = lerp(sf, tailX, i / 8); return `M${P(x, seatY + 14 + i * 2)}v40`; }).join('')}" stroke="#6b4430" stroke-width="5"/>`,
+    low: shape(`M${P(sf + 44, seatY + 34)}Q${P(sf - 120, seatY + 66)} ${P(sf - 260, seatY - 8)}Q${P(sf - 330, seatY - 64)} ${P(sf - 410, seatY - 24)}Q${P(sf - 432, seatY + 22)} ${P(sf - 400, seatY + 60)}L${P(sf + 22, seatY + 74)}Z`, blk),
+    tall: shape(`M${P(sf + 44, seatY + 34)}L${P(sf - 250, seatY + 6)}L${P(sf - 300, seatY - 42)}L${P(tailX + 40, seatY - 52)}L${P(tailX + 40, seatY + 12)}L${P(sf + 30, seatY + 64)}Z`, blk),
+    sport: shape(`M${P(sf - 140, seatY + 90)}L${P(sf - 290, seatY - 20)}L${P(tailX - 30, seatY - 165)}L${P(tailX + 10, seatY - 120)}L${P(tailX + 120, seatY + 10)}Z`, col) + `<path d="M${P(sf - 250, seatY + 20)}L${P(tailX + 30, seatY - 110)}" stroke="${acc}" stroke-width="12"/>` + shape(`M${P(sf + 44, seatY + 44)}Q${P(sf - 40, seatY + 12)} ${P(sf - 200, seatY + 12)}L${P(sf - 300, seatY - 44)}L${P(tailX + 20, seatY - 150)}L${P(tailX + 40, seatY - 124)}L${P(sf - 170, seatY + 60)}Z`, blk),
+    king: shape(`M${P(sf + 44, seatY + 14)}Q${P(sf - 140, seatY + 16)} ${P(sf - 260, seatY - 26)}Q${P(sf - 420, seatY - 60)} ${P(sf - 520, seatY - 40)}L${P(sf - 580, seatY - 170)}L${P(sf - 640, seatY - 170)}L${P(sf - 620, seatY + 44)}L${P(sf + 30, seatY + 60)}Z`, blk),
+  }[g.seat] || '';
+  add(seat);
+  add(`<rect x="${tailX - 26}" y="${(g.seat === 'sport' ? seatY - 150 : g.seat === 'step' ? seatY - 50 : seatY + 40)}" width="44" height="30" rx="8" fill="#d0391f" stroke="${OUT}" stroke-width="5"/>`);
   // tank
-  const T1 = [Ht[0] - 40, Ht[1] + 40], T2 = [sf + 10, seatY + 8], T3 = [sf + 20, tankBot + 40], T4 = [Hb[0] - 60, Hb[1] + 10];
+  const Ft = [Ht[0] - 20, Ht[1] + 34], Rt = [sf + 25, seatY + 12], Rb = [sf + 18, seatY + 105], Fb = [Hb[0] - 50, Hb[1] + 15];
+  const curvy = `M${P(...Ft)}C${P(Ft[0] - 80, Ft[1] - 72)} ${P(Rt[0] + 170, Rt[1] - 92)} ${P(...Rt)}C${P(Rt[0] - 22, Rt[1] + 30)} ${P(Rb[0] - 14, Rb[1] - 30)} ${P(...Rb)}C${P(Rb[0] + 170, Rb[1] + 28)} ${P(Fb[0] - 120, Fb[1] + 30)} ${P(...Fb)}C${P(Fb[0] + 30, Fb[1] - 30)} ${P(Ft[0] + 20, Ft[1] + 30)} ${P(...Ft)}Z`;
   const tk = {
-    tear: `M${P(...T1)}C${P(T1[0] - 90, T1[1] - 70)} ${P(T2[0] + 160, T2[1] - 80)} ${P(...T2)}L${P(...T3)}C${P(T3[0] + 160, T3[1] + 40)} ${P(T4[0] - 120, T4[1] + 30)} ${P(...T4)}Z`,
-    comm: `M${P(...T1)}L${P(T2[0] + 60, T2[1] - 30)}L${P(...T2)}L${P(T3[0] + 40, T3[1])}L${P(T4[0] - 100, T4[1] + 60)}L${P(...T4)}Z`,
-    muscle: `M${P(T1[0], T1[1] - 20)}L${P(T1[0] - 160, T1[1] - 70)}L${P(T2[0] + 40, T2[1] - 40)}L${P(...T2)}L${P(T3[0] + 40, T3[1] - 10)}L${P(T4[0] - 60, T4[1] + 40)}L${P(...T4)}Z`,
-    long: `M${P(T1[0] - 10, T1[1] - 10)}C${P(T1[0] - 120, T1[1] - 60)} ${P(T2[0] + 120, T2[1] - 50)} ${P(T2[0] - 10, T2[1])}L${P(T3[0], T3[1] - 30)}C${P(T3[0] + 200, T3[1])} ${P(T4[0] - 100, T4[1] + 10)} ${P(...T4)}Z`,
-    cruise: `M${P(T1[0] - 30, T1[1] + 10)}C${P(T1[0] - 140, T1[1] - 60)} ${P(T2[0] + 180, T2[1] - 70)} ${P(...T2)}L${P(T3[0] + 10, T3[1] - 20)}C${P(T3[0] + 200, T3[1] + 10)} ${P(T4[0] - 160, T4[1] + 20)} ${P(T4[0], T4[1] + 20)}Z`,
-    adv: `M${P(T1[0] + 10, T1[1] - 40)}L${P(T1[0] - 200, T1[1] - 90)}L${P(T2[0] + 20, T2[1] - 30)}L${P(...T2)}L${P(T3[0] + 60, T3[1] + 40)}L${P(T4[0] - 40, T4[1] + 120)}L${P(T4[0] + 20, T4[1] + 30)}Z`,
-    sport: `M${P(T1[0], T1[1] - 10)}L${P(T1[0] - 150, T1[1] - 60)}L${P(T2[0] + 30, T2[1] - 20)}L${P(...T2)}L${P(T3[0] + 60, T3[1])}L${P(...T4)}Z`,
-    tour: `M${P(T1[0], T1[1])}L${P(T1[0] - 170, T1[1] - 60)}L${P(T2[0] + 30, T2[1] - 20)}L${P(...T2)}L${P(T3[0] + 60, T3[1])}L${P(...T4)}Z`,
+    tear: curvy, cruise: curvy,
+    long: `M${P(...Ft)}C${P(Ft[0] - 90, Ft[1] - 50)} ${P(Rt[0] + 140, Rt[1] - 64)} ${P(Rt[0] - 10, Rt[1] + 4)}C${P(Rt[0] - 30, Rt[1] + 34)} ${P(Rb[0] - 20, Rb[1] - 34)} ${P(Rb[0] - 6, Rb[1] - 10)}C${P(Rb[0] + 200, Rb[1] + 6)} ${P(Fb[0] - 100, Fb[1] + 20)} ${P(...Fb)}C${P(Fb[0] + 30, Fb[1] - 30)} ${P(Ft[0] + 20, Ft[1] + 30)} ${P(...Ft)}Z`,
+    comm: pts([Ft, [Ft[0] - 60, Ft[1] - 52], [Rt[0] + 90, Rt[1] - 42], Rt, Rb, [Fb[0] - 60, Fb[1] + 48], Fb]) + 'Z',
+    muscle: pts([Ft, [Ft[0] - 30, Ft[1] - 62], [Rt[0] + 120, Rt[1] - 62], Rt, Rb, [Fb[0] - 40, Fb[1] + 22], Fb]) + 'Z',
+    adv: pts([Ft, [Ft[0] - 80, Ft[1] - 82], [Rt[0] + 60, Rt[1] - 52], Rt, Rb, Fb]) + 'Z',
+    sport: pts([Ft, [Ft[0] - 60, Ft[1] - 52], [Rt[0] + 60, Rt[1] - 32], Rt, Rb, Fb]) + 'Z',
+    tour: pts([Ft, [Ft[0] - 60, Ft[1] - 52], [Rt[0] + 60, Rt[1] - 32], Rt, Rb, Fb]) + 'Z',
   }[g.tank];
-  out.push(`<path d="${tk}" fill="${col}" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>`);
-  if (g.tank === 'tear' || g.tank === 'long' || g.tank === 'cruise') out.push(`<path d="M${P(T1[0] - 50, T1[1] - 10)}C${P(T1[0] - 120, T1[1] - 40)} ${P(T2[0] + 160, T2[1] - 30)} ${P(T2[0] + 20, T2[1] + 30)}" stroke="${acc}" stroke-width="7" fill="none"/><ellipse cx="${(T1[0] + T2[0]) / 2 + 20}" cy="${(T1[1] + T3[1]) / 2 + 6}" rx="70" ry="34" fill="${acc}" opacity=".9"/>`);
-  else out.push(`<path d="M${P(T4[0] - 40, T4[1] + 5)}L${P(T2[0] + 50, T3[1] - 30)}" stroke="${acc}" stroke-width="16"/>`);
-  // forks
-  const mid = [lerp(Hb[0], F[0], .45), lerp(Hb[1], F[1], .45)];
-  if (g.fork === 'usd') out.push(ln(Ht, mid, '#d4a24c', 50), ln(mid, F, '#c9ced6', 28));
-  else out.push(ln(Ht, mid, chrome, 30), ln(mid, F, '#2b2e33', 44));
-  out.push(ln([Ht[0] - 20, Ht[1] + 10], [Ht[0] + 50, Ht[1] + 30], '#2b2e33', 30), ln([Hb[0] - 20, Hb[1]], [Hb[0] + 50, Hb[1] + 20], '#2b2e33', 30));
-  // front fender
-  const ff = {
-    deep: `<path d="M${P(F[0] - fr - 30, F[1] + 30)}A${fr + 45} ${fr + 45} 0 0 1 ${P(F[0] + fr * .8, F[1] - fr * .55)}" stroke="${col}" stroke-width="40" fill="none"/>`,
-    short: `<path d="M${P(F[0] - fr * .7, F[1] - fr * .85)}A${fr + 40} ${fr + 40} 0 0 1 ${P(F[0] + fr * .55, F[1] - fr * .9)}" stroke="#1d1f23" stroke-width="26" fill="none"/>`,
-    hug: `<path d="M${P(F[0] - fr * .6, F[1] - fr * .9)}A${fr + 30} ${fr + 30} 0 0 1 ${P(F[0] + fr * .6, F[1] - fr * .85)}" stroke="#1d1f23" stroke-width="24" fill="none"/>`,
-    high: `<path d="M${P(F[0] - 160, Hb[1] + 120)}L${P(F[0] + 190, Hb[1] + 70)}" stroke="#1d1f23" stroke-width="22" stroke-linecap="round"/>`,
-    beak: `<path d="M${P(Hb[0] + 30, Hb[1] + 40)}L${P(Hb[0] + 330, Hb[1] + 170)}L${P(Hb[0] + 40, Hb[1] + 120)}Z" fill="${acc}"/><path d="M${P(F[0] - fr * .6, F[1] - fr * .95)}A${fr + 30} ${fr + 30} 0 0 1 ${P(F[0] + fr * .55, F[1] - fr * .9)}" stroke="#1d1f23" stroke-width="22" fill="none"/>`,
-  }[g.guard] || '';
-  // handlebar
-  const G = g.G; out.push(ln([Ht[0], Ht[1]], [Ht[0] + 10, Ht[1] - 40], '#2b2e33', 22));
-  const bar = `<path d="M${P(Ht[0] + 10, Ht[1] - 40)}Q${P((Ht[0] + G[0]) / 2 + 20, G[1] - 10)} ${P(...G)}" stroke="#2b2e33" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="${G[0]}" cy="${G[1]}" r="18" fill="#141414"/>`;
-  // lamp / fairing
-  const L = [Ht[0] + 80, Ht[1] + 70];
+  if (g.tank === 'comm') add(shape(pts([[Fb[0] + 10, Fb[1] - 6], [Fb[0] + 14, Fb[1] + 170], [Fb[0] - 150, Fb[1] + 150], [Rb[0] + 150, Rb[1] + 8]]) + 'Z', col, 6));
+  if (g.tank === 'muscle') add(shape(pts([[Fb[0] + 20, Fb[1] - 10], [Fb[0] + 30, Fb[1] + 190], [Fb[0] - 170, Fb[1] + 150], [Fb[0] - 120, Fb[1] + 20]]) + 'Z', acc, 6));
+  if (g.tank === 'adv') add(shape(pts([[Fb[0] + 30, Fb[1] - 20], [Fb[0] + 40, Fb[1] + 230], [Fb[0] - 230, Fb[1] + 200], [Rb[0] + 80, Rb[1] + 20]]) + 'Z', acc, 6));
+  add(shape(tk, col));
+  if (['tear', 'long', 'cruise'].includes(g.tank)) add(`<path d="M${P(Ft[0] - 36, Ft[1] + 8)}C${P(Ft[0] - 100, Ft[1] - 40)} ${P(Rt[0] + 150, Rt[1] - 62)} ${P(Rt[0] + 12, Rt[1] + 24)}" stroke="${acc}" stroke-width="6" fill="none"/><ellipse cx="${((Ft[0] + Rt[0]) / 2 + 20).toFixed(1)}" cy="${((Ft[1] + Rb[1]) / 2 + 4).toFixed(1)}" rx="62" ry="28" fill="${acc}" stroke="${OUT}" stroke-width="4"/><ellipse cx="${((Ft[0] + Rt[0]) / 2 + 20).toFixed(1)}" cy="${((Ft[1] + Rb[1]) / 2 + 4).toFixed(1)}" rx="40" ry="12" fill="none" stroke="${OUT}" stroke-width="3" opacity=".5"/>`);
+  else add(`<path d="M${P(Fb[0] - 30, Fb[1] - 16)}L${P(Rt[0] + 40, Rb[1] - 34)}" stroke="${acc}" stroke-width="16"/>`);
+  if (st === 'classic') add(`<rect x="${(Rb[0] + 14).toFixed(1)}" y="${(Rb[1] - 70).toFixed(1)}" width="70" height="50" rx="14" fill="#2a2a2a" stroke="${OUT}" stroke-width="4"/>`);
+  add(`<path d="M${P(Ft[0] - 30, Ft[1] - 14)}C${P(Ft[0] - 90, Ft[1] - 56)} ${P(Rt[0] + 190, Rt[1] - 72)} ${P(Rt[0] + 70, Rt[1] - 34)}" stroke="#fff" stroke-width="12" opacity=".22" fill="none" stroke-linecap="round"/>`);
+  // footpeg + gear lever
+  const peg = g.peg; add(limbO([peg[0] - 40, peg[1]], [peg[0] + 30, peg[1]], 26, 26, '#2b2e33') + tube(pts([[peg[0] + 20, peg[1] - 10], [peg[0] + 160, peg[1] - 34]]), '#3a3e46', 12, 6));
+  // front: fender, forks, lamp, bars
+  const ffen = { deep: shape(band(F[0], F[1], fr + 14, fr + 54, 200, 382), col, 6) + tube(pts([[F[0] - fr * .2, F[1] - fr * .55], [F[0] + fr * .35, F[1] - fr * .9]]), chrome, 9, 5),
+    short: shape(band(F[0], F[1], fr + 12, fr + 40, 215, 330), dark, 6), hug: shape(band(F[0], F[1], fr + 10, fr + 36, 220, 320), dark, 6),
+    high: shape(band(F[0], F[1], fr + 12, fr + 40, 215, 330), acc === '#17181b' ? '#2b2e33' : acc, 6), beak: shape(band(F[0], F[1], fr + 12, fr + 38, 222, 322), dark, 6) }[g.guard] || '';
+  const mid = [lerp(Hb[0], F[0], .42), lerp(Hb[1], F[1], .42)]; let fork = '';
+  if (g.fork === 'usd') fork = limbO(Ht, mid, 52, 48, '#c99a3a') + limbO(mid, F, 30, 30, '#dfe2e6');
+  else fork = limbO(Ht, mid, 32, 32, '#dfe2e6') + limbO(mid, F, 46, 42, st === 'classic' ? '#2b2e33' : '#3a3e46');
+  if (st === 'classic') fork += limbO(Ht, [lerp(Ht[0], F[0], .33), lerp(Ht[1], F[1], .33)], 62, 60, col);
+  fork += limbO([Ht[0] - 30, Ht[1] + 4], [Ht[0] + 46, Ht[1] + 22], 28, 28, dark) + limbO([Hb[0] - 30, Hb[1] - 4], [Hb[0] + 46, Hb[1] + 14], 30, 30, dark);
+  if (fDisc) { const a = -2.6, c = [F[0] + fr * .47 * Math.cos(a), F[1] + fr * .47 * Math.sin(a)]; fork += `<rect x="${(c[0] - 26).toFixed(1)}" y="${(c[1] - 46).toFixed(1)}" width="52" height="92" rx="16" fill="${st === 'sport' || st === 'roadster' ? '#c99a3a' : '#3a3e46'}" stroke="${OUT}" stroke-width="5" transform="rotate(${(a * 57.3 + 90).toFixed(0)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})"/>`; }
+  const L = [Ht[0] + 86, Ht[1] + 76];
   const lamp = {
-    round: `<path d="M${P(Ht[0] + 10, Ht[1] + 50)}L${P(L[0], L[1])}" stroke="${chrome}" stroke-width="16"/><circle cx="${L[0]}" cy="${L[1]}" r="88" fill="${chrome}" stroke="#141414" stroke-width="7"/><circle cx="${L[0] + 14}" cy="${L[1]}" r="62" fill="#fff6d0" class="hl"/>`,
-    small: `<circle cx="${L[0] - 10}" cy="${L[1]}" r="66" fill="#2b2e33" stroke="#141414" stroke-width="6"/><circle cx="${L[0]}" cy="${L[1]}" r="46" fill="#fff6d0" class="hl"/>`,
-    comm: `<path d="M${P(Ht[0] - 10, Ht[1] - 20)}L${P(Ht[0] + 150, Ht[1] + 30)}L${P(Ht[0] + 140, Ht[1] + 150)}L${P(Ht[0] + 10, Ht[1] + 150)}Z" fill="${col}" stroke="#141414" stroke-width="6"/><path d="M${P(Ht[0] + 135, Ht[1] + 50)}L${P(Ht[0] + 130, Ht[1] + 130)}" stroke="#fff6d0" stroke-width="20" class="hl"/>`,
-    beak: `<path d="M${P(Ht[0] - 30, Ht[1] - 10)}L${P(Ht[0] + 60, Ht[1] - 260)}L${P(Ht[0] + 120, Ht[1] - 240)}L${P(Ht[0] + 130, Ht[1] + 20)}Z" fill="#b7d4dc" opacity=".55" stroke="#141414" stroke-width="5"/><path d="M${P(Ht[0] - 20, Ht[1] - 20)}L${P(Ht[0] + 150, Ht[1] + 20)}L${P(Ht[0] + 130, Ht[1] + 160)}L${P(Ht[0] - 10, Ht[1] + 140)}Z" fill="${acc}" stroke="#141414" stroke-width="6"/><circle cx="${Ht[0] + 110}" cy="${Ht[1] + 80}" r="48" fill="#fff6d0" class="hl"/>`,
-    fair: `<path d="M${P(Ht[0] - 60, Ht[1] - 100)}L${P(Ht[0] + 60, Ht[1] - 170)}L${P(Ht[0] + 240, Ht[1] + 100)}L${P(Ht[0] + 120, Ht[1] + 220)}L${P(C[0] + 220, C[1] + 60)}L${P(C[0] - 60, C[1] + 70)}L${P(C[0] - 40, seatY + 60)}L${P(sf, seatY + 40)}Z" fill="${col}" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><path d="M${P(Ht[0] - 60, Ht[1] - 100)}L${P(Ht[0] + 60, Ht[1] - 170)}L${P(Ht[0] + 100, Ht[1] - 100)}Z" fill="#9ec3cf" opacity=".8"/><path d="M${P(Ht[0] + 150, Ht[1] + 60)}L${P(Ht[0] + 215, Ht[1] + 110)}" stroke="#fff6d0" stroke-width="22" stroke-linecap="round" class="hl"/><path d="M${P(C[0] - 20, C[1] - 40)}L${P(C[0] + 200, C[1] - 10)}" stroke="${acc}" stroke-width="18"/>`,
-    tour: `<path d="M${P(Ht[0] - 120, Ht[1] - 80)}L${P(Ht[0] + 20, Ht[1] - 330)}L${P(Ht[0] + 110, Ht[1] - 300)}L${P(Ht[0] + 220, Ht[1] + 80)}L${P(Ht[0] + 110, Ht[1] + 240)}L${P(C[0] + 160, C[1] - 40)}L${P(sf + 20, seatY + 60)}Z" fill="${col}" stroke="#141414" stroke-width="7" stroke-linejoin="round"/><path d="M${P(Ht[0] - 40, Ht[1] - 120)}L${P(Ht[0] + 20, Ht[1] - 330)}L${P(Ht[0] + 110, Ht[1] - 300)}L${P(Ht[0] + 70, Ht[1] - 120)}Z" fill="#9ec3cf" opacity=".75"/><path d="M${P(Ht[0] + 160, Ht[1] + 60)}L${P(Ht[0] + 205, Ht[1] + 110)}" stroke="#fff6d0" stroke-width="24" stroke-linecap="round" class="hl"/>`,
+    round: tube(pts([[Ht[0] + 6, Ht[1] + 56], L]), chrome, 14, 6) + `<circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="92" fill="${chrome}" stroke="${OUT}" stroke-width="7"/><circle cx="${(L[0] + 16).toFixed(1)}" cy="${L[1].toFixed(1)}" r="66" fill="#fff6d0" stroke="#b8a76a" stroke-width="4" class="hl"/><path d="M${P(L[0] - 10, L[1] - 40)}a52 52 0 0 1 50 -10" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/>`,
+    small: `<circle cx="${(L[0] - 10).toFixed(1)}" cy="${L[1].toFixed(1)}" r="70" fill="#2b2e33" stroke="${OUT}" stroke-width="6"/><circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="48" fill="#fff6d0" class="hl"/><path d="M${P(L[0] - 26, L[1] - 6)}h52" stroke="#c9b97a" stroke-width="6"/>`,
+    comm: shape(pts([[Ht[0] - 10, Ht[1] - 24], [Ht[0] + 150, Ht[1] + 28], [Ht[0] + 140, Ht[1] + 152], [Ht[0] + 10, Ht[1] + 152]]) + 'Z', col, 6) + `<path d="M${P(Ht[0] + 132, Ht[1] + 52)}L${P(Ht[0] + 126, Ht[1] + 132)}" stroke="#fff6d0" stroke-width="22" stroke-linecap="round" class="hl"/>`,
+    beak: shape(pts([[Hb[0] + 40, Hb[1] + 50], [Hb[0] + 360, Hb[1] + 190], [Hb[0] + 330, Hb[1] + 220], [Hb[0] + 50, Hb[1] + 150]]) + 'Z', col, 6) + `<path d="M${P(Ht[0] - 40, Ht[1] - 16)}L${P(Ht[0] + 2, Ht[1] - 262)}L${P(Ht[0] + 128, Ht[1] - 236)}L${P(Ht[0] + 150, Ht[1] + 14)}Z" fill="#b7d4dc" opacity=".55" stroke="${OUT}" stroke-width="6" stroke-linejoin="round"/><path d="M${P(Ht[0] + 20, Ht[1] - 200)}L${P(Ht[0] + 60, Ht[1] - 40)}" stroke="#fff" stroke-width="10" opacity=".5" stroke-linecap="round"/>` + shape(pts([[Ht[0] - 20, Ht[1] - 20], [Ht[0] + 150, Ht[1] + 20], [Ht[0] + 130, Ht[1] + 160], [Ht[0] - 10, Ht[1] + 140]]) + 'Z', acc, 6) + `<circle cx="${Ht[0] + 104}" cy="${Ht[1] + 80}" r="46" fill="#fff6d0" stroke="${OUT}" stroke-width="5" class="hl"/>`,
+    fair: shape(pts([[Ht[0] - 50, Ht[1] - 90], [Ht[0] + 60, Ht[1] - 165], [Ht[0] + 255, Ht[1] + 105], [Ht[0] + 150, Ht[1] + 215], [C[0] + 250, C[1] - 10], [C[0] + 120, C[1] + 120], [C[0] - 80, C[1] + 120], [C[0] - 40, C[1] + 20], [C[0] + 40, seatY + 190], [sf + 30, seatY + 80]]) + 'Z', col) + `<path d="M${P(C[0] + 210, C[1] - 150)}L${P(C[0] + 90, C[1] + 20)}L${P(C[0] - 30, C[1] + 30)}" stroke="${OUT}" stroke-width="5" fill="none" opacity=".55"/>` + `<path d="M${P(Ht[0] - 50, Ht[1] - 90)}L${P(Ht[0] + 60, Ht[1] - 165)}L${P(Ht[0] + 110, Ht[1] - 92)}L${P(Ht[0] + 10, Ht[1] - 46)}Z" fill="#9ec3cf" opacity=".9" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/><path d="M${P(Ht[0] + 150, Ht[1] + 56)}L${P(Ht[0] + 222, Ht[1] + 108)}" stroke="#fff6d0" stroke-width="24" stroke-linecap="round" class="hl"/><path d="M${P(C[0] + 236, C[1] + 10)}L${P(C[0] - 50, C[1] + 96)}" stroke="${acc}" stroke-width="18"/><path d="M${P(Ht[0] + 200, Ht[1] + 150)}L${P(C[0] + 200, C[1] - 170)}L${P(C[0] + 60, seatY + 200)}" stroke="${acc}" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M${P(Ht[0] + 20, Ht[1] + 60)}L${P(C[0] + 100, seatY + 230)}" stroke="#fff" stroke-width="12" opacity=".22" stroke-linecap="round"/>`,
+    tour: `<path d="M${P(Ht[0] - 85, Ht[1] - 110)}L${P(Ht[0] - 30, Ht[1] - 370)}L${P(Ht[0] + 90, Ht[1] - 350)}L${P(Ht[0] + 125, Ht[1] - 110)}Z" fill="#9ec3cf" opacity=".75" stroke="${OUT}" stroke-width="5" stroke-linejoin="round"/>` + shape(pts([[Ht[0] - 90, Ht[1] - 120], [Ht[0] + 120, Ht[1] - 120], [Ht[0] + 240, Ht[1] + 90], [Ht[0] + 150, Ht[1] + 230], [Hb[0] + 10, Hb[1] + 290], [C[0] + 170, C[1] - 110], [C[0] + 70, seatY + 230], [sf + 30, seatY + 100], [sf + 20, seatY + 20], [Ht[0] - 160, Ht[1] - 20]]) + 'Z', col) + `<path d="M${P(Ht[0] + 165, Ht[1] + 60)}L${P(Ht[0] + 215, Ht[1] + 115)}" stroke="#fff6d0" stroke-width="26" stroke-linecap="round" class="hl"/><path d="M${P(Ht[0] + 180, Ht[1] + 170)}L${P(C[0] + 160, C[1] - 160)}" stroke="${acc}" stroke-width="12"/><path d="M${P(Ht[0] - 60, Ht[1] - 80)}L${P(sf + 60, seatY + 50)}" stroke="#fff" stroke-width="12" opacity=".2" stroke-linecap="round"/>`,
   }[g.lamp] || '';
-  const back = `<g>${ex}${rearW}</g>`;
+  const ind = ['round', 'small', 'comm'].includes(g.lamp) ? `<ellipse cx="${(L[0] - 82).toFixed(1)}" cy="${(L[1] + 46).toFixed(1)}" rx="24" ry="16" fill="#f0a020" stroke="${OUT}" stroke-width="4"/>` : '';
+  const speedo = ['classic', 'cafe', 'scrambler'].includes(st) ? `<circle cx="${(Ht[0] + 14).toFixed(1)}" cy="${(Ht[1] - 34).toFixed(1)}" r="42" fill="#1d1f23" stroke="${OUT}" stroke-width="5"/><circle cx="${(Ht[0] + 14).toFixed(1)}" cy="${(Ht[1] - 34).toFixed(1)}" r="29" fill="#f4ecdb"/><path d="M${P(Ht[0] + 14, Ht[1] - 34)}l16 -16" stroke="#d0391f" stroke-width="5" stroke-linecap="round"/>` : '';
+  const G = g.G, barTop = [Ht[0] + 6, Ht[1] - 46];
+  let bar = tube(pts([[Ht[0], Ht[1]], barTop]), dark, 22, 8) + tube(`M${P(...barTop)}Q${P((barTop[0] + G[0]) / 2 + 20, Math.min(barTop[1], G[1]) - 14)} ${P(...G)}`, '#3a3e46', 20, 8);
+  bar += limbO([G[0] + 26, G[1] + 8], [G[0] - 26, G[1] - 6], 34, 34, '#141414', 6) + tube(pts([[G[0] + 30, G[1] + 4], [G[0] + 120, G[1] + 40]]), '#b9bec5', 8, 5);
+  if (['classic', 'commuter', 'scrambler', 'cruiser', 'adventure', 'roadster'].includes(st)) { const m = [G[0] + 34, G[1] - 112]; bar += tube(pts([[G[0] + 46, G[1] - 6], m]), '#3a3e46', 9, 5) + `<ellipse cx="${m[0].toFixed(1)}" cy="${(m[1] - 10).toFixed(1)}" rx="32" ry="24" fill="#3a3e46" stroke="${OUT}" stroke-width="5"/><ellipse cx="${(m[0] + 4).toFixed(1)}" cy="${(m[1] - 12).toFixed(1)}" rx="20" ry="13" fill="#9ec3cf" opacity=".7"/>`; }
   const rider = o.rider ? riderSVG(g, o.rider === true ? {} : o.rider) : { far: '', near: '' };
-  return `<g class="moto">${back}${rider.far}${out.join('')}${frontW}${ff}${lamp}${rider.near}${bar}</g>`;
-}
-function engineSVG(g) {
-  const [cx, cy] = g.C, fin = (x, y, w, h, n, ang) => { let s = `<g transform="rotate(${ang} ${x} ${y + h})"><rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" rx="10" fill="#8a9097" stroke="#2b2e33" stroke-width="5"/>`; for (let i = 1; i < n; i++) s += `<path d="M${x - w / 2 - 16} ${y + i * h / n}h${w + 32}" stroke="#a9afb6" stroke-width="10"/>`; return s + `<rect x="${x - w / 2 + 10}" y="${y - 30}" width="${w - 20}" height="40" rx="8" fill="#6c727a"/></g>`; };
-  const cc = `<path d="M${cx - 190} ${cy - 70}Q${cx - 200} ${cy + 100} ${cx - 120} ${cy + 110}L${cx + 140} ${cy + 110}Q${cx + 190} ${cy + 40} ${cx + 160} ${cy - 80}Z" fill="#7b8189" stroke="#2b2e33" stroke-width="6"/><circle cx="${cx - 90}" cy="${cy + 20}" r="62" fill="#9aa0a8" stroke="#2b2e33" stroke-width="5"/>`;
-  const top = g.seatY + 120;
-  switch (g.eng) {
-    case 'single': return cc + fin(cx + 50, top + 20, 150, cy - 90 - top - 20, 7, 12);
-    case 'small': return `<path d="M${cx - 160} ${cy - 50}Q${cx - 170} ${cy + 90} ${cx - 100} ${cy + 95}L${cx + 120} ${cy + 95}Q${cx + 160} ${cy + 30} ${cx + 130} ${cy - 60}Z" fill="#7b8189" stroke="#2b2e33" stroke-width="6"/>` + fin(cx + 60, top + 70, 120, cy - 70 - top - 70, 6, 35);
-    case 'liquid': return cc + fin(cx + 40, top + 30, 150, cy - 90 - top - 30, 3, 10) + `<rect x="${cx + 150}" y="${top + 10}" width="60" height="230" rx="10" fill="#2b2e33"/><path d="M${cx + 160} ${top + 30}v190M${cx + 180} ${top + 30}v190M${cx + 200} ${top + 30}v190" stroke="#555" stroke-width="5"/>`;
-    case 'twin': return cc + fin(cx + 30, top + 10, 210, cy - 90 - top - 10, 8, 8);
-    case 'vtwin': return cc + fin(cx - 70, top + 40, 130, cy - 70 - top - 40, 7, -24) + fin(cx + 100, top + 40, 130, cy - 70 - top - 40, 7, 24);
-    case 'four': return cc + fin(cx + 60, top + 40, 200, cy - 90 - top - 40, 4, 30);
-    default: return cc;
-  }
+  return `<g class="moto"><g>${rearW}</g>${rider.far}${S.join('')}${frontW}${ffen}${fork}${lamp}${ind}${speedo}${rider.near}${bar}</g>`;
 }
 function scooterSVG(g, col, acc, o) {
-  const { rr, fr, wb, F, Ht, seatY } = g;
-  return `<g class="moto">${wheelSVG(0, 0, rr, { tw: 70 })}<path d="M${P(-260, -60)}Q${P(-280, seatY + 40)} ${P(-60, seatY + 50)}L${P(520, seatY + 70)}Q${P(560, 60)} ${P(640, 90)}L${P(F[0] - 260, 100)}Q${P(F[0] - 160, -200)} ${P(Ht[0] - 40, Ht[1] + 60)}L${P(Ht[0] + 70, Ht[1] + 90)}Q${P(F[0] - 60, -150)} ${P(F[0] - 90, 0)}L${P(F[0] - 330, 150)}L${P(80, 150)}Q${P(-60, 140)} ${P(-140, 40)}Z" fill="${col}" stroke="#141414" stroke-width="8"/><path d="M${P(-120, seatY - 10)}Q${P(150, seatY - 50)} ${P(480, seatY + 10)}L${P(470, seatY + 60)}L${P(-110, seatY + 50)}Z" fill="#3b2418"/>${ln([Ht[0] + 20, Ht[1] + 60], F, '#2b2e33', 34)}${wheelSVG(F[0], F[1], fr, { tw: 70 })}<path d="M${P(F[0] - 80, F[1] - fr - 20)}A${fr + 30} ${fr + 30} 0 0 1 ${P(F[0] + fr * .7, F[1] - fr * .75)}" stroke="${col}" stroke-width="30" fill="none"/><path d="M${P(Ht[0] - 140, Ht[1] - 40)}L${P(Ht[0] + 80, Ht[1] - 30)}L${P(Ht[0] + 60, Ht[1] + 50)}L${P(Ht[0] - 120, Ht[1] + 40)}Z" fill="${acc}" stroke="#141414" stroke-width="6"/><circle cx="${Ht[0] + 40}" cy="${Ht[1] + 10}" r="34" fill="#fff6d0" class="hl"/></g>`;
+  const { rr, fr, F, Ht, seatY } = g;
+  const gs = Object.assign({}, g, { hip: [200, seatY - 34], G: [Ht[0] - 60, Ht[1] + 10], peg: [700, 36] });
+  const rd = o.rider ? riderSVG(gs, o.rider === true ? {} : o.rider) : { far: '', near: '' };
+  const body = shape(`M${P(-250, -20)}Q${P(-305, seatY + 80)} ${P(-60, seatY + 60)}L${P(450, seatY + 70)}C${P(570, seatY + 80)} ${P(610, -170)} ${P(560, 34)}L${P(100, 80)}Q${P(-170, 92)} ${P(-250, -20)}Z`, col, 8);
+  const floor = shape(pts([[470, 30], [980, 30], [1010, 92], [460, 100]]) + 'Z', '#2b2e33', 6);
+  const apron = shape(`M${P(880, 40)}Q${P(920, -280)} ${P(Ht[0] - 80, Ht[1] + 150)}L${P(Ht[0] + 50, Ht[1] + 96)}Q${P(Ht[0] + 240, -200)} ${P(1110, 64)}Z`, col, 7);
+  const gloss = `<path d="M${P(-220, -40)}Q${P(-250, seatY + 110)} ${P(-40, seatY + 100)}" stroke="#fff" stroke-width="16" opacity=".28" fill="none" stroke-linecap="round"/><path d="M${P(950, -60)}Q${P(980, -300)} ${P(Ht[0] - 40, Ht[1] + 170)}" stroke="#fff" stroke-width="12" opacity=".3" fill="none" stroke-linecap="round"/>`;
+  const head = shape(pts([[Ht[0] - 120, Ht[1] - 30], [Ht[0] + 90, Ht[1] - 24], [Ht[0] + 70, Ht[1] + 56], [Ht[0] - 100, Ht[1] + 46]]) + 'Z', col, 6) + `<circle cx="${(Ht[0] + 46).toFixed(1)}" cy="${(Ht[1] + 14).toFixed(1)}" r="34" fill="#fff6d0" stroke="${OUT}" stroke-width="5" class="hl"/>` + tube(pts([[Ht[0] - 40, Ht[1] - 34], [Ht[0] - 120, Ht[1] - 20]]), '#3a3e46', 18, 8);
+  const seat = shape(`M${P(-130, seatY - 4)}Q${P(150, seatY - 52)} ${P(470, seatY + 12)}L${P(462, seatY + 62)}L${P(-118, seatY + 54)}Z`, '#4a2c1c', 6);
+  return `<g class="moto">${wheelSVG(0, 0, rr, { tw: 66 })}${rd.far}${limbO(Ht, F, 36, 30, '#2b2e33')}${wheelSVG(F[0], F[1], fr, { tw: 66, disc: 1 })}${shape(band(F[0], F[1], fr + 12, fr + 44, 210, 335), col, 6)}${body}${floor}${apron}${gloss}${seat}<rect x="-262" y="${seatY + 80}" width="40" height="30" rx="8" fill="#d0391f" stroke="${OUT}" stroke-width="5"/>${rd.near}${head}</g>`;
 }
 function riderSVG(g, o = {}) {
-  const jersey = o.jersey || '#2d3a4a', helmet = o.helmet || '#d0391f', skin = '#b98563', pants = o.pants || '#25272b';
-  const H = g.hip, lean = (o.lean ?? g.lean) * Math.PI / 180, ankle = [g.peg[0] + 30, g.peg[1] - 50];
-  const K = knee(H, ankle, 450, 450, g.st === 'cruiser' ? -1 : -1);
-  let S = [H[0] + 470 * Math.sin(lean), H[1] - 470 * Math.cos(lean)];
-  // pull shoulder towards bars if out of reach
-  const reach = Math.hypot(g.G[0] - S[0], g.G[1] - S[1]); if (reach > 610) { const k = (reach - 600) / reach; S = [lerp(S[0], g.G[0], k), lerp(S[1], g.G[1], k)]; }
-  const E = knee(S, g.G, 300, 300, 1);
-  const hd = [S[0] + 60 + 40 * Math.sin(lean), S[1] - 135];
-  const leg = (dx, c) => `${ln(H.map((v, i) => v + (i ? 0 : dx)), K, c, 120)}${ln(K, ankle, c, 96)}<path d="M${P(ankle[0] - 40, ankle[1] - 10)}l140 20l-10 60l-140 -10z" fill="#141414"/>`;
-  const far = `<g opacity=".72">${leg(0, '#1b1c1f')}</g>`;
-  const near = `<g>${leg(0, pants)}${ln(H, S, jersey, 175)}${ln(S, E, jersey, 92)}${ln(E, g.G, jersey, 80)}<circle cx="${g.G[0]}" cy="${g.G[1]}" r="38" fill="#141414"/><circle cx="${hd[0]}" cy="${hd[1]}" r="128" fill="${helmet}" stroke="#141414" stroke-width="8"/><path d="M${P(hd[0] + 20, hd[1] - 40)}a110 110 0 0 1 110 70l-10 50h-100z" fill="#1d2735"/></g>`;
-  return { far, near };
+  const jersey = o.jersey || '#2d3a4a', helmet = o.helmet || '#d0391f', pants = o.pants || '#25272b';
+  const H = g.hip, lean = (o.lean ?? g.lean) * Math.PI / 180, ankle = [g.peg[0] + 10, g.peg[1] - 64];
+  const K = knee(H, ankle, 445, 440, -1);
+  let S = [H[0] + 440 * Math.sin(lean), H[1] - 440 * Math.cos(lean)];
+  const reach = Math.hypot(g.G[0] - S[0], g.G[1] - S[1]); if (reach > 590) { const k = (reach - 580) / reach; S = [lerp(S[0], g.G[0], k), lerp(S[1], g.G[1], k)]; }
+  const El = knee(S, g.G, 300, 290, 1);
+  const ax = [S[0] - H[0], S[1] - H[1]], aL = Math.hypot(...ax), u = [ax[0] / aL, ax[1] / aL], n = [-u[1], u[0]];
+  const hd = [S[0] + u[0] * 150 + 34, S[1] + u[1] * 150 - 10];
+  const boot = a => shape(`M${P(a[0] - 52, a[1] - 46)}L${P(a[0] + 36, a[1] - 46)}L${P(a[0] + 66, a[1] + 14)}L${P(a[0] + 130, a[1] + 30)}Q${P(a[0] + 140, a[1] + 66)} ${P(a[0] + 100, a[1] + 68)}L${P(a[0] - 56, a[1] + 68)}Z`, '#151515', 6);
+  const leg = c => limbO(H, K, 150, 118, c) + limbO(K, ankle, 116, 90, c) + boot(ankle);
+  const far = `<g transform="translate(-16 -12)" opacity=".85">${leg('#1a1b1e')}</g>`;
+  const q = (p, a, b) => [p[0] + u[0] * a + n[0] * b, p[1] + u[1] * a + n[1] * b];
+  const torso = shape(`M${P(...q(H, -20, 98))}L${P(...q(S, -40, 128))}Q${P(...q(S, 66, 112))} ${P(...q(S, 44, 0))}Q${P(...q(S, 66, -112))} ${P(...q(S, -40, -128))}L${P(...q(H, -20, -98))}Q${P(...q(H, -100, 0))} ${P(...q(H, -20, 98))}Z`, jersey) + `<path d="M${P(...q(H, 10, -40))}L${P(...q(S, -20, -60))}" stroke="#fff" stroke-width="10" opacity=".14" stroke-linecap="round"/>`;
+  const arm = limbO(S, El, 86, 72, jersey) + limbO(El, g.G, 70, 58, jersey) + `<circle cx="${g.G[0].toFixed(1)}" cy="${g.G[1].toFixed(1)}" r="40" fill="#1a1a1a" stroke="${OUT}" stroke-width="6"/>`;
+  const fx = hd[0] + 128 * .95, hel = `<circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="130" fill="${helmet}" stroke="${OUT}" stroke-width="8"/><path d="M${P(hd[0] + 6, hd[1] - 46)}Q${P(hd[0] + 120, hd[1] - 70)} ${P(fx + 4, hd[1] - 6)}L${P(fx - 8, hd[1] + 42)}Q${P(hd[0] + 60, hd[1] + 40)} ${P(hd[0] + 2, hd[1] + 26)}Z" fill="#1d2735" stroke="${OUT}" stroke-width="6"/><path d="M${P(hd[0] + 60, hd[1] - 38)}Q${P(hd[0] + 100, hd[1] - 46)} ${P(hd[0] + 118, hd[1] - 22)}" stroke="#fff" stroke-width="8" opacity=".45" fill="none" stroke-linecap="round"/><path d="M${P(hd[0] - 110, hd[1] - 40)}A118 118 0 0 1 ${P(hd[0] + 20, hd[1] - 120)}" stroke="#fff" stroke-width="12" opacity=".25" fill="none" stroke-linecap="round"/><path d="M${P(hd[0] - 126, hd[1] + 10)}Q${P(hd[0] - 40, hd[1] + 40)} ${P(hd[0] + 40, hd[1] + 116)}" stroke="#f4ecdb" stroke-width="10" fill="none" opacity=".8"/>`;
+  const neck = limbO(S, [S[0] + u[0] * 70 + 10, S[1] + u[1] * 70], 70, 64, '#1e1f22', 8);
+  return { far, near: `<g>${leg(pants)}${neck}${torso}${hel}${arm}</g>` };
 }
 
 /* ── Engine audio (shared) ── */
@@ -235,7 +303,7 @@ const Audio = (() => {
 /* ── Hero: the garage ── */
 (() => {
   const svg = $('#garage'); if (!svg) return;
-  const sc = .31, bx = 790, by = 712 - STY.classic.rr * sc; // bike transform
+  const sc = .285, bx = 790, by = 712 - STY.classic.rr * sc; // bike transform
   const pegs = [...Array(14)].map((_, i) => `<circle cx="${160 + (i % 7) * 46}" cy="${210 + Math.floor(i / 7) * 46}" r="4" fill="#0c0d0f"/>`).join('');
   const tools = `<g fill="#3a3e46" opacity=".9"><rect x="180" y="190" width="14" height="120" rx="6"/><circle cx="187" cy="186" r="20" fill="none" stroke="#3a3e46" stroke-width="10"/><rect x="250" y="200" width="12" height="110" rx="5"/><path d="M236 196h40v16h-40z"/><rect x="320" y="195" width="16" height="90" rx="6"/><circle cx="328" cy="300" r="16"/><path d="M380 200l40 0l-8 100l-24 0z"/><rect x="440" y="196" width="10" height="120" rx="4"/></g>`;
   svg.innerHTML = `<defs><radialGradient id="bulb" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset=".4" stop-color="#ffb000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17181b"/><stop offset="1" stop-color="#22242a"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26282d"/><stop offset="1" stop-color="#0d0e10"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient><pattern id="brick" width="120" height="50" patternUnits="userSpaceOnUse"><path d="M0 0h120M0 25h120M60 0v25M0 25v25M120 25v25" stroke="#000" stroke-opacity=".28" stroke-width="2"/></pattern></defs>
@@ -249,6 +317,8 @@ const Audio = (() => {
     <path d="M800 0 L800 90" stroke="#111" stroke-width="3"/><circle cx="800" cy="104" r="16" fill="#ffe3a3" id="bulbc"/><path d="M800 104 L260 900 L1340 900 Z" fill="url(#bulb)" id="cone"/>
     <g id="puffs"></g>
     <g id="hbike" transform="translate(${bx} ${by}) scale(${sc})"><g id="hbike-in">${moto('classic', { col: '#7d1810' })}</g></g>`;
+  const fitHero = () => { const m = innerWidth < 820; svg.setAttribute('viewBox', m ? '600 0 960 760' : '0 0 1600 900'); svg.setAttribute('preserveAspectRatio', m ? 'xMidYMax meet' : 'xMidYMax slice'); };
+  fitHero(); addEventListener('resize', fitHero);
   // tach
   const tt = $('#tach-ticks'), toXY = (r, v) => { const a = (-120 + v / 8 * 240) * Math.PI / 180; return [100 + r * Math.sin(a), 104 - r * Math.cos(a)]; };
   let ts = ''; for (let v = 0; v <= 8; v++) { const [x1, y1] = toXY(82, v), [x2, y2] = toXY(70, v), [x3, y3] = toXY(56, v); ts += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v >= 6 ? '#ff4b2b' : '#c9ced6'}" stroke-width="3"/><text x="${x3}" y="${y3 + 4}" text-anchor="middle" font-family="Chivo Mono" font-size="11" fill="${v >= 6 ? '#ff4b2b' : '#9aa0a8'}">${v}</text>`; }

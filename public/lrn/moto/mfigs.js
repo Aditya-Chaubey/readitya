@@ -381,7 +381,7 @@ const bk = id => BK.find(b => b.id === id);
   ];
   const vb = s => { const g = geo(s); return `${Math.round(g.wb / 2 - 1050)} -1250 2100 1640`; };
   box.innerHTML = T.map((t, i) => `<button type="button" class="tribe" aria-pressed="${i === 1}" data-i="${i}"><svg viewBox="${vb(t[0])}" aria-hidden="true"><line x1="-800" x2="2400" y1="${STY[t[0]].rr}" y2="${STY[t[0]].rr}" stroke="#c9bd9f" stroke-width="12"/>${moto(t[0], { rider: { jersey: '#2d3a4a' } })}</svg><span>${t[1]}</span></button>`).join('');
-  $$('svg', box).forEach(sv => { let x0 = 1e9, y1 = -1e9, x1 = -1e9; [...sv.children].forEach(c => { if (c.tagName === 'line') return; const b = c.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); if (x1 > x0) sv.setAttribute('viewBox', `${Math.round((x0 + x1) / 2 - 1250)} ${Math.round(y1 + 70 - 1840)} 2500 1840`); });
+  $$('svg', box).forEach(sv => { let x0 = 1e9, y1 = -1e9, x1 = -1e9; [...sv.children].forEach(c => { if (c.tagName === 'line') return; const b = c.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); if (x1 > x0) sv.setAttribute('viewBox', `${Math.round((x0 + x1) / 2 - 1160)} ${Math.round(y1 + 60 - 1720)} 2320 1720`); });
   const card = $('#tribe-card');
   const show = i => { const t = T[i], lean = STY[t[0]].lean; $$('.tribe', box).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     card.innerHTML = `<h4>${t[1]}<small>${t[2]}</small></h4><div><p class="mini-h">Good at</p><p>${t[3]}</p></div><div><p class="mini-h">Bad at</p><p>${t[4]}</p></div><div><p class="mini-h">How you sit</p><p>${t[5]}</p><div class="post">lean <i style="width:${Math.max(6, (lean + 10) * 2)}px"></i> ${lean < 0 ? 'leaning back' : lean > 30 ? 'crouched' : lean > 12 ? 'slight lean' : 'upright'}</div></div><p class="ex"><b>In India:</b> ${t[6]}. <b>Icons abroad:</b> ${t[7]}.</p>`; };
@@ -397,13 +397,19 @@ const bk = id => BK.find(b => b.id === id);
   const st = (ins, seat) => { const d = ins * 10 + 20 - seat; return d >= 30 ? ['f', 'Both feet flat'] : d >= 0 ? ['b', 'Balls of feet'] : d >= -40 ? ['t', 'Tiptoes'] : ['x', 'One foot only']; }; // +20 mm: the seat sinks under you
   function draw() { const ins = +ir.value, b = bk(sel); $('#se-h').textContent = hr.value; $('#se-i').textContent = ins;
     list.innerHTML = bikes.map(x => { const s = st(ins, x.seat); return `<button type="button" class="se-r ${x.id === sel ? 'on' : ''}" data-id="${x.id}">${x.name}<span>${x.seat} mm</span><em class="${s[0]}">${s[1]}</em></button>`; }).join('');
-    const k = .17, gy = 292, seatY = gy - b.seat * k, legL = (ins * 10 + 20) * k, reach = legL - b.seat * k, s = st(ins, b.seat);
-    const hip = [235, seatY - 8], footY = Math.min(gy, hip[1] + legL), dx = Math.sqrt(Math.max(0, legL * legL - (footY - hip[1]) ** 2)) * .35;
-    const knee = [hip[0] + 14 + dx * .4, hip[1] + (footY - hip[1]) * .5];
-    svg.innerHTML = `<rect x="0" y="${gy}" width="400" height="30" fill="#c9bd9f"/><rect x="175" y="${seatY}" width="150" height="12" rx="6" fill="#3b2418"/><rect x="193" y="${seatY + 12}" width="110" height="${gy - seatY - 12}" fill="#d9cfb8" opacity=".6"/><text x="332" y="${seatY + 10}" font-family="Chivo Mono" font-size="12" fill="#6d665a">${b.seat} mm</text>
-      <path d="M${hip[0]} ${hip[1]}L${knee[0]} ${knee[1]}L${hip[0] + 6 + dx} ${footY}" stroke="#25272b" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M${hip[0] - 4 + dx} ${footY - 4}l${s[0] === 'f' ? 24 : 20} ${s[0] === 'f' ? 0 : 6}" stroke="#141414" stroke-width="9" stroke-linecap="round" ${s[0] === 'f' ? '' : `transform="rotate(${s[0] === 'b' ? 18 : 40} ${hip[0] + dx} ${footY})"`}/>
-      <path d="M${hip[0]} ${hip[1]}L${hip[0] + 10} ${hip[1] - 80}" stroke="#2d3a4a" stroke-width="28" stroke-linecap="round"/><circle cx="${hip[0] + 16}" cy="${hip[1] - 106}" r="19" fill="#d0391f"/>
-      ${reach < 0 ? `<path d="M${hip[0] + dx + 6} ${footY}V${gy}" stroke="#d0391f" stroke-width="3" stroke-dasharray="5 4"/><text x="${hip[0] + dx + 14}" y="${(footY + gy) / 2}" font-family="Chivo Mono" font-size="12" fill="#d0391f">${Math.round(-reach / k / 10)} cm short</text>` : ''}
+    const k = .15, gy = 292, sty = { com: 'commuter', ret: 'classic', nak: 'roadster', cru: 'cruiser', adv: 'adventure', spo: 'sport', tou: 'tourer' }[b.tribe] || 'classic';
+    const gg = geo(sty, { sh: b.seat }), X = 190 - gg.hip[0] * k, Y0 = gy - gg.rr * k, M = p => [X + p[0] * k, Y0 + p[1] * k];
+    const seatY = gy - b.seat * k, legL = (ins * 10 + 20) * k, reach = legL - b.seat * k, s = st(ins, b.seat);
+    const hip = M(gg.hip), footY = Math.min(gy, hip[1] + legL), dx = Math.sqrt(Math.max(0, legL * legL - (footY - hip[1]) ** 2)) * .35;
+    const knee = [hip[0] + 14 + dx * .4, hip[1] + (footY - hip[1]) * .5], foot = [hip[0] + 6 + dx, footY - 3];
+    const lean = Math.max(-6, Math.min(30, gg.lean)) * Math.PI / 180, S = [hip[0] + 66 * Math.sin(lean), hip[1] - 66 * Math.cos(lean)], Gm = M(gg.G), El = knee2(S, Gm), hd = [S[0] + 8, S[1] - 26];
+    function knee2(a, c) { const d = Math.hypot(c[0] - a[0], c[1] - a[1]), L = 45, m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], h = Math.sqrt(Math.max(0, L * L - d * d / 4)); return [m[0] + (c[1] - a[1]) / d * h * -1 * -1, m[1] + (a[0] - c[0]) / d * h * -1 * -1]; }
+    svg.innerHTML = `<rect x="0" y="${gy}" width="400" height="30" fill="#c9bd9f"/><path d="M0 ${gy}H400" stroke="#a89b7c" stroke-width="2"/>
+      <g transform="translate(${X.toFixed(1)} ${Y0.toFixed(1)}) scale(${k})">${moto(sty, { g: { sh: b.seat } })}</g>
+      <path d="M34 ${gy}V${seatY}M26 ${gy}h16M26 ${seatY}h16" stroke="#6d665a" stroke-width="2"/><path d="M42 ${seatY}H${(hip[0] - 30).toFixed(1)}" stroke="#6d665a" stroke-width="1.5" stroke-dasharray="4 4"/><text x="12" y="${(seatY - 9).toFixed(1)}" font-family="Chivo Mono" font-size="12" font-weight="700" fill="#17181b" stroke="#fffaf0" stroke-width="4" paint-order="stroke">${b.seat} mm</text>
+      ${limbO(hip, knee, 16, 13, '#25272b', 5)}${limbO(knee, foot, 13, 11, '#25272b', 5)}<path d="M${(foot[0] - 6).toFixed(1)} ${(footY - 4).toFixed(1)}l${s[0] === 'f' ? 24 : 20} ${s[0] === 'f' ? 0 : 6}" stroke="#141414" stroke-width="9" stroke-linecap="round" ${s[0] === 'f' ? '' : `transform="rotate(${s[0] === 'b' ? 18 : 40} ${foot[0].toFixed(1)} ${footY.toFixed(1)})"`}/>
+      ${limbO(hip, S, 30, 34, '#2d3a4a', 5)}${limbO(S, El, 12, 11, '#2d3a4a', 4)}${limbO(El, Gm, 11, 9, '#2d3a4a', 4)}<circle cx="${Gm[0].toFixed(1)}" cy="${Gm[1].toFixed(1)}" r="6" fill="#1a1a1a"/><circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="19" fill="#d0391f" stroke="#141414" stroke-width="3"/><path d="M${(hd[0] + 1).toFixed(1)} ${(hd[1] - 9).toFixed(1)}h13a6 6 0 0 1 0 13h-13z" fill="#1d2735"/>
+      ${reach < 0 ? `<path d="M${(foot[0] + 4).toFixed(1)} ${footY.toFixed(1)}V${gy}" stroke="#d0391f" stroke-width="3" stroke-dasharray="5 4"/><text x="${(foot[0] + 12).toFixed(1)}" y="${((footY + gy) / 2 + 4).toFixed(1)}" font-family="Chivo Mono" font-size="12" font-weight="700" fill="#d0391f" stroke="#fffaf0" stroke-width="4" paint-order="stroke">${Math.round(-reach / k / 10)} cm short</text>` : ''}
       <text x="12" y="22" font-family="Chivo" font-weight="800" font-size="15" fill="#17181b">${b.name}</text><text x="12" y="42" font-family="Chivo Mono" font-size="12" fill="${s[0] === 'f' ? '#1c8a45' : s[0] === 'x' ? '#d0391f' : '#6b4c00'}">${s[1]}</text>`; }
   hr.addEventListener('input', () => { ir.value = Math.round(hr.value * .47); draw(); }); ir.addEventListener('input', draw);
   list.addEventListener('click', e => { const r = e.target.closest('.se-r'); if (r) { sel = r.dataset.id; draw(); } });
@@ -486,15 +492,32 @@ const bk = id => BK.find(b => b.id === id);
   ];
   box.innerHTML = K.map(k => `<label><input type="checkbox" value="${k[0]}"><span>${k[1]}<small>${k[2]}</small></span><span class="pr">₹${fmt(k[3])}</span></label>`).join('');
   function draw() { const on = $$('input:checked', box).map(i => i.value), has = x => on.includes(x), tot = K.filter(k => has(k[0])).reduce((s, k) => s + k[3], 0);
+    const skin = '#c08a64', jk = has('jk'), pc = has('pt') ? '#2b2e33' : has('rn') ? '#3a5d8f' : '#4a6fa5', tc = jk ? '#8c1c13' : has('rn') ? '#f0c419' : '#e8e2d4', hc = has('gl') ? '#1a1a1a' : skin;
+    const k = [];
+    k.push(`<ellipse cx="110" cy="336" rx="70" ry="9" fill="#000" opacity=".12"/>`);
+    k.push(limbO([94, 196], [90, 314], 34, 28, pc, 8), limbO([126, 196], [130, 314], 34, 28, pc, 8));
+    if (has('pt')) k.push(`<path d="M92 214v40M128 214v40" stroke="#4a4f57" stroke-width="4"/>`);
+    if (has('kn')) k.push(`<rect x="74" y="244" width="30" height="40" rx="10" fill="#1d1f23" stroke="${OUT}" stroke-width="3"/><rect x="116" y="244" width="30" height="40" rx="10" fill="#1d1f23" stroke="${OUT}" stroke-width="3"/><path d="M80 256h18M80 266h18M122 256h18M122 266h18" stroke="#4a4f57" stroke-width="3"/>`);
+    if (has('bt')) k.push(`<path d="M72 288h34v34q0 10 -10 10h-34q-6 0 -4 -8l14 -8z" fill="#151515" stroke="${OUT}" stroke-width="3"/><path d="M148 288h-34v34q0 10 10 10h34q6 0 4 -8l-14 -8z" fill="#151515" stroke="${OUT}" stroke-width="3"/><path d="M76 300h28M116 300h28" stroke="#3a3e46" stroke-width="3"/>`);
+    else k.push(`<path d="M76 316h26q4 16 -4 16h-30q-6 0 -2 -8z" fill="#f4f4f4" stroke="${OUT}" stroke-width="3"/><path d="M144 316h-26q-4 16 4 16h30q6 0 2 -8z" fill="#f4f4f4" stroke="${OUT}" stroke-width="3"/>`);
+    k.push(limbO([80, 118], [62, 196], 26, 22, tc, 8), limbO([140, 118], [158, 196], 26, 22, tc, 8));
+    if (jk) k.push(`<circle cx="72" cy="158" r="9" fill="#1d1f23"/><circle cx="148" cy="158" r="9" fill="#1d1f23"/>`);
+    k.push(`<circle cx="60" cy="206" r="13" fill="${hc}" stroke="${OUT}" stroke-width="3"/><circle cx="160" cy="206" r="13" fill="${hc}" stroke="${OUT}" stroke-width="3"/>`);
+    k.push(`<rect x="100" y="94" width="20" height="22" fill="${skin}" stroke="${OUT}" stroke-width="3"/>`);
+    k.push(shape('M76 112Q110 100 144 112L152 202Q110 214 68 202Z', tc, 4));
+    if (jk) k.push(`<path d="M110 108V204" stroke="#5a0f0a" stroke-width="3"/><path d="M74 112q8 -6 18 -4l-2 18q-10 2 -18 -2z M146 112q-8 -6 -18 -4l2 18q10 2 18 -2z" fill="#1d1f23"/><path d="M82 150h18M120 150h18" stroke="#f0c46a" stroke-width="3"/>`);
+    else if (has('rn')) k.push(`<path d="M110 108V204" stroke="#9a7c0a" stroke-width="3"/>`);
+    else k.push(`<path d="M98 108q12 10 24 0" stroke="#bdb4a2" stroke-width="3" fill="none"/>`);
+    if (has('bp')) k.push(`<rect x="96" y="120" width="28" height="72" rx="8" fill="none" stroke="#d4a24c" stroke-width="3" stroke-dasharray="6 4"/>`);
     const helmet = has('ff') ? 'ff' : has('hf') ? 'hf' : '';
-    $('#kit-svg').innerHTML = `<rect x="0" y="330" width="220" height="30" fill="#c9bd9f"/>
-      <path d="M90 200L84 320M130 200L136 320" stroke="${has('pt') ? '#2b2e33' : '#4a6fa5'}" stroke-width="30" stroke-linecap="round"/>${has('kn') ? '<rect x="70" y="248" width="28" height="30" rx="8" fill="#141414"/><rect x="122" y="248" width="28" height="30" rx="8" fill="#141414"/>' : ''}
-      <path d="M70 330h34M116 330h34" stroke="${has('bt') ? '#141414' : '#f4f4f4'}" stroke-width="${has('bt') ? 22 : 12}" stroke-linecap="round"/>${has('bt') ? '<rect x="72" y="296" width="26" height="30" fill="#141414"/><rect x="122" y="296" width="26" height="30" fill="#141414"/>' : ''}
-      <path d="M80 110h60l8 96H72z" fill="${has('jk') ? '#8c1c13' : '#e8e2d4'}" stroke="#141414" stroke-width="3"/>${has('jk') ? '<rect x="70" y="110" width="20" height="22" rx="6" fill="#141414"/><rect x="130" y="110" width="20" height="22" rx="6" fill="#141414"/>' : ''}${has('bp') ? '<path d="M104 116v80" stroke="#d4a24c" stroke-width="6" stroke-dasharray="8 4"/>' : ''}
-      <path d="M78 118L56 200M142 118L164 200" stroke="${has('jk') ? '#8c1c13' : '#b98563'}" stroke-width="20" stroke-linecap="round"/>
-      <circle cx="54" cy="208" r="12" fill="${has('gl') ? '#141414' : '#b98563'}"/><circle cx="166" cy="208" r="12" fill="${has('gl') ? '#141414' : '#b98563'}"/>
-      <circle cx="110" cy="76" r="${helmet ? 36 : 26}" fill="${helmet === 'ff' ? '#d0391f' : helmet === 'hf' ? '#f0c46a' : '#b98563'}" stroke="#141414" stroke-width="3"/>${helmet === 'ff' ? '<path d="M96 66h34v18h-34z" fill="#1d2735"/><path d="M84 92q26 16 52 0" stroke="#141414" stroke-width="4" fill="none"/>' : helmet === 'hf' ? '<circle cx="114" cy="86" r="16" fill="#b98563"/>' : ''}
-      ${has('ic') ? '<rect x="72" y="70" width="10" height="16" rx="3" fill="#141414"/>' : ''}${has('ac') ? '<rect x="104" y="34" width="14" height="10" rx="2" fill="#141414"/>' : ''}${has('tb') ? '' : ''}`;
+    if (helmet === 'ff') k.push(`<circle cx="110" cy="70" r="36" fill="#d0391f" stroke="${OUT}" stroke-width="4"/><path d="M84 62q26 -12 52 0v18q-26 8 -52 0z" fill="#1d2735" stroke="${OUT}" stroke-width="3"/><path d="M90 60q10 -4 20 -4" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/><path d="M92 92q18 10 36 0" stroke="${OUT}" stroke-width="3" fill="none"/><path d="M80 48q30 -26 60 0" stroke="#fff" stroke-width="4" opacity=".3" fill="none"/>`);
+    else if (helmet === 'hf') k.push(`<circle cx="110" cy="76" r="24" fill="${skin}" stroke="${OUT}" stroke-width="3"/><circle cx="102" cy="76" r="2.5" fill="${OUT}"/><circle cx="118" cy="76" r="2.5" fill="${OUT}"/><path d="M104 88q6 4 12 0" stroke="${OUT}" stroke-width="2.5" fill="none"/><path d="M80 70a30 32 0 0 1 60 0z" fill="#f0c46a" stroke="${OUT}" stroke-width="4"/><path d="M84 70l-4 18M136 70l4 18" stroke="${OUT}" stroke-width="3"/>`);
+    else k.push(`<circle cx="110" cy="74" r="26" fill="${skin}" stroke="${OUT}" stroke-width="3"/><path d="M84 70q4 -30 30 -28q24 2 22 26q-10 -14 -28 -14q-14 0 -24 16z" fill="#2a1d14"/><circle cx="102" cy="78" r="2.5" fill="${OUT}"/><circle cx="118" cy="78" r="2.5" fill="${OUT}"/><path d="M104 90q6 4 12 0" stroke="${OUT}" stroke-width="2.5" fill="none"/>`);
+    if (has('bl') && helmet === 'ff') k.push(`<path d="M94 96h32" stroke="#222" stroke-width="6"/>`);
+    if (has('ic')) k.push(`<rect x="66" y="64" width="12" height="18" rx="4" fill="#141414"/>`);
+    if (has('ac')) k.push(`<rect x="102" y="26" width="16" height="12" rx="3" fill="#141414"/><circle cx="110" cy="32" r="3" fill="#6a8fb0"/>`);
+    if (has('tb')) k.push(`<rect x="150" y="300" width="56" height="32" rx="8" fill="#2b2e33" stroke="${OUT}" stroke-width="3"/><path d="M156 310h44" stroke="#4a4f57" stroke-width="3"/>`);
+    $('#kit-svg').innerHTML = k.join('');
     let grade, cls = ''; const core = ['jk', 'gl'].every(has) && helmet === 'ff';
     if (!helmet) grade = 'No helmet. That\'s illegal in India and the single biggest risk you can take. Start there.';
     else if (helmet === 'hf') grade = 'A half-face helmet leaves your chin and face exposed, where a big share of crash impacts land. Go full-face.';

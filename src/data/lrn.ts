@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'moto',
+    title: 'Moto Lore: A Grown Man\'s Guide to Motorcycles',
+    deck: 'From the Daimler Reitwagen to the Bullet, how a four-stroke breathes, what 350cc really means, torque versus power, the parts of a bike, tyres and spec sheets decoded, the ten tribes, whether your feet will reach, the best bikes in India at every budget from the Splendor to the Ronin and XSR, what to wear, your first hundred kilometres and the lingo.',
+    topic: 'Hobbies',
+    date: '2026-12-03',
+    minutes: 60,
+    interactives: 19,
+    cover: '/lrn/_covers/moto.svg',
+    bg: '#121315',
+    fg: '#f4ecdb',
+    accent: '#d4a24c',
+  },
+  {
     slug: 'bikes',
     title: 'Bike Lore: A Grown Man\'s Introduction to the Bicycle',
     deck: 'Two hundred years of bicycle history from the running machine to carbon, why a moving bike stays up, gears and watts without the jargon, the ten tribes, picking and fitting your first proper bike, kit, braking, traffic and pack riding, fuel, fixing a flat, the noises and the lingo, and a ten-week plan to your first 100 km.',
