@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'old-school',
+    title: 'Old School: How to Be a Classic Man in Modern Times',
+    deck: 'Strong but gentle, handy, well-read and good to have around: Charny\'s chivalry to Kipling\'s "If—", why warmth and competence belong together, Dean Winchester, Atticus Finch and two dozen screen men to borrow from (and two warnings), the useful man\'s checklist, the flat tyre test, a pantry cook-along, first-aid flashcards, old manners with new reasons, moments that count, the friendship recession, a starter shelf and an emergency fund. Collect Bauji\'s twelve tools as you go.',
+    topic: 'Character',
+    date: '2026-12-05',
+    minutes: 45,
+    interactives: 14,
+    cover: '/lrn/_covers/old-school.svg',
+    bg: '#14171a',
+    fg: '#f4ead8',
+    accent: '#e3a23b',
+  },
+  {
     slug: 'funny',
     title: 'Tight Five: How to Be Funny, Witty and Fun to Be Around',
     deck: 'Jesters, Birbal and the Algonquin wits, why most laughter has nothing to do with jokes, the two tracks inside every joke, punch words, the rule of three, specifics, the pause, callbacks and a running gag, wit lenses, "yes, and", banter as a rally, reading the room, what attraction research says about humour, and a 21-day funny gym. With a lights-down mode.',
