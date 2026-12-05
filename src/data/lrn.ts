@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'out-there',
+    title: 'Out There: How to Be More Social When You\'re Not an Extrovert',
+    deck: 'Jung\'s two attitudes and the social battery, why acting outgoing feels good now and tiring later, the commuters who were wrong about strangers, the liking gap and the Barry Manilow T-shirt, weak ties, Westgate\'s stairwells, third places from College Street\'s Coffee House to the chai tapri, the 50/90/200 hours of friendship, openers that need no courage, the second question, why only 2% of conversations end on time, Dunbar\'s rings, reaching out and a fear ladder. Ride along with Rohan\'s first twelve weeks in Bengaluru.',
+    topic: 'Life Skills',
+    date: '2026-12-05',
+    minutes: 42,
+    interactives: 16,
+    cover: '/lrn/_covers/out-there.svg',
+    bg: '#221a3d',
+    fg: '#f6f1e7',
+    accent: '#ffb81c',
+  },
+  {
     slug: 'old-school',
     title: 'Old School: How to Be a Classic Man in Modern Times',
     deck: 'Strong but gentle, handy, well-read and good to have around: Charny\'s chivalry to Kipling\'s "If—", why warmth and competence belong together, Dean Winchester, Atticus Finch and two dozen screen men to borrow from (and two warnings), the useful man\'s checklist, the flat tyre test, a pantry cook-along, first-aid flashcards, old manners with new reasons, moments that count, the friendship recession, a starter shelf and an emergency fund. Collect Bauji\'s twelve tools as you go.',

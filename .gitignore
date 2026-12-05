@@ -19,3 +19,6 @@ Thumbs.db
 
 # casefiles: private case bibles, solutions, source art (never commit)
 casefiles/_private/
+
+# lrn image workbench (scripts/lrn-images.mjs)
+.lrn-work/

@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  STARTER for public/lrn/<slug>/index.html. Copy, rename <short>.css / <short>.js, replace every
+  ALL-CAPS placeholder, then delete these comments. Structure and class names match lrn/kit/helpers.js.
+  See lrn/GUIDE.md §5 (structure) and §8 (figures).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE: SUBTITLE — lrn</title>
+<meta name="description" content="ONE SENTENCE THAT SAYS WHAT THE READER WILL LEARN.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#HERO-BG">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DISPLAY&family=BODY&family=UI&family=MONO&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="SHORT.css">
+<script src="SHORT.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">SHORT TITLE</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+<!-- Optional signature widget lives here (floating orb, ledger, evidence bag, year meter…). -->
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. NN · TOPIC</p>
+    <h1 id="title"><span class="t1">FIRST LINE</span> <span class="t2">SECOND LINE</span></h1>
+    <p class="sub">The plain-English subtitle</p>
+    <p class="deck">Two or three sentences: what the reader will understand by the end, and the stories that carry it.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="YYYY-MM-DD">Month YYYY</time> · NN min · NN interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="SHORT PROLOGUE NAME">
+  <div class="prose">
+    <p class="dropcap">A scene, a person, a moment. Start in the middle of something.</p>
+    <p>…then widen out to what this guide covers.</p>
+  </div>
+  <aside class="callout"><b>Fictional character, real numbers.</b> One line explaining the framing device.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/PHOTO.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>PART TITLE</h2><p>What this part is about</p></div>
+</section>
+
+<section class="sheet" id="ch-SLUG1" data-ch="CHAPTER TITLE">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>CHAPTER TITLE</h2>
+    <p class="dropcap">Open with a real story: a person, a date, a place.</p>
+  </div>
+
+  <!-- portrait + text side by side; add class "rev" to put the picture on the right -->
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/PERSON.jpg" alt="DESCRIBE WHAT IS IN THE PICTURE" loading="lazy" width="1100" height="1400"><figcaption><b>NAME</b> YEARS · One line on why they matter here.</figcaption></figure>
+    <div class="prose"><p>…</p></div>
+  </div>
+
+  <!-- a definition grid -->
+  <dl class="terms">
+    <div><dt>TERM</dt><dd>Plain-English definition, with an example.</dd></div>
+    <div><dt>TERM</dt><dd>…</dd></div>
+  </dl>
+
+  <!-- an interactive figure -->
+  <figure class="fig wide" id="fig-NAME">
+    <figcaption class="fig-head"><span class="fig-n">1</span> FIGURE TITLE</figcaption>
+    <p class="fig-intro">One or two sentences: what to do, and what to notice.</p>
+    <canvas id="fig1cv" class="cv" width="1000" height="340"></canvas>
+    <div class="ctrl"><label for="r-x">CONTROL</label><input type="range" id="r-x" min="0" max="100" step="1" value="50"><output id="o-x"></output></div>
+    <p class="read" id="fig1-read"></p>
+  </figure>
+
+  <!-- a wide photo -->
+  <figure class="photo wide zoomable"><img src="img/PHOTO.jpg" alt="…" loading="lazy" width="1800" height="1200"><figcaption>Caption that adds information, not just a label. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<!-- … more chapters (alternate class="sheet" and class="sheet alt") and parts … -->
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="EPILOGUE NAME">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>EPILOGUE TITLE</h2>
+    <p class="dropcap">Return to the opening character or image.</p>
+  </div>
+  <ol class="plan">
+    <li><b>Rule one in a few words.</b> One line of explanation.</li>
+    <!-- 8–10 rules: the whole guide on one card -->
+  </ol>
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h">Test yourself</h3><div class="quiz" id="quiz"></div></div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Author, <em>Book or paper</em> (year).</li>
+    </ul>
+    <p><b>Disclaimer / note:</b> where relevant (money, health, law).</p>
+    <h3>Image credits</h3>
+    <p id="credits"></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>
