@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Wiring: How to Think in Systems — lrn</title>
+<meta name="description" content="Stocks, flows, feedback loops and delays: a hands-on guide to systems thinking, why good fixes backfire, and where to push to change things.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15192b">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Epilogue:wght@700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@500;600;700&family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="st.css">
+<script src="st.js" defer></script>
+<script src="stfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Hidden Wiring</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- signature device: the loop library -->
+<button type="button" class="lib-btn" id="lib-btn" aria-controls="lib" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d2239"/><path d="M9 13a8 8 0 0 1 14-3" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/><path d="M23 19a8 8 0 0 1-14 3" fill="none" stroke="#2ec4b6" stroke-width="3" stroke-linecap="round"/><path d="M21 6.5l2.6 3.8-4.4.9z" fill="#ff8a3d"/><path d="M11 25.5l-2.6-3.8 4.4-.9z" fill="#2ec4b6"/></svg><span>Loop library</span><b id="lib-count">0/13</b></button>
+<div class="lib-toast" id="lib-toast" role="status" aria-live="polite"></div>
+<div class="lib" id="lib" hidden><div class="lib-in" role="dialog" aria-modal="true" aria-labelledby="lib-h"><button type="button" class="lib-x" id="lib-x" aria-label="Close">×</button><h3 id="lib-h">Tara's loop library</h3><p>Thirteen patterns. Once you know them, you see them everywhere.</p><div class="lib-grid" id="lib-grid"></div></div></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <p class="hero-note" aria-hidden="true">move your pointer through the wiring ↘<br>orange loops grow, teal loops steer</p>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 38 · Mind</p>
+    <h1 id="title"><span class="t1">Hidden</span> <span class="t2">Wir<i>i</i>ng</span></h1>
+    <p class="sub">How to think in systems</p>
+    <p class="deck">Why a new flyover fills up, why working harder makes a team slower, and why a borewell runs dry all at once. A hands-on guide to stocks, flows, feedback loops and delays: the hidden wiring behind traffic, fisheries, companies and your own habits. It also covers why good fixes backfire, and where to push when you want something to change.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-12">December 2026</time> · 48 min · 18 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Silk Board, 9:40 a.m.">
+  <div class="prose">
+    <p class="chap-n">Prologue</p>
+    <h2>Silk Board, 9:40 a.m.</h2>
+    <p class="dropcap">Tara Iyer has been sitting in the same Uber at the Central Silk Board junction in Bengaluru for eleven minutes. She is 28, a data analyst at a logistics startup in Koramangala, and she knows more about this junction than she would like. She knows the flyovers, the underpasses and the years of road widening. She knows that each one was meant to fix it. She also knows that in TomTom's 2025 traffic index, a 10-kilometre drive in her city took an average of about 36 minutes, among the slowest of any city in the world.</p>
+    <p>That morning, she opens the notes app on her phone and starts a list called <span class="hand">things that get worse when we fix them</span>.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/orr.jpg" alt="A dense queue of cars, buses and autorickshaws at the Silk Board junction in Bengaluru, with an elevated road above" loading="lazy" width="1800" height="1200"><figcaption>Traffic at Silk Board, the junction where Hosur Road meets the Outer Ring Road. It has been widened, flown over and dug under, and it is still one of the city's famous chokepoints. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>The first item is the traffic. The second is her team at work: six analysts, a backlog of client requests, and a manager who answered the backlog with Saturday shifts. Two months later the backlog is <em>bigger</em>. The third is at home. Her apartment society in HSR Layout drilled its borewell deeper in 2022, and again in 2024. During the March 2024 water crisis, when the deputy chief minister said thousands of the city's borewells had run dry, the society spent more on water tankers in a month than on security in a year.</p>
+    <p>Three problems, three different worlds: roads, people, water. Tara has a hunch they are the same problem. She is right. Each one is a <b>system</b>, and each is behaving exactly as its wiring says it should. The wiring is just hidden.</p>
+    <p>This guide is about learning to see that wiring. It is called <b>systems thinking</b>, and it is less a theory than a set of habits. You stop asking "who caused this?" and start asking "what structure keeps producing this?" You draw boxes and arrows. You pay attention to things that pile up, to loops that feed themselves, and to delays that fool you. And you learn why a reasonable fix so often makes things worse.</p>
+    <p>We'll follow Tara through all three of her problems. On the way you'll meet a steam-engine governor, a bathtub that MIT graduate students couldn't draw, the reindeer of St Matthew Island, a rat bounty in Hanoi, a highway Seoul tore down, and Donella Meadows' list of twelve places to push on a system. There are eighteen interactives. Most of them are small simulations you can break.</p>
+  </div>
+  <aside class="callout"><b>Fictional character, real systems.</b> Tara, her team and her apartment society are invented. The junction, the water crisis, the studies and the numbers are real and sourced at the end. The simulations are simple illustrative models, tuned to show one idea each.</aside>
+  <aside class="callout" style="border-left-color:var(--r)"><b>The loop library.</b> As you read you'll collect thirteen cards, one for each pattern systems thinkers use most. The button in the bottom-left corner opens them.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/flyover.jpg)" aria-hidden="true"></div>
+  <svg class="ploop" viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="44" width="60" height="32" rx="4" fill="none" stroke="#f5e6c8" stroke-width="4"/><path d="M4 60h26M90 60h26" stroke="#6ea8ff" stroke-width="5"/><path d="M110 54l8 6-8 6M24 54l8 6-8 6" fill="#6ea8ff"/></svg>
+  <div class="part-in"><span>Part One</span><h2>The parts list</h2><p>Stocks, flows, loops and delays: the four things every system is made of</p></div>
+</section>
+
+<section class="sheet" id="ch-what" data-ch="More than a heap">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>More than a heap</h2>
+    <p class="dropcap">Donella Meadows liked to start with a toy. In the note that opens her book <em>Thinking in Systems</em>, she describes holding a Slinky on the flat of one hand, gripping its top with the other, then pulling the lower hand away. The bottom of the spring drops, bounces back up and wobbles to a stop. "What made it do that?" she would ask. The students said: your hand did. So she did the same thing with the box the Slinky came in. The box just sat there.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/slinky.jpg" alt="A metal Slinky spring toy lying in an arch on a table" loading="lazy" width="1100" height="825"><figcaption><b>The Slinky test</b> The hand only lets go. The bounce was already in the spring's structure, waiting to happen.</figcaption></figure>
+    <div class="prose">
+      <p>The point of the trick is that the bounce was never in the hand. It was in the spring. Outside forces can trigger a system's behaviour or hold it back, but the shape of that behaviour, the bounce and the wobble, comes from how the thing is put together.</p>
+      <p>Meadows was a scientist at MIT and later Dartmouth, and one of the authors of <em>The Limits to Growth</em> (1972). She defined a system as "an interconnected set of elements that is coherently organized in a way that achieves something". Unpack that and you get three parts.</p>
+    </div>
+  </div>
+  <dl class="terms">
+    <div><dt>Elements</dt><dd>The visible pieces: players, trees, cars, employees, litres of water. The easiest part to notice, and usually the least important.</dd></div>
+    <div><dt>Interconnections</dt><dd>The relationships that hold the pieces together. Many of them are flows of information: a price, a pass, a scent, a WhatsApp message.</dd></div>
+    <div><dt>Purpose or function</dt><dd>What the system actually does. You learn it by watching behaviour, not by reading the mission statement.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Here's a test of which part matters most. Swap every player in the Indian cricket team over ten years and it is still recognisably the Indian cricket team. Change the interconnections instead, by telling the players to play by rugby rules, and you have a completely different system with the same people in it. Change the purpose, say from winning to losing as slowly as possible for television ratings, and everything changes again. The elements matter least. The purpose matters most, and it's the hardest to see.</p>
+    <p>Purpose is also where people fool themselves. A hospital's stated purpose is health, but if it is paid per procedure, its behaviour will drift toward procedures. A school's purpose is learning, but if every incentive points at exam marks, it will produce exam marks. Meadows' rule was blunt: the purpose of a system is what it does, so watch what it does.</p>
+    <p>Not everything is a system. A heap of sand on a construction site has elements and no meaningful interconnections. Take half of it away and you have a smaller heap of sand. Take half a cow away and you do not have a smaller cow. That's the quick test: <b>if you can add or remove parts without changing how the thing behaves, it's a heap.</b> If removing a part changes everything, or the thing pushes back when you change it, it's a system.</p>
+  </div>
+  <figure class="fig wide" id="fig-heap">
+    <figcaption class="fig-head"><span class="fig-n">1</span> System or heap?</figcaption>
+    <p class="fig-intro">Ten things. Decide which ones are systems, with parts that interact to produce behaviour, and which are just collections. Some are trickier than they look.</p>
+    <div class="sort" id="heap"></div>
+    <p class="read" id="heap-read">Make your calls.</p>
+  </figure>
+  <div class="prose">
+    <p>Tara's three problems pass the test easily. You can't understand Silk Board by studying one car, a team by studying one analyst, or an aquifer by measuring one borewell. Each is made of parts that respond to each other. The rest of this Part gives you the four building blocks that every one of them is made from.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-stocks" data-ch="The bathtub" data-card="stock">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>The bathtub</h2>
+    <p class="dropcap">On 19 June 2019, officials in Chennai declared "Day Zero". The four reservoirs that supplied most of the city, Puzhal, Cholavaram, Chembarambakkam and Poondi, had run almost completely dry. NASA reported their combined storage at about 0.2 percent of capacity. A city of more than ten million people was running on tankers, trains and borewells. Four years earlier, in December 2015, the same city had been underwater in one of the worst floods in its history.</p>
+    <p>How does a flood-prone city run out of water? The answer is the most basic idea in systems thinking, and almost everyone gets it wrong.</p>
+  </div>
+  <figure class="story-card"><img src="img/tanker.jpg" alt="An old blue water tanker lorry parked on a narrow hill road in India" loading="lazy" width="1100" height="825"><div><p class="k">The stock you can see</p><h4>Water you can buy by the truck</h4><p>When a stock runs low, people buy from another stock. Tankers like this one, photographed in Darjeeling, fill from borewells and lakes further out, which drains a different bathtub. In Bengaluru's 2024 crisis tanker prices jumped so fast that the city capped them in March.</p></div></figure>
+  <div class="prose">
+    <p>A reservoir is a <b>stock</b>: an amount of something that has built up over time. The rain and rivers that fill it are an <b>inflow</b>. The pipes that drain it, plus evaporation, are an <b>outflow</b>. The level at any moment is just everything that ever flowed in minus everything that ever flowed out. A stock changes only through its flows. Nothing else can touch it.</p>
+  </div>
+  <div class="formula">change in stock = inflow − outflow<small>Per day, per month, per year. If inflow beats outflow, the stock rises, even if inflow is shrinking.</small></div>
+  <div class="prose">
+    <p>Stocks are everywhere once you look. Your bank balance (income in, spending out). Carbon dioxide in the air (emissions in, absorption out). A company's pile of unanswered tickets (requests in, resolutions out). Your trust in a friend (kept promises in, broken ones out). Your fitness, your reputation and the backlog on Tara's team are all stocks.</p>
+    <p>Stocks have three habits worth memorising. First, <b>they take time to change</b>, because flows are rates and rates need time to add up. Chennai's reservoirs didn't empty in a week; two weak monsoons in 2017 and 2018 drained them slowly. Second, <b>they act as buffers</b>, letting inflow and outflow differ for a while. That's what reservoirs, savings accounts and warehouses are for. Third, and this is what fools people, <b>the level of a stock tells you nothing about which way it's heading</b>. A full reservoir can be falling and an empty one can be filling.</p>
+  </div>
+  <figure class="fig wide" id="fig-tub">
+    <figcaption class="fig-head"><span class="fig-n">2</span> The bathtub</figcaption>
+    <p class="fig-intro">Set the tap and the drain. The tub (the stock) changes by the difference between them, every second. Try this: open the tap less than before but still more than the drain. Does the water level fall?</p>
+    <canvas id="tubcv" class="cv" width="1000" height="380"></canvas>
+    <div class="two">
+      <div class="ctrl"><label for="r-in">Tap (inflow)</label><input type="range" id="r-in" min="0" max="20" step="1" value="12"><output id="o-in"></output></div>
+      <div class="ctrl"><label for="r-out">Drain (outflow)</label><input type="range" id="r-out" min="0" max="20" step="1" value="8"><output id="o-out"></output></div>
+    </div>
+    <div class="btns"><button type="button" class="btn ghost" id="tub-reset">Reset the tub</button></div>
+    <p class="read" id="tub-read"></p>
+  </figure>
+  <div class="prose">
+    <p>This sounds too simple to get wrong. In 2000, Linda Booth Sweeney and John Sterman of MIT tested it anyway. They gave graduate students at one of the world's most selective business schools a picture of a bathtub, a graph of water flowing in and a graph of water flowing out, and asked them to sketch the amount of water in the tub over time. Their conclusion was that these students had "a poor level of understanding of stock and flow relationships and time delays". The most common mistake was to draw the stock with the same shape as the inflow, as if the level went up when the tap went up and down when the tap went down.</p>
+    <p>Sterman found the same error where it matters most. In a 2007 study, 212 MIT graduate students were asked what would happen to the carbon dioxide in the atmosphere if emissions stopped growing. Most believed the concentration would stabilise, even though emissions would still be far greater than what the oceans and forests remove. That is the bathtub with the tap still running harder than the drain. The level keeps rising. Try it yourself.</p>
+  </div>
+  <figure class="fig wide" id="fig-sketch">
+    <figcaption class="fig-head"><span class="fig-n">3</span> Draw the stock</figcaption>
+    <p class="fig-intro">The top chart shows water flowing into a tank (orange) and out of it (teal) over 16 minutes. The tank starts with 100 litres. <b>Drag across the bottom chart</b> to sketch how much water is in the tank, then press reveal.</p>
+    <canvas id="skcv" class="cv drag" width="1000" height="460"></canvas>
+    <div class="btns"><button type="button" class="btn" id="sk-show">Reveal the answer</button><button type="button" class="btn ghost" id="sk-clear">Clear my sketch</button></div>
+    <p class="read" id="sk-read">Sketch first. The trick is to ask, minute by minute: is more coming in than going out?</p>
+  </figure>
+  <div class="prose">
+    <p>Back in HSR Layout, Tara sketches her society's water as a bathtub. The aquifer under the neighbourhood is the stock. Rain soaking through soil is the inflow, though concrete and asphalt now cover most of the ground it used to soak through. Every borewell in every building is an outflow. The water table had been falling for years, slowly, invisibly, underground. Drilling deeper doesn't fill the tub. It just lets you drain it further. The day the borewell "suddenly" ran dry was the day a long, slow slide reached the bottom.</p>
+    <p>Punjab is the same bathtub at the scale of a state. The Central Ground Water Board's 2024 assessment put its "stage of extraction" at about 157 percent: farmers pump out roughly one and a half times as much groundwater each year as rain and canals put back. That can go on for years, because the stock is huge. It cannot go on forever, because only the flows decide where the level goes.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-loops" data-ch="Loops that grow, loops that steer" data-card="reinforcing,balancing">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Loops that grow, loops that steer</h2>
+    <p class="dropcap">In 1788, James Watt fitted his steam engines with a device that looked like a pair of spinning dumbbells. Two iron balls hung from arms on a spindle driven by the engine. When the engine sped up, the balls flew outward and upward, and a linkage closed the valve that let steam in. Less steam, slower engine; the balls dropped, the valve opened, and the engine sped up again. Nobody had to stand by the throttle. The engine governed itself.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/governor.jpg" alt="An engraving of a centrifugal flyball governor: two heavy balls on hinged arms around a vertical spindle" loading="lazy" width="796" height="1336"><figcaption><b>The flyball governor</b> From a 1913 engineering textbook. The faster it spins, the more it closes the steam valve.</figcaption></figure>
+    <div class="prose">
+      <p>The centrifugal governor wasn't Watt's invention; millers had used similar devices on windmills. But on steam engines it spread everywhere. By one estimate there were about 75,000 of them working in England in 1868, the year James Clerk Maxwell published a paper called "On Governors". He wanted to know why some governors held an engine steady while others made it "hunt", surging and slowing. That paper is often counted as the start of feedback control theory.</p>
+      <p>The governor contains the second big idea of systems thinking. Information about the engine's speed travels back to change the engine's speed. That is a <b>feedback loop</b>, and there are exactly two kinds.</p>
+    </div>
+  </div>
+  <dl class="terms">
+    <div><dt>Balancing loop <span class="btag">B</span></dt><dd>Pushes a stock toward a goal and holds it there. The governor, a thermostat, your body temperature, hunger. Also called negative feedback, although "negative" here means correcting, not bad.</dd></div>
+    <div><dt>Reinforcing loop <span class="rtag">R</span></dt><dd>Feeds on itself, so more leads to more. Compound interest, word of mouth, a bank run, a viral video. Also called positive feedback, although "positive" here means amplifying, not good.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Systems people draw loops as <b>causal loop diagrams</b>: words for the things that change, and arrows between them. Each arrow gets a sign. A <b>+</b> means "moves in the same direction": more savings, more interest. A <b>−</b> means "moves in the opposite direction": more speed, less steam. To find out what a whole loop does, there is one simple rule.</p>
+  </div>
+  <div class="formula">Count the minus signs around the loop.<small>An even number (including zero) makes a reinforcing loop <span class="rtag">R</span>. An odd number makes a balancing loop <span class="btag">B</span>.</small></div>
+  <div class="prose">
+    <p>Why does that work? Follow a change around the loop. Every <b>−</b> flips its direction. Two flips cancel out, so the change comes back the same way it left and pushes itself further. One flip means it comes back reversed and pushes against itself. The loop below lets you try it.</p>
+  </div>
+  <figure class="fig wide" id="fig-polarity">
+    <figcaption class="fig-head"><span class="fig-n">4</span> Build a loop</figcaption>
+    <p class="fig-intro">Pick a real-world loop, or <b>tap any arrow</b> to flip its sign between + and −. The loop's type and its typical behaviour over time update instantly.</p>
+    <div class="seg" id="pol-pre"><button type="button" class="on" data-v="money">Savings</button><button type="button" data-v="thermo">Thermostat</button><button type="button" data-v="roads">Traffic</button><button type="button" data-v="run">Bank run</button><button type="button" data-v="team">Tara's team</button></div>
+    <canvas id="polcv" class="cv" width="1000" height="400"></canvas>
+    <p class="read" id="pol-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Reinforcing loops produce <b>exponential</b> behaviour, growth or collapse that speeds up. A bank run is the classic: a rumour leads to withdrawals, the bank's cash falls, the rumour looks true, and more people withdraw. Balancing loops produce <b>goal-seeking</b> behaviour, a curve that bends toward a target and flattens. A cup of chai cooling to room temperature follows one. So does a thermostat, and so does a new employee working out how much effort the job really needs.</p>
+    <p>Real systems are knots of both kinds, and the interesting question is always <b>which loop is in charge right now</b>. Systems people call this <em>shifting loop dominance</em>. An epidemic is reinforcing while most people are susceptible and balancing once they aren't. A startup's word of mouth is reinforcing until the market saturates.</p>
+    <p>Tara draws her team's loop. More backlog means more pressure. More pressure means more hours, and more hours means a smaller backlog. That's three plus signs and one minus: a balancing loop, and it's how her manager thinks about it. But she suspects there's a second loop she hasn't drawn yet, one that involves exhaustion. We'll come back to it in Chapter 11.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-delays" data-ch="The delay that fools you" data-card="delay">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>The delay that fools you</h2>
+    <p class="dropcap">Anyone who has stayed in an old hotel knows the shower dance. You turn the tap toward hot. Nothing happens, so you turn it further. Then scalding water arrives, so you wrench it toward cold. Nothing happens, so you turn it further, and then you're freezing. The water in the pipe between the tap and your head is a <b>delay</b>, and it turns a simple balancing loop into a machine for making mistakes.</p>
+  </div>
+  <figure class="fig wide" id="fig-shower">
+    <figcaption class="fig-head"><span class="fig-n">5</span> The hotel shower</figcaption>
+    <p class="fig-intro">Get the water to a comfortable 38 °C and keep it there. The water takes <b>three seconds</b> to travel from the tap to the shower head. Drag the tap, or press <em>Impatient bather</em> to watch someone who reacts only to what they feel right now.</p>
+    <canvas id="shcv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="r-tap">Tap: cold ↔ hot</label><input type="range" id="r-tap" min="0" max="100" step="1" value="20"><output id="o-tap"></output></div>
+    <div class="btns"><button type="button" class="btn" id="sh-auto">Impatient bather</button><button type="button" class="btn teal" id="sh-calm">Patient bather</button><button type="button" class="btn ghost" id="sh-reset">Reset</button></div>
+    <p class="read" id="sh-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The impatient bather isn't stupid. Each move makes sense given what they feel at that moment. The trouble is that what they feel is the result of a decision made three seconds ago, so they keep correcting for a situation that has already changed. The result is <b>oscillation</b>: overshooting, then overcorrecting. Delays in balancing loops are the main reason systems swing.</p>
+    <p>In the early 1960s at MIT, Jay Forrester, an electrical engineer who had helped build one of the first digital computers and had then moved to the business school, began studying why companies' production, inventory and hiring swung up and down when their customers' demand barely moved. His students later turned the problem into a board game. Four players run a supply chain for beer: retailer, wholesaler, distributor and brewery. Each sees only the orders that arrive from the next player along. Shipments take weeks to arrive. Nobody is allowed to talk.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/warehouse.jpg" alt="Tall warehouse shelves packed with cardboard boxes, with trolleys in the aisle" loading="lazy" width="1100" height="1647"><figcaption><b>Stocks on shelves</b> Every warehouse is a buffer: a stock that lets orders in and shipments out run at different speeds.</figcaption></figure>
+    <div class="prose">
+      <p>The Beer Game has been played by tens of thousands of people, from students to chief executives, and the same thing nearly always happens. Customer demand steps up once, from four cases a week to eight, and then stays flat. Upstream, orders explode, inventories pile up into mountains, and then orders collapse to zero. John Sterman, who studied thousands of games, reports that teams' average costs are about ten times what was achievable with the information they had.</p>
+      <p>Players blame each other afterwards. But the swings are produced by the structure: delays plus people who forget about the orders they have already placed, the beer that is "in the pipeline". In the 1990s, Procter &amp; Gamble noticed the same pattern in its Pampers nappies. Babies use nappies at a steady rate, yet orders from distributors swung wildly. P&amp;G called it the <b>bullwhip effect</b>, after the way a small flick of the wrist becomes a big crack at the end of the whip.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-bullwhip">
+    <figcaption class="fig-head"><span class="fig-n">6</span> The bullwhip</figcaption>
+    <p class="fig-intro">Shoppers buy 4 cases a week, then 8 from week 5 onward, and that's all that changes. Each player orders to restore their stock. Slide <b>pipeline attention</b> to set how much each player remembers the orders already on their way.</p>
+    <canvas id="bwcv" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl"><label for="r-pipe">Pipeline attention</label><input type="range" id="r-pipe" min="0" max="100" step="5" value="10"><output id="o-pipe"></output></div>
+    <p class="read" id="bw-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The fix in the Beer Game is unglamorous. Keep track of the supply line. Don't react to every change. Share information, so the brewery can see real sales instead of guessing them from orders. The real-world version is called vendor-managed inventory, and it's why big retailers share their sales data with suppliers.</p>
+    <p>Tara recognises her team in this. When a client complains, her manager approves hiring. Recruiting, notice periods and training take about three months, and by the time the new analysts are useful the rush is over. So hiring freezes, and the next rush finds the team short again. They hire on the delay. Like the impatient bather, they correct for a past that has already gone.</p>
+    <ul class="ticks">
+      <li><b>Delays are everywhere:</b> a fertiliser's effect on the next harvest, a policy rate's effect on inflation (often more than a year), a new habit's effect on your health.</li>
+      <li><b>Short delays help:</b> they let you act before things get worse. Long delays make you overshoot.</li>
+      <li><b>The cure is rarely to act faster.</b> Often it's to act more gently, and to count what is already on its way.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/murmuration.jpg)" aria-hidden="true"></div>
+  <svg class="ploop" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 104 C40 102 50 20 110 16" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><path d="M10 104 C38 103 52 40 70 34 C82 30 90 60 110 56" fill="none" stroke="#2ec4b6" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/></svg>
+  <div class="part-in"><span>Part Two</span><h2>How systems behave</h2><p>Growth, limits, overshoot, collapse, and order with no one in charge</p></div>
+</section>
+
+<section class="sheet" id="ch-limits" data-ch="The lily pond" data-card="limits">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>The lily pond</h2>
+    <p class="dropcap">There is an old French riddle for children. A water lily is growing in a pond, and each day it doubles in size. If it were left alone it would cover the whole pond in thirty days, choking out every other form of life. For a long time the lily seems small, so you decide to wait until it covers half the pond before you cut it back. On what day will that be? The answer is the twenty-ninth day. You have one day left to save the pond.</p>
+    <p>The riddle appears in <em>The Limits to Growth</em>, the 1972 report written by Donella Meadows, Dennis Meadows, Jørgen Randers and William Behrens for a group called the Club of Rome. They built a computer model of the world, called World3, to explore what happens when population and industry grow exponentially on a finite planet.</p>
+  </div>
+  <figure class="fig wide" id="fig-lily">
+    <figcaption class="fig-head"><span class="fig-n">7</span> Day 29</figcaption>
+    <p class="fig-intro">Drag the days forward and watch the lily. Then tick <b>add a limit</b>: as the pond fills, crowding slows the growth. Same reinforcing loop, plus one balancing loop.</p>
+    <canvas id="lilycv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-day">Day</label><input type="range" id="r-day" min="0" max="40" step="1" value="20"><output id="o-day"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="c-lim"> Add a limit (crowding)</label></div>
+    <p class="read" id="lily-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Exponential growth is a reinforcing loop with a constant <b>doubling time</b>. A handy shortcut: divide 70 by the growth rate in percent. An economy growing at 7 percent a year doubles in about 10 years. A city whose number of vehicles grows 10 percent a year has twice as many in about 7 years. The trouble with doubling is that the last doubling is as big as everything that came before it. On day 29 the lily is "only" half the pond.</p>
+    <p>But nothing grows exponentially forever. Every reinforcing loop eventually runs into a balancing loop: a limit. The lily runs out of pond, a startup runs out of customers, a city runs out of road. When the limit kicks in gently and early, growth bends into an <b>S-curve</b>, rising fast and then levelling off, like the second line in the figure. This is the archetype systems thinkers call <b>limits to growth</b>.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/dmeadows.jpg" alt="Dennis Meadows, an older man with white hair and a beard, wearing glasses and a dark jumper" loading="lazy" width="1100" height="1467"><figcaption><b>Dennis Meadows</b> At a 2012 symposium marking forty years since <em>The Limits to Growth</em>, which he directed with Donella Meadows.</figcaption></figure>
+    <div class="prose">
+      <p><em>The Limits to Growth</em> is one of the most misread books of the century. People remember it as predicting that the world would end in the year 2000. It didn't. It ran a dozen scenarios. In the "business as usual" runs, growth continued until resource depletion and pollution caused output and population to decline sometime in the twenty-first century. In others, where societies chose to stabilise early, they didn't.</p>
+      <p>In 2021, Gaya Herrington, then a sustainability analyst at KPMG, compared fifty years of real-world data with the original scenarios. She found the world still broadly tracking the growth-first scenarios. You can argue about what that means. The systems lesson is simpler: a growing system doesn't know where its limits are until it hits them, and by then it has momentum.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>India has its own lily ponds. Water hyacinth, a floating South American plant first brought in as an ornamental, can double its mat in a couple of weeks in warm water rich in sewage nutrients. It has choked lakes and rivers across India, from Kolkata&#8217;s wetlands to Bengaluru&#8217;s tanks. The lakes look fine for months, then suddenly green from shore to shore. It isn't sudden. It's day 29.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/bellandur.jpg" alt="Bellandur Lake in Bengaluru, with patches of floating weed, reeds and apartment towers on the far shore" loading="lazy" width="1800" height="1193"><figcaption>Bellandur Lake, Bengaluru's largest, a few kilometres from Tara's flat. Sewage brought nutrients that fed weed growth and, in some years, toxic foam. A lake can take years of inflow before it visibly changes. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-overshoot" data-ch="Overshoot and collapse" data-card="overshoot">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>Overshoot and collapse</h2>
+    <p class="dropcap">In 1944 the US Coast Guard landed twenty-nine reindeer on St Matthew Island, a remote, treeless island in the Bering Sea, as an emergency food supply for a radio station. The war ended, the station closed, and the reindeer stayed. There were no wolves and no hunters, and the island was carpeted in lichen that had grown undisturbed for centuries. By 1957 there were about 1,350 reindeer. When the biologist David Klein counted them in the summer of 1963, there were about 6,000.</p>
+    <p>Three years later there were forty-two.</p>
+  </div>
+  <div class="prose">
+    <p>The herd hadn't settled into an S-curve. It <b>overshot</b>: grew far past what the island could support, ate the lichen faster than it could regrow, and collapsed when an exceptionally harsh winter in 1963–64 arrived. A 2005 re-analysis argued that the weather, not just hunger, delivered the final blow. Either way the pattern is the same. Overshoot needs three ingredients:</p>
+  </div>
+  <ol class="order">
+    <li><b>Growth</b>, a reinforcing loop: more reindeer, more calves.</li>
+    <li><b>A limit that erodes when you exceed it.</b> Lichen eaten down to the roots takes decades to come back, so the ceiling itself falls.</li>
+    <li><b>A delay in the feedback.</b> The reindeer don't feel the shortage until it's already severe; the stock of food falls quietly first.</li>
+  </ol>
+  <div class="prose">
+    <p>An S-curve happens when the limit is fixed and the warning arrives on time. Overshoot happens when the warning arrives late and the limit is something you can damage.</p>
+  </div>
+  <figure class="story-card"><img src="img/cod.jpg" alt="A 19th-century lithograph of a schooner with sailors fishing for cod off Newfoundland" loading="lazy" width="1100" height="846"><div><p class="k">2 July 1992 · Newfoundland</p><h4>The fish that seemed infinite</h4><p>The cod of the Grand Banks fed Europe for five centuries. Factory trawlers arrived in the 1950s and 60s, catches soared, then quietly began to slide while fleets kept investing. By 1992 the spawning stock had fallen to about one percent of its estimated peak, and Canada banned the fishery.</p><p>About 30,000 people in Newfoundland and Labrador lost their jobs in one stroke. More than three decades later the stock has only partly recovered.</p></div></figure>
+  <div class="prose">
+    <p>Fisheries are the classic case because every ingredient is there. The fish reproduce, which is a reinforcing loop. A fish stock can be fished below the level at which it can rebuild itself. And the feedback is delayed: catches stay high for a while even as the stock falls, because boats get better at finding the fish that are left. Meadows pointed out that what fisheries lack is an information link from the size of the stock to the decision to buy another boat.</p>
+  </div>
+  <figure class="fig wide" id="fig-fish">
+    <figcaption class="fig-head"><span class="fig-n">8</span> Run a fishery</figcaption>
+    <p class="fig-intro">The fish (teal) breed fastest at about half the sea's capacity. Your fleet (orange) catches a share of whatever is there. Pick a policy and press <b>play 40 years</b>. Can you keep the catch going?</p>
+    <div class="seg" id="fish-pol"><button type="button" class="on" data-v="grow">Invest while profitable</button><button type="button" data-v="fixed">Fixed fleet</button><button type="button" data-v="quota">Quota tied to the stock</button></div>
+    <canvas id="fishcv" class="cv" width="1000" height="400"></canvas>
+    <div class="ctrl" id="fish-fleet-row"><label for="r-fleet">Fixed fleet size</label><input type="range" id="r-fleet" min="10" max="120" step="5" value="60"><output id="o-fleet"></output></div>
+    <div class="btns"><button type="button" class="btn" id="fish-play">Play 40 years</button></div>
+    <p class="read" id="fish-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Overshoot is one of the most expensive patterns in the world, and it applies to people too. A runner trains through the early warning signs, which are delayed feedback, and the injury that follows takes months to heal, an eroded limit. A company grows faster than it can hire and train, and its quality, the slow stock, quietly falls until customers start leaving.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-commons" data-ch="Everybody's well" data-card="commons">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>Everybody's well</h2>
+    <p class="dropcap">In December 1968 the ecologist Garrett Hardin published an essay in <em>Science</em> called "The Tragedy of the Commons". Picture a pasture open to all, he wrote. Each herder gains the full benefit of adding one more animal, while the cost of overgrazing is shared by everyone. So each herder adds another, and another. "Freedom in a commons brings ruin to all."</p>
+  </div>
+  <div class="prose">
+    <p>In loop terms, the commons has a reinforcing loop for each user (more animals, more income, more animals) and only one shared balancing loop: the pasture's limited grass. The feedback from that limit is spread thin across everyone and arrives late. Each person's rational choice adds up to a collective disaster.</p>
+    <p>Tara's apartment society is one of about forty in her stretch of HSR Layout, all pumping from the same aquifer. When her society drilled deeper in 2022, it didn't create water. It took water that would otherwise have reached a neighbour's borewell, and the neighbours drilled deeper too. Every society's tanker bill went up. Nobody was a villain. The structure did it.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/punjab.jpg" alt="Wide green paddy fields stretching to the horizon in Gurdaspur, Punjab, under a pale sky" loading="lazy" width="1800" height="819"><figcaption>Paddy fields near Batala in Gurdaspur, Punjab. Rice is a thirsty crop, and Punjab's farm pumps have run on free or nearly free electricity for most of the past three decades, so a farmer pays little extra for pumping more. The shared stock, the aquifer, pays instead. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Punjab shows the commons at the scale of a state. When pumping costs a farmer almost nothing at the margin, the private gain from pumping more is large and the cost is spread across every neighbour and every future harvest. Groundwater extraction runs at around 157 percent of recharge, and water tables in many districts fall by tens of centimetres a year.</p>
+    <p>Punjab also shows that rules can bend the loop. Its 2009 Preservation of Subsoil Water Act banned transplanting paddy before a notified date, at first 10 June, so that the thirstiest weeks of growth would fall after the monsoon arrived rather than in the hottest, driest part of May. Nobody had to give up a field. The law changed <em>when</em> the water was pumped.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/ostrom.jpg" alt="Elinor Ostrom, smiling, with white hair and glasses, wearing a red jacket and a beaded necklace, at a press conference" loading="lazy" width="1100" height="1629"><figcaption><b>Elinor Ostrom</b> 1933–2012 · At the 2009 Nobel press conference in Stockholm. The first woman to win the economics prize, for showing that commons can be governed.</figcaption></figure>
+    <div class="prose">
+      <p>Hardin thought the only escapes were private property or government control. The political scientist Elinor Ostrom spent her career showing a third way. She studied Swiss alpine pastures, Japanese forests, Spanish irrigation systems and Nepali canals that communities had governed for generations without ruin. In 2009 she shared the Nobel Memorial Prize in Economic Sciences for it.</p>
+      <p>The successful commons had features in common: clear boundaries on who may use it, rules that fit local conditions, users who help write the rules, monitoring by people accountable to the users, penalties that start small and grow, and cheap ways to settle disputes.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>India has one of the world's oldest experiments in this. In the Kumaon hills of what is now Uttarakhand, villagers protested so fiercely against colonial forest restrictions that the British, in 1931, allowed villages to form <b>van panchayats</b>: elected forest councils that set rules on lopping, grazing and fuelwood, and hire their own watchers. Thousands still exist. Studies of them find mixed results, with healthy forests where monitoring is real and degraded ones where it isn't, which is exactly Ostrom's point. The tragedy of the commons is not a law of nature. It's what happens to a commons with no feedback and no rules.</p>
+  </div>
+  <figure class="fig wide" id="fig-commons">
+    <figcaption class="fig-head"><span class="fig-n">9</span> Six societies, one aquifer</figcaption>
+    <p class="fig-intro">You run one of six apartment societies above a shared aquifer. Each borewell pump earns your society water it doesn't have to buy. Choose your number of pumps; the other five copy whoever is doing best. Then try it again with <b>shared metering and a cap</b>.</p>
+    <canvas id="comcv" class="cv" width="1000" height="400"></canvas>
+    <div class="ctrl"><label for="r-pumps">Your pumps</label><input type="range" id="r-pumps" min="1" max="6" step="1" value="4"><output id="o-pumps"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="c-rules"> Shared meter + cap (Ostrom-style rules)</label></div>
+    <div class="btns"><button type="button" class="btn" id="com-play">Play 15 years</button></div>
+    <p class="read" id="com-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-emergence" data-ch="Nobody's in charge" data-card="emergence">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>Nobody's in charge</h2>
+    <p class="dropcap">On a flat circular track 230 metres round inside the Nagoya Dome in Japan, a team of physicists led by Yuki Sugiyama put 22 cars and asked the drivers to do one thing: drive steadily at 30 kilometres an hour, keeping a safe distance from the car ahead. There were no junctions, no lane changes, no trucks and no traffic lights. Within minutes, a traffic jam appeared. It brought cars briefly to a standstill and then rolled backwards around the track, against the direction of driving, like a wave.</p>
+  </div>
+  <div class="prose">
+    <p>Nobody caused it. One driver drifted slightly closer to the car in front and braked a little. The driver behind braked a little more, because people react late and slightly too hard. Two or three cars later, someone stopped. The jam was an <b>emergent</b> property: a behaviour of the whole system that no individual part intended or contains. The researchers published it in 2008 under the title "Traffic jams without bottlenecks".</p>
+  </div>
+  <figure class="fig wide" id="fig-ring">
+    <figcaption class="fig-head"><span class="fig-n">10</span> The phantom jam</figcaption>
+    <p class="fig-intro">Cars on a ring road, each following one simple rule: speed up when there's space, slow down when there isn't, with a small reaction delay. Press <b>tap the brakes</b> to make one driver hesitate. Change the number of cars and try again.</p>
+    <canvas id="ringcv" class="cv" width="1000" height="440"></canvas>
+    <div class="ctrl"><label for="r-cars">Cars on the ring</label><input type="range" id="r-cars" min="12" max="34" step="1" value="22"><output id="o-cars"></output></div>
+    <div class="btns"><button type="button" class="btn" id="ring-brake">Tap the brakes</button><button type="button" class="btn ghost" id="ring-reset">Reset to smooth</button></div>
+    <p class="read" id="ring-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Below a certain density, a disturbance dies out. Above it, the same small hesitation grows into a wave that never goes away. That threshold is the system's real capacity, and it's lower than the road's paper capacity. It's also why variable speed limits on some motorways can increase throughput: slowing everyone slightly keeps the system below the point where waves form.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/murmuration.jpg" alt="A huge, dense flock of starlings swirling in a dark teardrop shape against a dusk sky above rooftops" loading="lazy" width="1280" height="1160"><figcaption>A starling murmuration at Eyemouth, Scotland. Thousands of birds turn as one with no leader. Each bird responds to roughly its seven nearest neighbours, a 2008 study of Roman starlings found. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Emergence is the good news and the bad news of systems. The good news is <b>self-organisation</b>: markets setting prices, ant colonies finding the shortest path to food, Mumbai's dabbawalas moving lunches across a city with few written records. No one plans the whole; simple local rules produce useful order. The bad news is that the same mechanism produces jams, bank runs and stampedes, and that you can't fix an emergent problem by finding the person responsible. There isn't one.</p>
+    <p>Tara finds this oddly comforting. Her driver isn't a bad driver, and nor is anyone else at Silk Board. The jam is a property of too many cars reacting to each other in too little space. That points to different questions. How many cars are on the road? Why are they all here at 9:40? Part Three is about what happens when people try to answer those questions with the obvious fix.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/hyacinth.jpg)" aria-hidden="true"></div>
+  <svg class="ploop" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="38" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-dasharray="190 50"/><path d="M92 36l8 14-15 1z" fill="#ff8a3d"/><text x="60" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="26" fill="#ff8a3d">R</text></svg>
+  <div class="part-in"><span>Part Three</span><h2>When fixes backfire</h2><p>Bounties that breed rats, roads that breed traffic, and the traps that keep catching smart people</p></div>
+</section>
+
+<section class="sheet" id="ch-backfire" data-ch="The cobra and the rat" data-card="perverse">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>The cobra and the rat</h2>
+    <p class="dropcap">In 1902 the French colonial government of Hanoi had a rat problem, and bubonic plague was spreading through Asia. The city had just built a modern sewer system for the European quarter, and the rats loved it. Hired rat-catchers killed thousands a day; on one day in June, by the historian Michael Vann's count, more than 20,000. Then the authorities widened the effort with a bounty: one cent per rat, paid on delivery of its tail.</p>
+    <p>Soon officials began to notice rats running around the city with no tails. People were catching them, cutting off the tails and letting them go to breed more tail-bearing rats. Reports followed of rat farms on the outskirts of town. The bounty was quietly dropped.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/rat.jpg" alt="A brown rat with a long tail sniffing at discarded food beside a wire fence" loading="lazy" width="1100" height="733"><figcaption><b>Rattus norvegicus</b> To a bounty office, a rat is worth one tail. So the tail becomes the thing people produce.</figcaption></figure>
+    <div class="prose">
+      <p>You may know this story as the <b>cobra effect</b>: the British in Delhi offered a bounty for dead cobras, people bred cobras, the bounty was cancelled and the breeders released their snakes, leaving more cobras than before. It's a great story. It has also never been documented. The phrase was popularised by the German economist Horst Siebert in 2001, and Vann argues that since the cobra tale can't be traced while the Hanoi rats can be, we should really call it the "rat effect".</p>
+      <p>Either way the mechanism is a <b>perverse incentive</b>, and it's a feedback loop nobody drew. The planners drew one loop: bounty → tails delivered → fewer rats. They forgot that people are part of the system and respond to its rules. Paying for tails creates a new reinforcing loop: bounty → profit from rats → more rats bred → more tails.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-bounty">
+    <figcaption class="fig-head"><span class="fig-n">11</span> Pay for tails</figcaption>
+    <p class="fig-intro">Set a bounty per tail and press play. Catchers kill rats in the city, but once breeding rats for their tails becomes profitable, farms open after a short delay. Watch the tails paid for (gold) against the actual rats in the city (orange).</p>
+    <canvas id="bntcv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-bounty">Bounty per tail</label><input type="range" id="r-bounty" min="0" max="10" step="1" value="6"><output id="o-bounty"></output></div>
+    <div class="btns"><button type="button" class="btn" id="bnt-play">Play 2 years</button></div>
+    <p class="read" id="bnt-read"></p>
+  </figure>
+  <div class="prose">
+    <p>History is full of fixes whose side effects ran the other way. In 1958 China's Four Pests campaign mobilised millions of people to kill sparrows, which ate grain. They banged pots until exhausted birds dropped from the sky. With the sparrows gone, the insects they used to eat, locusts among them, multiplied. Researchers at the University of Chicago estimate that the sparrow campaign measurably worsened the famine that followed. By 1960 the sparrow had been taken off the list.</p>
+  </div>
+  <figure class="story-card"><img src="img/mexicosmog.jpg" alt="An aerial view of Mexico City under a thick brown layer of smog" loading="lazy" width="1100" height="822"><div><p class="k">1989 · Mexico City</p><h4>One day a week without your car</h4><p>To cut its notorious smog, Mexico City began <em>Hoy No Circula</em> ("today it doesn't drive"): each car was banned one weekday, based on its number plate. The economist Lucas Davis studied years of hourly pollution readings and in 2008 found no evidence that air quality improved.</p><p>One explanation, still debated, is that many families bought a second, often older and dirtier, car to drive on their banned day. Delhi's odd-even experiments of 2016 drew on the same idea.</p></div></figure>
+  <div class="prose">
+    <p>Meadows called this <b>policy resistance</b>: when the people in a system have goals different from the policy's, every push gets met by a push back. Students hit by an attendance rule mark proxies. A call centre measured on call length hangs up on hard calls. A hospital measured on waiting times keeps patients waiting in ambulances outside, because they don't count until they're inside. The economist Charles Goodhart gave his name to the general version, usually paraphrased as: when a measure becomes a target, it ceases to be a good measure.</p>
+    <p>The systems cure is to ask, before you act: <b>who in this system will respond to my rule, and what will they do?</b> Draw their loop as well as yours.</p>
+  </div>
+  <aside class="callout myth"><b>Myth check.</b> The Delhi cobra story is almost certainly folklore, and so is "every system is perfectly designed to get the results it gets" being W. Edwards Deming's. That line was coined by the American doctor Paul Batalden, adapting a remark by a Procter &amp; Gamble manager named Arthur Jones. It's still true.</aside>
+</section>
+
+<section class="sheet alt" id="ch-roads" data-ch="More roads, more traffic" data-card="induced">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>More roads, more traffic</h2>
+    <p class="dropcap">In 2003 the mayor of Seoul, Lee Myung-bak, did something that most traffic engineers thought was mad. He tore down the Cheonggye Expressway, an elevated highway that ran straight through the city centre and carried a huge share of its traffic, and dug out the buried stream underneath it. The work finished in 2005. Planners braced for gridlock. Instead traffic in the area, by most accounts, flowed about as well as before or better, and the city gained a six-kilometre park along running water.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/cheong.jpg" alt="The Cheonggyecheon stream at sunrise, a channel of water lined with trees and stone walkways between office towers in central Seoul" loading="lazy" width="1800" height="1200"><figcaption>Cheonggyecheon at sunrise. An elevated expressway used to run above this stream. A few of its concrete pillars were left standing as a memorial. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Removing a road and having traffic improve sounds impossible. In 1968 a German mathematician named Dietrich Braess showed that it isn't. He found that in some road networks, adding a new road makes everyone's journey slower, if every driver picks the route that's fastest for them. It's known as <b>Braess's paradox</b>, and you can try it below. Nothing about it is a trick: each driver makes a perfectly sensible choice, and the sum of those choices is worse for all of them.</p>
+  </div>
+  <figure class="fig wide" id="fig-braess">
+    <figcaption class="fig-head"><span class="fig-n">12</span> Braess's paradox</figcaption>
+    <p class="fig-intro">4,000 drivers travel from Home to Office. Two roads are wide but long (45 minutes, whatever the traffic); two are short but narrow (the minutes are the cars on them divided by 100). Everyone takes the fastest route. Now <b>open the shortcut</b>, a free link that takes no time at all.</p>
+    <canvas id="brcv" class="cv" width="1000" height="400"></canvas>
+    <div class="ctrl"><label><input type="checkbox" id="c-short"> Open the shortcut</label></div>
+    <div class="ctrl"><label for="r-drv">Drivers</label><input type="range" id="r-drv" min="1000" max="4500" step="250" value="4000"><output id="o-drv"></output></div>
+    <p class="read" id="br-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Braess's paradox is a special case. The everyday version is <b>induced demand</b>, and it's what Tara sees at Silk Board. A new flyover cuts travel times. Faster trips make driving more attractive: people who took the bus drive, people who stayed home go out, people who left early leave later, and developers build further out because the commute now seems tolerable. Within a few years the traffic is back. It's a balancing loop that drags travel time back to where it started, and it's driven by people's choices.</p>
+    <p>In 2011 the economists Gilles Duranton and Matthew Turner measured it across American cities. For interstate highways they found that the kilometres people drive rise in almost exact proportion to the kilometres of lanes built. They called it "the fundamental law of road congestion". More lanes bring more driving, and the jams stay about as bad as before. Their findings are for US cities, but nothing about the loop is American.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/cheongold.jpg" alt="Three tall concrete pillars, remnants of the demolished Cheonggye elevated highway, standing beside the restored stream" loading="lazy" width="1100" height="733"><figcaption><b>What's left of the highway</b> Pillars of the Cheonggye overpass, kept beside the stream. Seoul also reorganised its buses around the same time.</figcaption></figure>
+    <div class="prose">
+      <p>So what does work? Not nothing. The loop says that when travel gets cheaper, people travel more, so the levers are the ones that change the price and the alternatives. Congestion charges like London's and Singapore's make the cost of a crowded road visible to the person choosing to use it. Good public transport gives people a way out of the queue that doesn't depend on the queue.</p>
+      <p>When Seoul removed its highway it also reorganised its bus network. Bengaluru's Yellow Line metro, which opened in August 2025, now stops at Silk Board itself. Whether it eases the junction depends on whether the road space it frees up stays free, or fills with the next round of induced trips.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="ch-traps" data-ch="The traps" data-card="fixes,success">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>The traps</h2>
+    <p class="dropcap">In 1990 Peter Senge, a lecturer at MIT who had trained in Jay Forrester's system dynamics group, published <em>The Fifth Discipline</em>, a book about "learning organisations". It became one of the bestselling management books of its decade. Its most useful pages describe <b>systems archetypes</b>: a handful of loop structures that show up again and again, in companies, families, cities and countries. Once you can name them, you start spotting them in the news.</p>
+    <p>Tara's team is the first one.</p>
+  </div>
+  <div class="prose">
+    <h3>Fixes that fail</h3>
+    <p>Her manager's Saturday shifts were a fix: a balancing loop where more backlog led to more hours and a smaller backlog. It worked, for about three weeks. But long hours slowly fill a second stock, exhaustion, and exhausted people make mistakes that come back as rework, and rework is more backlog. The fix contains a hidden reinforcing loop with a delay. Short-term relief, long-term harm, and the harm looks like a reason to apply even more of the fix.</p>
+    <p>There's evidence for exactly this curve. The economist John Pencavel re-analysed records from British munitions factories in the First World War. He found that output rose in proportion to hours only up to a point, then flattened. In his data, people working 70 hours a week produced little more than those working about 56. Factory work in 1916 isn't analytics in 2026, but anyone who has written code at 2 a.m. and fixed it at 11 a.m. knows the shape.</p>
+  </div>
+  <figure class="fig wide" id="fig-overtime">
+    <figcaption class="fig-head"><span class="fig-n">13</span> The overtime trap</figcaption>
+    <p class="fig-intro">Tara's six analysts face 40 new requests a week and a backlog of 120. Set the weekly hours. Fatigue builds up with a delay and quietly lowers productivity, and tired work comes back as rework. Watch the backlog over six months.</p>
+    <canvas id="otcv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-hrs">Hours per week</label><input type="range" id="r-hrs" min="40" max="70" step="2" value="58"><output id="o-hrs"></output></div>
+    <p class="read" id="ot-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>Shifting the burden</h3>
+    <p>A close cousin of fixes that fail. A symptom can be treated two ways: a quick fix, or a slower fundamental solution. The quick fix works, so the fundamental one never gets done, and the ability to do it withers. India's antibiotic habit is the textbook case. Antibiotics taken for viral fevers bring quick relief, real or imagined, and doctors under time pressure prescribe them. Meanwhile resistant bacteria multiply, and sanitation and diagnosis, the fundamental solutions, get less urgency than they need. A company that relies on consultants for every hard problem, and never builds the skill in-house, is in the same trap.</p>
+    <h3>Success to the successful</h3>
+    <p>Two shops, two students or two teams start out equal. One gets a small early win and, because of it, a bit more of some shared resource: the manager's attention, a better slot, a bank loan. The extra resource makes the next win more likely. Two reinforcing loops are tied together through a shared pool, and whoever pulls ahead early tends to stay ahead, even if they weren't better to begin with. The sociologist Robert Merton called it the <b>Matthew effect</b>, after the verse about the rich getting richer. Play it below.</p>
+  </div>
+  <figure class="fig wide" id="fig-urn">
+    <figcaption class="fig-head"><span class="fig-n">14</span> Success to the successful</figcaption>
+    <p class="fig-intro">Two equally talented analysts, Kabir and Meera, compete for 100 projects. Under <b>rich get richer</b>, each project goes to someone with a chance proportional to the projects they've already won. Run it a few times. Then switch to <b>fair rotation</b>.</p>
+    <div class="seg" id="urn-rule"><button type="button" class="on" data-v="rich">Rich get richer</button><button type="button" data-v="fair">Fair rotation (coin flip)</button></div>
+    <canvas id="urncv" class="cv" width="1000" height="360"></canvas>
+    <div class="btns"><button type="button" class="btn" id="urn-run">Run 100 projects</button><button type="button" class="btn ghost" id="urn-many">Run 200 times</button></div>
+    <p class="read" id="urn-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Senge's list has more. <b>Escalation</b>: two sides each respond to the other's threat with a bigger one (arms races, price wars, the coaching-class arms race in which every family must pay for more coaching because every other family does). <b>Eroding goals</b>: when performance falls short, lowering the target instead of improving the work ("40 percent on-time delivery is normal for this route"). <b>Growth and underinvestment</b>: demand grows, capacity lags, quality falls, demand drops, which "proves" the capacity wasn't needed. Each one is just a combination of the loops and delays from Part One, which is why they're worth learning as patterns rather than as stories.</p>
+  </div>
+  <figure class="fig wide" id="fig-arch">
+    <figcaption class="fig-head"><span class="fig-n">15</span> Name that trap</figcaption>
+    <p class="fig-intro">Eight situations from Indian life. Match each one to the archetype it fits best.</p>
+    <div class="sort" id="arch"></div>
+    <p class="read" id="arch-read">Match each case to a trap.</p>
+  </figure>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/jam.jpg)" aria-hidden="true"></div>
+  <svg class="ploop" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 100h100" stroke="#f5e6c8" stroke-width="4"/><path d="M52 100l8-14 8 14z" fill="#2ec4b6"/><path d="M20 70L104 30" stroke="#f5e6c8" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="68" r="9" fill="#ff8a3d"/><path d="M60 86V52" stroke="#2ec4b6" stroke-width="4"/></svg>
+  <div class="part-in"><span>Part Four</span><h2>Where to push</h2><p>Leverage points, maps, and how to live with systems you can't control</p></div>
+</section>
+
+<section class="sheet alt" id="ch-leverage" data-ch="Twelve places to intervene" data-card="leverage">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>Twelve places to intervene</h2>
+    <p class="dropcap">In the mid-1990s Donella Meadows sat through a meeting about the new global trade regime of NAFTA, GATT and the World Trade Organization, and how it would change the world. She grew more and more frustrated with the discussion. Finally she got up, walked to the flip chart and wrote out a list of places to intervene in a system, in increasing order of effectiveness. One person said "That's brilliant!" Another said "Huh?" She spent the next few years refining it, and in 1997 published it as an essay called "Places to Intervene in a System".</p>
+  </div>
+  <div class="prose">
+    <p>The final list has twelve items. At the bottom, least powerful, are the things almost all public argument is about: <b>numbers</b>. Tax rates, subsidies, the minimum wage, the speed limit, the budget. Meadows didn't say numbers don't matter, only that changing them rarely changes how the system behaves. Higher up are buffers, physical structure, delays and the strength of feedback loops. Higher still are <b>information flows</b>, <b>rules</b>, the power to self-organise and the <b>goals</b> of the system. At the very top is the <b>paradigm</b>, the shared beliefs out of which the whole system arises, and above that the ability to step outside any one paradigm.</p>
+  </div>
+  <blockquote class="quote">"Everyone is trying very hard to push it in the wrong direction!"<cite>Meadows, retelling Jay Forrester's favourite story about leverage points</cite></blockquote>
+  <div class="prose">
+    <p>Forrester's observation was that people often know intuitively where the leverage is, then push the wrong way. His world model for the Club of Rome found that the big leverage point was growth itself, and the world's leaders were pushing for more of it.</p>
+    <p>Information flows are Meadows' favourite example of cheap, underrated leverage. She tells a story, and is careful to call it a story, of a subdivision of identical houses where some had their electricity meters in the basement and others in the front hall. With the same prices and the same houses, the front-hall homes used about 30 percent less electricity. Nobody changed a price. People just saw the flow. She cites a firmer case too: after the US began requiring factories to publish their toxic emissions in 1986, she reports, emissions fell by 40 percent within a few years. No limits were imposed. The information was enough to start a new feedback loop.</p>
+  </div>
+  <figure class="story-card"><img src="img/surat.jpg" alt="The modern skyline of the Vesu neighbourhood of Surat, with high-rise apartment towers under a hazy sky" loading="lazy" width="1100" height="619"><div><p class="k">1994 · Surat</p><h4>A plague changes a city's goal</h4><p>In September 1994 an outbreak of plague in Surat killed dozens of people and sent hundreds of thousands fleeing. The city had been known for its garbage. In May 1995 a new municipal commissioner, S. R. Rao, arrived and treated it as a turning point. He demolished illegal encroachments, overhauled garbage collection and got officials out of their offices and into the wards.</p><p>Within two years a national heritage body ranked Surat India's second-cleanest city, after Chandigarh. Rules and parameters changed. The deeper change was the city's goal: cleanliness became something the city was proud of.</p></div></figure>
+  <figure class="fig wide" id="fig-lever">
+    <figcaption class="fig-head"><span class="fig-n">16</span> Where would you push?</figcaption>
+    <p class="fig-intro">Ten proposals to fix Silk Board's traffic. <b>Pick the three you think have the most leverage</b>, then reveal where each sits on Meadows' ladder.</p>
+    <div class="lev" id="lev"><div class="lev-list" id="lev-list"></div><ol class="ladder" id="ladder"></ol></div>
+    <div class="btns"><button type="button" class="btn" id="lev-show">Reveal the ladder</button><button type="button" class="btn ghost" id="lev-reset">Start again</button></div>
+    <p class="read" id="lev-read">Pick three.</p>
+  </figure>
+  <div class="prose">
+    <p>A few warnings about the ladder. First, higher leverage means higher resistance: the people who benefit from a system's goals will fight a change to them much harder than a change to a number. Second, the order isn't exact. Meadows called the list "a work in progress", not a recipe. Third, a well-chosen number can sometimes flip a whole system, if it changes which loop is dominant. A congestion charge looks like a parameter, but it works because it adds an information flow that drivers never had: the cost they impose on everyone else.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-map" data-ch="Draw the map">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Draw the map</h2>
+    <p class="dropcap">George Box, a British statistician who spent most of his career at the University of Wisconsin, wrote in 1976 that "all models are wrong". A few years later he finished the thought: all models are wrong, but some are useful. It might be the most useful sentence in this guide. A systems map is a model. It will always leave something out. The point is not to be right. It's to make your assumptions visible, so that you and others can argue with them.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/box.jpg" alt="George E. P. Box, an elderly man with white hair and glasses, smiling in a portrait" loading="lazy" width="1100" height="1654"><figcaption><b>George E. P. Box</b> 1919–2013 · Statistician. Said models are always wrong, and spent his life building useful ones.</figcaption></figure>
+    <div class="prose">
+      <p>Systems practitioners use a small set of tools, and none needs software.</p>
+      <p><b>The iceberg.</b> An event, like today's jam, is the tip. Below it are <em>patterns</em> (it's like this every weekday at 9:40), below those are <em>structures</em> (the loops and stocks producing the pattern), and at the bottom are <em>mental models</em>, the beliefs that built the structures ("every family needs a car", "more roads cure traffic"). Most arguments happen at the tip. Most leverage is underneath.</p>
+    </div>
+  </div>
+  <ol class="order">
+    <li><b>Draw behaviour over time first.</b> Before any loops, sketch what has actually happened: backlog by month, water level by year. Shapes are clues. Exponential means a reinforcing loop, an S means a limit, oscillation means a delay.</li>
+    <li><b>Name your variables as quantities.</b> "Backlog", "fatigue", "cars on the road", things that can go up or down. Not "bad management".</li>
+    <li><b>Draw the links and sign them.</b> Same direction is +. Opposite direction is −. Mark long delays with a double line (‖).</li>
+    <li><b>Find the loops and label them R or B.</b> Count the minus signs.</li>
+    <li><b>Ask what's dominant, and what changes that.</b> Then look for the leverage: a delay to shorten, a missing information flow, a rule, a goal.</li>
+    <li><b>Show it to someone who disagrees.</b> Meadows' advice: "expose your mental models to the open air".</li>
+  </ol>
+  <figure class="fig wide" id="fig-map">
+    <figcaption class="fig-head"><span class="fig-n">17</span> Map your own system</figcaption>
+    <p class="fig-intro">Start from one of Tara's maps, or clear the board and make your own. <b>Add</b> a variable, then <b>drag</b> to move it. Tap one variable and then another to link them. Tap an arrow to flip its sign or remove it. Loops are found and labelled automatically. Your map is saved in this browser.</p>
+    <div class="seg" id="map-pre"><button type="button" data-v="traffic">Tara: traffic</button><button type="button" data-v="team">Tara: the team</button><button type="button" data-v="water">Tara: the borewell</button><button type="button" data-v="blank">Blank board</button></div>
+    <canvas id="mapcv" class="cv drag" width="1000" height="520"></canvas>
+    <div class="mapbar"><input type="text" id="map-name" maxlength="28" placeholder="New variable, e.g. 'stress'"><button type="button" class="btn" id="map-add">Add</button><button type="button" class="btn ghost" id="map-del">Delete selected</button></div>
+    <p class="read" id="map-read"></p>
+    <p class="maphelp">Tip: name variables as amounts that can rise or fall. If the map gets crowded, that's normal. Real systems are crowded; the skill is finding the two or three loops that matter.</p>
+  </figure>
+  <div class="prose">
+    <p>The last essay Meadows wrote before she died in 2001 was called "Dancing with Systems". It's a list of habits for people who have accepted that they will never control the systems they live in, but can still work with them. A few of them: <b>get the beat</b> (watch how a system behaves before you touch it); <b>listen to the wisdom of the system</b> (find out what already works, and why); <b>honour and protect information</b>; <b>locate responsibility in the system</b> (design it so that people feel the consequences of their own actions); and <b>stay humble, stay a learner</b>.</p>
+    <p>That last one matters, because systems thinking can turn into a new way of feeling clever. The Yellowstone wolves are a warning. The famous story is that reintroducing wolves in 1995 set off a "trophic cascade": the wolves scared the elk, the trees recovered and even the rivers changed. Ecologists still argue about how big that cascade really was. Some found that early studies sampled the stands that were recovering best. Bears, cougars, beavers and human hunting all play a part. The wolves did matter. The neat diagram was simpler than the valley.</p>
+  </div>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="Back at Silk Board">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>Back at Silk Board</h2>
+    <p class="dropcap">Six months after she started her list, Tara gets off the Yellow Line at the Central Silk Board metro station, looks down at the junction and smiles. It's still jammed. She didn't fix Bengaluru. But her notebook has changed.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/metro.jpg" alt="An elevated Namma Metro station platform in Bengaluru, with a green train at the platform and daylight streaming in" loading="lazy" width="1800" height="1350"><figcaption>A Namma Metro station on Bengaluru's Green Line. Rail doesn't stop induced demand on the roads, but it adds a route out of the queue that doesn't depend on the queue. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>At work she showed her manager a map with two loops: the balancing loop of overtime and the reinforcing loop of fatigue and rework. They dropped the Saturday shifts and added a weekly triage meeting to stop low-value requests entering the backlog at all. That turned off a tap instead of bailing harder. Hiring now starts when the backlog trend turns, not when it peaks. The backlog hasn't vanished, but it has stopped swinging.</p>
+    <p>At home, her society's committee did the hardest thing. Instead of drilling a third time, it put meters on every borewell, published the readings in the residents' WhatsApp group each month and built recharge pits for the monsoon. That added an inflow and an information flow. Two neighbouring societies copied the pits. It's a start of the kind Ostrom would recognise: boundaries, monitoring, rules made by the users.</p>
+    <p>And the traffic? Tara has accepted that it's a system nobody controls, with leverage points far above her pay grade. But she understands now why the flyover filled up, and she can explain it. She takes the metro.</p>
+  </div>
+  <ol class="plan">
+    <li><b>Look for structure, not villains.</b> If the same problem keeps happening with different people, it's the wiring.</li>
+    <li><b>Find the stocks.</b> What's piling up or draining away? It changes only through its flows, and slowly.</li>
+    <li><b>Watch the flows, not the level.</b> A full tank can be emptying. Ask: is more coming in than going out?</li>
+    <li><b>Name the loops.</b> Count the minus signs: even means reinforcing, odd means balancing. Ask which one is in charge right now.</li>
+    <li><b>Respect delays.</b> Count what's already in the pipeline, act gently, and expect results later than you'd like.</li>
+    <li><b>Every growth loop meets a limit.</b> Find it early, before it finds you, and before you damage it.</li>
+    <li><b>People are part of the system.</b> Before making a rule, ask how the people it touches will respond to it.</li>
+    <li><b>Beware the obvious fix.</b> Check for a hidden loop with a delay, and for a quick fix that crowds out the real one.</li>
+    <li><b>Push high on the ladder.</b> Information, rules and goals usually beat numbers.</li>
+    <li><b>Draw the map, then show it to a sceptic.</b> All models are wrong. Yours becomes useful when someone argues with it.</li>
+  </ol>
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h">Test yourself</h3><div class="quiz" id="quiz"></div></div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Donella H. Meadows, <em>Thinking in Systems: A Primer</em>, ed. Diana Wright (Chelsea Green, 2008). The best single introduction; the Slinky is in the author's note.</li>
+      <li>Donella Meadows, "Leverage Points: Places to Intervene in a System" (Sustainability Institute, 1999; first version in <em>Whole Earth</em>, Winter 1997), and "Dancing with Systems" (<em>Whole Earth</em>, Winter 2001), both at donellameadows.org.</li>
+      <li>Donella Meadows, Dennis Meadows, Jørgen Randers and William Behrens III, <em>The Limits to Growth</em> (1972); Gaya Herrington, "Update to limits to growth", <em>Journal of Industrial Ecology</em> 25 (2021).</li>
+      <li>Peter Senge, <em>The Fifth Discipline</em> (1990), on systems archetypes.</li>
+      <li>Jay W. Forrester, <em>Industrial Dynamics</em> (1961); "Counterintuitive Behavior of Social Systems", <em>Technology Review</em> (January 1971).</li>
+      <li>John Sterman, <em>Business Dynamics</em> (2000); "Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment", <em>Management Science</em> 35 (1989); Beer Game cost figures from Sterman's MIT teaching page.</li>
+      <li>Linda Booth Sweeney and John Sterman, "Bathtub Dynamics: Initial Results of a Systems Thinking Inventory", <em>System Dynamics Review</em> 16 (2000); Sterman and Booth Sweeney, "Understanding Public Complacency About Climate Change", <em>Climatic Change</em> 80 (2007); Sterman, "Risk Communication on Climate", <em>Science</em> 322 (2008).</li>
+      <li>Hau Lee, V. Padmanabhan and Seungjin Whang, "Information Distortion in a Supply Chain: The Bullwhip Effect", <em>Management Science</em> 43 (1997).</li>
+      <li>J. C. Maxwell, "On Governors", <em>Proceedings of the Royal Society</em> 16 (1868).</li>
+      <li>Chennai 2019: NASA Earth Observatory (June 2019); World Resources Institute, "Inside Chennai's Day Zero crisis" (2019). Bengaluru 2024: Mongabay India and ThePrint, March 2024. Bengaluru travel times: TomTom Traffic Index 2025, as reported by Down To Earth and Deccan Herald (the city's traffic police dispute the figure).</li>
+      <li>Central Ground Water Board, Dynamic Ground Water Resources of Punjab (December 2024); Punjab Preservation of Subsoil Water Act, 2009.</li>
+      <li>David R. Klein, "The Introduction, Increase, and Crash of Reindeer on St. Matthew Island", <em>Journal of Wildlife Management</em> 32 (1968); Miller, Barry and Calvert, "St. Matthew Island reindeer crash revisited", <em>Rangifer</em> 25 (2005).</li>
+      <li>The Canadian Encyclopedia, "Cod Moratorium of 1992"; Heritage Newfoundland and Labrador, "Cod Moratorium".</li>
+      <li>Garrett Hardin, "The Tragedy of the Commons", <em>Science</em> 162 (1968); Elinor Ostrom, <em>Governing the Commons</em> (1990); on van panchayats, Arun Agrawal, <em>Environmentality</em> (2005), and IndiaSpend reporting on their current state.</li>
+      <li>Yuki Sugiyama et al., "Traffic jams without bottlenecks", <em>New Journal of Physics</em> 10 (2008); Michele Ballerini et al., "Interaction ruling animal collective behavior depends on topological rather than metric distance", <em>PNAS</em> 105 (2008).</li>
+      <li>Michael G. Vann, <em>The Great Hanoi Rat Hunt</em> (2019); Horst Siebert, <em>Der Kobra-Effekt</em> (2001).</li>
+      <li>On the Four Pests campaign and famine: Energy Policy Institute at the University of Chicago, "How the persecution of sparrows killed 2m people" (2025), and the accompanying working paper.</li>
+      <li>Lucas W. Davis, "The Effect of Driving Restrictions on Air Quality in Mexico City", <em>Journal of Political Economy</em> 116 (2008).</li>
+      <li>Dietrich Braess, "Über ein Paradoxon aus der Verkehrsplanung", <em>Unternehmensforschung</em> 12 (1968); Gilles Duranton and Matthew Turner, "The Fundamental Law of Road Congestion: Evidence from US Cities", <em>American Economic Review</em> 101 (2011). On Cheonggyecheon traffic, accounts vary; see Scientific American, "Removing Roads and Traffic Lights Speeds Urban Travel" (2009).</li>
+      <li>John Pencavel, "The Productivity of Working Hours", <em>Economic Journal</em> 125 (2015).</li>
+      <li>On Surat: Deccan Herald, "Surat's turnaround: dirtiest to cleanest"; Outlook India coverage of S. R. Rao.</li>
+      <li>George Box, "Science and Statistics", <em>Journal of the American Statistical Association</em> 71 (1976), and "Robustness in the Strategy of Scientific Model Building" (1979).</li>
+      <li>On Yellowstone: US National Park Service, "The big scientific debate: trophic cascades"; Daniel MacNulty and colleagues' critiques of cascade strength (2025).</li>
+      <li>"Every system is perfectly designed…": Paul Batalden, Institute for Healthcare Improvement.</li>
+    </ul>
+    <p><b>A note on the models:</b> every simulation on this page is a deliberately simple, illustrative model built to show one idea. The parameters are invented and tuned for clarity, not fitted to real data, except where the text gives a sourced number.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Silk_Board_(4660852488).jpg">Silk Board (4660852488)</a> · <a href="https://commons.wikimedia.org/wiki/File:Aerial_photographs_of_Bangalore_(2022).jpg">Aerial photographs of Bangalore (2022)</a> · <a href="https://commons.wikimedia.org/wiki/File:Slinky_toy.jpg">Slinky toy</a> · <a href="https://commons.wikimedia.org/wiki/File:Darjeeling_India_truck_delivering_water_May_2009.jpg">Darjeeling India truck delivering water May 2009</a> · <a href="https://commons.wikimedia.org/wiki/File:Centrifugal_governor_(Heat_Engines,_1913).jpg">Centrifugal governor (Heat Engines, 1913)</a> · <a href="https://commons.wikimedia.org/wiki/File:Shelves_stocked_with_boxes_and_carts_in_a_spacious_warehouse_environment_during_daylight_hours.jpg">Shelves stocked with boxes and carts in a spacious warehouse environment during daylight hours</a> · <a href="https://commons.wikimedia.org/wiki/File:A_starling_murmuration_at_Eyemouth_-_geograph.org.uk_-_6378647.jpg">A starling murmuration at Eyemouth - geograph.org.uk - 6378647</a> · <a href="https://commons.wikimedia.org/wiki/File:Already_Beyond_-_40_Years_Limits_to_Growth,_279a,_Dennis_L._Meadows,_Massachusetts_Institute_of_Technology_MIT_-1972,_Dartmouth_College_-1988,_University_of_New_Hampshire_-2004,_The_Limits_to_Growths,_Club_of_Rome.jpg">Already Beyond - 40 Years Limits to Growth, 279a, Dennis L. Meadows, Massachusetts Institute of Technology MIT -1972, Dartmouth College -1988, University of New Hampshire -2004, The Limits to Growths, Club of Rome</a> · <a href="https://commons.wikimedia.org/wiki/File:Bellandur_Lake_on_a_foggy_wintery_morning.jpg">Bellandur Lake on a foggy wintery morning</a> · <a href="https://commons.wikimedia.org/wiki/File:Cod_fishing-off_Newfoundland_LCCN90716175.jpg">Cod fishing-off Newfoundland LCCN90716175</a> · <a href="https://commons.wikimedia.org/wiki/File:Paddy_fields_in_Batala,_Gurdaspur,_Punjab.jpg">Paddy fields in Batala, Gurdaspur, Punjab</a> · <a href="https://commons.wikimedia.org/wiki/File:Nobel_Prize_2009-Press_Conference_KVA-32.jpg">Nobel Prize 2009-Press Conference KVA-32</a> · <a href="https://commons.wikimedia.org/wiki/File:Grass_and_Water_Hyacinth_-_Santragachi_Lake_-_Howrah_2013-01-25_3578.JPG">Grass and Water Hyacinth - Santragachi Lake - Howrah 2013-01-25 3578</a> · <a href="https://commons.wikimedia.org/wiki/File:Brown_Rat_(Rattus_norvegicus)_also_called_Norway_Rat_or_Common_Rat_-with_food_container_-_Mathias_Baldwin_Park,_Philadelphia,_Pennsylvania,_USA.jpg">Brown Rat (Rattus norvegicus) also called Norway Rat or Common Rat -with food container - Mathias Baldwin Park, Philadelphia, Pennsylvania, USA</a> · <a href="https://commons.wikimedia.org/wiki/File:AerialViewPhotochemicalSmogMexicoCity_2.jpg">AerialViewPhotochemicalSmogMexicoCity 2</a> · <a href="https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg">Cheonggyecheon stream at sunrise with trees in Seoul</a> · <a href="https://commons.wikimedia.org/wiki/File:Cheonggyecheon_supports.jpg">Cheonggyecheon supports</a> · <a href="https://commons.wikimedia.org/wiki/File:Traffic_Jam_on_the_M62_-_geograph.org.uk_-_7390393.jpg">Traffic Jam on the M62 - geograph.org.uk - 7390393</a> · <a href="https://commons.wikimedia.org/wiki/File:Surat_Skyline_02.jpg">Surat Skyline 02</a> · <a href="https://commons.wikimedia.org/wiki/File:GeorgeEPBox.jpg">GeorgeEPBox</a> · <a href="https://commons.wikimedia.org/wiki/File:Dasarahalli_metro_station.jpg">Dasarahalli metro station</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

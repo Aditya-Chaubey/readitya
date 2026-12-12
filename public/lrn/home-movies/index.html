@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Movies: How to Shoot Cinematic Retro Videos on an Old Camcorder — lrn</title>
+<meta name="description" content="How to shoot warm, cinematic, retro-looking videos on an old standard-definition camcorder like the Sony DCR-SX22: what makes the look, how to set the camera, how to shoot, record sound, edit and grade.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17121c">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Covered+By+Your+Grace&family=Karla:wght@400;500;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hm.css">
+<script src="hm.js" defer></script>
+<script src="hmfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Home Movies</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- signature device: the camcorder viewfinder overlay, tracking Ira's shoot -->
+<div class="osd" id="osd" aria-hidden="true">
+  <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+  <div class="osd-rec"><b class="dot"></b><span>REC</span> <span id="osd-tc">0:00:00</span></div>
+  <div class="osd-bat"><span id="osd-mode">SP</span> <i class="bat"><i id="osd-batfill"></i></i> <span id="osd-min">50 min</span></div>
+  <div class="osd-date" id="osd-date">DEC 5 2026</div>
+  <div class="osd-note" id="osd-note">IRA · DAY 0</div>
+</div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 37 · Hobbies</p>
+    <h1 id="title"><span class="t1">Home</span> <span class="t2">Movies</span></h1>
+    <p class="sub">How to shoot cinematic, retro-looking videos on an old camcorder</p>
+    <p class="deck">Why a 2012 standard-definition Handycam looks like a memory, and how to turn that look into films that feel deliberate: the settings, the light, the shots, the sound, the edit and the grade. Written for the Sony DCR-SX22, useful for any old camcorder.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-05">December 2026</time> · 44 min · 17 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Press play ▶</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="The drawer" data-tc="0:00:00" data-bat="1" data-note="IRA · DAY 0 · BATTERY DEAD">
+  <div class="prose">
+    <p class="chap-n">Prologue</p>
+    <h2>The camera in the drawer</h2>
+    <p class="dropcap">Ira found it in the bottom drawer of her father's desk in Pune, under a tangle of phone chargers that fit nothing anymore: a small black Sony Handycam, model DCR-SX22E, the size of a bottle of water. Her father had bought it in 2013 for a cousin's wedding. The battery was flat, the charger was missing, and there was still an SD card inside.</p>
+    <p>A week later, with a ₹600 replacement charger from a shop near Appa Balwant Chowk, she sat on the floor and pressed play. Diwali, 2014. Her grandfather, Ajoba, lighting diyas on the balcony. Her mother laughing at something off-screen. Cousins running through the frame too fast for the camera, smearing into ghosts. The date sat in the corner in blocky orange digits.</p>
+    <p>It was soft. The colours bled. The dark corners crawled with grain. By every measure on a phone review site it was worse than the phone in her pocket. And it looked exactly like a memory.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/diwali.jpg" alt="An Indian family sitting together on the floor at Diwali, lighting small clay lamps and sharing sweets" loading="lazy" width="1800" height="902"><figcaption>Diwali at home, the kind of evening that ends up on every family's camcorder. Footage like this feels warm partly because of what the old cameras got "wrong". <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Ira is 23, works at a design studio, and has made exactly zero films. She decided to make one: three minutes about Ajoba's Sunday, shot entirely on the Handycam. Not a filter on phone footage. The real thing.</p>
+    <p>This guide follows her from the drawer to the screening. Along the way it answers the questions everyone with an old camcorder asks. Why does it look like that? Which settings matter? Why does my footage have comb-like stripes on my laptop? How do I get good sound out of a camera with no microphone socket? How do I make it look cinematic rather than just old?</p>
+    <p>Here's the short answer, which the rest of the guide earns: <b>the retro look comes free; the cinematic part you have to add.</b> The camera already gives you soft detail, bleeding colour and that particular video motion. What makes it a film is everything you'd do with any camera: light, framing, steadiness, sequences, sound, cutting and a gentle grade.</p>
+  </div>
+  <aside class="callout"><b>Ira is fictional. Her camera isn't.</b> Every menu name, number and limit in this guide comes from Sony's own handbook and specifications for the DCR-SX22. If you own one, you can follow along button by button. Watch the corners of your screen: the viewfinder there tracks Ira's shoot.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/crtroom.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>Why it looks like that</h2><p>Tape, tiny sensors, stretched pixels and half-pictures</p></div>
+</section>
+
+<section class="sheet" id="ch-formats" data-ch="Sixty years of home movies" data-tc="0:00:00" data-bat="1" data-note="IRA · CHARGER ORDERED">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>Sixty years of home movies</h2>
+    <p class="dropcap">In May 1965, Kodak unveiled a plastic cartridge at a photo fair: Super 8. You dropped it into the camera without ever touching the film. Fifty feet of it gave you about three minutes of silent footage at 18 frames a second, which you then posted to a lab and waited for. That wait, and that price, is why so many family films from the 1970s are short, jumpy and precious.</p>
+    <p>Video changed the bargain. Tape was cheap, reusable and needed no lab. In 1983 Sony's Betamovie put a camera and a recorder in one shoulder-mounted body, though you couldn't watch what you'd shot on the camera itself. In March 1984 JVC's GR-C1 did the same with small VHS-C cassettes, and a year later a film made it famous: it's the camcorder Marty McFly uses to record Doc Brown's first time-travel test in <em>Back to the Future</em>.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/grc1.jpg" alt="A red and black Victor GR-C1 VHS-C camcorder held by its handle" loading="lazy" width="1100" height="733"><figcaption><b>Victor GR-C1, 1984</b> The Japanese-market twin of the JVC GR-C1: a whole VHS-C recorder in the camera body. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Sony answered with a smaller tape. Its first 8 mm camcorder, the CCD-V8, arrived in January 1985; that September came the CCD-M8, the first machine to carry the name <b>Handycam</b>. It weighed about a kilogram and still couldn't play back its own tape.</p>
+      <p>Then, in 1989, the CCD-TR55. Sony's Japanese advertising called it "passport size", the phrase became a national buzzword, and at 790 grams it was billed as the smallest and lightest camera of its kind. From then on, the camcorder lived in the family bag, and the Indian wedding videographer became a fixture of every shaadi.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Digital tape arrived in 1995 with MiniDV. Sony's DCR-VX1000 cost a fortune but recorded clean digital pictures, and skateboarders adopted it so completely that its look still defines skate videos (more on that in Chapter 10). By the 2000s camcorders recorded to DVDs, hard drives and finally memory cards. Ira's SX22 belongs to that last generation: a card-based, standard-definition camera from the early 2010s, made just before phones swallowed the whole category.</p>
+    <p>And now the circle has closed. In July 2026, NPR reported that Canon's PowerShot point-and-shoot sales had grown nearly sevenfold between 2022 and 2025, driven partly by young buyers who want pictures that don't look like a phone's. Old camcorders ride the same wave.</p>
+  </div>
+  <figure class="fig wide" id="fig-formats">
+    <figcaption class="fig-head"><span class="fig-n">1</span> Sixty years of home movies</figcaption>
+    <p class="fig-intro">Step through the formats. Each one changed what families filmed, how long they could film and what it looked like. The detail bar is a rough guide to how sharp each format typically looked.</p>
+    <canvas id="f1cv" class="cv" width="1000" height="330"></canvas>
+    <div class="ctrl"><button type="button" class="btn ghost" id="f1-prev">◀ Earlier</button><button type="button" class="btn" id="f1-next">Later ▶</button></div>
+    <p class="read" id="f1-read"></p>
+  </figure>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/super8.jpg" alt="A Super 8 film movie camera with a pistol grip and zoom lens" loading="lazy" width="1100" height="1174"><figcaption><b>A Super 8 camera</b> Kodak's 1965 cartridge made home movies easy, but each roll lasted about three minutes. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Why does this history matter for your films? Because <b>"retro" isn't one look</b>. Super 8 is grainy, flickery and warm, at 18 frames a second. VHS is smeary, with colour that bleeds sideways. Hi8 and MiniDV are sharper and very "video". A 2012 SD camcorder is cleaner still, but soft, with a small-sensor look of its own.</p>
+      <p>Know which era your camera belongs to, and lean into its real character instead of pasting another decade's filter on top. A clean SD Handycam pretending to be a 1985 VHS tape usually looks fake. The same camera looking like the best possible version of itself looks like a memory.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-sensor" data-ch="A sensor the size of a sesame seed" data-tc="0:03:10" data-bat=".9" data-note="IRA · FIRST TEST · BALCONY">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>A sensor the size of a sesame seed</h2>
+    <p class="dropcap">The charger arrived on a Thursday. Ira's first test was the view from the balcony at six in the evening: the neighbour's tulsi plant, a rickshaw stand, the last orange light on the building opposite. On the camera's little 2.7-inch screen it looked lovely. On her laptop the dark parts were full of crawling grain and the bright sky had turned flat white.</p>
+    <p>Blame the sensor. Sony's specifications list the SX22's imager as a "1/8 type" CCD with a diagonal of 2.25 millimetres. That's smaller than a grain of rice. A modern phone's main camera sensor is typically around ten times wider and about thirty times larger in area.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Sensor</dt><dd>The chip behind the lens that turns light into electrical signals. Bigger sensors collect more light per frame.</dd></div>
+    <div><dt>CCD</dt><dd>"Charge-coupled device", the sensor type in most camcorders until about 2010. Today almost every camera uses CMOS sensors instead.</dd></div>
+    <div><dt>Gain</dt><dd>Electronic amplification. When light is scarce, the camera turns the signal up, and the noise gets turned up with it.</dd></div>
+    <div><dt>Depth of field</dt><dd>How much of the scene, from near to far, looks sharp. Tiny sensors keep almost everything sharp.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>A tiny sensor shapes the look in three ways. First, <b>noise in the dark</b>: with little light falling on each pixel, the camera adds gain, and the shadows fill with grain and blotchy colour. Second, <b>bright skies clip</b> to white sooner, because the sensor's range between darkest and brightest is narrow. Third, <b>deep focus</b>: at normal distances nearly everything is sharp, so the blurry background people associate with "cinematic" footage is mostly out of reach.</p>
+    <p>None of this is a disaster. It's a set of rules. Feed the camera lots of light and it looks clean and gentle. Starve it and it looks like a CCTV feed. Want separation between subject and background? Use distance and light rather than blur: put your subject in brightness against a darker background. The SX22's <b>TELE MACRO</b> mode, which zooms fully in and focuses down to about half a metre, is the one way to get real background blur, and it works beautifully on flowers, hands and teacups.</p>
+  </div>
+  <figure class="fig wide" id="fig-sensor">
+    <figcaption class="fig-head"><span class="fig-n">2</span> The postage stamp and the dinner plate</figcaption>
+    <p class="fig-intro">Sensors drawn to the same scale. Pick one to compare with the SX22, then dim the room to see why small sensors get noisy first. The noise patches are an illustration, not a measurement.</p>
+    <div class="seg" id="f3-seg"><button type="button" data-v="0">SX22 (1/8")</button><button type="button" data-v="1" class="on">Typical phone (≈1/1.3")</button><button type="button" data-v="2">1-inch</button><button type="button" data-v="3">Super 35 cinema</button><button type="button" data-v="4">Full frame</button></div>
+    <canvas id="f3cv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="f3-light">Light in the room</label><input type="range" id="f3-light" min="0" max="100" step="1" value="60"><output id="f3-lo"></output></div>
+    <p class="read" id="f3-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira's second test, the next morning at eight, with the sun on the building: clean, warm, soft, lovely. Same camera, same settings. The only thing that changed was the amount of light.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-pixels" data-ch="Fewer pixels, stretched pixels" data-tc="0:03:10" data-bat=".85" data-note="IRA · WHY IS IT SQUASHED?">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Fewer pixels, stretched pixels</h2>
+    <p class="dropcap">When Ira copied her first clips to her laptop and opened one in a basic player, Ajoba looked oddly thin. In another app he looked normal. The file hadn't changed. The two apps disagreed about the shape of a pixel.</p>
+    <p>The SX22 records <b>standard definition</b> (SD): the resolution of the old television era. Sony's handbook lists 720 × 480 pixels for the model sold in North America, which follows the NTSC TV system. The "E" models sold in India and Europe follow PAL, and Sony lists its PAL siblings at 720 × 576. Check your camera's label: a DCR-SX22E is PAL; a plain DCR-SX22 is usually NTSC.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>SD, HD, 4K</dt><dd>Standard definition (720 × 576 in PAL), full HD (1920 × 1080) and 4K UHD (3840 × 2160). Each step has several times more pixels.</dd></div>
+    <div><dt>MPEG-2</dt><dd>The compression format of DVDs, which the SX22 also uses. Too little data per second and fast movement breaks into blocks.</dd></div>
+    <div><dt>Bitrate</dt><dd>How much data is recorded each second. The SX22 offers about 9, 6 or 3 megabits per second (HQ, SP, LP).</dd></div>
+    <div><dt>Pixel aspect ratio</dt><dd>The shape of each pixel. SD video often uses non-square pixels that get stretched sideways on playback.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>The same 720 × 576 grid has to fill either a 4:3 screen or a 16:9 widescreen. It does this by stretching. In 16:9 mode, each pixel is played back about 1.42 times wider than it is tall, so the picture shows up as roughly 1024 × 576. In 4:3 mode, it becomes 768 × 576. An app that ignores this stretch shows a squashed picture. That's what happened to Ajoba.</p>
+    <p>Fewer pixels also means <b>softness</b>. A full HD frame has five times as many pixels as SD; a 4K frame has twenty times as many. On a phone screen, SD looks gentle. On a big TV it looks smeary, and the smear is part of the charm: skin looks smooth, edges glow, and nobody can count pores.</p>
+  </div>
+  <figure class="fig wide" id="fig-pixels">
+    <figcaption class="fig-head"><span class="fig-n">3</span> Fewer pixels, stretched pixels</figcaption>
+    <p class="fig-intro">The frames are drawn to scale. Switch between how the SX22 stores the picture and how it should be shown, then slide the zoom to see what twenty times fewer pixels does to detail.</p>
+    <div class="seg" id="f2-seg"><button type="button" data-v="stored">As stored (720 × 576)</button><button type="button" data-v="w" class="on">Shown 16:9</button><button type="button" data-v="n">Shown 4:3</button></div>
+    <canvas id="f2cv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="f2-zoom">Look closer</label><input type="range" id="f2-zoom" min="1" max="8" step=".1" value="1"><output id="f2-zo"></output></div>
+    <p class="read" id="f2-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Then there's compression. MPEG-2 throws away detail it thinks you won't miss, and the less data it's allowed, the more it throws away. The SX22 ships set to SP, about 6 megabits per second. Sony's handbook warns that in LP mode "scenes with quick movements may appear with block noise". Blocky compression is a 2000s internet look, not a camcorder one, and it can't be fixed later. Ira's first menu change was to switch to HQ. We'll set up the rest in Chapter 5.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-interlace" data-ch="Half a picture at a time" data-tc="0:05:40" data-bat=".8" data-note="IRA · WHAT ARE THESE STRIPES?">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>Half a picture at a time</h2>
+    <p class="dropcap">In February 1933, engineers at RCA in the United States demonstrated a television picture with 243 lines, drawn in an unusual way: first all the odd lines, then all the even lines. The trick, called <b>interlacing</b>, made the picture appear to refresh twice as often without needing twice the signal. Every analogue TV system in the world adopted it, and camcorders inherited it.</p>
+    <p>Ira's camera still works this way. Pause a clip of a passing scooter on her laptop and its edges are combed with thin horizontal stripes, like teeth. That isn't damage. It's two moments in time woven into one frame.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Field</dt><dd>Half a frame: only the odd lines, or only the even lines. PAL video records 50 fields a second; NTSC about 60.</dd></div>
+    <div><dt>50i</dt><dd>"50 interlaced": 50 fields a second, paired into 25 frames. The 'i' is what causes combing on a computer screen.</dd></div>
+    <div><dt>Deinterlacing</dt><dd>Turning fields back into whole frames, either 50 smooth frames a second or 25 more film-like ones.</dd></div>
+    <div><dt>Frame rate</dt><dd>Frames per second. Cinema uses 24; Super 8 home movies usually 18; PAL video 25 (as 50 fields).</dd></div>
+  </dl>
+  <figure class="fig wide" id="fig-interlace">
+    <figcaption class="fig-head"><span class="fig-n">4</span> Two moments in one frame</figcaption>
+    <p class="fig-intro">An autorickshaw crosses the frame. The camera records the odd lines, then a fiftieth of a second later the even lines. Weave them together and fast edges comb. Try the ways an editor can rebuild whole frames.</p>
+    <div class="seg" id="f4-seg"><button type="button" data-v="weave" class="on">Woven (raw file)</button><button type="button" data-v="field">One field</button><button type="button" data-v="bob">Deinterlaced to 50p</button><button type="button" data-v="blend">Blended</button></div>
+    <canvas id="f4cv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="f4-speed">Speed</label><input type="range" id="f4-speed" min="0" max="100" step="1" value="55"><output id="f4-so"></output></div>
+    <p class="read" id="f4-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Interlacing is also why camcorder footage <em>feels</em> like video. Fifty fields a second means fifty distinct moments of motion every second, twice as many as a 25-frame film. Movement looks liquid and immediate, like live TV, a news report or a home video. Film, at 24 frames with each frame exposed for about half its duration, has a slightly stepped, blurred motion your brain has learned to read as "a movie".</p>
+    <p>This gives you a real creative choice, made in the edit. Deinterlace to <b>50 frames a second</b> and you keep the liquid home-video motion: perfect for nostalgia, birthdays and the "found tape" look. Deinterlace to <b>25 frames</b> and the motion becomes calmer and more cinematic, while the camera's colour and softness stay. Many people's favourite version of the camcorder look is exactly that mix: old video texture with film-like motion.</p>
+  </div>
+  <figure class="fig wide" id="fig-cadence">
+    <figcaption class="fig-head"><span class="fig-n">5</span> Video motion, film motion</figcaption>
+    <p class="fig-intro">The same swinging lantern, shown three ways. Watch the motion rather than the shapes: which feels like a home video, and which feels like a film?</p>
+    <canvas id="f5cv" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><button type="button" class="btn ghost" id="f5-slow">Slow motion: off</button></div>
+    <p class="read" id="f5-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira made her decision early: the Sunday film would be 25 frames a second. It's about memory, and memory, she said, should feel a little slower than life.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/skyhand.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>Shooting</h2><p>Settings, zoom, light, colour, framing and steady hands</p></div>
+</section>
+
+<section class="sheet" id="ch-settings" data-ch="Set it up once" data-tc="0:05:40" data-bat="1" data-mode="HQ" data-note="IRA · MENUS SET · HQ 4:3">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>Set it up once</h2>
+    <p class="dropcap">Out of the box, the SX22 is set up for a parent at a school function: automatic everything, a medium-quality recording mode, a zoom that slides into blurry digital territory and a "smart" mode that keeps changing its mind. All of that is fine for capturing moments. None of it is good for making a film. Ira spent one evening in the menus with the handbook open, and never had to think about most of these settings again.</p>
+    <p>Everything below lives under the camera's MENU button, mostly in the categories Sony calls MANUAL SETTINGS and SHOOTING SET. Here's what she changed and why.</p>
+  </div>
+  <ol class="order">
+    <li><b>REC MODE → HQ.</b> About 9 megabits per second instead of the default 6. More data means fewer compression blocks. Cards are cheap.</li>
+    <li><b>WIDE SELECT → 4:3 or 16:9, chosen on purpose.</b> 4:3 is the shape of old TV and instantly reads as "retro". 16:9 is more cinematic and flexible. Ira chose 4:3. (More in Chapter 9.)</li>
+    <li><b>DIGITAL ZOOM → OFF.</b> The camera then stops at its 70× "extended" zoom instead of going on to a mushy 1800×.</li>
+    <li><b>Turn off INTELLIGENT AUTO.</b> It switches scene modes as you move, which makes colour and brightness jump mid-shot. Changing exposure, white balance or scene mode switches it off too.</li>
+    <li><b>EXPOSURE → manual</b> whenever the light is steady. A locked brightness doesn't pump up and down as someone in a white kurta walks through.</li>
+    <li><b>WHITE BAL. → OUTDOOR, INDOOR or ONE PUSH</b> instead of AUTO, so the colour stays put. (Chapter 8.)</li>
+    <li><b>BLT-IN ZOOM MIC → OFF.</b> When it's on, the microphone tries to "zoom" its sound with the lens, which sounds odd when you cut between shots.</li>
+    <li><b>FACE DETECTION → OFF</b> for scenes with many people, so exposure doesn't jump between faces. Leave <b>STEADYSHOT</b> on unless you're on a tripod.</li>
+    <li><b>GUIDEFRAME → ON.</b> It shows framing lines on the screen without recording them.</li>
+  </ol>
+  <figure class="photo wide zoomable"><img src="img/handycam.jpg" alt="A silver Sony Handycam with its screen flipped open, photographed against a white background" loading="lazy" width="1100" height="652"><figcaption>A Sony DCR-SR35, a hard-drive cousin of the SX22 from the same family. The flip-out screen, zoom lever and menu layout are close to identical across Handycams of this era. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Two settings are worth knowing about but leaving alone most of the time. <b>AUTO SLW SHUTTR</b> lets the camera slow its shutter in the dark: brighter, cleaner images, but anything that moves becomes a smear. It can be beautiful at a party; keep it off for action. <b>FADER</b> gives in-camera fades to black or white at the start and end of a shot. It's genuinely retro, the way 1990s family videos opened and closed, but fades are easier to control in the edit.</p>
+    <p>Then check your supplies. The SX22 records to SD or Memory Stick PRO Duo cards. Sony's handbook gives the recording times, and its supplied battery, the NP-FV30, gives about 50 minutes of "typical" stop-start shooting with zooming and menu use. That's less than people expect. The planner below shows where you'll run out first.</p>
+  </div>
+  <figure class="fig wide" id="fig-planner">
+    <figcaption class="fig-head"><span class="fig-n">6</span> How long can I shoot?</figcaption>
+    <p class="fig-intro">Choose a card, a recording mode and how many batteries you'll carry. Figures are Sony's own estimates for the SX22; real times vary with temperature and how much you use the screen and zoom.</p>
+    <div class="seg" id="f15-card"><button type="button" data-v="4">4 GB</button><button type="button" data-v="8">8 GB</button><button type="button" data-v="16" class="on">16 GB</button><button type="button" data-v="32">32 GB</button></div>
+    <div class="seg" id="f15-mode"><button type="button" data-v="HQ" class="on">HQ · 9 Mbps</button><button type="button" data-v="SP">SP · 6 Mbps</button><button type="button" data-v="LP">LP · 3 Mbps</button></div>
+    <canvas id="f15cv" class="cv" width="1000" height="230"></canvas>
+    <div class="ctrl"><label for="f15-bat">NP-FV30 batteries</label><input type="range" id="f15-bat" min="1" max="4" step="1" value="1"><output id="f15-bo"></output></div>
+    <p class="read" id="f15-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira bought a 16 GB card and a second battery, and kept the spare in her pocket, because cold batteries run down faster.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-zoom" data-ch="The zoom is a trap" data-tc="0:12:20" data-bat=".55" data-mode="HQ" data-note="IRA · KITE DAY · TOO MUCH ZOOM">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>The zoom is a trap</h2>
+    <p class="dropcap">Ira's first proper shoot was a neighbourhood kite afternoon on a terrace off Karve Road. She came home with seven minutes of footage and almost none of it was usable. She had done what everyone does with a 60× zoom: zoomed. In, out, in again, chasing kites across the sky, the picture lurching with every breath.</p>
+    <p>The SX22's zoom is extraordinary on paper: 60× optical, which Sony stretches to 70× "extended" by using less of the sensor. It's the camera's headline feature. For filmmaking, it's mostly a trap, for three reasons.</p>
+  </div>
+  <ul class="ticks">
+    <li><b>Shake gets magnified.</b> At 40× zoom, every tremble of your hand moves the picture forty times as far as it would at the wide end. Sony's handbook admits SteadyShot "may not reduce image blurring as desired" at the telephoto end.</li>
+    <li><b>Light drops.</b> Sony lists the lens as f/1.8 at the wide end and f/6.0 at full zoom. That's about eleven times less light reaching the sensor, so zoomed-in shots get darker and grainier.</li>
+    <li><b>Zooming during a shot looks amateur</b> unless it's deliberate. Every family video has the slow, wandering zoom. Films almost never do it.</li>
+  </ul>
+  <figure class="fig wide" id="fig-zoom">
+    <figcaption class="fig-head"><span class="fig-n">7</span> The zoom trap</figcaption>
+    <p class="fig-intro">Slide the zoom from wide to the end of the lens and watch three things happen at once: the shake grows, the picture darkens and the grain rises. The shake is simulated handheld wobble.</p>
+    <canvas id="f6cv" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl"><label for="f6-z">Zoom</label><input type="range" id="f6-z" min="1" max="70" step="1" value="1"><output id="f6-zo"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="f6-ss" checked> SteadyShot on</label><label><input type="checkbox" id="f6-dz"> Digital zoom to 1800× (please don't)</label></div>
+    <p class="read" id="f6-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The fix is simple and slightly annoying: <b>zoom with your feet</b>. Keep the lens near its wide end, where it's brightest and steadiest, and walk closer. Set the framing, <em>then</em> press record. If you want a tighter shot, stop recording, reframe, start again. Your edit will thank you, because you'll have separate, clean shots to cut between instead of one long wandering take.</p>
+    <p>There are two good uses for the long end. One is <b>TELE MACRO</b> for close-ups of small things, with real background blur. The other is a deliberate retro move: the <b>snap zoom</b>, a fast push-in on a face or a reaction, beloved by 1970s kung fu films and 2000s reality TV. Done once in a three-minute film it's a joke that lands. Done ten times it's a family video again.</p>
+    <p>One more lens fact from the handbook: at the wide end the SX22 can focus on things about 1 centimetre away, but at full zoom the closest it can focus is about 1.5 metres. Sony's tip for manual focus is a good habit on any camcorder: zoom all the way in, focus, then zoom back out to frame. Focus stays put while you widen.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/kites.jpg" alt="A sky full of colourful kites of many shapes, including a long green caterpillar kite, above a crowd at a kite festival" loading="lazy" width="1800" height="1356"><figcaption>Kites at the 2023 Tamil Nadu Kite Festival. A scene like this is better shot wide and steady, with the crowd for scale, than zoomed in on a single kite. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet" id="ch-light" data-ch="Chase the light" data-tc="0:19:05" data-bat=".75" data-mode="HQ" data-note="IRA · GOLDEN HOUR · TERRACE">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>Chase the light</h2>
+    <p class="dropcap">In the autumn of 1976, on the Canadian prairie, the cinematographer Néstor Almendros was shooting Terrence Malick's <em>Days of Heaven</em> in a way that made the crew despair. Most of the film was shot in the "magic hour" around sunset, which, Almendros pointed out, lasts closer to twenty or twenty-five minutes. The crew rehearsed all day and filmed only in that window. The film won him the Academy Award for cinematography.</p>
+    <p>You don't need a prairie, but you do need the lesson. <b>Light is the single biggest thing that separates cinematic camcorder footage from muddy camcorder footage.</b> Remember the tiny sensor from Chapter 2: give it plenty of light and it's soft and clean; starve it and it turns into grain soup.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/goldenhour.jpg" alt="A golden sunset over a river in Kerala, with power lines and palm trees silhouetted against an orange sky" loading="lazy" width="1800" height="1350"><figcaption>Sunset at Thirumatticode in Palakkad, Kerala. Low, warm, directional light like this is what a small camcorder sensor loves. Expose for the sky and let the land fall into silhouette. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Here's how to think about light with a small-sensor camera:</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Golden hour</dt><dd>The hour after sunrise and before sunset. Low, warm, soft light from the side: flattering and forgiving.</dd></div>
+    <div><dt>Window light</dt><dd>Indoors by day, put your subject near a window, facing it or at an angle to it. It's the cheapest beautiful light there is.</dd></div>
+    <div><dt>Practicals</dt><dd>Lamps, diyas, fairy lights and tube lights that appear in the shot. They give the scene light and mood at the same time.</dd></div>
+    <div><dt>Backlight</dt><dd>Light from behind the subject. Gorgeous as a silhouette or rim light; a problem if you need to see a face.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Then use the camera's tools on purpose. <b>EXPOSURE</b> lets you darken the image to save a bright sky from clipping, or brighten a face. The built-in <b>LED video light</b>, which Sony recommends using 30 to 150 centimetres from the subject, is flat and harsh used straight on, but it's fine for a close-up in a dark room, and lovely bounced off a white wall. <b>BACK LIGHT</b> compensation brightens a subject standing in front of a window, at the cost of blowing out the window. Scene modes like <b>CANDLE</b> and <b>SUNRISE&amp;SUNSET</b> keep low-light scenes dark and warm instead of letting the camera brighten them into grey.</p>
+  </div>
+  <figure class="fig wide" id="fig-light">
+    <figcaption class="fig-head"><span class="fig-n">8</span> Light it or lose it</figcaption>
+    <p class="fig-intro">The same Diwali scene from candlelight to full sun. Watch what the camera does when light runs out: it adds gain, and the noise, smear and grey shadows arrive with it. An illustration of typical small-sensor behaviour.</p>
+    <canvas id="f7cv" class="cv" width="1000" height="440"></canvas>
+    <div class="ctrl"><label for="f7-lux">Light (lux)</label><input type="range" id="f7-lux" min="0" max="100" step="1" value="42"><output id="f7-lo"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="f7-led"> LED video light</label><label><input type="checkbox" id="f7-slow"> Auto slow shutter</label></div>
+    <p class="read" id="f7-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira rescheduled her whole shoot around the light. Morning market at 7:30, chai at 8:15, lunch by the window, the terrace at 5:40 in the evening. The diya at dusk she shot with the CANDLE scene mode and Ajoba's face lit by one flame and the LED light switched off. It was the best shot in the film.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-colour" data-ch="Colour on purpose" data-tc="0:23:30" data-bat=".6" data-mode="HQ" data-note="IRA · WHY IS EVERYTHING BLUE?">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>Colour on purpose</h2>
+    <p class="dropcap">Indoors under the kitchen's yellow bulb, Ajoba's face came out a muddy orange. Outdoors ten minutes later it was faintly blue. Cut together, the two shots looked like they'd been filmed on different days by different people. The culprit was a setting called <b>white balance</b>, and the camera's habit of guessing it.</p>
+    <p>Light has a colour. A tungsten bulb is warm orange; midday sun is neutral; open shade under a blue sky is cool; a fluorescent tube light can lean green. Your eyes adjust without telling you. A camera has to be told what "white" looks like under the light you're in, or it guesses. On AUTO it guesses for every shot, sometimes mid-shot.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>AUTO</dt><dd>The camera guesses continuously. Fine for snapshots; it makes colour drift between shots.</dd></div>
+    <div><dt>OUTDOOR</dt><dd>Fixed for daylight. Sony also suggests it for sunsets, neon and fireworks.</dd></div>
+    <div><dt>INDOOR</dt><dd>Fixed for warm incandescent-style light. It cools everything down.</dd></div>
+    <div><dt>ONE PUSH</dt><dd>Fill the frame with white paper under your light and press: the camera learns exactly what white is, right here.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>The cinematic trick is to treat white balance as a <b>colour choice</b>, not a correction. Set OUTDOOR and shoot indoors under bulbs: everything goes golden, warm and nostalgic, which is exactly how a lot of 1990s home video looks. Set INDOOR outdoors at dusk and the world turns cool blue, like a night scene in a film. Pick a look for each scene and lock it, so every shot of that scene matches.</p>
+  </div>
+  <figure class="fig wide" id="fig-wb">
+    <figcaption class="fig-head"><span class="fig-n">9</span> What colour is white?</figcaption>
+    <p class="fig-intro">Choose the light in the room, then the camera's white balance setting. The white card in the corner shows whether the camera got "white" right, but right isn't always the goal.</p>
+    <div class="seg" id="f8-light"><button type="button" data-v="0">Midday sun</button><button type="button" data-v="1">Open shade</button><button type="button" data-v="2" class="on">Bulb (tungsten)</button><button type="button" data-v="3">Tube light</button><button type="button" data-v="4">Sunset</button></div>
+    <div class="seg" id="f8-cam"><button type="button" data-v="auto" class="on">AUTO</button><button type="button" data-v="out">OUTDOOR</button><button type="button" data-v="in">INDOOR</button><button type="button" data-v="push">ONE PUSH</button></div>
+    <canvas id="f8cv" class="cv" width="1000" height="420"></canvas>
+    <p class="read" id="f8-read"></p>
+  </figure>
+  <div class="prose">
+    <p>A footnote from the handbook: changing scene mode cancels your white balance setting, and changing white balance resets scene mode to AUTO. If your colour suddenly changes, that's usually why.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-frame" data-ch="Frame like you mean it" data-tc="0:27:45" data-bat=".45" data-mode="HQ" data-note="IRA · 4:3 · THIRDS ON">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>Frame like you mean it</h2>
+    <p class="dropcap">In 1998 a Danish film called <em>Festen</em> (<em>The Celebration</em>) won the Jury Prize at Cannes. It was the first film made under Dogme 95, a set of rules that banned artificial lighting and demanded handheld camerawork. Its cinematographer, Anthony Dod Mantle, shot it on a small consumer Sony MiniDV Handycam; accounts differ on the exact model. The picture was soft, the colours noisy, and it didn't matter, because every frame was composed with intent: who's in the shot, who's cut off, what's behind them.</p>
+    <p>Framing costs nothing and is the most "cinematic" skill there is. A few rules carry most of the weight.</p>
+  </div>
+  <ol class="order">
+    <li><b>Use the rule of thirds.</b> Switch on GUIDEFRAME. Put eyes on the top line, and the subject on a vertical line rather than dead centre, looking into the empty side of the frame.</li>
+    <li><b>Mind the headroom.</b> Leave a little space above the head, not a lot. Beginners leave too much; the face drifts to the middle of the frame.</li>
+    <li><b>Build layers.</b> Something near (a doorframe, a plant), the subject in the middle, a background behind. Depth makes a flat SD image feel like a world.</li>
+    <li><b>Get low, or high.</b> Shoot from chest or waist height instead of eye level. Children and grandparents look better at their own height.</li>
+    <li><b>Hold the frame.</b> Let people walk into and out of a still frame instead of following them everywhere.</li>
+  </ol>
+  <div class="prose">
+    <p>Then choose a shape. The SX22 records 4:3 or 16:9 (WIDE SELECT). 4:3, almost square, was the shape of every television until the 2000s, so it reads instantly as "old". It suits portraits and faces. 16:9 is today's standard and feels more like cinema. You can also crop 16:9 into an ultra-wide 2.39:1 "letterbox" in the edit, the shape of many big-screen films, but every crop costs SD pixels you can't spare.</p>
+  </div>
+  <figure class="fig wide" id="fig-aspect">
+    <figcaption class="fig-head"><span class="fig-n">10</span> Choose your shape</figcaption>
+    <p class="fig-intro">Pick a shape and drag the picture to reframe it. The rule-of-thirds lines are the same ones GUIDEFRAME shows. Notice how much of the original 16:9 frame each shape keeps.</p>
+    <div class="seg" id="f9-seg"><button type="button" data-v="1.3333" class="on">4:3 old TV</button><button type="button" data-v="1.7778">16:9</button><button type="button" data-v="2.39">2.39:1 cinema</button><button type="button" data-v="1">1:1</button><button type="button" data-v="0.8">4:5 feed</button><button type="button" data-v="0.5625">9:16 reel</button></div>
+    <canvas id="f9cv" class="cv" width="1000" height="440"></canvas>
+    <div class="ctrl"><label><input type="checkbox" id="f9-thirds" checked> Thirds lines</label></div>
+    <p class="read" id="f9-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Closer to home, Dibakar Banerjee's 2010 film <em>Love Sex aur Dhokha</em> told its three stories entirely through "found" footage: a handycam, CCTV cameras and a hidden camera. Its framing is deliberately clumsy because the characters are holding the cameras. That's a style, and a powerful one. But it's a choice made by a director who knew exactly where the frame was.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-steady" data-ch="Steady, or deliberately not" data-tc="0:31:10" data-bat=".3" data-mode="HQ" data-note="IRA · ELBOWS IN · BREATHE OUT">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>Steady, or deliberately not</h2>
+    <p class="dropcap">In 1995 Sony released the DCR-VX1000, a MiniDV camcorder aimed at professionals. Skateboarders adopted it, and in the late 1990s Century Optics made a fisheye adapter for it, the MK1. The pairing defined the look of skate videos for a decade and a half: a filmer skating alongside, a few feet from the board, the fisheye bending the world. When the lens went out of production, skaters petitioned until a limited run of 300 was reissued.</p>
+    <p>The VX1000 look is handheld, but it isn't shaky. Skate filmers moved with their whole bodies, close to the subject, at the wide end of the lens. That's the secret of good handheld footage everywhere: <b>go wide, get close, move with your body, not your wrists.</b></p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/vx1000.jpg" alt="A grey Sony DCR-VX1000 MiniDV camcorder with a top handle, sitting on a wooden table" loading="lazy" width="1100" height="825"><figcaption><b>Sony DCR-VX1000, 1995</b> One of the first MiniDV camcorders, and for years the skate video camera. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>At the other extreme, <em>The Blair Witch Project</em> (1999) handed its actors a 16 mm film camera and an RCA Hi8 camcorder and sent them into the Maryland woods for eight days. The shakiness was the point: it made the footage feel real. In 2002 <em>28 Days Later</em> shot its empty London streets on as many as eight Canon XL1 MiniDV cameras at once, and the rough video texture made the apocalypse feel like news.</p>
+      <p>Shaky can be a style. Accidental shaky is just shaky. Ajoba's Sunday needed calm.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-steady">
+    <figcaption class="fig-head"><span class="fig-n">11</span> Steady hands</figcaption>
+    <p class="fig-intro">Choose how you hold the camera and how far you've zoomed. The trace shows five seconds of simulated wobble at the centre of the frame. Then try it for real: it's roughly what you'll see.</p>
+    <div class="seg" id="f10-seg"><button type="button" data-v="0">One hand, arm out</button><button type="button" data-v="1" class="on">Two hands, elbows in</button><button type="button" data-v="2">Braced on a wall</button><button type="button" data-v="3">Beanbag or tripod</button></div>
+    <canvas id="f10cv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="f10-z">Zoom</label><input type="range" id="f10-z" min="1" max="60" step="1" value="1"><output id="f10-zo"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="f10-ss" checked> SteadyShot on</label></div>
+    <p class="read" id="f10-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The practical toolkit is cheap. The SX22 has a standard tripod socket underneath (Sony warns the screw must be shorter than 5.5 millimetres). A ₹1,000 tripod, a small beanbag or a folded towel on a wall all count. Handheld, use both hands, flip the screen out, tuck your elbows against your ribs, and breathe out slowly as you shoot. Walk with bent knees and roll your feet heel to toe. And hold every shot for <b>at least ten seconds</b> before you move or stop. That pause is where your editor (you) finds the usable middle.</p>
+    <p>Turn SteadyShot off on a tripod, as Sony suggests. Stabilisation trying to correct for movement that isn't there can make a locked-off shot drift.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/skate.jpg" alt="A skateboarder in mid-air above a concrete skatepark bowl, photographed with a wide lens from below" loading="lazy" width="1100" height="1100"><figcaption>A skater at the Railway skatepark in Brescia, shot wide and close from below. The skate-video look comes from distance and angle as much as from the camera. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/mandai.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>Story and sound</h2><p>Shooting sequences, not clips, and the half of the film you hear</p></div>
+</section>
+
+<section class="sheet" id="ch-sequence" data-ch="Shoot sequences, not clips" data-tc="0:38:00" data-bat=".85" data-mode="HQ" data-note="IRA · SUNDAY 1 · CHAI + MANDAI">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>Shoot sequences, not clips</h2>
+    <p class="dropcap">The journalist Michael Rosenblum spent years training television reporters, including at the BBC, to shoot their own stories on small cameras. He boiled his method down to a rule beginners can follow on day one: for any action, get five shots. A close-up of the hands. A close-up of the face. A wide shot showing where we are. A shot over the person's shoulder, showing what they see. And one unusual angle.</p>
+    <p>It works because a film isn't a collection of nice clips. It's <b>sequences</b>: groups of shots that together describe one action, and can be cut together seamlessly because they show the same moment from different distances and angles. Five shots of one man making chai can be cut into thirty seconds of film. Thirty seconds of one wide shot is just a recording.</p>
+  </div>
+  <figure class="fig wide" id="fig-five">
+    <figcaption class="fig-head"><span class="fig-n">12</span> Five shots of chai</figcaption>
+    <p class="fig-intro">Here are five shots of one chai stall. Tap them in the order you'd cut them to build a sequence, then play it. Try one classic order, then try the same shot five times.</p>
+    <div class="five-bin" id="f11-bin"></div>
+    <div class="five-strip" id="f11-strip" aria-live="polite"></div>
+    <canvas id="f11cv" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="f11-play">▶ Play sequence</button><button type="button" class="btn ghost" id="f11-classic">Classic order</button><button type="button" class="btn ghost" id="f11-clear">Clear</button></div>
+    <p class="read" id="f11-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira's version, at the tapri round the corner from Ajoba's building: his hand passing over coins; his face as he says something to the chaiwala; a wide shot of the stall and the street; the chai pouring into a glass from Ajoba's point of view; and a low shot past the biscuit jars. Five shots, about ten seconds each, three minutes of work. In the edit they became the film's opening twenty seconds.</p>
+    <p>Two more habits make sequences easy. <b>Shoot the small stuff</b>: hands, feet, steam, a dog asleep, a calendar on the wall. Editors call these <b>cutaways</b>, and they are how you bridge two shots that don't quite match. And <b>let actions finish</b>: start recording before he picks up the glass and stop after he puts it down. You can always cut late; you can't invent the missing second.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/chai.jpg" alt="A chai seller in a blue shirt pouring tea with a ladle from a pan on a clay stove at his street stall, with jars of biscuits beside him" loading="lazy" width="1800" height="1247"><figcaption>A chai wallah at his stall. Every shot in the sequence above was cropped from this one photograph, which is a reminder of how many films hide inside a single scene. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-sound" data-ch="Sound is half the picture" data-tc="0:46:20" data-bat=".55" data-mode="HQ" data-note="IRA · PHONE IN AJOBA'S POCKET">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>Sound is half the picture</h2>
+    <p class="dropcap">George Lucas, who pushed Dolby sound into cinemas with <em>Star Wars</em>, is endlessly quoted as saying that "sound is 50 percent of the moviegoing experience", and he does seem to have said something like it in interviews. Nobody quotes a clear original source, so treat the exact wording as folklore. The point stands. Audiences forgive soft pictures. They don't forgive bad sound.</p>
+    <p>Ira learned this when she played back Ajoba telling the chaiwala a story about 1971. The picture was lovely. The sound was mostly traffic, wind and the camera's own zoom motor.</p>
+  </div>
+  <div class="prose">
+    <p>The SX22 has one microphone, built into the front of the body, and no socket for an external one. Its specifications list no microphone input and no headphone output. The camera's microphone is fine for ambience, the general sound of a place. It's poor for voices more than a metre or two away, and it records every fingertip on the camera body. Sony even warns that if you take your finger off the zoom lever, its operating sound may be recorded.</p>
+    <p>So do what low-budget filmmakers have done for decades: <b>record the sound separately</b>, close to the source, and sync it later.</p>
+  </div>
+  <ol class="order">
+    <li><b>Use your phone as the recorder.</b> Any voice-memo app works. Put it in your subject's shirt pocket or close to them, out of shot, microphone facing up.</li>
+    <li><b>Clap once at the start.</b> Hands in front of the camera, one sharp clap. It makes a spike in both recordings that lines them up perfectly. That's what the film clapperboard is for.</li>
+    <li><b>Record room tone.</b> Thirty seconds of the place with nobody talking. You'll use it to smooth over gaps in the edit.</li>
+    <li><b>Keep the camera audio.</b> It's your guide track for syncing, and sometimes the best ambience.</li>
+    <li><b>Mind the wind.</b> A wind gust across a small microphone sounds like a truck. Shelter the phone; a sock over it works surprisingly well.</li>
+  </ol>
+  <figure class="fig wide" id="fig-sync">
+    <figcaption class="fig-head"><span class="fig-n">13</span> Clap to sync</figcaption>
+    <p class="fig-intro">The top track is the camera's own sound, noisy but in sync with the picture. The bottom is the phone in Ajoba's pocket, which started recording a little earlier. Drag the bottom track until the two clap spikes line up.</p>
+    <canvas id="f13cv" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><label for="f13-off">Nudge phone audio</label><input type="range" id="f13-off" min="-2500" max="2500" step="10" value="0"><output id="f13-oo"></output><button type="button" class="btn ghost" id="f13-snap">Find the clap</button></div>
+    <p class="read" id="f13-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The camera does offer one audio setting worth knowing: <b>MICREF LEVEL</b>. NORMAL suits most scenes; Sony suggests LOW for loud places like concerts, though not for conversation. And whatever you shoot, record some extra wild sound: the pressure cooker's whistle, birds at dawn, the clink of steel glasses. A few seconds of real sound under a quiet shot does more for the feeling of a place than any music.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/steenbeck.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>The edit</h2><p>Getting it off the card, cutting it, and giving it a look</p></div>
+</section>
+
+<section class="sheet" id="ch-card" data-ch="Getting it off the card" data-tc="0:52:00" data-bat="1" data-mode="HQ" data-note="IRA · 52 MIN · 61 CLIPS">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Getting it off the card</h2>
+    <p class="dropcap">After three Sundays, Ira had 52 minutes of footage in 61 clips, and a laptop that didn't know what to do with any of it. The first app turned the picture into a striped mess. The second played it squashed. The third worked but froze on every cut. Getting old footage into a modern editor is the least romantic part of this hobby, and the part that decides whether the rest works.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/sdcard.jpg" alt="A 32 gigabyte SDHC memory card with a red Transcend label" loading="lazy" width="1100" height="1426"><figcaption><b>An SDHC card</b> The SX22 accepts SD, SDHC and SDXC cards as well as Sony's Memory Stick PRO Duo. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p><b>Copy first, everything.</b> Connect the camera by USB (it appears as a storage drive) or put the card in a reader, and copy the <em>whole card</em> to a folder on your computer before you do anything else. On Sony's standard-definition models the films are MPEG-2 files ending in .MPG, inside a folder called MP_ROOT (Sony's handbooks show names like M2U00001.MPG). Clips over 2 GB are split into several files automatically.</p>
+      <p>Don't rename or delete files on the card from the computer. Sony warns this can stop the camera playing back or recording properly. Format the card in the camera instead (MEDIA FORMAT).</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Then get the editor to understand three things about the footage: that it's <b>interlaced</b>, what <b>shape</b> its pixels are, and what <b>timeline</b> to put it on.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Free editors</dt><dd>DaVinci Resolve (free version) is the most capable. CapCut and Shotcut are simpler. Avoid apps that won't let you set a project's resolution and frame rate.</dd></div>
+    <div><dt>Deinterlace</dt><dd>Recent versions of Resolve deinterlace clips flagged as interlaced when you put them on a progressive timeline. HandBrake's Deinterlace filter, or FFmpeg's bwdif, can convert files first.</dd></div>
+    <div><dt>Timeline</dt><dd>For 4:3, try a 1440 × 1080 timeline at 25 fps. For 16:9, 1920 × 1080 at 25. Use 50 fps if you want the liquid video motion of Chapter 4.</dd></div>
+    <div><dt>Scaling</dt><dd>Your SD footage fills the bigger timeline by scaling up. It won't add detail, but it keeps the picture's proportions right.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Why put SD footage on an HD timeline? Mostly for the websites. Streaming sites compress small uploads harshly, so many camcorder creators export at 1080p even though the footage is SD. The picture stays soft, which is the look, but it avoids a second layer of blocky compression on top.</p>
+    <p>If your footage looks stretched or squashed, check the clip's pixel aspect setting. A 4:3 clip should look like 4:3, a 16:9 clip like 16:9. Ajoba's face is a good test: if he looks thin or wide, the setting is wrong.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/minidv.jpg" alt="A Sony MiniDV cassette with a red label, marked DVM60" loading="lazy" width="1100" height="817"><figcaption>A Sony MiniDV tape. Earlier camcorders recorded to tape, which had to be played back in real time to get onto a computer. Card cameras like the SX22 just copy files. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-cut" data-ch="The cut" data-tc="0:52:00" data-bat="1" data-mode="HQ" data-note="IRA · 52 MIN → 3 MIN">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>The cut</h2>
+    <p class="dropcap">Some time around 1920, a young Soviet filmmaker named Lev Kuleshov showed audiences the same shot of the actor Ivan Mosjoukine's blank face, cut against different images: a bowl of soup, a child in a coffin, a woman on a divan. Viewers reportedly praised the actor's subtle hunger, grief and desire. It was the same face every time.</p>
+    <p>The original footage is lost, accounts of it vary, and modern attempts to repeat the experiment have had mixed results. But filmmakers still teach it because the core idea holds: <b>a shot's meaning comes partly from the shots around it.</b> Editing isn't trimming. It's where the film is made.</p>
+  </div>
+  <figure class="fig wide" id="fig-kuleshov">
+    <figcaption class="fig-head"><span class="fig-n">14</span> One face, three meanings</figcaption>
+    <p class="fig-intro">The same face, then a second shot, then the face again. Choose the middle shot, play it, and notice what you read into an expression that never changes.</p>
+    <div class="seg" id="f12-seg"><button type="button" data-v="thali" class="on">A full plate</button><button type="button" data-v="rain">Rain on glass</button><button type="button" data-v="kids">Children playing</button><button type="button" data-v="diya">A single lamp</button></div>
+    <canvas id="f12cv" class="cv" width="1000" height="420"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="f12-play">▶ Play the cut</button></div>
+    <p class="read" id="f12-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ira had 52 minutes. She wanted three. Here is the process she used, and it works for any short film:</p>
+  </div>
+  <ol class="order">
+    <li><b>Watch everything once, making notes.</b> Mark the moments that made you feel something. Usually it's under a tenth of the footage.</li>
+    <li><b>Build the spine first.</b> Lay those moments in order, roughly, ignoring length. This is the story.</li>
+    <li><b>Cut on action.</b> Change shots in the middle of a movement: a hand lifting a glass in the wide shot, finishing in the close-up. The movement hides the cut.</li>
+    <li><b>Lead with sound.</b> Let the next scene's sound start a second before its picture (editors call it a J-cut). It pulls the viewer forward.</li>
+    <li><b>Cut it shorter than feels comfortable.</b> Then watch it the next day and cut again.</li>
+  </ol>
+  <div class="prose">
+    <p>Music is the big temptation and the big risk. A famous song will get your video blocked or muted on most sites, and it tells the viewer how to feel instead of letting the pictures do it. Use royalty-free music, a friend's recording, or no music at all. Ira's film has no music until the last thirty seconds, when the terrace sounds fade into an old harmonium recording of Ajoba's own, found on the same SD card.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-look" data-ch="The look" data-tc="0:52:00" data-bat="1" data-mode="HQ" data-note="IRA · GRADE · LESS IS MORE">
+  <div class="prose">
+    <p class="chap-n">Chapter 15</p>
+    <h2>The look</h2>
+    <p class="dropcap">In 2000, the Coen brothers' <em>O Brother, Where Art Thou?</em> became the first feature film to be colour-graded digitally from start to finish. Its cinematographer Roger Deakins had shot lush green Mississippi summer; on a computer at Cinesite, the greens were drained and the whole film turned the dusty yellow of an old photograph. That process, <b>grading</b>, is how almost every film and video today gets its final look.</p>
+    <p>Grading old camcorder footage has one golden rule, and Ira broke it first: <b>don't add what the camera already gave you.</b> Her first attempt stacked a VHS filter, a film-grain filter, scanlines, a fake date stamp and a light leak on footage that was already soft and warm. It looked like an Instagram filter of an Instagram filter.</p>
+  </div>
+  <div class="prose">
+    <p>A good camcorder grade usually does a few small things:</p>
+  </div>
+  <ul class="ticks">
+    <li><b>Lift the blacks slightly.</b> Raising the darkest parts of the picture to a dark grey softens contrast and gives a faded, printed feel.</li>
+    <li><b>Warm the midtones a touch</b>, or cool the shadows, so the film has one colour mood.</li>
+    <li><b>Ease off saturation</b> if colours are loud. Old video looks nostalgic when it's gentle, not neon.</li>
+    <li><b>Add grain sparingly</b>, if at all. The sensor already makes its own.</li>
+    <li><b>Halation</b>, a soft red-orange glow around bright highlights, borrowed from film, can be lovely on lamps and sunsets.</li>
+  </ul>
+  <figure class="fig wide" id="fig-grade">
+    <figcaption class="fig-head"><span class="fig-n">15</span> The grade lab</figcaption>
+    <p class="fig-intro">Grade a real photo the way you'd grade camcorder footage. Start from a preset or move the sliders yourself, and watch for the moment it tips from nostalgic into fake.</p>
+    <div class="seg" id="f14-img"><button type="button" data-v="punesunset" class="on">Pune evening</button><button type="button" data-v="chai">Chai stall</button><button type="button" data-v="kids">Goli in the lane</button><button type="button" data-v="mandai">Mandai at night</button></div>
+    <div class="seg" id="f14-pre"><button type="button" data-v="clean">Straight from camera</button><button type="button" data-v="ira" class="on">Ira's look</button><button type="button" data-v="dad">Dad's 2013 Diwali</button><button type="button" data-v="hi8">Hi8 dusk</button><button type="button" data-v="much">Everything at once</button></div>
+    <canvas id="f14cv" class="cv" width="1000" height="560"></canvas>
+    <div class="grade-ctrls">
+      <div class="ctrl"><label for="g-lift">Lift blacks</label><input type="range" id="g-lift" min="0" max="100" value="0"><output id="g-lift-o"></output></div>
+      <div class="ctrl"><label for="g-warm">Warmth</label><input type="range" id="g-warm" min="-100" max="100" value="0"><output id="g-warm-o"></output></div>
+      <div class="ctrl"><label for="g-sat">Saturation</label><input type="range" id="g-sat" min="0" max="200" value="100"><output id="g-sat-o"></output></div>
+      <div class="ctrl"><label for="g-con">Contrast</label><input type="range" id="g-con" min="50" max="150" value="100"><output id="g-con-o"></output></div>
+      <div class="ctrl"><label for="g-grain">Grain</label><input type="range" id="g-grain" min="0" max="100" value="0"><output id="g-grain-o"></output></div>
+      <div class="ctrl"><label for="g-hal">Halation</label><input type="range" id="g-hal" min="0" max="100" value="0"><output id="g-hal-o"></output></div>
+    </div>
+    <div class="ctrl checks"><label><input type="checkbox" id="g-soft"> SD softness</label><label><input type="checkbox" id="g-bleed"> Colour bleed</label><label><input type="checkbox" id="g-scan"> Scanlines</label><label><input type="checkbox" id="g-vig"> Vignette</label><label><input type="checkbox" id="g-date"> Date stamp</label></div>
+    <p class="read" id="f14-read"></p>
+  </figure>
+  <div class="prose">
+    <p>About that date stamp. The orange digits on Ira's 2014 Diwali footage weren't burned into the file. The SX22 records date and time as data alongside the picture and shows them only on playback, if you switch on <b>DATA CODE</b>. It can even show the camera's settings for each shot: shutter speed, aperture, gain and white balance. Because Sony says the data code also appears on a TV connected to the camera, the camera's own real date stamp can in principle be captured by playing the footage out through the A/V cable into a capture device. Otherwise, a recreated stamp should be small, in a blocky font, and honest: use the real date you shot it.</p>
+    <p>Ira's final grade: blacks lifted a little, a touch of warmth, saturation down ten percent, light halation on the diya and the sunset, and nothing else. It looked like her father's footage, only more careful. Which was the point.</p>
+  </div>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="The screening" data-tc="0:03:00" data-bat="1" data-mode="HQ" data-note="IRA · FINAL CUT · 3:00">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>The screening</h2>
+    <p class="dropcap">Ira showed the film on a Sunday, naturally, on the living-room TV, through the same A/V cable that had come in the box in 2013. Three minutes: the chai stall, the market, the goli game in the lane, lunch by the window, the kites, the diya at dusk, and Ajoba's harmonium over the last shot of the terrace going dark.</p>
+    <p>Ajoba watched it twice without saying anything. Then he asked who had shot the old Diwali footage, the 2014 clips she'd used for ten seconds in the middle. Her father put his hand up. "It looks the same," Ajoba said. "Like it was all one day."</p>
+  </div>
+  <figure class="fig wide" id="fig-reel">
+    <figcaption class="fig-head"><span class="fig-n">16</span> Ajoba's Sunday</figcaption>
+    <p class="fig-intro">A sketch of Ira's three minutes, as stills, graded with her look. Press play. (Her film is fictional; the photos are real.)</p>
+    <canvas id="f16cv" class="cv" width="1000" height="560"></canvas>
+    <div class="ctrl"><button type="button" class="btn" id="f16-play">▶ Play</button></div>
+    <p class="read" id="f16-read"></p>
+  </figure>
+  <div class="prose">
+    <h3 class="plan-h">The whole guide on one card</h3>
+  </div>
+  <ol class="plan">
+    <li><b>The retro look is free; add the cinematic part.</b> Light, framing, steadiness, sequences, sound, cutting.</li>
+    <li><b>Set the menus once.</b> HQ, a chosen aspect ratio, digital zoom off, Intelligent Auto off, exposure and white balance locked.</li>
+    <li><b>Feed the sensor light.</b> Golden hour, windows and practical lamps. Darkness means noise.</li>
+    <li><b>Zoom with your feet.</b> Stay near wide, walk closer, frame first, then record.</li>
+    <li><b>Treat colour as a choice.</b> Lock white balance per scene, and break it on purpose for mood.</li>
+    <li><b>Hold still for ten seconds.</b> Elbows in, both hands, breathe out; tripod when you can.</li>
+    <li><b>Shoot five shots of every action.</b> Hands, face, wide, over the shoulder, something unusual.</li>
+    <li><b>Record sound separately.</b> Phone near the subject, one clap, thirty seconds of room tone.</li>
+    <li><b>Copy the whole card, then deinterlace.</b> 25p for film-like motion, 50p for home-video motion.</li>
+    <li><b>Grade gently.</b> Lift, warm, ease saturation. Don't add what the camera already gave you.</li>
+  </ol>
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h"><span class="fig-n">17</span> Test yourself</h3><div class="quiz" id="quiz"></div></div>
+  <div class="prose">
+    <p>Then go and film something this Sunday. The camera has been waiting in the drawer long enough.</p>
+  </div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Sony, <em>"Handycam" Handbook, DCR-PJ6/SX22</em> (operating manual): recording modes and bitrates (HQ about 9 Mbps, SP about 6, LP about 3), recording times by card, NP-FV30 battery times (about 105 minutes continuous, 50 typical), focus distances, TELE MACRO, WHITE BAL., EXPOSURE, FADER, AUTO SLW SHUTTR, BLT-IN ZOOM MIC, MICREF LEVEL, WIDE SELECT, DIGITAL ZOOM, DATA CODE, the 2 GB file split and the tripod screw limit. The handbook is the North American NTSC edition (720 × 480).</li>
+      <li>Sony India, DCR-SX22E specifications: 1/8 type (2.25 mm) Advanced HAD CCD, 60× optical (70× extended) zoom, MPEG2-PS, Electrical SteadyShot, built-in LED video light (30–150 cm), built-in zoom microphone, NP-FV30 battery, 195 g. Lens aperture f/1.8–6.0 as listed on Sony's regional specification pages; PAL 720 × 576 50i as listed for sibling E models such as the DCR-SX21E.</li>
+      <li>Sony, Handycam history (sony.jp): CCD-V8 (January 1985), CCD-M8 (September 1985, first Handycam), CCD-TR55 "passport size" (1989). ASCII Weekly on the TR55 advertising campaign and its 790 g weight.</li>
+      <li>Kodak, Super 8 history; Wikipedia, "Super 8 film" (May 1965 launch, 50 ft cartridge, 18 fps).</li>
+      <li>Wikipedia, "JVC GR-C1" (March 1984; the camcorder in <em>Back to the Future</em>) and "Handycam".</li>
+      <li>Engadget, "How Sony unintentionally defined the skate video"; Jenkem Magazine on the VX1000 and Century Optics MK1 fisheye; PetaPixel on the VX1000's enduring popularity.</li>
+      <li>American Cinematographer (July 2003) on <em>28 Days Later</em> and its Canon XL1 cameras.</li>
+      <li>BFI, "Where to begin with Dogme 95" and "10 great early digital films", on <em>Festen</em> and Anthony Dod Mantle. Sources disagree on whether the camera was a Sony DCR-PC7 or PC3.</li>
+      <li>Roger Ebert, "A bewitching project" (interview), and Britannica on <em>The Blair Witch Project</em>'s CP-16 and RCA Hi8 cameras.</li>
+      <li>Wikipedia and Film Companion on <em>Love Sex aur Dhokha</em> (2010).</li>
+      <li>American Cinematographer, "Photographing Days of Heaven"; Film Comment interview with Néstor Almendros on the magic hour.</li>
+      <li>American Cinematographer (October 2000) and Codex on <em>O Brother, Where Art Thou?</em> and the first full digital intermediate.</li>
+      <li>Early Television Museum, RCA history (1933 interlaced demonstration); Wikipedia, "Interlaced video".</li>
+      <li>Wikipedia, "Kuleshov effect"; Oxford University Press blog, "The Kuleshov fallacy", on the lost footage and mixed replications.</li>
+      <li>Poynter and Docfilm Academy on Michael Rosenblum's five-shot method.</li>
+      <li>Studio Daily and Dolby on George Lucas and the "sound is 50 percent" line, whose original source is unclear.</li>
+      <li>NPR, "Old-school digicams are everywhere" (July 2026), on Canon PowerShot sales and the retro camera revival.</li>
+      <li>Blackmagic Design forum and Resolve documentation notes on automatic deinterlacing of interlaced clips in progressive timelines.</li>
+    </ul>
+    <p><b>A note on the figures:</b> the sensor noise, zoom, light, white balance, shake and grading figures are simplified illustrations of how small-sensor camcorders typically behave, not measurements of a particular camera. Recording and battery times are Sony's estimates.</p>
+    <!-- images loaded by script (for the credits tool): img/face.jpg img/kids.jpg img/diya.jpg img/thali.jpg img/punesunset.jpg img/rain.jpg img/hi8.jpg img/kites.jpg img/diwali.jpg img/chai.jpg img/mandai.jpg -->
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Diwali_Celebration_01.jpg">Diwali Celebration 01</a> · <a href="https://commons.wikimedia.org/wiki/File:Old_television_set_at_the_Finnish_Architecture_Museum.jpg">Old television set at the Finnish Architecture Museum</a> · <a href="https://commons.wikimedia.org/wiki/File:JVC_Victor_GR-C1_camcorder_left_side_view.jpg">JVC Victor GR-C1 camcorder left side view</a> · <a href="https://commons.wikimedia.org/wiki/File:Vintage_Bell_%26_Howell_Focus-Matic_671_XL_Super_8_Zoom_Movie_Camera,_Made_In_Japan,_Circa_1973_(27938881080).jpg">Vintage Bell &amp; Howell Focus-Matic 671 XL Super 8 Zoom Movie Camera, Made In Japan, Circa 1973 (27938881080)</a> · <a href="https://commons.wikimedia.org/wiki/File:Super_8_Camcorder_(Unsplash).jpg">Super 8 Camcorder (Unsplash)</a> · <a href="https://commons.wikimedia.org/wiki/File:Sony_Handycam_DCR-SR35_20190810.jpg">Sony Handycam DCR-SR35 20190810</a> · <a href="https://commons.wikimedia.org/wiki/File:TN_Kite_Festival_2023.jpg">TN Kite Festival 2023</a> · <a href="https://commons.wikimedia.org/wiki/File:Golden_Hour_Reflections_at_Thirumatticod,_Palakkad.jpg">Golden Hour Reflections at Thirumatticod, Palakkad</a> · <a href="https://commons.wikimedia.org/wiki/File:Sony_DCR-VX1000_01.jpg">Sony DCR-VX1000 01</a> · <a href="https://commons.wikimedia.org/wiki/File:Dvs_Team_Railway_Skatepark_(76723611).jpeg">Dvs Team Railway Skatepark (76723611)</a> · <a href="https://commons.wikimedia.org/wiki/File:Mahatma_Jyothiba_Phule_Mandai,_Pune_-_panoramio.jpg">Mahatma Jyothiba Phule Mandai, Pune - panoramio</a> · <a href="https://commons.wikimedia.org/wiki/File:Chai_Wallah_(14844625145).jpg">Chai Wallah (14844625145)</a> · <a href="https://commons.wikimedia.org/wiki/File:IBA_TV_Archive_JLM_201621.jpg">IBA TV Archive JLM 201621</a> · <a href="https://commons.wikimedia.org/wiki/File:32_GB_SDHC_Card,_Transcend,_front-2418.jpg">32 GB SDHC Card, Transcend, front-2418</a> · <a href="https://commons.wikimedia.org/wiki/File:MiniDV_cassette.jpg">MiniDV cassette</a> · <a href="https://commons.wikimedia.org/wiki/File:India_-_Delhi_portrait_of_a_man_-_4780.jpg">India - Delhi portrait of a man - 4780</a> · <a href="https://commons.wikimedia.org/wiki/File:Vintage_Indian_game.jpg">Vintage Indian game</a> · <a href="https://commons.wikimedia.org/wiki/File:Diwali_Celebration_02.jpg">Diwali Celebration 02</a> · <a href="https://commons.wikimedia.org/wiki/File:Plate_of_Indian_meals_-_02.JPG">Plate of Indian meals - 02</a> · <a href="https://commons.wikimedia.org/wiki/File:Evening_View_at_Pune_-_panoramio.jpg">Evening View at Pune - panoramio</a> · <a href="https://commons.wikimedia.org/wiki/File:Rain_on_car_window_(52353733013).jpg">Rain on car window (52353733013)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hitachi_Hi8_VM-H825LA_20131203.jpg">Hitachi Hi8 VM-H825LA 20131203</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

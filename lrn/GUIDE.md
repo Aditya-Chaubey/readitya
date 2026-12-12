@@ -246,8 +246,12 @@ Use this to choose a new number, avoid topic overlap, and pick a palette and typ
 | 2026-12-03 | `moto` | Moto Lore: A Grown Man's Guide to Motorcycles | Hobbies | `#121315` / `#d4a24c` | Bowlby One, Chivo, Chivo Mono, Zilla Slab, Yellowtail |
 | 2026-12-05 | `old-school` | Old School: How to Be a Classic Man in Modern Times | Character | `#14171a` / `#e3a23b` | Zilla Slab, Source Serif 4, IBM Plex Mono, Permanent Marker |
 | 2026-12-05 | `out-there` | Out There: How to Be More Social When You're Not an Extrovert | Life Skills | `#221a3d` / `#ffb81c` | Overpass, Overpass Mono, Gelasio, Patrick Hand |
+| 2026-12-05 | `home-movies` | Home Movies: How to Shoot Cinematic Retro Videos on an Old Camcorder | Hobbies | `#17121c` / `#ff4d3d` | Bungee, Covered By Your Grace, Karla, PT Serif, VT323 |
+| 2026-12-12 | `systems-thinking` | Hidden Wiring: How to Think in Systems | Mind | `#15192b` / `#ff8a3d` | Epilogue, Vollkorn, Public Sans, Red Hat Mono, Architects Daughter |
+| 2026-12-12 | `calendar` | Blocked Out: How to Plan a Calendar You'll Actually Keep | Life Skills | `#221915` / `#ff6b4a` | Gabarito, Petrona, Figtree, Azeret Mono, Caveat Brush |
+| 2026-12-12 | `persuasion` | The Persuasion Machine: How Ads, Brands and Apps Get Inside Your Head | Mind | `#16131f` / `#ff2e88` | Anton, Brygada 1918, Sora, Fragment Mono, Shantell Sans |
 
-Kicker numbers run to **No. 36** (out-there) at the time of writing; the next story is No. 37.
+Kicker numbers run to **No. 40** (persuasion) at the time of writing; the next story is No. 41.
 
 ---
 

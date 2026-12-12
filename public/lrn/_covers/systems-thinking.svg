@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a3d"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2ec4b6"/></marker>
+  </defs>
+  <rect width="800" height="500" fill="#15192b"/>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <!-- reinforcing loop (left) -->
+  <g fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round">
+    <path d="M250 112 C350 120 380 200 360 250" marker-end="url(#ar)"/>
+    <path d="M340 330 C300 400 190 400 150 340" marker-end="url(#ar)"/>
+    <path d="M130 260 C110 190 150 120 205 112" marker-end="url(#ar)"/>
+  </g>
+  <!-- balancing loop (right) -->
+  <g fill="none" stroke="#2ec4b6" stroke-width="7" stroke-linecap="round">
+    <path d="M420 300 C470 230 560 200 620 220" marker-end="url(#ab)"/>
+    <path d="M690 270 C720 340 660 410 590 410" marker-end="url(#ab)"/>
+    <path d="M500 400 C450 390 420 360 412 335" marker-end="url(#ab)"/>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" font-weight="800" font-size="20" fill="#1d2433" text-anchor="middle">
+    <rect x="170" y="90" width="130" height="42" rx="21" fill="#f5e6c8"/><text x="235" y="118">flyovers</text>
+    <rect x="300" y="268" width="140" height="42" rx="21" fill="#f5e6c8"/><text x="370" y="296">congestion</text>
+    <rect x="60" y="268" width="150" height="42" rx="21" fill="#f5e6c8"/><text x="135" y="296">pressure</text>
+    <rect x="590" y="208" width="150" height="42" rx="21" fill="#f5e6c8"/><text x="665" y="236">travel time</text>
+    <rect x="480" y="392" width="150" height="42" rx="21" fill="#f5e6c8"/><text x="555" y="420">car trips</text>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" font-weight="900" text-anchor="middle">
+    <circle cx="240" cy="230" r="34" fill="#ff8a3d"/><text x="240" y="243" font-size="36" fill="#15192b">R</text>
+    <circle cx="570" cy="315" r="34" fill="#2ec4b6"/><text x="570" y="328" font-size="36" fill="#15192b">B</text>
+  </g>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" text-anchor="end">
+    <text x="760" y="70" font-size="52" font-weight="900" fill="#f4f1e8">Hidden</text>
+    <text x="760" y="124" font-size="52" font-weight="900" fill="#ff8a3d">Wiring</text>
+    <text x="760" y="156" font-size="17" font-weight="600" fill="#9aa3bd">how to think in systems</text>
+  </g>
+</svg>

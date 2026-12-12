@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocked Out: How to Plan a Calendar You'll Actually Keep — lrn</title>
+<meta name="description" content="A friendly, research-led guide to planning a calendar: your 168 hours, energy, partitions for work, projects, people and rest, the best tools, and a weekly ritual that doesn't feel like a slog.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#221915">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;600;700&family=Caveat+Brush&family=Figtree:wght@400;500;600;700;800&family=Gabarito:wght@700;800;900&family=Petrona:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cal.css">
+<script src="cal.js" defer></script>
+<script src="calfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Blocked Out</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- signature device: Nisha's week, a little planner that fills in as you read -->
+<button type="button" class="wk-btn" id="wk-btn" aria-controls="wk" aria-expanded="false"><span class="wk-ic" aria-hidden="true"></span><span class="wk-h"><span>Nisha's week</span><b id="wk-count">0 blocks</b></span><canvas id="wkmini" width="188" height="96" aria-hidden="true"></canvas><span class="wk-l" id="wk-last">empty, for now</span></button>
+<div class="wk-toast" id="wk-toast" role="status" aria-live="polite"></div>
+<div class="wk" id="wk" hidden><div class="wk-in" role="dialog" aria-modal="true" aria-labelledby="wk-h"><button type="button" class="wk-x" id="wk-x" aria-label="Close">×</button><h3 id="wk-h">Nisha's week, so far</h3><p id="wk-sub">It fills in as she learns. Keep reading.</p><canvas id="wkbig" width="960" height="560"></canvas></div></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <p class="hero-note" aria-hidden="true">a week falling into place ↘<br>hover a day to lift it</p>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 39 · Life Skills</p>
+    <h1 id="title"><span class="t1">Blocked</span> <span class="t2">Ou<span class="blk">t</span></span></h1>
+    <p class="sub">How to plan a calendar you'll actually keep</p>
+    <p class="deck">For anyone who isn't "a calendar person" but wishes they were. Where your 168 hours go, how to plan around your energy rather than the clock, how to split the week between work, your own projects, the people you love and real rest, which tools are worth it, and a twenty-minute Sunday habit that makes the week feel like yours.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-12">December 2026</time> · 46 min · 16 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Sunday, 10:40 p.m." data-step="0">
+  <div class="prose">
+    <p class="chap-n">Prologue</p>
+    <h2>Sunday, 10:40 p.m.</h2>
+    <p class="dropcap">Nisha Rao is lying on her bed in Aundh, Pune, scrolling through next week's calendar and feeling the familiar dread. She is 30, a product designer at a fintech company in Baner, and her calendar is a wall of grey boxes that other people put there: stand-ups, reviews, a "quick sync" that is never quick. Nothing in it is hers.</p>
+    <p>Things she meant to do this year: play the guitar that has been leaning against her wardrobe since March, run a 10K, call her parents in Mysuru more than once a fortnight, and see her friends without four weeks of WhatsApp negotiation. Her partner, Arjun, lives in Bengaluru. They keep saying they'll "plan a proper weekend". They never do.</p>
+    <p>She is not lazy. She works long days and is good at her job. She just isn't a calendar person. She has tried planners before. Each one lasted about nine days.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/diary2026.jpg" alt="A closed brown personal organiser with 2026 embossed in gold on the cover" loading="lazy" width="1100" height="1461"><figcaption>A 2026 personal organiser bought in India. Every January, millions of these get bought with good intentions. Most are blank by February. This guide is about being in the other group. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>This guide is for people like Nisha. It isn't about squeezing more work into each hour or colour-coding your life into a spreadsheet. It's about something gentler and more useful: building a week that has room for your job <em>and</em> your own projects, the people you love, your body, and real rest. Then keeping it going, week after week, without it turning into a chore.</p>
+    <p>We'll follow Nisha over twelve weeks as she builds her calendar from nothing. Look at the bottom right of your screen as you read: that little planner is <span class="hand">Nisha's week</span>, and it fills in as she learns each idea. By the end, you'll build your own.</p>
+  </div>
+  <p class="callout"><b>Nisha is fictional,</b> but the research isn't. Where a number is shaky or a story is folklore, the text says so. One more thing: the goal here is never a perfectly packed calendar. A week with no room in it is a week that breaks on Tuesday.</p>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/rajabai.jpg)" aria-hidden="true"></div>
+  <div class="pg" aria-hidden="true"><span>Part</span><b>1</b><small>the case</small></div>
+  <div class="part-in"><span>Part One</span><h2>Where the week goes</h2><p>Your 168 hours, why memory lies about them, and why a calendar beats a list</p></div>
+</section>
+
+<section class="sheet" id="ch-168" data-ch="You have 168 hours" data-step="1">
+  <div class="prose">
+    <p class="chap-n"><i><b>1</b></i>Chapter one</p>
+    <h2>You have 168 hours</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/bennett.jpg" alt="Black and white studio portrait of the novelist Arnold Bennett in a high collar" loading="lazy" width="1100" height="1611"><figcaption><b>Arnold Bennett</b> The English novelist wrote his time-management essays for a London newspaper, and they became a little book in 1908 that is still in print. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1907 the novelist Arnold Bennett wrote a series of articles for a London newspaper about the clerks who poured into the city every morning. They worked from ten to six, he observed, then told themselves that the "real" day was the eight hours at the office and everything else was leftover. He thought this was a tragedy. The articles became a small book in 1908, <em>How to Live on 24 Hours a Day</em>.</p>
+      <p>Bennett's point was simple. Nobody gets more time than anyone else. You wake up each morning with the same 24 hours as a prime minister, and the question is only what you do with them. He urged his clerks to stop thinking of the evening as dead time.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>More than a century later, the writer Laura Vanderkam turned Bennett's day into a week. In her 2010 book <em>168 Hours</em> she pointed out that a week holds 7 × 24 = 168 hours. Even a demanding job of 50 hours, plus 8 hours of sleep a night, leaves 62 hours for everything else. The week is the right unit to plan in, because a single day is too small to fit everything you care about. Not every day needs exercise, guitar and a call home. Every week does.</p>
+    <p>Most of us never do this arithmetic. We feel busy, so we assume the time isn't there. Try it with your own numbers.</p>
+  </div>
+  <figure class="fig wide" id="fig-168">
+    <figcaption class="fig-head"><span class="fig-n">1</span> Your 168 hours</figcaption>
+    <p class="fig-intro">Each square is one hour of your week: 24 rows by 7 days. Set your sleep, work, commute and the daily basics (meals, chores, getting ready). What's left over is yours to plan.</p>
+    <canvas id="c168" class="cv" width="1000" height="400"></canvas>
+    <div class="two">
+      <div class="ctrl"><label for="r-sleep">Sleep a night</label><input type="range" id="r-sleep" min="5" max="9.5" step="0.5" value="7.5"><output id="o-sleep"></output></div>
+      <div class="ctrl"><label for="r-work">Work a week</label><input type="range" id="r-work" min="30" max="72" step="1" value="48"><output id="o-work"></output></div>
+      <div class="ctrl"><label for="r-commute">Commute a day</label><input type="range" id="r-commute" min="0" max="180" step="10" value="80"><output id="o-commute"></output></div>
+      <div class="ctrl"><label for="r-basics">Basics a day</label><input type="range" id="r-basics" min="1" max="5" step="0.5" value="2.5"><output id="o-basics"></output></div>
+    </div>
+    <p class="read" id="r168-read"></p>
+  </figure>
+  <div class="prose">
+    <p>With Nisha's numbers (a 48-hour week, the legal ceiling for most factory and shop work under Indian labour law, plus an 80-minute round trip on six days and 7½ hours of sleep) she still has about 42 hours a week that are hers. That's more than a full-time job's worth of time she never thinks about. It comes in odd shapes, though: an hour before work, two hours after dinner, most of Sunday.</p>
+    <p>Indian data shows why this matters. The National Statistics Office's Time Use Survey for 2024 found that people who work spent an average of 440 minutes a day on it, about seven and a half hours. Men averaged 473 minutes and women 341. But women who did unpaid domestic work spent 289 minutes a day on it, against 88 minutes for the men who did any. For many women in India, the "free" hours in this figure are already spoken for. A calendar that ignores cooking, caring and household work is lying to you. Put the basics in honestly.</p>
+    <p>Nisha's first block is the one most people forget to plan at all: sleep. The American Academy of Sleep Medicine and the Sleep Research Society recommend at least seven hours for adults. So her week starts with a dark band every night from 11 p.m. to 6:30 a.m. Everything else has to fit around it.</p>
+  </div>
+  <div class="formula">168 − sleep − work − commute − basics = your week<small>Plan the week, not the day. A day is too small to hold everything you care about.</small></div>
+</section>
+
+<section class="sheet alt" id="ch-audit" data-ch="Memory is a bad accountant" data-step="2">
+  <div class="prose">
+    <p class="chap-n"><i><b>2</b></i>Chapter two</p>
+    <h2>Memory is a bad accountant</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/drucker.jpg" alt="Peter Drucker, an older man in a jacket and tie, seated in front of bookshelves" loading="lazy" width="1100" height="1467"><figcaption><b>Peter Drucker</b> The management writer told executives to record their time as it happened, because their memory of it was flattering and wrong. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1967 the management writer Peter Drucker published <em>The Effective Executive</em>. Its second chapter has a three-word title: "Know Thy Time". Drucker had spent years asking senior people how they spent their days. Their answers were confident, and when he had their time logged, they were often wildly off.</p>
+      <p>His advice was to keep a record as things happen, not from memory at the end of the week. Memory remembers what you meant to do. It quietly forgets the forty minutes lost to an inbox and the meeting that ran over.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Before Nisha plans a single block, she tries Drucker's experiment. For one ordinary week she keeps a rough log: every hour or two, a line in her phone's notes. Before starting, she writes down her guesses. Then she compares.</p>
+  </div>
+  <figure class="fig wide" id="fig-guess">
+    <figcaption class="fig-head"><span class="fig-n">2</span> Nisha's guess vs her log</figcaption>
+    <p class="fig-intro">Nisha guessed how many hours her week went on five things (pale bars). First, make your own guess for her phone: how many hours a week, outside work, did it really take? Then show her log.</p>
+    <canvas id="gcv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="r-guess">Your guess: phone</label><input type="range" id="r-guess" min="0" max="50" step="1" value="12"><output id="o-guess"></output></div>
+    <div class="btns"><button type="button" class="btn" id="g-show">Show her log</button><button type="button" class="btn ghost" id="g-reset">Hide it again</button></div>
+    <p class="read" id="g-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Nisha's numbers are invented, but the pattern is the one time-diary researchers find again and again. People overestimate the hours they spend on the things they feel virtuous about, such as focused work and exercise, and underestimate the drift. Phones are the biggest drift of all. One industry estimate (EY's 2025 media report) put average smartphone use in India at about five hours a day.</p>
+    <p>The log isn't meant to make you feel bad. It's meant to give you true numbers to plan with. Her log taught Nisha three things. Meetings fill far more of her work week than she thought, which leaves almost no time for the design work she's actually paid to do. Her evenings disappear into her phone, not into anything she chose. And the people she loves get the leftovers.</p>
+    <h3>Try it for one week</h3>
+  </div>
+  <ol class="order stag">
+    <li><b>Pick a normal week,</b> not a holiday or a crunch week.</li>
+    <li><b>Log in rough blocks</b> of 30 to 60 minutes, three or four times a day. Your calendar app works: just type what happened into the past.</li>
+    <li><b>Use five or six labels at most:</b> work, meetings, phone, people, exercise, chores. Precision isn't the point.</li>
+    <li><b>At the end, add it up</b> and circle one surprise. That surprise is where your first change goes.</li>
+  </ol>
+  <div class="prose">
+    <p>Her log also gave Nisha the most solid part of her new calendar: her working hours. They go in first, honestly, as they actually are, Monday to Friday from 9:30 to 6:30. Everything she plans has to fit around them.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-history" data-ch="A short history of the planned day" data-step="2">
+  <div class="prose">
+    <p class="chap-n"><i><b>3</b></i>Chapter three</p>
+    <h2>A short history of the planned day</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/franklin.jpg" alt="Oil portrait of Benjamin Franklin in a blue coat, reading papers at a desk with a bust behind him" loading="lazy" width="1100" height="1383"><figcaption><b>Benjamin Franklin</b> David Martin's 1767 portrait. Franklin printed his ideal daily schedule in his autobiography, then admitted he rarely kept it. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">Sometime in his twenties, in Philadelphia in the late 1720s or 1730s, a young printer named Benjamin Franklin drew up a timetable for his ideal day. He printed it decades later in his autobiography. It opened at 5 a.m. with a question, "What good shall I do this day?", and closed at night with another, "What good have I done to-day?"</p>
+      <p>Between them it was simple. Four hours of work in the morning, two at midday for reading, accounts and dinner, four more of work in the afternoon, then an evening to "put things in their places", have supper, play music or talk, and review the day. Then seven hours of sleep.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>What makes Franklin's plan useful isn't its rigour. It's that it is a <em>shape</em>: a few big blocks, each with a clear job, and space left for rest and other people. Franklin also confessed in the same book that he struggled to keep it, especially the part about putting things in order. That makes him the patron saint of everyone reading this.</p>
+  </div>
+  <figure class="fig" id="fig-franklin">
+    <figcaption class="fig-head"><span class="fig-n">3</span> Three days on a clock</figcaption>
+    <p class="fig-intro">A 24-hour dial, midnight at the top. Compare Franklin's planned day with Nisha's real weekday before she started, and the day she's working towards.</p>
+    <div class="seg" id="fr-pre"><button type="button" data-v="franklin" class="on">Franklin's plan</button><button type="button" data-v="before">Nisha, before</button><button type="button" data-v="after">Nisha, the goal</button></div>
+    <canvas id="frcv" class="cv" width="720" height="420"></canvas>
+    <p class="read" id="fr-read"></p>
+  </figure>
+  <div class="prose">
+    <p>For most of history, calendars weren't personal at all. They were shared: they told a whole community when to sow, when to fast and when to celebrate. In India that tradition is still alive. Many families keep a printed <em>panchang</em>, the Hindu almanac, with its lunar days, festivals and auspicious hours. In 1957 the government adopted a reformed national calendar, the Saka calendar, alongside the Gregorian one. A family's year in India still bends around festivals, weddings and harvests that no app put there.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/jantar.jpg" alt="The giant stone sundial of the Brihat Samrat Yantra at Jantar Mantar, Jaipur, against a blue sky" loading="lazy" width="1800" height="1791"><figcaption>The Brihat Samrat Yantra at Jantar Mantar in Jaipur, built in the 1730s for Maharaja Sawai Jai Singh II. Its shadow moves across the scale by roughly a millimetre a second. For centuries, keeping time and keeping a calendar were the work of astronomers and priests. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>The personal calendar arrived with commerce. In 1812 a London stationer named John Letts began selling a printed diary for City merchants, with the working days already laid out. It was a hit, and the paper diary became a fixture of office life for nearly two centuries. In the late 1990s, handheld organisers such as the PalmPilot moved it onto a screen. Then on 13 April 2006, Google released a free web calendar that synced everywhere and let other people drop meetings straight into your week.</p>
+    <p>That last part is the twist in the story. The digital calendar made it effortless for everybody else to claim your time. Nisha's grey wall of meetings is the result. A calendar that only records other people's requests isn't really your plan. The rest of this guide is about turning it back into one.</p>
+  </div>
+  <div class="story-card"><img src="img/diary.jpg" alt="An open page-a-day paper diary showing two dated pages with ruled lines" loading="lazy" width="1100" height="814"><div><p class="k">Paper or screen?</p><h4>Both work. Pick one home.</h4><p>Paper planners are slower to fill in, which is a feature: writing a block by hand makes you notice it. Screens win on reminders, sharing and things that repeat.</p><p>The one rule that matters: have <b>one</b> place that is the truth about your time. Two calendars that disagree are worse than none.</p></div></div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/pune.jpg)" aria-hidden="true"></div>
+  <div class="pg" aria-hidden="true"><span>Part</span><b>2</b><small>energy</small></div>
+  <div class="part-in"><span>Part Two</span><h2>Energy before time</h2><p>An hour at 10 a.m. is not the same as an hour at 3 p.m. Plan with that in mind.</p></div>
+</section>
+
+<section class="sheet" id="ch-tide" data-ch="Your daily tide" data-step="3">
+  <div class="prose">
+    <p class="chap-n"><i><b>4</b></i>Chapter four</p>
+    <h2>Your daily tide</h2>
+    <p class="dropcap">On 4 June 1938, the sleep scientist Nathaniel Kleitman and his student Bruce Richardson climbed down into Mammoth Cave in Kentucky with beds, a stock of food and a set of thermometers. Deep underground there was no sunlight and the temperature never changed. They planned to stay 32 days and live on a 28-hour "day" to see whether the body's rhythm could be retrained.</p>
+    <p>Richardson, who was much younger, partly adapted: his body temperature began to follow the 28-hour schedule. Kleitman's never did. It stubbornly kept rising and falling on a roughly 24-hour cycle, cave or no cave. The experiment was one of the first strong hints that the body keeps its own clock.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/mammoth.jpg" alt="A dark cave mouth beneath fallen trees and leaf litter in a Kentucky forest" loading="lazy" width="1100" height="825"><figcaption>Dixon Cave, just north of the Historic Entrance in Mammoth Cave National Park. Kleitman and Richardson camped far below ground in the main cave system, beyond the reach of daylight. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Today we call it the circadian rhythm, and it shapes your energy through the day in a fairly predictable way. Most people's alertness rises through the morning to a peak, sags in the early afternoon (the post-lunch dip, which happens even if you skip lunch), and recovers in the late afternoon or evening. The writer Daniel Pink summed it up in his 2018 book <em>When</em> as <b>peak, trough, recovery</b>.</p>
+    <p>The timing shifts with your <b>chronotype</b>, how early or late your body clock runs. The researcher Till Roenneberg measures it by the midpoint of your sleep on days when no alarm wakes you. "Larks" wake early and peak early. "Owls" run hours later. Most people sit in between, which Pink calls "third birds". Pink puts roughly 15 per cent of people in the strong-lark camp and about 20 per cent in the owl camp, though the figures vary from study to study.</p>
+  </div>
+  <figure class="fig wide" id="fig-energy">
+    <figcaption class="fig-head"><span class="fig-n">4</span> Your energy through the day</figcaption>
+    <p class="fig-intro">Pick a chronotype and set when you naturally wake on a free day. The curve shows a typical pattern of alertness, with suggestions for what fits each part of the day. It's an illustration, not a measurement: watch your own days to find your real shape.</p>
+    <div class="seg" id="en-type"><button type="button" data-v="lark">Lark</button><button type="button" data-v="third" class="on">Third bird</button><button type="button" data-v="owl">Owl</button></div>
+    <canvas id="encv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="r-wake">Natural wake time</label><input type="range" id="r-wake" min="5" max="10" step="0.25" value="7"><output id="o-wake"></output></div>
+    <p class="read" id="en-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The practical rule: <mark>give your best hours to your hardest work, and push routine tasks into the dip.</mark> Analytical work, writing, designing or practising a skill go in the peak. Email, admin, errands and easy meetings go in the trough. The recovery period, when you're a little looser and less focused, is surprisingly good for creative or open-ended thinking.</p>
+    <p>Nisha watches herself for a week and finds she's a classic third bird. She's sharpest from about 10 till 12:30 and useless at 3. So she makes her first real decision as a calendar person. On Tuesday, Wednesday and Thursday, 10 to 12 becomes <span class="cat c-deep">Deep work</span>: design time with notifications off. It's the first block in her calendar that belongs to her.</p>
+  </div>
+  <p class="callout myth"><b>Myth check.</b> You may read that the brain works in strict "90-minute cycles" all day. The idea comes from Kleitman's later hypothesis of a basic rest–activity cycle. It's a decent rule of thumb for how long to focus before a break, but the evidence for a precise daytime 90-minute rhythm is thin. Use it as a guide, not a law.</p>
+</section>
+
+<section class="sheet alt" id="ch-makers" data-ch="Makers and managers" data-step="4">
+  <div class="prose">
+    <p class="chap-n"><i><b>5</b></i>Chapter five</p>
+    <h2>Makers and managers</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/graham.jpg" alt="Paul Graham in a red polo shirt at a technology conference" loading="lazy" width="1100" height="1459"><figcaption><b>Paul Graham</b> The programmer and investor's 2009 essay split the world into two kinds of schedule, and explained why a single meeting can wreck a whole afternoon. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In July 2009 the programmer and investor Paul Graham published a short essay called "Maker's Schedule, Manager's Schedule". In a few pages it explained why programmers and writers hate meetings so much.</p>
+      <p>Managers, he wrote, run their days in one-hour slots. A meeting is just another slot. Makers, people who write, code, design or build, need long blocks of at least half a day, because it takes a while to get going. For a maker, one meeting at 2 p.m. doesn't cost an hour. It can break the whole afternoon into pieces too small to do real work in.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Graham's essay went around the internet because nearly everyone has both kinds of work. Nisha's job is half making (design) and half managing (reviews, syncs, feedback). Her problem was never too many meetings in total. It was where they fell. A 10:30 sync, a 12:00 review and a 3:00 check-in left her a "free" day that contained no two-hour gap at all.</p>
+    <p>Look at how much the same meetings cost depending on where they sit.</p>
+  </div>
+  <figure class="fig wide" id="fig-frag">
+    <figcaption class="fig-head"><span class="fig-n">5</span> Same meetings, different day</figcaption>
+    <p class="fig-intro">This is one of Nisha's workdays, 9:30 to 6:30, with four meetings. Drag the meetings along the day, or press <em>batch them</em>. Watch the length of the longest block of unbroken time.</p>
+    <canvas id="frgcv" class="cv drag" width="1000" height="260"></canvas>
+    <div class="btns"><button type="button" class="btn" id="frg-batch">Batch them in the afternoon</button><button type="button" class="btn ghost" id="frg-reset">Scatter them again</button></div>
+    <p class="read" id="frg-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Same four hours of meetings, completely different day. When the meetings are scattered, Nisha has no block longer than about an hour and a half, and mostly crumbs. Batched into one afternoon, she gets a whole morning.</p>
+    <p>There's some company-level evidence too. In 2022 Ben Laker and colleagues surveyed 76 large companies that had introduced meeting-free days. Where meetings fell by 40 per cent (roughly two meeting-free days a week), employees rated their productivity 71 per cent higher. That's self-reported, so treat the exact figure lightly, but the direction matches what makers have always said.</p>
+    <h3>How Nisha makes it work</h3>
+  </div>
+  <ul class="ticks">
+    <li><b>Mornings are for making.</b> She marks Tuesday to Thursday mornings as "focus time" in her work calendar, so colleagues see she's busy.</li>
+    <li><b>Meetings go after lunch,</b> which is also her energy dip: talking to people is easier than designing when you're sleepy.</li>
+    <li><b>She offers slots, not "whenever".</b> When someone asks to meet, she suggests two afternoon options. Most people take one.</li>
+    <li><b>Small tasks get a home.</b> Email and admin go in two short blocks a day and one longer <span class="cat c-admin">Admin</span> block on Friday afternoon, so they stop leaking into everything else.</li>
+  </ul>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/dorsey.jpg" alt="Jack Dorsey holding a microphone at an event" loading="lazy" width="1100" height="825"><figcaption><b>Theme the days</b> In 2011, while running both Twitter and Square, Jack Dorsey said he gave each weekday a theme: Monday for management, Tuesday for product, and so on. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>Some people take this further with <b>theme days</b>. In 2011, when Jack Dorsey was running Twitter and Square at the same time, he described giving each weekday one theme at both companies: management on Monday, product on Tuesday, marketing and growth on Wednesday, and so on. Interruptions still happened, he said, but he could deal with them and get back to "product day".</p>
+      <p>You don't need to run two companies to borrow the idea. Even one theme helps. "Friday afternoon is admin" or "Monday is for planning and people" stops every kind of task spilling into every day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="ch-rest" data-ch="Rest goes in first" data-step="5">
+  <div class="prose">
+    <p class="chap-n"><i><b>6</b></i>Chapter six</p>
+    <h2>Rest goes in first</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/darwin.jpg" alt="Charles Darwin, elderly with a long white beard, in a cloak and hat on a veranda" loading="lazy" width="1100" height="741"><figcaption><b>Charles Darwin, 1881</b> For four decades at Down House in Kent, his days alternated focused work, walks, letters, rest and family, in much the same order. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">At Down House in Kent, where he lived for forty years, Charles Darwin followed a routine his son Francis later described in detail. He took an early walk, then worked in his study, with his best work done in the morning. Then came letters, a walk, lunch, the newspaper, a rest on the sofa, more work and an evening with his family. The day ran in much the same order for decades.</p>
+      <p>At the centre of it was the <em>Sandwalk</em>, a gravel path round a strip of woodland behind the house, which he walked several times a day in any weather. He called it his thinking path.</p>
+    </div>
+  </div>
+  <figure class="photo zoomable"><img src="img/sandwalk.jpg" alt="A narrow path between tall green hedges and trees, the Sandwalk at Down House" loading="lazy" width="640" height="480"><figcaption>The Sandwalk at Down House. Darwin used the loop to think: by one family story, he kept a pile of flints at the start and knocked one aside each lap, so he knew how far he had walked without counting. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Darwin wrote some of the most important books in the history of science on a schedule with plenty of rest built in. That's not a coincidence. Researchers who study recovery from work, led by the German psychologist Sabine Sonnentag, find that what matters most isn't the length of your break but <b>psychological detachment</b>: actually switching off from work in your head. People who detach in the evening report better mood and less exhaustion. People who keep checking messages don't get the benefit, even on the sofa.</p>
+    <p>Rest also matters inside the workday. In 2021 Microsoft's Human Factors Lab had 14 volunteers wear EEG caps through two sets of four half-hour video meetings. One set ran back to back. In the other, each meeting was followed by a ten-minute break spent meditating with an app. Back to back, the brain activity associated with stress kept climbing, with spikes at each switch between meetings. With breaks, it stayed lower and the volunteers looked more engaged.</p>
+  </div>
+  <figure class="fig wide" id="fig-b2b">
+    <figcaption class="fig-head"><span class="fig-n">6</span> Back to back, or with breathing room</figcaption>
+    <p class="fig-intro">Two hours of meetings. Press play to watch a stress meter climb through them, then tick <em>ten-minute breaks</em> and play again. The shape follows Microsoft's finding, but the numbers are illustrative.</p>
+    <canvas id="b2bcv" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl"><label><input type="checkbox" id="c-breaks"> Ten-minute breaks between meetings</label></div>
+    <div class="btns"><button type="button" class="btn" id="b2b-play">Play the two hours</button></div>
+    <p class="read" id="b2b-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The study was small, and the breaks included meditation, so we can't tell how much was the break and how much the meditation. But Microsoft took it seriously enough to add a setting to Outlook that ends meetings a few minutes early. Google Calendar has a similar option called "speedy meetings". Turn it on. It costs nothing.</p>
+    <p>Here's the shift that changed Nisha's calendar most: <mark>rest goes in first, not last.</mark> If rest is whatever's left after everything else, there's never any left. So before she plans another thing, she blocks it in like a meeting:</p>
+  </div>
+  <dl class="terms stag">
+    <div class="t-rest"><dt>A real lunch</dt><dd>1:00 to 1:40 every workday, away from her desk, usually a walk to the chai stall near the office. Not at the screen.</dd></div>
+    <div class="t-rest"><dt>A switch-off time</dt><dd>Laptop closed and work chat muted from 8 p.m. on weekdays. Phone on the charger in the hall from 10:30.</dd></div>
+    <div class="t-rest"><dt>A slow Sunday morning</dt><dd>Nothing scheduled before 11 on Sunday. It's the only block she guards as hard as a client meeting.</dd></div>
+    <div class="t-rest"><dt>Gaps between meetings</dt><dd>Twenty-five-minute meetings, using the setting in her calendar app, so she gets five minutes to breathe between them.</dd></div>
+  </dl>
+  <figure class="photo wide zoomable"><img src="img/marine.jpg" alt="Marine Drive in Mumbai in soft morning light, with the sea wall curving along the bay" loading="lazy" width="1800" height="1200"><figcaption>Marine Drive, Mumbai, early in the morning, when walkers and runners have the promenade to themselves. Rest isn't only sleep. A walk with no podcast counts as rest, and for many people it's the only time in the day the brain is allowed to wander. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>A word about India's work culture, because it pushes the other way. In late 2023 Infosys founder N. R. Narayana Murthy said young Indians should be willing to work 70 hours a week. In January 2025 L&amp;T's chairman, S. N. Subrahmanyan, went further in a remark to employees about 90-hour weeks, asking how long you can stare at your wife at home. Both comments set off a national argument. ILO data already counts India among the countries with the longest working hours, with about half of employees working 49 hours or more a week.</p>
+    <p>The research on working hours is quite clear that output per hour falls as weeks get very long, and that recovery isn't a luxury. You don't have to win that argument at your office to win it in your calendar. Protect your evenings first. A calendar is the most polite way to say no: "I'm busy then" is true.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/diary.jpg)" aria-hidden="true"></div>
+  <div class="pg" aria-hidden="true"><span>Part</span><b>3</b><small>partitions</small></div>
+  <div class="part-in"><span>Part Three</span><h2>Dividing the week</h2><p>Seven colours, big rocks, the people you love, and the shape of a week that works</p></div>
+</section>
+
+<section class="sheet" id="ch-colours" data-ch="Seven colours" data-step="5">
+  <div class="prose">
+    <p class="chap-n"><i><b>7</b></i>Chapter seven</p>
+    <h2>Seven colours</h2>
+    <p class="dropcap">John Letts's first diary of 1812 printed only six days a week, Monday to Saturday, plus the public holidays. It divided life into two kinds of time: working days and the rest. For most of the two centuries since, that's how calendars have stayed. Work gets the boxes, and everything else gets the margins.</p>
+    <p>The most useful thing you can do to a calendar is give the margins names. Not dozens of categories, just enough that a glance at your week tells you whether it's balanced. Most people do well with about seven. These are the ones Nisha uses, and the colours they have throughout this guide:</p>
+  </div>
+  <dl class="terms stag">
+    <div class="t-work"><dt><span class="cat c-work">Work</span></dt><dd>Your job's fixed hours, meetings and commitments. Usually the biggest block, and the one other people control most.</dd></div>
+    <div class="t-deep"><dt><span class="cat c-deep">Deep work</span></dt><dd>Protected, focused time for the hard part of your job or studies. Your best energy goes here.</dd></div>
+    <div class="t-proj"><dt><span class="cat c-proj">Projects</span></dt><dd>Things that are yours: a skill, a side project, a course, music, writing. The first thing to vanish when the week gets busy.</dd></div>
+    <div class="t-people"><dt><span class="cat c-people">People</span></dt><dd>Partner, family, friends. Calls, visits, dinners, dates. Time that happens with someone else, not near them.</dd></div>
+    <div class="t-body"><dt><span class="cat c-body">Body</span></dt><dd>Exercise, sport, cooking proper food, doctor's visits. The things that keep the rest possible.</dd></div>
+    <div class="t-rest"><dt><span class="cat c-rest">Rest</span></dt><dd>Real downtime: walks, naps, reading for fun, doing nothing. Planned, protected and guilt-free.</dd></div>
+    <div class="t-admin"><dt><span class="cat c-admin">Admin</span></dt><dd>Bills, errands, email, chores, the weekly plan itself. Small tasks batched so they don't leak into everything.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Why colours and not just names? Because you'll read your calendar mostly at a glance, on a phone, on the way somewhere. A week that's all blue is a warning you can see in half a second. Every major calendar app lets you set a colour per event or per calendar. The neatest way is a separate calendar for each category, so you can switch them on and off, share some (People, with your partner) and keep others private.</p>
+    <p>Before placing anything, decide roughly how many hours a week each colour deserves. This is your <b>ideal week</b>: not a prediction, a target to steer towards. Nisha's actual week, from her log, is the inner ring below. Her first draft of the ideal is the outer one. Make your own.</p>
+  </div>
+  <figure class="fig wide" id="fig-rings">
+    <figcaption class="fig-head"><span class="fig-n">7</span> Your ideal week, in colours</figcaption>
+    <p class="fig-intro">The inner ring is how Nisha's waking hours actually went. The outer ring is the week she wants: use the buttons to set hours for each colour and make it yours. Your choices are saved in this browser and used again at the end of the guide.</p>
+    <canvas id="rgcv" class="cv" width="1000" height="420"></canvas>
+    <div class="steps7" id="st7"></div>
+    <div class="btns"><button type="button" class="btn ghost" id="rg-nisha">Use Nisha's ideal</button></div>
+    <p class="read" id="rg-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Two things usually jump out. First, you can't add hours to one colour without taking them from another: the rings always total the same waking hours. Every "yes" to guitar is a "no" to something, probably to the phone. Second, the colours that shrink most when life gets busy, Projects, People, Body and Rest, are exactly the ones that make a life feel like yours. That's why the next chapter is about putting them in first.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-rocks" data-ch="Big rocks first" data-step="6">
+  <div class="prose">
+    <p class="chap-n"><i><b>8</b></i>Chapter eight</p>
+    <h2>Big rocks first</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/covey.jpg" alt="Stephen Covey, a bald man in a suit, smiling broadly" loading="lazy" width="1100" height="733"><figcaption><b>Stephen Covey</b> His 1994 book <em>First Things First</em> made the jar of rocks famous. The story itself is older than the book, and nobody knows who told it first. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In <em>First Things First</em> (1994), Stephen Covey and his co-authors retold a story that has since been acted out in thousands of seminars. A speaker fills a jar with big rocks and asks if it's full. The audience says yes. He pours in gravel, which trickles into the gaps. Then sand. Then water. "What's the point?" he asks.</p>
+      <p>Someone always says "you can always fit more in", and the speaker says no. The point is that if you don't put the big rocks in first, you'll never get them in at all.</p>
+    </div>
+  </div>
+  <figure class="fig" id="fig-jar">
+    <figcaption class="fig-head"><span class="fig-n">8</span> The jar</figcaption>
+    <p class="fig-intro">The same week's worth of stuff, poured in two different orders. Big rocks are Nisha's priorities (runs, guitar, her calls home, time with Arjun). The sand is everything else: email, errands, scrolling.</p>
+    <canvas id="jarcv" class="cv" width="720" height="440"></canvas>
+    <div class="btns"><button type="button" class="btn ghost" id="jar-sand">Sand first</button><button type="button" class="btn" id="jar-rocks">Rocks first</button></div>
+    <p class="read" id="jar-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Nobody knows who first told the jar story. Even Covey's associates said they'd heard it at a seminar. But it survives because it's true of every calendar. Small tasks expand to fill whatever space they're given: this is <b>Parkinson's law</b>, after the historian C. Northcote Parkinson, who wrote in 1955 that "work expands so as to fill the time available for its completion". If your week starts empty and you add things as they arrive, the urgent little things fill it, and the important big things never find a slot.</p>
+    <p>So on her first proper Sunday, Nisha places her big rocks before anything else. She keeps them few, specific and realistic:</p>
+  </div>
+  <dl class="terms stag">
+    <div class="t-body"><dt>Run, three times a week</dt><dd>Monday, Wednesday and Friday, 6:45 to 7:30 a.m., before Pune's traffic and heat, and a longer run on Saturday at 7, before guitar.</dd></div>
+    <div class="t-proj"><dt>Guitar, three short sessions</dt><dd>Tuesday and Thursday, 7:30 to 8:15 p.m., plus an hour on Saturday morning. Short and frequent beats long and rare when you're learning.</dd></div>
+    <div class="t-people"><dt>People, by name</dt><dd>Covered in the next chapter, because they deserve their own.</dd></div>
+  </dl>
+  <figure class="photo zoomable"><img src="img/guitar.jpg" alt="A young woman sitting on a sofa playing an acoustic guitar" loading="lazy" width="1100" height="733"><figcaption>Forty-five minutes, twice a week, plus an hour on Saturday. It doesn't sound like much. Over a year it adds up to about 130 hours of practice, which is a lot more than "whenever I get time". <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Three tips make rocks stick. <b>Make them recurring:</b> set them to repeat weekly, so they're already there next week and you don't have to decide again. <b>Give them a precise start:</b> "guitar, Tuesday 7:30" rather than "guitar, sometime Tuesday". <b>Start smaller than you want:</b> it's far easier to grow a block that's working than to rescue an ambitious one you keep skipping.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-people" data-ch="People are not leftovers" data-step="7">
+  <div class="prose">
+    <p class="chap-n"><i><b>9</b></i>Chapter nine</p>
+    <h2>People are not leftovers</h2>
+    <p class="dropcap">In 1938 researchers at Harvard began following a group of young men, sophomores at the university. Soon a second group joined the project: boys from some of Boston's poorest neighbourhoods, first recruited for a study of juvenile delinquency. They kept following them for the rest of their lives, with questionnaires, interviews and medical records, and later their wives and children too. It became one of the longest studies of adult life ever run.</p>
+    <p>Its fourth director, the psychiatrist Robert Waldinger, summed up its clearest finding in a TED talk that has been watched tens of millions of times: the people who stayed healthiest and happiest into old age were not the richest or the most successful. They were the ones with the warmest relationships.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/harvard.jpg" alt="Harvard Yard with red-brick buildings behind a lawn and trees under a blue sky" loading="lazy" width="1100" height="733"><figcaption>Harvard Yard. The Harvard Study of Adult Development began here in 1938 with 268 students, and was later joined by a second group of 456 boys from inner-city Boston. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>And yet, in most people's calendars, relationships are the one thing never written down. Work is in there to the minute. Dentist appointments get reminders. But "call Amma" lives in a vague cloud of good intentions and happens when guilt gets loud enough. Nisha's log showed four hours with people in a whole week, most of it hurried.</p>
+    <p>It can feel cold to schedule the people you love. It isn't. Writing it down is what makes it happen, and the time itself is just as warm. Consider how little of it there may be. In December 2015 the writer Tim Urban published an essay called "The Tail End", where he worked out that by the time he left school he'd already spent about 93 per cent of all the in-person time he would ever spend with his parents. The rest of his life would hold only the last few per cent.</p>
+  </div>
+  <figure class="fig wide" id="fig-tail">
+    <figcaption class="fig-head"><span class="fig-n">9</span> The days you have left together</figcaption>
+    <p class="fig-intro">Each dot is one day with a parent who lives in another city. Set their age, how often you visit and how long you stay. It assumes, as a rough illustration, that they live to about 80. Then see what one extra visit a year does.</p>
+    <canvas id="tailcv" class="cv" width="1000" height="360"></canvas>
+    <div class="two">
+      <div class="ctrl"><label for="r-pa">Parent's age</label><input type="range" id="r-pa" min="45" max="79" step="1" value="62"><output id="o-pa"></output></div>
+      <div class="ctrl"><label for="r-visits">Visits a year</label><input type="range" id="r-visits" min="1" max="12" step="1" value="2"><output id="o-visits"></output></div>
+      <div class="ctrl"><label for="r-stay">Days per visit</label><input type="range" id="r-stay" min="1" max="14" step="1" value="4"><output id="o-stay"></output></div>
+      <div class="ctrl"><label><input type="checkbox" id="c-extra"> Add one long weekend a year</label></div>
+    </div>
+    <p class="read" id="tail-read"></p>
+  </figure>
+  <div class="prose">
+    <p>This isn't meant to frighten you. It's meant to show that a single extra visit a year, the kind of thing a calendar makes easy to plan months ahead, changes the total far more than any amount of good intentions. The same goes for friends. The communication researcher Jeffrey Hall estimated in 2018 that it takes about 200 hours together to turn an acquaintance into a close friend. That time doesn't happen by accident in a busy adult life. It happens because somebody put it in.</p>
+    <h3>How Nisha schedules people</h3>
+  </div>
+  <dl class="terms stag">
+    <div class="t-people"><dt>Standing rituals</dt><dd>A video call with her parents every Sunday at 11:30, right after her slow morning. Recurring, so it never needs arranging again.</dd></div>
+    <div class="t-people"><dt>A date that repeats</dt><dd>Friday at 8:30 p.m. is a video dinner with Arjun: same takeaway, two cities. One weekend a month alternates between Pune and Bengaluru, booked a month ahead.</dd></div>
+    <div class="t-people"><dt>Friends on a rhythm</dt><dd>Saturday evening is for friends. She takes turns: one week she invites, one week she says yes to whatever they're doing.</dd></div>
+    <div class="t-people"><dt>Visits in the year view</dt><dd>Her Mysuru trips go into the calendar months ahead, around Diwali and her mother's birthday, before work can claim those weeks.</dd></div>
+  </dl>
+  <figure class="photo wide zoomable"><img src="img/diwali.jpg" alt="An Indian family sitting together on the floor, lighting clay diyas for Diwali" loading="lazy" width="1100" height="551"><figcaption>A family lighting diyas for Diwali. In India the year is already shaped around festivals, weddings and family visits: put them in your calendar first, in the year view, before anything else gets the chance. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Two small habits make this work. Share a calendar with your partner or housemates (just the People and plans calendar, not your work one), so you can both see what's coming. And when you're with people, be with them: a dinner with your phone face up on the table is a dinner half-spent.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-shape" data-ch="Give the week a shape" data-step="8">
+  <div class="prose">
+    <p class="chap-n"><i><b>10</b></i>Chapter ten</p>
+    <h2>Give the week a shape</h2>
+    <p class="dropcap">Around the year 530, in a monastery on a hill at Monte Cassino in Italy, a monk named Benedict wrote a short rulebook for his community. Much of the <em>Rule of St Benedict</em> is about time. It sets out hours for prayer, hours for work with the hands, and hours for reading, all through the day and differently on Sundays and in different seasons. For nearly fifteen centuries, Benedictine communities have lived by some version of it.</p>
+    <p>Benedict wasn't trying to be productive. He was trying to make a good life easy to live by deciding its shape in advance, so nobody had to decide every hour from scratch. That's the real job of a weekly calendar too. A good week has a <b>shape</b>: a recognisable rhythm of heavy and light days, anchors that repeat, and room that's deliberately left open.</p>
+  </div>
+  <figure class="fig wide" id="fig-shape">
+    <figcaption class="fig-head"><span class="fig-n">10</span> Three weeks with the same hours</figcaption>
+    <p class="fig-intro">Each week holds roughly the same amount of work, exercise and time with people. Switch between them and notice how differently they would feel to live in.</p>
+    <div class="seg" id="shp-pre"><button type="button" data-v="none">No shape</button><button type="button" data-v="nisha" class="on">Nisha's shape</button><button type="button" data-v="parent">A young parent</button></div>
+    <canvas id="shpcv" class="cv" width="1000" height="440"></canvas>
+    <p class="read" id="shp-read"></p>
+  </figure>
+  <div class="prose">
+    <p>A few principles for shaping a week, drawn from everything so far:</p>
+  </div>
+  <ol class="order stag">
+    <li><b>Anchors first.</b> A handful of things that happen at the same time every week (runs, the Sunday call, Friday date night) give the week a skeleton. Everything else hangs on them.</li>
+    <li><b>A gentle Monday.</b> Don't put your hardest deadline at 10 a.m. on Monday. Use Monday morning to plan and get going; save the heavy lifting for Tuesday to Thursday, when most people's energy for the week is highest.</li>
+    <li><b>A soft Friday afternoon.</b> Admin, tidying up, the week's loose ends. It makes the switch into the weekend cleaner.</li>
+    <li><b>One plan and one blank per weekend.</b> Saturday afternoon with friends; Sunday morning with nothing. A weekend that's fully booked isn't rest, and one with no plans at all often dissolves into the phone.</li>
+    <li><b>Same block, same time.</b> Guitar at 7:30 on Tuesday becomes automatic far faster than guitar "sometime this week".</li>
+  </ol>
+  <div class="prose">
+    <p>Nisha adds two final anchors to her shape. Saturday afternoon is left open but labelled <span class="cat c-rest">Open, for fun</span>, so a friend's plan or a nap can land there without guilt. And Monday at 9:30, before her first meeting, she gives herself fifteen minutes to look at the week's plan and adjust it. The template is done.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/hammock.jpg)" aria-hidden="true"></div>
+  <div class="pg" aria-hidden="true"><span>Part</span><b>4</b><small>keeping it</small></div>
+  <div class="part-in"><span>Part Four</span><h2>Keeping it going</h2><p>A twenty-minute Sunday habit, room to breathe, things to look forward to, and the right tool</p></div>
+</section>
+
+<section class="sheet" id="ch-sunday" data-ch="The Sunday twenty" data-step="9">
+  <div class="prose">
+    <p class="chap-n"><i><b>11</b></i>Chapter eleven</p>
+    <h2>The Sunday twenty</h2>
+    <p class="dropcap">In 2001 a productivity consultant named David Allen published <em>Getting Things Done</em>, a thick book about organising work that became a near-religion among a certain kind of office worker. Of all its methods, the one Allen called the most important was the simplest: once a week, sit down and review everything. He called it the Weekly Review, and said it was what kept the whole system alive.</p>
+    <p>A calendar is a plan, and plans go stale fast. Without a weekly reset, last week's leftovers pile up, the rocks slip, and in three weeks you're back to the grey wall. With one, every week starts fresh. It's the habit that separates people who keep calendars from people who abandon them.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/chai.jpg" alt="Two cups of milky masala chai on blue saucers on a wooden table" loading="lazy" width="1100" height="825"><figcaption>Nisha's version starts with chai on Sunday at six. Tie the habit to something you already enjoy and it stops feeling like homework. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Allen's review can take an hour or more. For someone who isn't a calendar person, that's a fast way to quit. Nisha's version takes twenty minutes, at the same time every week: Sunday at 6 p.m., with a cup of chai, after her afternoon is done. It's a block in her calendar like any other.</p>
+  </div>
+  <figure class="fig wide" id="fig-ritual">
+    <figcaption class="fig-head"><span class="fig-n">11</span> The Sunday twenty, step by step</figcaption>
+    <p class="fig-intro">Six steps, about twenty minutes. Tick each one off as you go, either now, to see how it flows, or for real this Sunday. Your ticks are saved in this browser for the week.</p>
+    <div class="ritual">
+      <canvas id="ritcv" width="200" height="200" aria-hidden="true"></canvas>
+      <ol id="rit"></ol>
+    </div>
+    <div class="btns"><button type="button" class="btn ghost" id="rit-reset">Start a new week</button></div>
+    <p class="read" id="rit-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The first step matters more than it looks. Starting with what went well isn't a pep talk. It tells you which blocks to keep and which to change, and it makes the ritual feel like a small celebration rather than an audit. The last step, choosing one <b>highlight</b> for each day, comes from the designers Jake Knapp and John Zeratsky, whose book <em>Make Time</em> (2018) argues that a day with one thing you're looking forward to feels better than a day with ten things ticked off.</p>
+  </div>
+  <p class="callout"><b>If you only have five minutes,</b> do steps three and six: put the week's big rocks in, and pick one highlight a day. That alone keeps a calendar alive.</p>
+</section>
+
+<section class="sheet alt" id="ch-room" data-ch="Leave room" data-step="10">
+  <div class="prose">
+    <p class="chap-n"><i><b>12</b></i>Chapter twelve</p>
+    <h2>Leave room</h2>
+    <p class="dropcap">In 1999 three health economists, Adrian Bagust, Michael Place and John Posnett, published a simulation of a hospital in the <em>BMJ</em>. They wanted to know how full a hospital could safely run. Their answer surprised managers who liked every bed filled. Once average bed occupancy went above about 85 per cent, the hospital started to have regular bed shortages, because emergencies arrive at random and a full system has nowhere to put them.</p>
+    <p>Your week is a small hospital. Things arrive at random: a sick day, a deadline that moves, a friend in crisis, a plumber who'll come "between 10 and 4". A calendar packed to 100 per cent has nowhere to put them, so each surprise pushes something else out, which pushes something else, and by Wednesday the plan is fiction.</p>
+  </div>
+  <figure class="fig wide" id="fig-slack">
+    <figcaption class="fig-head"><span class="fig-n">12</span> Throw the week a curveball</figcaption>
+    <p class="fig-intro">Nisha's planned blocks for the week (illustrative). Set how much of her free time she leaves as open buffer, then press the button: surprises land on random days and push other blocks around. Count what gets dropped.</p>
+    <canvas id="slkcv" class="cv" width="1000" height="360"></canvas>
+    <div class="ctrl"><label for="r-buf">Buffer left open</label><input type="range" id="r-buf" min="0" max="30" step="5" value="0"><output id="o-buf"></output></div>
+    <div class="btns"><button type="button" class="btn" id="slk-run">Throw the curveballs</button><button type="button" class="btn ghost" id="slk-again">A different week</button></div>
+    <p class="read" id="slk-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The other reason to leave room is that we're all bad at estimating how long things take. Psychologists call it the <b>planning fallacy</b>. The Sydney Opera House is its monument: when work began in 1959 it was expected to open in 1963 for about A$7 million. It opened in 1973 and cost about A$102 million. Your errands overrun the same way, just on a smaller scale. The cognitive scientist Douglas Hofstadter made a joke of it in 1979: things always take longer than you expect, even when you allow for that.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/opera.jpg" alt="The Sydney Opera House under construction around 1964, its shells partly built, seen from the harbour" loading="lazy" width="1100" height="825"><figcaption>The Sydney Opera House under construction, around 1964, a year after it was supposed to be finished. It opened a decade late. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>So Nisha follows three rules for room:</p>
+  </div>
+  <ul class="ticks">
+    <li><b>Plan about 70 to 80 per cent of free time,</b> not all of it. The rest is open, and it's not wasted: it's where the week's surprises land, and when nothing lands, it's bonus rest.</li>
+    <li><b>Pad the transitions.</b> Fifteen minutes between things that need travel, and at least five between meetings.</li>
+    <li><b>Double your first guess</b> for anything new: a first tax filing, a form, a "quick" bit of furniture assembly.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="ch-ahead" data-ch="Something to look forward to" data-step="11">
+  <div class="prose">
+    <p class="chap-n"><i><b>13</b></i>Chapter thirteen</p>
+    <h2>Something to look forward to</h2>
+    <p class="dropcap">In 2014 the behavioural scientist Katherine Milkman and her colleagues at the University of Pennsylvania ran an experiment at a university gym. They loaded iPods with gripping audiobooks, page-turners like <em>The Hunger Games</em>, and gave some participants a rule: you can only listen to these at the gym. Those people made about 51 per cent more gym visits than the control group at first. Milkman called it <b>temptation bundling</b>: pairing something you should do with something you want to do.</p>
+    <p>That's the secret to a calendar that doesn't feel like a slog. A week that's all obligations, even good ones like runs and guitar practice, becomes a list of chores, and people quit chores. A week with pleasures built into it is a week you want to open.</p>
+  </div>
+  <div class="prose">
+    <p>There's a second effect worth using. In 2010 a team led by the Dutch researcher Jeroen Nawijn surveyed 1,530 people before and after holidays. Holidaymakers were happier than non-holidaymakers <em>before</em> their trips, which the researchers put down to anticipation. After they got back, most were no happier than anyone else. Much of the joy of a good thing comes from looking forward to it. A calendar is a machine for that, as long as the good things are actually in it.</p>
+  </div>
+  <figure class="fig wide" id="fig-ahead">
+    <figcaption class="fig-head"><span class="fig-n">13</span> The look-forward effect</figcaption>
+    <p class="fig-intro">An illustrative model of how a week feels over three months. Move the slider to book a trip some weeks ahead; tick the box to add a small weekly treat. Notice where the extra good feeling comes from.</p>
+    <canvas id="ahdcv" class="cv" width="1000" height="340"></canvas>
+    <div class="ctrl"><label for="r-ahead">Trip booked for week</label><input type="range" id="r-ahead" min="0" max="12" step="1" value="8"><output id="o-ahead"></output></div>
+    <div class="ctrl"><label><input type="checkbox" id="c-treat"> A small treat every week</label></div>
+    <p class="read" id="ahd-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>Ways to make the week something you look forward to</h3>
+  </div>
+  <dl class="terms stag">
+    <div class="t-proj"><dt>Bundle it</dt><dd>Nisha's favourite podcast is only for her Saturday long run. The good chai shop is only for her Friday admin block.</dd></div>
+    <div class="t-rest"><dt>One highlight a day</dt><dd>A small thing on each day worth waiting for: dosa with a friend, a new album on the commute, a film on Thursday night.</dd></div>
+    <div class="t-people"><dt>Always have a trip booked</dt><dd>It doesn't have to be big. A weekend in Lonavala six weeks out gives six weeks of anticipation for the price of two days.</dd></div>
+    <div class="t-body"><dt>Make it look nice</dt><dd>Use colours you like, give blocks friendly names ("guitar 🎸" beats "practice"), and keep the week uncluttered enough to read in a glance.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Nisha adds two treats to her calendar: Thursday dinner out with her flatmate, which she calls "Thursday dosa", and, eight weeks away, a long weekend in Goa with Arjun, booked and paid for. Every Sunday, when she opens next week, she sees it getting closer.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-breaks" data-ch="When the week breaks" data-step="11">
+  <div class="prose">
+    <p class="chap-n"><i><b>14</b></i>Chapter fourteen</p>
+    <h2>When the week breaks</h2>
+    <p class="dropcap">In 2009 the health psychologist Phillippa Lally and her colleagues at University College London asked 96 volunteers to pick one new daily habit, like eating a piece of fruit at lunch or running before dinner, and to report every day for about twelve weeks how automatic it felt. It was one of the first studies to measure how habits actually form over time.</p>
+    <p>On average, it took 66 days for a habit to reach its plateau of automaticity, but the range was huge: from 18 days to a projected 254. And one finding was a relief for everyone who has ever fallen off a plan: <b>missing a single day didn't significantly affect the process.</b></p>
+  </div>
+  <figure class="fig wide" id="fig-streak">
+    <figcaption class="fig-head"><span class="fig-n">14</span> Miss once, miss twice</figcaption>
+    <p class="fig-intro">Twelve weeks of a new habit, as an illustrative model loosely based on Lally's curves. Tap any day to mark it missed and watch how automatic the habit feels. Try one missed day, then a run of several.</p>
+    <canvas id="stkcv" class="cv drag" width="1000" height="320"></canvas>
+    <div class="btns"><button type="button" class="btn ghost" id="stk-one">Miss one day</button><button type="button" class="btn ghost" id="stk-week">Miss a whole week</button><button type="button" class="btn ghost" id="stk-reset">Never miss</button></div>
+    <p class="read" id="stk-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Lally's study was small, and the 66-day average is more a rough guide than a rule. But the practical lesson is solid, and the writer James Clear popularised it as <b>never miss twice</b>. A missed run is an accident. Two in a row is the start of a new habit, the habit of not running.</p>
+    <p>Calendars break all the time. Nisha's third week was a disaster: a product launch, two late nights, a missed run, no guitar. Old Nisha would have abandoned the whole planner. New Nisha does three things:</p>
+  </div>
+  <ol class="order stag">
+    <li><b>Move, don't delete.</b> A missed block gets dragged to the next open slot, ideally the buffer. If there isn't one, it waits for next week.</li>
+    <li><b>Shrink it instead of skipping it.</b> On a bad day, ten minutes of guitar keeps the chain alive. The size of a block can bend; whether it happens matters more.</li>
+    <li><b>Use fresh starts.</b> Researchers Hengchen Dai, Katherine Milkman and Jason Riis found in 2014 that people are more likely to start goals after "temporal landmarks" like a Monday, the first of the month or a birthday. Sunday's review is a weekly fresh start, built in.</li>
+  </ol>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/pomodoro.jpg" alt="A red tomato-shaped kitchen timer" loading="lazy" width="451" height="363"><figcaption><b>The tomato</b> Francesco Cirillo's "Pomodoro technique", named after his tomato-shaped kitchen timer, breaks work into 25-minute bursts with short breaks. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p>When a block feels too big to start, shrink the unit. In the late 1980s an Italian student named Francesco Cirillo found he could study if he set a tomato-shaped kitchen timer for a short burst and stopped when it rang. His "Pomodoro technique" (<em>pomodoro</em> is Italian for tomato) became one of the best-known focus methods in the world. Twenty-five minutes of anything is easier to start than "two hours of deep work".</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="ch-tools" data-ch="Which tool?" data-step="11">
+  <div class="prose">
+    <p class="chap-n"><i><b>15</b></i>Chapter fifteen</p>
+    <h2>Which tool?</h2>
+    <p class="dropcap">When Google launched its calendar on 13 April 2006, it did so quietly, as a public beta with no fanfare. Within a few years it had become, along with Microsoft's Outlook and Apple's Calendar, one of the three default calendars most of the world uses. In January 2024 the productivity company Notion turned Cron, a sleek calendar app it had bought in 2022, into Notion Calendar. In August 2024 Dropbox bought Reclaim.ai, one of a new wave of apps that use AI to place your tasks into gaps in your week automatically.</p>
+    <p>There are more calendar apps than ever. Here is the honest truth about choosing one: <mark>the best calendar is the one you already open every day.</mark> The features that matter most (repeating events, colours, reminders, sharing, phone and computer in sync) are free in all three big ones.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/gcal.jpg" alt="Screenshot of a Google Calendar week view in a browser with colourful event blocks" loading="lazy" width="1100" height="616"><figcaption>A customised Google Calendar week view. All the big calendar apps can show a colour-coded week like this, and all of them are free. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms stag">
+    <div class="t-work"><dt>Google Calendar</dt><dd>Free, built into Android and Gmail, works on every device. Separate colour-coded calendars, shared calendars, focus time, "speedy meetings", and an Indian holidays calendar you can switch on. The default choice for most people in India.</dd></div>
+    <div class="t-deep"><dt>Outlook</dt><dd>The one to use if your workplace runs on Microsoft 365. Keep your personal blocks in it (marked private), so colleagues see you're busy and stop booking over your evenings.</dd></div>
+    <div class="t-people"><dt>Apple Calendar</dt><dd>Free and simple on iPhone, iPad and Mac, and it can show your Google or Outlook calendars too. Good if your whole life is on Apple devices.</dd></div>
+    <div class="t-proj"><dt>Notion Calendar</dt><dd>Free and well designed, sitting on top of a Google account. Lovely keyboard shortcuts, and it links to Notion pages if you plan projects there.</dd></div>
+    <div class="t-body"><dt>Fantastical</dt><dd>A paid app, mainly for Apple devices, loved for typing events in plain English ("guitar Tuesday 7:30pm every week"). Worth it only if you're on Apple and live in your calendar.</dd></div>
+    <div class="t-admin"><dt>Auto-schedulers</dt><dd>Reclaim.ai, Motion and similar apps find gaps in your week for tasks and habits and defend them from meetings. Powerful for busy professionals, but they're helpers on top of a main calendar, not a replacement. Most charge for full features.</dd></div>
+    <div class="t-rest"><dt>A paper planner</dt><dd>A week-on-two-pages diary from any stationer. Slower, more deliberate and very satisfying. Use it alongside a digital calendar for work, and do your Sunday plan on paper first if that's what you enjoy.</dd></div>
+  </dl>
+  <figure class="fig" id="fig-tools">
+    <figcaption class="fig-head"><span class="fig-n">15</span> Pick your calendar in three taps</figcaption>
+    <p class="fig-intro">Three questions. There's no wrong answer, and the recommendation changes as you go.</p>
+    <div class="qset">
+      <div><p class="q">1. What phone do you use?</p><div class="seg" id="tq1"><button type="button" data-v="android" class="on">Android</button><button type="button" data-v="iphone">iPhone</button></div></div>
+      <div><p class="q">2. What does your workplace use for email and meetings?</p><div class="seg" id="tq2"><button type="button" data-v="google" class="on">Google (Gmail)</button><button type="button" data-v="ms">Microsoft (Outlook, Teams)</button><button type="button" data-v="none">Nothing / I'm a student or freelancer</button></div></div>
+      <div><p class="q">3. What kind of planner are you?</p><div class="seg" id="tq3"><button type="button" data-v="simple" class="on">Keep it simple</button><button type="button" data-v="paper">I love paper</button><button type="button" data-v="auto">Do it for me</button><button type="button" data-v="pretty">I want it beautiful</button></div></div>
+    </div>
+    <div id="tool-out"></div>
+  </figure>
+  <div class="prose">
+    <p>Whatever you choose, set it up once, properly. Most people never do. It takes about twenty minutes:</p>
+  </div>
+  <ol class="order stag">
+    <li><b>Create your colour calendars</b> (Work, Deep work, Projects, People, Body, Rest, Admin), or just three or four to begin with.</li>
+    <li><b>Switch on your country's holidays,</b> and add birthdays and festivals that matter to you.</li>
+    <li><b>Set default reminders</b> to 10 minutes for events, and none for all-day items, so your phone isn't buzzing all day.</li>
+    <li><b>Turn on shorter meetings</b> ("speedy meetings" in Google Calendar, the shorten-meetings option in Outlook).</li>
+    <li><b>Put the app on your phone's home screen</b> and the week view on your computer. A calendar you have to hunt for is a calendar you'll forget.</li>
+  </ol>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="Week twelve" data-step="12">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>Week twelve</h2>
+    <p class="dropcap">It's Sunday evening again, twelve weeks later. Nisha is sitting on her balcony in Aundh with a cup of chai and her laptop, doing her Sunday twenty. Last week went mostly to plan. She missed Wednesday's run and moved it to Saturday. Guitar happened three times, and she can now play the song she was embarrassed to attempt in March. She spoke to her parents twice and saw two friends. Next Friday is the long weekend in Goa.</p>
+    <p>Her calendar still has plenty of grey meeting boxes. Nothing magic happened to her job. But in between them it now has colour, and the colour is hers: violet mornings for design, green dawns for running, orange evenings for music, pink for the people she loves, and yellow for rest that she no longer feels guilty about. It doesn't feel like a slog. It feels like a week she chose.</p>
+  </div>
+  <ol class="plan">
+    <li><b>Plan the week, not the day.</b> 168 hours fits everything you care about; a single day doesn't.</li>
+    <li><b>Log one honest week first.</b> Memory flatters you. Plan with real numbers.</li>
+    <li><b>Sleep and rest go in first,</b> not in whatever is left over.</li>
+    <li><b>Give your peak hours to your hardest work,</b> and push admin into the afternoon dip.</li>
+    <li><b>Batch meetings and small tasks,</b> so the rest of the day stays in big, usable blocks.</li>
+    <li><b>Use about seven colours</b> and set an ideal number of hours for each.</li>
+    <li><b>Big rocks before sand:</b> projects, body and people go in before the week fills up.</li>
+    <li><b>Schedule the people you love,</b> with recurring rituals and visits booked months ahead.</li>
+    <li><b>Leave 20 to 30 per cent of free time open,</b> and always have something to look forward to.</li>
+    <li><b>Do the Sunday twenty every week.</b> When a week breaks, never miss twice: move, shrink, restart.</li>
+  </ol>
+  <div class="prose">
+    <p>Now it's your turn. Below is a blank week. Paint your own: start with sleep and work, then your big rocks, then people, then rest, and leave some white space. It uses the ideal hours you set in Figure 7. It's saved in this browser, and you can print it and stick it next to your desk until it's in your real calendar.</p>
+  </div>
+  <figure class="fig wide" id="fig-build">
+    <figcaption class="fig-head"><span class="fig-n">16</span> Build your first week</figcaption>
+    <p class="fig-intro">Choose a colour, then tap or drag across the grid to paint half-hour blocks (6 a.m. to midnight). Tap a block with the same colour again to clear it. The totals below compare your week with your ideal.</p>
+    <div class="palette" id="wb-pal"></div>
+    <canvas id="wbcv" class="cv drag" width="1000" height="560"></canvas>
+    <div class="wb-sum" id="wb-sum"></div>
+    <div class="btns"><button type="button" class="btn" id="wb-tpl">Start from Nisha's week</button><button type="button" class="btn ghost" id="wb-clear">Clear it</button><button type="button" class="btn ghost" id="wb-print">Print it</button></div>
+    <p class="read" id="wb-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Then, this Sunday, put the first three blocks into your real calendar: one for your body, one for a project that's yours, and one for a person you love. Make them repeat every week. Next Sunday, do your twenty minutes and add a little more. That's the whole method. The calendar doesn't have to be perfect. It just has to be yours, and opened again next Sunday.</p>
+  </div>
+</section>
+
+<section class="sheet sources" id="sources">
+  <div class="prose small">
+    <h2>Sources and further reading</h2>
+    <ul>
+      <li>Arnold Bennett, <em>How to Live on 24 Hours a Day</em> (1908; first serialised in a London newspaper in 1907). Laura Vanderkam, <em>168 Hours</em> (2010). Oliver Burkeman, <em>Four Thousand Weeks</em> (2021).</li>
+      <li>National Statistics Office, Ministry of Statistics and Programme Implementation, <em>Time Use in India 2024</em>: fact sheet (February 2025) and report (March 2025).</li>
+      <li>Watson et al., "Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the American Academy of Sleep Medicine and Sleep Research Society", <em>Sleep</em> 38 (2015).</li>
+      <li>Peter F. Drucker, <em>The Effective Executive</em> (1967), chapter 2, "Know Thy Time". EY–FICCI media and entertainment report (March 2025), on smartphone time in India.</li>
+      <li>Benjamin Franklin, <em>Autobiography</em>, part two (the "scheme of employment"). On Letts: Letts of London company history; Wikipedia, "Letts of London". Google Calendar launch: MIT Technology Review and TechCrunch, April 2006.</li>
+      <li>On Kleitman and Richardson in Mammoth Cave: US National Park Service, "Dreaming Underground: The Mammoth Cave Sleep Study"; <em>The Scientist</em>, "Cave Dwellers, 1938". Till Roenneberg et al., "Life between clocks: daily temporal patterns of human chronotypes", <em>Journal of Biological Rhythms</em> 18 (2003). Daniel H. Pink, <em>When: The Scientific Secrets of Perfect Timing</em> (2018).</li>
+      <li>Paul Graham, "Maker's Schedule, Manager's Schedule" (July 2009), paulgraham.com. Ben Laker, Vijay Pereira, Pawan Budhwar and Ashish Malik, "The Surprising Impact of Meeting-Free Days", <em>MIT Sloan Management Review</em> (2022). Jack Dorsey's themed days: The Next Web (November 2011) and Business Insider.</li>
+      <li>Darwin's routine: Francis Darwin, <em>The Life and Letters of Charles Darwin</em> (1887); Darwin Correspondence Project, "Darwin and working from home"; English Heritage on Down House. Sabine Sonnentag and Charlotte Fritz, "The Recovery Experience Questionnaire", <em>Journal of Occupational Health Psychology</em> 12 (2007); Sonnentag, "The recovery paradox", <em>Research in Organizational Behavior</em> 38 (2018).</li>
+      <li>Microsoft WorkLab, "Research Proves Your Brain Needs Breaks" (April 2021), and coverage in Fortune and CNBC. ILO working-hours data for India as reported by Business Standard (September 2024). On the 70- and 90-hour remarks: Business Standard and Business Today coverage (January 2025).</li>
+      <li>Stephen R. Covey, A. Roger Merrill and Rebecca R. Merrill, <em>First Things First</em> (1994). C. Northcote Parkinson, "Parkinson's Law", <em>The Economist</em> (November 1955).</li>
+      <li>Harvard Study of Adult Development; Robert Waldinger, "What makes a good life? Lessons from the longest study on happiness", TED (2015), and Waldinger and Marc Schulz, <em>The Good Life</em> (2023). Tim Urban, "The Tail End", Wait But Why (December 2015). Jeffrey A. Hall, "How many hours does it take to make a friend?", <em>Journal of Social and Personal Relationships</em> 36 (2019, online 2018).</li>
+      <li><em>The Rule of St Benedict</em> (c. 530). David Allen, <em>Getting Things Done</em> (2001). Jake Knapp and John Zeratsky, <em>Make Time</em> (2018).</li>
+      <li>Adrian Bagust, Michael Place and John Posnett, "Dynamics of bed use in accommodating emergency admissions: stochastic simulation model", <em>BMJ</em> 319 (1999). Douglas Hofstadter, <em>Gödel, Escher, Bach</em> (1979). Sydney Opera House costs: Sydney Opera House, "Our story", and the NSW Parliament's history.</li>
+      <li>Katherine L. Milkman, Julia A. Minson and Kevin G. M. Volpp, "Holding the Hunger Games Hostage at the Gym: An Evaluation of Temptation Bundling", <em>Management Science</em> 60 (2014). Jeroen Nawijn et al., "Vacationers Happier, but Most not Happier After a Holiday", <em>Applied Research in Quality of Life</em> 5 (2010).</li>
+      <li>Phillippa Lally et al., "How are habits formed: Modelling habit formation in the real world", <em>European Journal of Social Psychology</em> 40 (2010, online 2009). Hengchen Dai, Katherine Milkman and Jason Riis, "The Fresh Start Effect", <em>Management Science</em> 60 (2014). James Clear, <em>Atomic Habits</em> (2018). Francesco Cirillo, <em>The Pomodoro Technique</em>.</li>
+      <li>Notion Calendar: Notion, "Notion acquires Cron" (June 2022) and the launch announcement (January 2024). Reclaim.ai: TechCrunch, "Dropbox has acquired AI-powered scheduling startup Reclaim" (August 2024).</li>
+    </ul>
+    <p><b>A note on the figures:</b> Nisha and her numbers are fictional. The energy curve, stress meter, habit curve, anticipation curve and curveball week are deliberately simple illustrations of the research described in the text, not measurements. The days-together figure assumes a parent lives to about 80 purely for illustration.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Personal_organizer_book_(India,_2026).jpg">Personal organizer book (India, 2026)</a> · <a href="https://commons.wikimedia.org/wiki/File:Mumbai,_India,_Rajabai_Clock_Tower_and_palm_trees.jpg">Mumbai, India, Rajabai Clock Tower and palm trees</a> · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Arnold_Bennett.jpg">Portrait of Arnold Bennett</a> · <a href="https://commons.wikimedia.org/wiki/File:Drucker5789.jpg">Drucker5789</a> · <a href="https://commons.wikimedia.org/wiki/File:Benjamin_Franklin_1767.jpg">Benjamin Franklin 1767</a> · <a href="https://commons.wikimedia.org/wiki/File:Brihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_20191218_0911_8996.jpg">Brihat Samrat Yantra, Jantar Mantar, Jaipur, 20191218 0911 8996</a> · <a href="https://commons.wikimedia.org/wiki/File:Axenda.JPG">Axenda</a> · <a href="https://commons.wikimedia.org/wiki/File:Pune_city.JPG">Pune city</a> · <a href="https://commons.wikimedia.org/wiki/File:Dixon_Cave_(Mammoth_Cave_National_Park,_Kentucky,_USA)_9_(38036541834).jpg">Dixon Cave (Mammoth Cave National Park, Kentucky, USA) 9 (38036541834)</a> · <a href="https://commons.wikimedia.org/wiki/File:Paul_Graham_TechCrunch_Disrupt_New_York_May_2011.jpg">Paul Graham TechCrunch Disrupt New York May 2011</a> · <a href="https://commons.wikimedia.org/wiki/File:Jack_Dorsey_01.jpg">Jack Dorsey 01</a> · <a href="https://commons.wikimedia.org/wiki/File:Charles_Darwin_in_1881.jpg">Charles Darwin in 1881</a> · <a href="https://commons.wikimedia.org/wiki/File:Down_House,_sandwalk_-_geograph.org.uk_-_1399185.jpg">Down House, sandwalk - geograph.org.uk - 1399185</a> · <a href="https://commons.wikimedia.org/wiki/File:Subhajit.cemk.jpg">Subhajit.cemk</a> · <a href="https://commons.wikimedia.org/wiki/File:Stephen_Covey.jpg">Stephen Covey</a> · <a href="https://commons.wikimedia.org/wiki/File:Guitar_practice.jpg">Guitar practice</a> · <a href="https://commons.wikimedia.org/wiki/File:Harvard_Yard_im_Sommer.jpg">Harvard Yard im Sommer</a> · <a href="https://commons.wikimedia.org/wiki/File:Diwali_Celebration_01.jpg">Diwali Celebration 01</a> · <a href="https://commons.wikimedia.org/wiki/File:Contre-jour_photograph_of_a_wooden_hut_behind_a_tree_with_a_hammock_at_sunrise_in_Si_Phan_Don_Laos.jpg">Contre-jour photograph of a wooden hut behind a tree with a hammock at sunrise in Si Phan Don Laos</a> · <a href="https://commons.wikimedia.org/wiki/File:Masala_Tea_2.jpg">Masala Tea 2</a> · <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Under_Construction_in_the_mid-1960s_03.jpg">Sydney Opera House Under Construction in the mid-1960s 03</a> · <a href="https://commons.wikimedia.org/wiki/File:Timer_-_Musei_del_cibo_-_Pomodoro_-_252.jpg">Timer - Musei del cibo - Pomodoro - 252</a> · <a href="https://commons.wikimedia.org/wiki/File:Screenshot_of_google_calendar.png">Screenshot of google calendar</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>
