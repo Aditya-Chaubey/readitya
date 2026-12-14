@@ -254,8 +254,10 @@ Use this to choose a new number, avoid topic overlap, and pick a palette and typ
 | 2026-12-14 | `newsletter` | Dear Reader: How to Start a Newsletter People Read (and Pay For) | Money | `#151b33` / `#e8412c` | Roboto Slab, Libre Caslon Text, Mukta, Courier Prime, Kalam |
 | 2026-12-14 | `korean` | From Hangeul to Hoesik: How to Learn Korean from Zero (for Free) | Languages | `#0e1f1d` / `#ff7a45` | Black Han Sans, Gowun Batang, IBM Plex Sans KR, Nanum Gothic Coding, Gaegu |
 | 2026-12-14 | `mandarin` | Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free) | Languages | `#1e0d0b` / `#f0b43c` | Dela Gothic One, Noto Serif SC, Noto Sans SC, Source Code Pro, Ma Shan Zheng |
+| 2026-12-14 | `sing` | Find Your Voice: How to Sing Better (Yes, Even You) | Hobbies | `#240a1e` / `#3fe0b5` | Bagel Fat One, Andada Pro, DM Sans, Sono, Gloria Hallelujah |
+| 2026-12-14 | `import` | Made in China, Sold in India: How to Build an Import Business | Money | `#121d26` / `#ff7a2f` | Saira Stencil One, Saira, Noticia Text, Spline Sans Mono, Coming Soon |
 
-Kicker numbers run to **No. 44** (mandarin) at the time of writing; the next story is No. 45.
+Kicker numbers run to **No. 46** (import) at the time of writing; the next story is No. 47.
 
 ---
 

@@ -26,6 +26,32 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'import',
+    title: 'Made in China, Sold in India: How to Build an Import Business',
+    deck: 'A step-by-step guide to buying in China and selling in India: IEC, BIS and the toy rules, the customs duty stack, Yiwu, the Canton Fair and Shenzhen, spotting a real factory, inspections, paying without falling for the bank-switch scam, Incoterms and containers, clearing customs, landed cost and the cash gap, wholesale vs Amazon vs D2C, boAt\'s playbook, and which niches are still open, following one Jaipur importer\'s pickleball paddles from factory to profit.',
+    topic: 'Money',
+    date: '2026-12-14',
+    minutes: 66,
+    interactives: 20,
+    cover: '/lrn/_covers/import.svg',
+    bg: '#121d26',
+    fg: '#f3ead9',
+    accent: '#ff7a2f',
+  },
+  {
+    slug: 'sing',
+    title: 'Find Your Voice: How to Sing Better (Yes, Even You)',
+    deck: 'A playful, hands-on guide to singing better from zero: why almost nobody is truly tone-deaf, vocal folds in slow motion, how a buzz becomes a vowel, breath support without the diaphragm myth, straw and lip-trill warm-ups, seeing your pitch live against a tanpura drone, finding your range and Sa, chest, head and mix, vibrato, vowels on high notes, microphones and nerves, voice care, and a twelve-week plan, with Freddie Mercury, Lata Mangeshkar, Ella Fitzgerald and Kishore Kumar along the way.',
+    topic: 'Hobbies',
+    date: '2026-12-14',
+    minutes: 62,
+    interactives: 18,
+    cover: '/lrn/_covers/sing.svg',
+    bg: '#240a1e',
+    fg: '#fbf4ea',
+    accent: '#3fe0b5',
+  },
+  {
     slug: 'mandarin',
     title: 'Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free)',
     deck: 'A fun, free road from zero to chatting in China: why the FSI rates it 88 weeks yet the grammar is easy, pinyin traps for Hindi speakers, the four tones and tone sandhi, characters as Lego, why 1,000 characters read 90% of a page, typing by sound, numbers and finger signs, a listening ladder of free YouTube channels and podcasts, ordering dinner in Chengdu, haggling in Yiwu, spaced repetition, the PKU courses on Coursera, and a month-by-month first-year plan, with every Chinese word glossed and collected in a red envelope.',

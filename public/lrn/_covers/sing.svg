@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="b" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#4a1440"/><stop offset=".55" stop-color="#240a1e"/><stop offset="1" stop-color="#14050f"/></radialGradient><radialGradient id="s" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".38"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#ff6f61" stop-opacity="0"/><stop offset=".35" stop-color="#ff6f61"/><stop offset="1" stop-color="#ffc94a"/></linearGradient><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#8b7a86"/><stop offset=".5" stop-color="#e8dde4"/><stop offset="1" stop-color="#8b7a86"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#b)"/>
+<g fill="#5a1a4c" opacity=".55"><path d="M0 0H90C80 140 96 330 70 500H0Z"/><path d="M800 0H710C720 140 704 330 730 500H800Z"/></g>
+<g fill="none" stroke="#14050f" stroke-opacity=".5" stroke-width="3"><path d="M30 0C24 170 36 340 22 500M60 0C54 170 66 340 50 500M770 0C776 170 764 340 778 500M740 0C746 170 734 340 750 500"/></g>
+<path d="M300 0H500L640 500H160Z" fill="url(#s)"/>
+<g><rect width="200" height="10" fill="#ff6f61"/><rect x="200" width="200" height="10" fill="#ffc94a"/><rect x="400" width="200" height="10" fill="#3fe0b5"/><rect x="600" width="200" height="10" fill="#b69cff"/></g>
+<g stroke="#fbf1ec" stroke-opacity=".1" stroke-width="1.5"><path d="M0 120H800M0 150H800M0 180H800M0 210H800M0 240H800"/></g>
+<g fill="none" stroke-linecap="round" stroke-width="3" opacity=".5"><path d="M60 150C140 150 160 110 230 112S330 82 400 84 520 52 600 58" stroke="#b69cff"/><path d="M60 128C140 128 160 90 230 92S330 64 400 66 520 36 600 40" stroke="#6ec3ff" opacity=".7"/></g>
+<path d="M60 230C140 230 160 190 230 192S330 162 400 164 520 132 600 138" fill="none" stroke="#ffc94a" stroke-opacity=".18" stroke-width="26" stroke-linecap="round"/>
+<path d="M60 230C140 230 160 190 230 192S330 162 400 164 520 132 600 138" fill="none" stroke="url(#l)" stroke-width="8" stroke-linecap="round"/>
+<circle cx="600" cy="138" r="26" fill="#ffc94a" opacity=".25"/><circle cx="600" cy="138" r="13" fill="#ffc94a"/>
+<text x="628" y="146" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#3fe0b5">Sa</text>
+<g transform="translate(400 300)"><rect x="-4" y="40" width="8" height="150" fill="#2b1a25"/><path d="M-60 190H60" stroke="#2b1a25" stroke-width="10" stroke-linecap="round"/><rect x="-14" y="18" width="28" height="44" rx="6" fill="#2b1a25"/><ellipse cx="0" cy="0" rx="30" ry="36" fill="url(#m)"/><g stroke="#6f5d69" stroke-width="2"><path d="M-26 -10H26M-29 2H29M-26 14H26"/></g><path d="M-36 -2C-36 -40 36 -40 36 -2" fill="none" stroke="#3fe0b5" stroke-width="3" opacity=".7"/></g>
+<g fill="none" stroke="#3fe0b5" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M452 282A60 60 0 0 1 452 318"/><path d="M470 270A80 80 0 0 1 470 330"/><path d="M348 282A60 60 0 0 0 348 318"/><path d="M330 270A80 80 0 0 0 330 330"/></g>
+<g font-family="system-ui, sans-serif" font-size="20" fill="#e9cfc0" text-anchor="middle"><text x="400" y="458" font-weight="700" fill="#ffc94a" letter-spacing="3">Sa · Re · Ga · Ma · Pa</text></g>
+</svg>

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Voice: How to Sing Better (Yes, Even You) — lrn</title>
+<meta name="description" content="How the voice actually works, and how to sing in tune, with more power, range and confidence: the science, the famous stories, and a free practice plan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#240a1e">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Andada+Pro:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Sono:wght@400;600&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sing.css">
+<script src="sing.js" defer></script>
+<script src="singfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Find Your Voice</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+<div class="toast" id="toast" hidden></div>
+
+<!-- signature: the practice drone (a synthesised tanpura) -->
+<aside class="drone" id="drone" aria-label="Practice drone" hidden>
+  <button type="button" class="dr-play" id="dr-play" aria-pressed="false" aria-label="Play the drone">
+    <svg viewBox="0 0 40 64" aria-hidden="true"><path d="M20 2c-5 0-7 4-7 8v30c-6 2-10 7-10 13 0 6 7 9 17 9s17-3 17-9c0-6-4-11-10-13V10c0-4-2-8-7-8z" fill="currentColor" opacity=".22"/><g class="dr-str" stroke="currentColor" stroke-width="1.2"><path d="M16 6V58"/><path d="M19 6V58"/><path d="M22 6V58"/><path d="M25 6V58"/></g></svg>
+  </button>
+  <div class="dr-body">
+    <span class="dr-k">Practice drone · tanpura</span>
+    <span class="dr-row"><button type="button" id="dr-dn" aria-label="Lower the Sa">−</button><b id="dr-sa">C</b><button type="button" id="dr-up" aria-label="Raise the Sa">+</button><small id="dr-hint">your Sa</small></span>
+    <span class="dr-tip" id="dr-tip">Tap the tanpura and hum along.</span>
+  </div>
+</aside>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 45 · Hobbies</p>
+    <h1 id="title"><span class="t1">Find Your</span> <span class="t2">Voice<i>.</i></span></h1>
+    <p class="sub">How to sing better (yes, even you)</p>
+    <p class="deck">What your voice really is, why almost nobody is truly tone-deaf, and the handful of skills that turn a shy shower singer into someone people want to hear: breath, pitch, range, resonance, confidence and care. With a tanpura that follows you down the page.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-14">December 2026</time> · 62 min · 18 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Take a breath ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="The voice note" data-wk="0">
+  <div class="prose">
+    <p class="kicker-s">Prologue</p>
+    <h2>The voice note</h2>
+    <p class="dropcap">The message arrives in the family WhatsApp group at 11:40 on a Tuesday night. Ishaan's sister Meher is getting married in twelve weeks, and the cousins are planning the sangeet. "Ishaan bhaiya will sing one song," she writes, followed by three laughing emojis and a hand-folded please. Thirty-one people see it. His mother replies with a heart.</p>
+    <p>Ishaan is 25, a software tester in Pune, and he sings all the time: in the shower, on the scooter with his helmet on, in the kitchen with a ladle for a microphone. What he has never done is sing where anyone can hear. So that night he does what everybody does. He opens a voice recorder, sings the first verse of an old Kishore Kumar song, and plays it back.</p>
+    <p>It is horrible. Thin, a little flat, breathless by the second line, and somehow not his voice at all. He nearly types "haha no way" into the group. Then he thinks about his sister's face, and types "ok" instead.</p>
+    <p>This guide is the twelve weeks that follow. It's about how the human voice actually works, which turns out to be far stranger and more interesting than most singers are ever told. It's about the famous voices, from Freddie Mercury to Lata Mangeshkar, and what scientists found when they measured them. And it's about the small, learnable skills that make the biggest difference: breathing, pitch, range, resonance, nerves, and keeping your voice healthy for life.</p>
+    <p>You don't need a teacher to start, or money. You need a phone, ten to twenty minutes a day, and a willingness to sound bad for a while. Everybody does.</p>
+  </div>
+  <aside class="callout"><b>Ishaan is fictional, his problems aren't.</b> He stands in for the millions of people who love singing but freeze when someone is listening. Everything he learns is real, and the stories and science around him are checked.</aside>
+  <aside class="callout mic-note"><b>This page can listen.</b> Several figures can use your microphone, if you allow it, to show your pitch live. The sound stays in your browser: nothing is recorded or uploaded unless you press record, and even then it never leaves your device.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/studio.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Instrument You Can't See</h2><p>What happens in your throat when you sing</p></div>
+</section>
+
+<section class="sheet" id="ch-deaf" data-ch="Almost nobody is tone-deaf" data-wk="1">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>1</i></p>
+    <h2>Almost nobody is tone-deaf</h2>
+    <p class="dropcap">For decades, textbooks repeated a number: about 4% of people are "tone-deaf", unable to tell one note from another. It came from a single test run in Britain in 1980. In 2017 the Montreal neuroscientist Isabelle Peretz and her colleague Dominique Vuvan published something much bigger: the results of an online test taken by more than 20,000 Canadians. True tone-deafness, which scientists call <b>congenital amusia</b>, turned up in about 1.5% of them.</p>
+    <p>One and a half percent. If you can tell when a familiar song is played wrong, or hum a tune well enough for someone to guess it, you're almost certainly not in that group.</p>
+    <p>So why do so many people sing out of tune? In 2007 two psychologists, Peter Pfordresher and Steven Brown, asked volunteers to listen to notes and sing them back. Across their experiments, roughly 10 to 15% sang consistently off, by a semitone or more. Here's the surprise: these "poor-pitch singers" heard pitch differences just as well as everyone else. Their ears were fine. The problem was the link between ear and throat, the mapping from "I hear that note" to "these are the muscles that make it".</p>
+    <p>That's wonderful news, because links can be trained. A child who can't throw a ball at a target doesn't have bad eyes. They just haven't practised the throw.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Pitch</dt><dd>How high or low a note sounds. Physically, how many times per second the sound wave repeats: its frequency, in hertz (Hz).</dd></div>
+    <div><dt>In tune</dt><dd>Singing the note that's meant, close enough that listeners don't notice. Musicians measure the error in <b>cents</b>: a hundredth of a semitone.</dd></div>
+    <div><dt>Semitone</dt><dd>The smallest step on a piano, from one key to the very next (white or black). Sa to komal Re is one semitone.</dd></div>
+    <div><dt>Amusia</dt><dd>A real but rare condition where the brain struggles to process pitch. Not the same as "I sound bad when I sing".</dd></div>
+  </dl>
+  <figure class="fig" id="fig-ear">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> How good is your ear?</figcaption>
+    <p class="fig-intro">You'll hear two notes. Is the second one higher or lower? Each right answer makes the gap smaller. Most people get well below a semitone (100 cents) without any training. Headphones help.</p>
+    <div class="ear" id="ear"></div>
+    <p class="read" id="ear-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ishaan does the test on his commute and gets down to about 25 cents, a quarter of a semitone. His ear is fine. His problem, like most people's, lives in the throat and the breath and the nerves. Those are all things you can practise.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-folds" data-ch="Two folds and a mirror" data-wk="1">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>2</i></p>
+    <h2>Two folds and a mirror</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/garcia.jpg" alt="Portrait of Manuel García, the Spanish singing teacher, as an elderly man with a white beard" loading="lazy" width="1100" height="1524"><figcaption><b>Manuel García</b> 1805–1906 · Singing teacher who, in 1854, was among the first people to watch living vocal folds at work. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In September 1854, a Spanish singing teacher who worked in London was on holiday in Paris when an idea struck him. Manuel García had spent his career teaching singers to do things nobody could see. He went to Charrière, the surgical-instrument maker, and bought a small dental mirror on a long handle for six francs. Back home he stood with his back to the sun, slid the little mirror against the back of his throat, and used a hand mirror to bounce sunlight down onto it.</p>
+      <p>There, in the reflection, he saw them: two pale bands of tissue that opened when he breathed in and snapped together when he sang. His vocal folds. He presented his observations to the Royal Society in London in 1855, and doctors soon turned his trick into a medical tool. (Others had tried throat mirrors before, so historians argue about credit, but García's description of the singing voice was the first of its kind.)</p>
+      <p>He was 49. He went on teaching until his death, aged 101.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>What García saw is the whole secret of the voice, and it's simpler than most people imagine. You have two small folds of muscle and tissue stretched across the top of your windpipe, inside the larynx (the "Adam's apple" area). Adult male folds are roughly 17 to 25 mm long; adult female folds roughly 12.5 to 17.5 mm. About the length of your thumbnail.</p>
+    <p>When you breathe, they're held apart. When you speak or sing, muscles bring them together, and the air you breathe out pushes up against them. They blow apart, snap back, blow apart, snap back, hundreds of times a second, chopping the airflow into puffs. That stream of puffs is the raw sound of your voice: a buzz.</p>
+    <p>How fast they vibrate is your pitch. A typical man speaks with his folds vibrating about 120 times a second, a typical woman about 200. Sing a high note and they might be colliding 500 or 800 times a second. Longer, thicker folds vibrate more slowly, which is the main reason men's voices are lower.</p>
+  </div>
+  <figure class="fig wide" id="fig-folds">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Your vocal folds, in slow motion</figcaption>
+    <p class="fig-intro">Drag the slider to change the note. The view on the left is from above, the way García saw it; the line on the right is the airflow being chopped into puffs. Notice how the folds stretch longer and thinner as the pitch goes up.</p>
+    <canvas id="foldcv" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl"><label for="r-hz">Pitch</label><input type="range" id="r-hz" min="0" max="100" step="1" value="30"><output id="o-hz"></output></div>
+    <p class="read" id="folds-read"></p>
+  </figure>
+  <dl class="terms">
+    <div><dt>Larynx</dt><dd>The voice box: a small structure of cartilage at the top of your windpipe that holds the vocal folds. You can feel it move when you swallow.</dd></div>
+    <div><dt>Vocal folds</dt><dd>Often called "vocal cords", though they're not strings. They're layered folds of muscle covered by a soft, wobbly lining that ripples as they vibrate.</dd></div>
+    <div><dt>Fundamental frequency</dt><dd>The basic vibration rate of the folds, which you hear as the pitch. Written F0 ("F-zero").</dd></div>
+    <div><dt>Glottis</dt><dd>The gap between the folds. Open to breathe, closed to sing.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="ch-filter" data-ch="Buzz and filter" data-wk="2">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>3</i></p>
+    <h2>A buzz, and the shape that colours it</h2>
+    <p class="dropcap">If you could cut a singer's head off just above the vocal folds and listen (please don't), you'd hear something disappointing: a thin, harsh buzz, like a duck call. Everything that makes a voice beautiful, recognisable and full happens after that buzz, in the tube of your throat and mouth.</p>
+    <p>Scientists call this the <b>source–filter</b> model, and it was worked out in the 1950s and 60s, most famously by the Swedish engineer Gunnar Fant. The folds are the source. The space above them, from the larynx up through the throat to the lips, is the filter. Like the body of a guitar, it makes some frequencies ring louder and others quieter.</p>
+    <p>Here's the beautiful part: you change that filter constantly without thinking. Every vowel is a different shape of throat, tongue and lips, which boosts a different set of frequencies. Those boosted bands are called <b>formants</b>. Say "ee" and then "aa" on the same note: the buzz doesn't change at all. Only the filter does.</p>
+  </div>
+  <figure class="fig wide" id="fig-vowel">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> Build a vowel from a buzz</figcaption>
+    <p class="fig-intro">Press play to hear the raw buzz from the folds. Then choose a vowel: the same buzz goes through a different filter. The bars are the harmonics in the buzz; the shaded hills are the formants your mouth shape creates.</p>
+    <canvas id="vowcv" class="cv" width="1000" height="300"></canvas>
+    <div class="seg" id="vow-seg"><button type="button" data-v="buzz" class="on">Raw buzz</button><button type="button" data-v="a">aa</button><button type="button" data-v="e">eh</button><button type="button" data-v="i">ee</button><button type="button" data-v="o">oh</button><button type="button" data-v="u">oo</button></div>
+    <button type="button" class="btn" id="vow-play">▶ Play</button>
+    <p class="read" id="vow-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The filter also explains one of the great secrets of opera. A solo singer stands in front of an orchestra of eighty instruments with no microphone, and you can still hear every word. How?</p>
+    <p>In the 1970s the Swedish voice scientist Johan Sundberg measured trained opera singers and found an extra peak of energy in their voices, roughly between 2,500 and 3,000 Hz depending on the voice. He called it the <b>singer's formant</b>. It comes from clustering several formants together, helped by a slightly lowered larynx and a widened throat. An orchestra is loudest far lower, around 500 Hz, and fades at higher frequencies, so the singer's formant pokes out through a gap. It's why a trained voice "rings".</p>
+    <p>Pop singers with microphones don't need it in the same way, and it's mostly a feature of male and lower classical voices (sopranos use other tricks). But the idea behind it applies to everybody: a bright, focused resonance carries much further than sheer pushing.</p>
+  </div>
+  <figure class="fig wide" id="fig-formant">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> How one voice beats eighty instruments</figcaption>
+    <p class="fig-intro">The grey area is the sound energy of an orchestra at each frequency; the coloured line is a voice. Switch between an untrained voice and a trained opera singer and watch the hump near 3,000 Hz. (Shapes simplified from Sundberg's measurements.)</p>
+    <canvas id="formcv" class="cv" width="1000" height="300"></canvas>
+    <div class="seg" id="form-seg"><button type="button" data-v="0" class="on">Untrained voice</button><button type="button" data-v="1">Trained singer</button></div>
+    <p class="read" id="form-read"></p>
+  </figure>
+  <div class="prose">
+    <p>What this means for you: a lot of "better voice" is not a better buzz. It's a better filter. An open, relaxed throat, a jaw that drops, a tongue that isn't pulling back, lips and soft palate shaped for the vowel. That's why singers talk about "space" and "placement". They're describing the filter, from the inside.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/belt.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>Breath and Body</h2><p>Fuel, posture and the ten-minute warm-up</p></div>
+</section>
+
+<section class="sheet alt" id="ch-breath" data-ch="The diaphragm myth" data-wk="2">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>4</i></p>
+    <h2>"Sing from your diaphragm" (and what it really means)</h2>
+    <p class="dropcap">Every singer has heard it. A choir teacher pokes your stomach: "From the diaphragm!" It's possibly the most repeated advice in singing, and taken literally, it makes no sense.</p>
+    <p>The diaphragm is a dome-shaped sheet of muscle under your lungs. When it contracts, it flattens and pulls down, and air rushes in. It's a muscle of breathing <i>in</i>. When you breathe out, it simply relaxes and rises back up. You can't push sound out with it, any more than you can kick a ball by relaxing your leg.</p>
+    <p>What teachers are pointing at is real, though. The old Italian schools called it <b>appoggio</b>, "leaning". When you sing a long phrase, you don't want your breath to rush out in the first two seconds. So instead of collapsing, you keep the ribs wide and let the diaphragm rise slowly, with the muscles of the belly and back gently controlling the pace. Singing teachers call this <b>breath support</b> or <b>breath management</b>. It feels like a steady, low engagement around the waist, not a squeeze.</p>
+    <p>The commonest mistake is the opposite: sucking in the belly and pumping air hard. It wastes breath, makes the sound airy or pushed, and tightens the throat.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Low breath</dt><dd>Breathe in so the belly, sides and lower back expand, not the shoulders. Shoulders rising is a sign of a shallow, tense breath.</dd></div>
+    <div><dt>Support</dt><dd>Keeping a steady, gentle pressure of air for the whole phrase: the ribs stay open while you sing, the breath leaves slowly.</dd></div>
+    <div><dt>Posture</dt><dd>Tall but not stiff: feet hip-width apart, knees soft, chest comfortably high, head balanced, jaw loose. Sitting cross-legged for riyaaz works too, if your spine is long.</dd></div>
+    <div><dt>Onset</dt><dd>How a note starts. Neither a hard click in the throat nor a breathy "h" leak: a clean, balanced start, like a gentle cough without the cough.</dd></div>
+  </dl>
+  <figure class="fig" id="fig-hiss">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> The hiss test</figcaption>
+    <p class="fig-intro">A classic exercise for breath management. Breathe in low for four counts, then hiss "sssss" through your teeth as steadily and quietly as you can. Hold the button for as long as the hiss stays even, and let go when it wobbles. Your best is saved on this device.</p>
+    <div class="hiss" id="hiss"></div>
+    <p class="read" id="hiss-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ishaan's first try is 14 seconds, half of it ragged. Twelve weeks later, doing it twice a day while the kettle boils, he's past 40. More importantly, his long lines stop running out of air, and the end of every phrase stops sounding strangled.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-warm" data-ch="Warm-ups that work" data-wk="3">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>5</i></p>
+    <h2>Warm-ups that work (and a straw)</h2>
+    <p class="dropcap">In Hindustani classical music, a serious student's day traditionally begins before sunrise with <b>kharaj ka riyaaz</b>: long, slow notes in the lowest part of the voice, sung softly and held for minutes against a tanpura. Musicians argue about how much of its magic is the low notes and how much is simply the hours. But its shape is what modern voice science recommends too: start low and gentle, connect breath to tone, then widen slowly.</p>
+    <p>The most useful modern warm-up is an odd one. In the early 2000s the American voice scientist Ingo Titze, of the National Center for Voice and Speech, began recommending that singers hum and slide through a drinking straw. Narrowing the mouth like this (a <b>semi-occluded vocal tract</b>, or SOVT) creates a little back-pressure from above. That pressure helps the folds vibrate efficiently with less effort, and imaging studies have seen the throat widen and the larynx settle lower while people do it. Lip trills ("brrr" like a motorboat), humming, and buzzing on "vvv" or "zzz" work on the same principle.</p>
+    <p>The clinical evidence is still young: a handful of small trials suggest straw exercises are about as effective as established voice-therapy routines. But they're cheap, gentle and very hard to do wrong, which makes them perfect for beginners.</p>
+  </div>
+  <figure class="fig" id="fig-straw">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> Why a thinner straw works harder</figcaption>
+    <p class="fig-intro">Drag the slider to change the straw's diameter. Air flowing out through a narrow tube builds up back-pressure in your mouth, which "cushions" the folds. Measurements by Titze's group found the diameter matters far more than the length. (Pressures here are illustrative.)</p>
+    <canvas id="strawcv" class="cv" width="900" height="280"></canvas>
+    <div class="ctrl"><label for="r-straw">Straw diameter</label><input type="range" id="r-straw" min="2" max="12" step="0.5" value="5"><output id="o-straw"></output></div>
+    <p class="read" id="straw-read"></p>
+  </figure>
+  <div class="prose">
+    <p>A good warm-up for a beginner takes about ten minutes and goes from body to breath to buzz to sound. Here's one you can run right now. It uses the drone at the bottom corner of the screen as your reference note, your <b>Sa</b>. If you haven't set it yet, the range finder in Chapter 7 will pick a comfortable one for you.</p>
+  </div>
+  <figure class="fig wide" id="fig-warm">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> Your ten-minute warm-up</figcaption>
+    <p class="fig-intro">Press start. Each step tells you what to do and plays a guide tone where it helps; follow along out loud. Skip any step with the arrow. Stop if anything hurts or tickles: warm-ups should feel easy.</p>
+    <div class="warm" id="warm"></div>
+    <p class="read" id="warm-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Ishaan's family soon learns to recognise the sound of motorboats from the bathroom at 7:15 every morning. He's on to something. A warm voice is a more flexible voice, and the warm-up doubles as daily practice of the basics.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/opera.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>Pitch, Range and Registers</h2><p>Hitting the note, finding your notes, crossing the break</p></div>
+</section>
+
+<section class="sheet alt" id="ch-tune" data-ch="Singing in tune" data-wk="4">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>6</i></p>
+    <h2>Singing in tune</h2>
+    <p class="dropcap">In the 1980s Andy Hildebrand was an engineer working for the oil industry. His speciality was a piece of mathematics called autocorrelation: firing sound waves into the ground and analysing the echoes to map rock layers and find places to drill. At a dinner party, the story goes, someone joked that he should invent a box that made her sing in tune. He realised his maths could find the pitch of a voice as easily as an echo from rock.</p>
+    <p>The result, released in 1997, was <b>Auto-Tune</b>. It was meant to be invisible, quietly nudging a slightly flat note into place. Then in 1998 the producers of Cher's "Believe" turned its correction speed to the extreme, so her voice snapped from note to note like a robot. It became a global hit and one of the most recognisable sounds of the next twenty-five years.</p>
+    <p>You don't need Auto-Tune. But its trick is the trick: hear exactly what pitch you're producing, compare it with the target, adjust. Untrained singers are mostly missing the first step. They can't hear themselves accurately while singing, so they can't correct. The cure is <b>feedback</b>: a reference note, a tuner, a recording.</p>
+  </div>
+  <figure class="fig wide" id="fig-pitch">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> See your voice</figcaption>
+    <p class="fig-intro">Turn on the microphone and sing any note, or hum. The line traces your pitch in real time, with the notes of your Sa scale as guides. Try to hold a straight line on Sa, then glide to Pa. No microphone? Press "demo" to see a recorded beginner and the same singer after practice.</p>
+    <canvas id="pitchcv" class="cv" width="1000" height="320"></canvas>
+    <div class="btns"><button type="button" class="btn" id="pitch-mic">🎙 Use my microphone</button><button type="button" class="btn ghost" id="pitch-demo">Demo</button></div>
+    <p class="read" id="pitch-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Three habits fix most tuning problems:</p>
+    <ul class="ticks">
+      <li><b>Sing against a drone.</b> A steady Sa (tanpura, harmonium or any drone app) gives your ear a constant reference. You'll start to <i>feel</i> when a note fits and when it scrapes. This is how Indian classical music has trained ears for centuries.</li>
+      <li><b>Slow down and slide.</b> Glide between notes slowly, like a siren, before you jump. Sliding teaches your throat the in-between positions.</li>
+      <li><b>Check with a tuner.</b> Free pitch-monitor apps, or Fig. 8, show your pitch line. Use it in short bursts; the goal is to need it less, not more.</li>
+    </ul>
+  </div>
+  <figure class="fig" id="fig-tune">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> Auto-Tune, from subtle to Cher</figcaption>
+    <p class="fig-intro">The faint line is a real-style sung phrase, a little wobbly and flat. Drag the slider to change how fast the correction acts. Slow correction keeps it natural; instant correction gives the famous robotic step. Press play to hear it.</p>
+    <canvas id="tunecv" class="cv" width="900" height="280"></canvas>
+    <div class="ctrl"><label for="r-tune">Correction speed</label><input type="range" id="r-tune" min="0" max="100" step="1" value="30"><output id="o-tune"></output></div>
+    <button type="button" class="btn" id="tune-play">▶ Play</button>
+    <p class="read" id="tune-read"></p>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-range" data-ch="Find your range" data-wk="5">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>7</i></p>
+    <h2>Find your range (and the four-octave myth)</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/mercury.jpg" alt="Freddie Mercury performing on stage with a microphone" loading="lazy" width="1100" height="993"><figcaption><b>Freddie Mercury</b> 1946–1991 · Queen's singer, whose voice was finally measured by scientists in 2016. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">For years, fans claimed Freddie Mercury had a four-octave range. In 2016 a team led by the Austrian voice scientist Christian Herbst decided to check. They analysed his recordings and interviews, and filmed a rock singer imitating him with a high-speed camera down the throat.</p>
+      <p>What they found was more interesting than a myth. Mercury's speaking voice sat around 117 Hz, typical of a <b>baritone</b>, a medium-low male voice. Yet he sang most of his career as a tenor. His reliably measured singing range was 37 semitones, about three octaves, from F♯2 to G5: excellent, but not four. His vibrato was unusually fast and irregular, around 7 wobbles a second. And his famous growl came from his false vocal folds vibrating along with the true ones.</p>
+      <p>The lesson: great singers are mostly great at <i>using</i> the range they have.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Most untrained adults have a comfortable range of about an octave and a half, and a total range of two octaves or a little more. Training adds some notes, especially at the top, but mainly it makes the notes you have reliable and pleasant.</p>
+    <p>The single biggest favour you can do your voice is to sing songs in the right key for it. Most karaoke apps and every keyboard can shift a song up or down. If the chorus strains, move the whole song down two or three semitones. Nobody at the sangeet will know. They'll just notice you sound good.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Bass · Baritone · Tenor</dt><dd>Common male voice types, from low to high. Most men are baritones.</dd></div>
+    <div><dt>Alto · Mezzo · Soprano</dt><dd>Common female voice types, low to high. Most women are mezzos or altos in everyday singing.</dd></div>
+    <div><dt>Octave</dt><dd>The jump from one Sa to the next: 12 semitones. Each octave up doubles the frequency.</dd></div>
+    <div><dt>Tessitura</dt><dd>Where a voice is comfortable for long stretches. More useful than total range when choosing songs.</dd></div>
+  </dl>
+  <figure class="fig wide" id="fig-range">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> Find your range, and your Sa</figcaption>
+    <p class="fig-intro">Tap keys to hear them and sing along. Mark your lowest comfortable note and your highest comfortable note (comfortable: no straining, no squeezing). The figure guesses your voice type and picks a Sa for the practice drone. You can change it any time.</p>
+    <div class="keys-wrap"><div class="keys" id="keys"></div></div>
+    <div class="seg" id="range-mode"><button type="button" data-v="lo" class="on">Mark lowest</button><button type="button" data-v="hi">Mark highest</button><button type="button" data-v="play">Just play</button></div>
+    <p class="read" id="range-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-reg" data-ch="Chest, head and the break" data-wk="6">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>8</i></p>
+    <h2>Chest, head, and the crack in the middle</h2>
+    <p class="dropcap">Yodellers in the Alps do on purpose what every beginner does by accident. Climb up a scale and somewhere in the middle your voice suddenly flips: from a full, speechy sound to a lighter, hootier one, often with an embarrassing crack. Singers call this the <b>break</b>, and the zone around it the <b>passaggio</b>, Italian for "passage".</p>
+    <p>The break happens because two sets of tiny muscles share the job of setting your pitch. The <b>thyroarytenoid</b> (TA) muscles run inside the folds and make them shorter and thicker. The <b>cricothyroid</b> (CT) muscles tilt a cartilage to stretch the folds longer and thinner. Low notes are TA-dominant: thick folds, full contact, a buzzy sound people call <b>chest voice</b> because you feel it vibrate in your chest. High notes are CT-dominant: thin, stretched folds, less contact, a lighter sound called <b>head voice</b> (or, in its breathiest form, falsetto).</p>
+    <p>The crack is the moment control switches suddenly from one team to the other. Training is about making that handover gradual, so you can carry some chest-like strength up high and some head-like lightness down low. Teachers call the in-between sound <b>mix</b>. Scientists still argue over whether mix is a distinct setting or just a skilful blend, but every singer can hear it.</p>
+  </div>
+  <figure class="fig wide" id="fig-reg">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> The muscle tug-of-war</figcaption>
+    <p class="fig-intro">Slide up the pitch. In "untrained" mode the folds hold on to chest voice too long, then flip suddenly: the crack. Switch to "trained" and the handover becomes a smooth blend. The cross-section shows how thick the folds are and how much they touch.</p>
+    <canvas id="regcv" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl"><label for="r-reg">Pitch</label><input type="range" id="r-reg" min="0" max="100" step="1" value="35"><output id="o-reg"></output></div>
+    <div class="seg" id="reg-seg"><button type="button" data-v="0" class="on">Untrained</button><button type="button" data-v="1">Trained</button></div>
+    <p class="read" id="reg-read"></p>
+  </figure>
+  <div class="prose">
+    <p>How to smooth it out, in practice:</p>
+    <ol class="order">
+      <li><b>Sirens on "oo" or a lip trill.</b> Slide from bottom to top and back, softly. Let the crack happen at first; over weeks it shrinks.</li>
+      <li><b>Sing quieter as you go up.</b> Most cracks come from dragging too much weight upward. Lighten the sound as you climb, and power comes back later.</li>
+      <li><b>Narrow the vowel a little.</b> More on this in Chapter 10: "aa" turns slightly towards "aw" up high.</li>
+      <li><b>Practise across the break on small patterns</b>, like Sa Re Ga Re Sa, placed so the break falls in the middle.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sheet" id="ch-vib" data-ch="Vibrato, and the shake" data-wk="7">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>9</i></p>
+    <h2>Vibrato, gamak and the shake</h2>
+    <p class="dropcap">Listen to an old opera recording and the voice wobbles in a regular, gentle pulse. That's <b>vibrato</b>, and it's been measured carefully. In classical singers it usually runs at five to seven cycles per second, swinging about a semitone either side of the note. Slower than five, it sounds like a wobble. Faster than eight, it sounds nervous. Freddie Mercury's ran at about seven, unusually quick and irregular, which is part of what made his voice sound urgent.</p>
+    <p>Vibrato isn't something to add on purpose. In healthy singing it appears by itself, once the breath is steady and the throat is free; it's a sign of balance, not decoration. Pop, folk and much film music use it lightly, often only at the ends of long notes. Indian classical music has its own ornaments, like the oscillating <b>gamak</b> and the slow glide of <b>meend</b>, which are deliberate, controlled movements rather than a constant shimmer.</p>
+    <p>Beginners usually have the opposite problem: a "shake" from tension, or a straight, held note that wavers off pitch as breath runs out. Both get better with support (Chapter 4) and relaxation, not with trying to wobble.</p>
+  </div>
+  <figure class="fig wide" id="fig-vib">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> The vibrato lab</figcaption>
+    <p class="fig-intro">Set the speed and width of a vibrato, then press play to hear it on a sung "aa". Find the zone that sounds pleasant, then try a goat-like bleat (fast and narrow) and a wobble (slow and wide).</p>
+    <canvas id="vibcv" class="cv" width="1000" height="280"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl"><label for="r-vr">Speed</label><input type="range" id="r-vr" min="2" max="10" step="0.1" value="5.8"><output id="o-vr"></output></div>
+      <div class="ctrl"><label for="r-ve">Width</label><input type="range" id="r-ve" min="0" max="200" step="5" value="90"><output id="o-ve"></output></div>
+      <div class="ctrl"><button type="button" class="btn" id="vib-play">▶ Play</button></div>
+    </div>
+    <p class="read" id="vib-read"></p>
+  </figure>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/concert.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>Sounding Good</h2><p>Words, recordings, microphones</p></div>
+</section>
+
+<section class="sheet alt" id="ch-words" data-ch="Vowels and words" data-wk="8">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>10</i></p>
+    <h2>Vowels, words, and a lesson from Lata</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/lata.jpg" alt="Lata Mangeshkar in a black-and-white portrait" loading="lazy" width="480" height="808"><figcaption><b>Lata Mangeshkar</b> 1929–2022 · For seven decades, the voice of Hindi film song. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In the late 1940s, a young Lata Mangeshkar was travelling on a Bombay local train with the composer Anil Biswas when he introduced her to the actor Dilip Kumar. When Kumar heard she was Maharashtrian, he remarked that Marathi singers' Urdu pronunciation wasn't right, that you could smell "daal-bhaat" in their singing.</p>
+      <p>She was hurt. Then she found a maulana to teach her Urdu. Years later she said that when she spoke her Urdu wasn't very good, but when she sang she made sure there were no flaws in her diction. The ghazals and film songs that followed are some of the most admired singing in the language.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Words are where singing meets meaning, and there's a tension built into them. Consonants carry the meaning, but they interrupt the sound. Vowels carry the sound. So singers learn to <b>sing on the vowels</b>: stretch the vowel through the whole note, and place the consonants crisply and quickly at its edges. "Pyaar" becomes a long "aa" with a quick "py" before it and a tidy "r" at the very end.</p>
+    <p>The second trick is subtler. As you sing higher, the "ideal" vowel shape stops fitting, because the vowel's own resonances and your pitch start to collide. Untrained singers spread their mouths wide and strain. Trained singers <b>modify the vowel</b>: on high notes, "ee" opens slightly towards "ih", "aa" rounds towards "aw", "eh" towards "ae". Listeners still hear the right word, but the note gets easier and rounder.</p>
+  </div>
+  <figure class="fig" id="fig-vowmod">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> Vowels climb a ladder</figcaption>
+    <p class="fig-intro">Pick a vowel and slide the pitch up. The mouth shape and the written vowel show how a trained singer gently modifies it on the way up. Try singing along with each step.</p>
+    <div class="seg" id="vm-seg"><button type="button" data-v="aa" class="on">aa (as in "pyaar")</button><button type="button" data-v="ee">ee (as in "dil" said long)</button><button type="button" data-v="oo">oo (as in "tu")</button><button type="button" data-v="eh">eh (as in "kehna")</button></div>
+    <div class="vm" id="vm"></div>
+    <div class="ctrl"><label for="r-vm">Pitch</label><input type="range" id="r-vm" min="0" max="100" step="1" value="10"><output id="o-vm"></output></div>
+    <p class="read" id="vm-read"></p>
+  </figure>
+</section>
+
+<section class="sheet" id="ch-hear" data-ch="Why your recording sounds weird" data-wk="8">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>11</i></p>
+    <h2>Why your recording sounds so weird</h2>
+    <p class="dropcap">Remember Ishaan's first voice note, the one that "wasn't his voice"? Everybody has that reaction, and there's a physical reason. When you sing, you hear yourself two ways at once: through the air, like everyone else, and through the bones of your skull, which carry vibrations straight to your inner ear. Bone conduction boosts the low frequencies. So in your head, your voice always sounds deeper and fuller than it does to anyone else.</p>
+    <p>A recording strips the bone part away, and you hear what others hear. There's a psychological sting too: researchers have found people rate their own recorded voices more harshly than listeners do. The good news is that this fades with exposure. Radio presenters and singers stop flinching.</p>
+    <p>For a learner, the recording is the most honest teacher you'll ever have, and it's free. Your ears while singing are busy and biased; your ears while listening are not. Record a phrase, listen once for pitch, once for breath, once for words. Change one thing. Record again.</p>
+  </div>
+  <figure class="fig" id="fig-rec">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> The honest mirror</figcaption>
+    <p class="fig-intro">Record up to 15 seconds of singing, then play it back and see the waveform. The recording stays in this page only; it's gone when you close or reload it. Try the same line twice: once as you usually would, once thinking about one fix from this guide.</p>
+    <div class="rec" id="rec"></div>
+    <p class="read" id="rec-read"></p>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-mic" data-ch="Microphones and karaoke" data-wk="9">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>12</i></p>
+    <h2>The microphone is an instrument</h2>
+    <p class="dropcap">In 1971, Daisuke Inoue was a drummer in Kobe, Japan, who played backing music in bars for businessmen who wanted to sing. When a client asked him to come along on a trip and he couldn't, he recorded the backing tracks onto tape instead. That gave him an idea. He built a machine from a car stereo, a microphone, an amplifier and a coin box, which played eight-track tapes of songs without the vocals. He called it the "8 Juke" and rented them to bars.</p>
+    <p>He never patented it. (Others built similar machines around the same time; a Filipino inventor, Roberto del Rosario, patented his own sing-along system a few years later.) Karaoke went on to conquer the world, from Tokyo boxes to Bengaluru pubs to the smartphone app your cousin uses at every function.</p>
+    <p>And karaoke taught millions of people that a microphone changes everything. It lets you sing softly and still be heard, which is how almost all modern pop is sung. But it rewards technique: distance, angle and steadiness matter as much as the voice.</p>
+  </div>
+  <figure class="fig wide" id="fig-micd">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> How far from the mic?</figcaption>
+    <p class="fig-intro">Drag the slider to move the singer closer to or further from the microphone. Watch the loudness, the bass boost of the "proximity effect", and the risk of the speakers' sound feeding back into the mic.</p>
+    <canvas id="micdcv" class="cv" width="1000" height="280"></canvas>
+    <div class="ctrl"><label for="r-micd">Distance</label><input type="range" id="r-micd" min="1" max="60" step="1" value="8"><output id="o-micd"></output></div>
+    <p class="read" id="micd-read"></p>
+  </figure>
+  <div class="prose">
+    <ul class="ticks">
+      <li><b>About a hand's width</b> (5 to 10 cm) is the usual starting point for a handheld stage mic. Pull back a little on loud high notes, come in a little for soft intimate lines.</li>
+      <li><b>Point it at your mouth</b>, not your chin. Never cup the grille: it muffles the sound and makes feedback squeal.</li>
+      <li><b>Keep it in front of the speakers</b>, never pointing at them.</li>
+      <li><b>Sound check</b>: sing your loudest line before the show so whoever runs the sound can set the level.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/hindustani.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>A Voice for Life</h2><p>Nerves, health, and the practice that adds up</p></div>
+</section>
+
+<section class="sheet" id="ch-nerves" data-ch="Stage fright" data-wk="10">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>13</i></p>
+    <h2>Stage fright, and a girl who came to dance</h2>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/ella.jpg" alt="Ella Fitzgerald singing into a microphone in the 1940s" loading="lazy" width="1100" height="1163"><figcaption><b>Ella Fitzgerald</b> 1917–1996 · Won the Apollo's Amateur Night as a teenager, then became "the First Lady of Song". <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">On 21 November 1934, a teenager from Yonkers walked onto the stage of the Apollo Theater in Harlem for Amateur Night. The Apollo's crowd was famous for booing bad acts off the stage. Ella Fitzgerald had planned to dance. But the act just before her was a pair of sisters who danced brilliantly, and she lost her nerve.</p>
+      <p>So she sang instead. Two songs, in the style of her idol Connee Boswell. The crowd went quiet, then wild, and she won the $25 first prize. Within a couple of years she was singing with Chick Webb's band, on her way to a career of more than half a century.</p>
+      <p>She stayed nervous for much of it, by many accounts. Stage fright isn't a sign you shouldn't perform. It's a sign you care.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Nerves attack singers twice: in the mind, and in the instrument itself. Adrenaline tightens the throat, makes breathing shallow and high, dries the mouth, and can make the voice shake. The fixes are both physical and mental:</p>
+    <ol class="order">
+      <li><b>Overlearn the song.</b> Know it so well you could sing it half-asleep. Nerves eat working memory; habits survive.</li>
+      <li><b>Practise performing, not just singing.</b> Sing for one person, then three, then a video call with cousins. Each small audience makes the next one smaller.</li>
+      <li><b>Breathe low and slow before you start.</b> A long, slow out-breath (try in for 4, out for 6) calms your body's alarm system. The hiss test from Fig. 5 doubles as a pre-stage calmer.</li>
+      <li><b>Warm up in the last half hour</b>, gently. Lip trills in a corridor look silly and work.</li>
+      <li><b>Sip room-temperature water</b>, and keep a glass nearby.</li>
+      <li><b>Pick a song in your key</b>, a little easier than your best. On the night, everything feels one step harder.</li>
+      <li><b>Look at friendly faces</b>, or just above the audience's heads.</li>
+      <li><b>If you crack, keep going.</b> Audiences forgive a wobble instantly. They remember whether you smiled.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-health" data-ch="Keep your voice healthy" data-wk="11">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>14</i></p>
+    <h2>Keep it healthy: two warnings from the top</h2>
+    <p class="dropcap">In October 2011, at the height of her fame, Adele cancelled the rest of that year's tour. She had been bleeding from her vocal folds: a benign polyp with fragile blood vessels kept rupturing. In November the laryngeal surgeon Steven Zeitels operated on her in Boston, using a laser to stop the bleeding and remove the polyp. After months of silence and rehabilitation, she sang at the Grammys in February 2012, and won six of them.</p>
+    <p>The other story ends differently. In 1997 Julie Andrews, the voice of <i>The Sound of Music</i>, had surgery after vocal trouble during a long Broadway run. When she woke up, her famous soprano was gone, and it never came back. She has described falling into depression and feeling she'd lost her identity.</p>
+    <p>You will never sing eight shows a week. But these stories carry two lessons for everyone. First, voices can be injured, mostly by overuse and misuse rather than one bad night. Second, if something's wrong, see the right specialist early, and treat surgery as a serious decision.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Hydrate</dt><dd>The folds work best when their surface is moist. Studies show steam inhalation can improve voice quality in the short term; drinking water helps more slowly. Sip through the day.</dd></div>
+    <div><dt>Rest</dt><dd>A tired voice needs quiet. Long phone calls, shouting at cricket matches and talking over loud music add up.</dd></div>
+    <div><dt>Don't push through pain</dt><dd>Singing should never hurt. Pain, a feeling of something stuck, or a voice that suddenly drops out are signs to stop.</dd></div>
+    <div><dt>When to see a doctor</dt><dd>US guidelines recommend having the larynx examined if hoarseness hasn't improved after four weeks, or sooner with warning signs (pain, trouble swallowing or breathing, a smoker's cough). In India, see an ENT specialist.</dd></div>
+  </dl>
+  <figure class="fig" id="fig-myth">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 16</span> Voice care: myth or helpful?</figcaption>
+    <p class="fig-intro">Sort each popular piece of voice advice. Tap your answer to see what the evidence and voice specialists say.</p>
+    <div class="sorter" id="myths"></div>
+    <p class="read" id="myth-read"></p>
+  </figure>
+  <aside class="callout"><b>Not medical advice.</b> This chapter is general information. If your voice hurts, changes suddenly, or stays hoarse, see an ENT doctor; if possible, one who works with voice professionals.</aside>
+</section>
+
+<section class="sheet" id="ch-plan" data-ch="The free practice plan" data-wk="12">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>15</i></p>
+    <h2>The free practice plan</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/kishore.jpg" alt="Kishore Kumar, smiling, in a black-and-white photograph reproduced on a 2016 Indian postcard" loading="lazy" width="1100" height="740"><figcaption><b>Kishore Kumar</b> 1929–1987 · One of India's most loved playback singers, with no formal classical training. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">Kishore Kumar never studied classical music. He learned by ear and by imitation, listening to the singers he loved, especially K. L. Saigal, and copying them until he found his own way. The composer S. D. Burman spotted his talent and coached him, but the riyaaz was his own: listening, copying, performing, again and again. Some composers were reportedly dismissive of him at first for exactly that reason.</p>
+      <p>His career is the best argument for the free path: there is a lot you can learn by listening closely and practising every day. His career is also a reminder that he practised constantly, and that he had expert ears around him.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Here's everything Ishaan used. All of it is free, apart from the one paid tip at the end.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Job</th><th>Free tool</th><th>How to use it</th></tr></thead>
+      <tbody>
+        <tr><th>A structured course</th><td><i>Singing Popular Music</i> by Berklee on Coursera (free to audit; included with Coursera Plus)</td><td>About 11 hours of video on healthy technique in contemporary styles, taught by Jeannie Gagné. A good spine for weeks 1–6.</td></tr>
+        <tr><th>YouTube coaches</th><td>Eric Arceneaux · Cheryl Porter · Dr Dan Vocal Coach · Jeff Rolka</td><td>Pick <b>one</b> coach whose explanations click for you and follow their beginner series. Switching between methods every day confuses more than it helps.</td></tr>
+        <tr><th>A drone</th><td>The drone on this page · any free tanpura app · tanpura tracks on YouTube</td><td>Sing Sa, Pa and Sa against it every day. The quickest tuning trainer there is.</td></tr>
+        <tr><th>Seeing your pitch</th><td>Fig. 8 on this page · free pitch-monitor apps (several on Android and iPhone)</td><td>Short checks on held notes and slides. Check current prices: many free apps sell a "pro" tier.</td></tr>
+        <tr><th>A keyboard</th><td>Any free piano app</td><td>For finding starting notes and checking your range (Fig. 10).</td></tr>
+        <tr><th>Recording</th><td>Your phone's voice recorder · Fig. 14</td><td>Record one phrase a day. Keep a weekly "before" file to compare.</td></tr>
+        <tr><th>Karaoke tracks</th><td>Karaoke and "instrumental" versions on YouTube; karaoke apps</td><td>Choose versions with key changes, or tracks that let you shift the key.</td></tr>
+        <tr><th>Other people</th><td>A local choir, a college or society music club, open-mic nights</td><td>Singing with others trains your ear like nothing else, and choirs are often free or cheap.</td></tr>
+        <tr><th>The one paid tip</th><td>A few lessons with a good teacher</td><td>Even three or four lessons to check your basics can save months. Ask for someone who teaches the style you love.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>The plan below is the shape that works: daily, short, structured, and always with a little bit of real singing at the end so it stays fun.</p>
+  </div>
+  <figure class="fig wide" id="fig-plan">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 17</span> Your twelve-week plan</figcaption>
+    <p class="fig-intro">Choose your goal and how many minutes a day you can give. The plan adjusts. Tick off weeks as you go (saved on this device), and print it for the fridge.</p>
+    <div class="seg" id="plan-goal"><button type="button" data-v="song" class="on">Sing one song well</button><button type="button" data-v="kar">Karaoke-ready</button><button type="button" data-v="choir">Join a choir</button></div>
+    <div class="ctrl"><label for="r-plan">Minutes a day</label><input type="range" id="r-plan" min="10" max="45" step="5" value="20"><output id="o-plan"></output></div>
+    <div class="plan12" id="plan12"></div>
+    <button type="button" class="btn" id="plan-print">Print my plan</button>
+    <p class="read" id="plan-read"></p>
+  </figure>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="The sangeet" data-wk="12">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>The sangeet</h2>
+    <p class="dropcap">It's 10:15 on the night of the sangeet, and the DJ hands Ishaan a wireless microphone that smells faintly of somebody else's perfume. He's dropped the song three semitones from the original, which he worked out in week five on a free piano app. He did lip trills in the hotel corridor at 9:45 while two waiters watched. He breathes in low, lets the breath out slowly, and listens to the first bars of the track.</p>
+    <p>He's not Kishore Kumar. On the second chorus, the high note cracks, just slightly. He keeps going, and smiles, and nobody minds. By the last line his aunts are singing along and Meher is crying into her dupatta, and a cousin has filmed the whole thing.</p>
+    <p>Later that night he watches the video, the honest mirror. Thin? Not really. Flat? Only that one note. Breathless? Not once. It sounds, finally, like him.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/karaoke.jpg" alt="A person singing karaoke on a small stage under coloured lights" loading="lazy" width="1800" height="1200"><figcaption>Karaoke night. For most people, this is where singing happens: with friends, a borrowed microphone, and a song chosen five minutes earlier. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>The whole guide, on one card</h3>
+  </div>
+  <ol class="plan">
+    <li><b>You're almost certainly not tone-deaf.</b> Only about 1.5% of people are. Most off-key singing is an ear-to-throat link that training fixes.</li>
+    <li><b>Breathe low, let it out slowly.</b> "Support" means a steady, unhurried breath, not a squeezed stomach.</li>
+    <li><b>Warm up for ten minutes.</b> Straw, lip trills, hums and sirens before songs.</li>
+    <li><b>Sing against a drone.</b> A steady Sa teaches pitch faster than anything else.</li>
+    <li><b>Choose the right key.</b> Move songs down or up until the hardest line is comfortable.</li>
+    <li><b>Lighten up as you go higher.</b> Less weight, slightly rounder vowels, and the break smooths out.</li>
+    <li><b>Sing on the vowels.</b> Long vowels, quick crisp consonants.</li>
+    <li><b>Record yourself every day.</b> Listen for one thing at a time; change one thing at a time.</li>
+    <li><b>Perform small and often.</b> One listener, then three, then the sangeet.</li>
+    <li><b>Look after the instrument.</b> Water, rest, no pushing through pain, and a doctor if hoarseness lasts four weeks.</li>
+  </ol>
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h">Test yourself</h3><div class="quiz" id="quiz"></div></div>
+  <p class="signoff">Now go and sing something.</p>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <h3>The science</h3>
+    <ul>
+      <li>Peretz, I. &amp; Vuvan, D. T., "Prevalence of congenital amusia", <i>European Journal of Human Genetics</i> (2017). <a href="https://www.nature.com/articles/ejhg201715">nature.com</a></li>
+      <li>Pfordresher, P. Q. &amp; Brown, S., "Poor-pitch singing in the absence of 'tone deafness'", <i>Music Perception</i> 25(2) (2007). <a href="https://www.acsu.buffalo.edu/~pqp/pdfs/Pfordresher&amp;Brown_2007_MP.pdf">PDF</a></li>
+      <li>Herbst, C. T. et al., "Freddie Mercury: acoustic analysis of speaking fundamental frequency, vibrato, and subharmonics", <i>Logopedics Phoniatrics Vocology</i> (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/27079680/">PubMed</a></li>
+      <li>National Center for Voice and Speech, "The singer's formant". <a href="https://ncvs.org/tutorials/the-singers-formant/">ncvs.org</a>; HyperPhysics, "The singing formant". <a href="https://hyperphysics.gsu.edu/hbase/Music/singfor.html">gsu.edu</a></li>
+      <li>Titze, I. R., "Voice training and therapy with a semi-occluded vocal tract", <i>JSLHR</i> (2006). <a href="https://pubs.asha.org/doi/10.1044/1092-4388(2006/035)">ASHA</a>; Kapsner-Smith et al. (2015) and Heller-Stark et al. (2024) on straw-phonation trials. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4610291">PMC</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11567055/">PMC</a></li>
+      <li>Vibrato rate and extent: review in PMC (citing Sundberg). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8995401">PMC8995401</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9510150">PMC9510150</a></li>
+      <li>Vocal fold length and fundamental frequency: "Vocal cords", Wikipedia; and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8716178">PMC8716178</a>.</li>
+      <li>Registers and the TA/CT balance: "Vocal register" and "Passaggio and register in the singing voice". <a href="https://timbreandorchestration.org/timbre-lingo/2023/1/26/passaggio-and-register-in-the-singing-voice">Timbre and Orchestration</a></li>
+      <li>Breath support: NATS, "Dispelling vocal myths, part 1: sing from your diaphragm". <a href="https://nats.org/cgi/page.cgi/vocapedia/_articles.html/Anatomy_Physiology/Dispelling_Vocal_Myths_Part_1_Sing_From_Your_Diaphragm_">nats.org</a></li>
+      <li>Hydration: Alves et al., "The effect of hydration on voice quality in adults: a systematic review", <i>Journal of Voice</i> (2017). <a href="https://pubmed.ncbi.nlm.nih.gov/29122414/">PubMed</a></li>
+      <li>Stachler, R. J. et al., "Clinical practice guideline: hoarseness (dysphonia) (update)", <i>Otolaryngology–Head and Neck Surgery</i> (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29494321/">PubMed</a></li>
+      <li>Why recorded voices sound strange: <i>Scientific American</i>. <a href="https://scientificamerican.com/article/why-does-my-voice-sound-different">scientificamerican.com</a>; <i>The Conversation</i>. <a href="https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376">theconversation.com</a></li>
+    </ul>
+    <h3>The stories</h3>
+    <ul>
+      <li>Manuel García and the laryngoscope: Life in the Fast Lane, "Manuel Garcia". <a href="https://litfl.com/manuel-garcia/">litfl.com</a>; "Manuel García (baritone)", Wikipedia.</li>
+      <li>Auto-Tune: NPR, "25 years ago, Cher released a song that would change the sound of pop music" (2023). <a href="https://www.npr.org/2023/10/19/1207028349/25-years-ago-cher-released-a-song-that-would-change-the-sound-of-pop-music">npr.org</a></li>
+      <li>Lata Mangeshkar's Urdu lessons: ThePrint (2022). <a href="https://theprint.in/india/when-lata-got-a-maulana-to-teach-her-urdu-after-dilip-kumars-remark/822942">theprint.in</a></li>
+      <li>Daisuke Inoue: WIPO Magazine, "The father of karaoke" (2009). <a href="https://www.wipo.int/wipo_magazine/en/2009/01/article_0010.html">wipo.int</a></li>
+      <li>Ella Fitzgerald at the Apollo: HISTORY, "Ella Fitzgerald wins Amateur Night at Harlem's Apollo Theater". <a href="https://www.history.com/this-day-in-history/november-21/ella-fitzgerald-wins-amateur-night-at-harlems-apollo-theater">history.com</a></li>
+      <li>Adele's surgery: NPR, "The surgery that saves silenced singers" (2011). <a href="https://www.npr.org/2011/11/06/142072775/the-surgery-that-saves-silenced-singers">npr.org</a></li>
+      <li>Julie Andrews: Classic FM, on losing her voice after a 1997 operation. <a href="https://classicfm.com/music-news/julie-andrews-depression-losing-voice-operation">classicfm.com</a></li>
+      <li>Kishore Kumar: Deccan Herald, "Remembering Kishore Kumar". <a href="https://deccanherald.com/features/music/remembering-kishore-kumar-3124386">deccanherald.com</a></li>
+      <li>Riyaaz and kharaj practice: "Riyaz", Wikipedia. <a href="https://en.wikipedia.org/wiki/Riyaz">wikipedia.org</a></li>
+      <li>Berklee, <i>Singing Popular Music</i> on Coursera. <a href="https://www.coursera.org/learn/singing-popular-music">coursera.org</a></li>
+    </ul>
+    <p><b>A note on the numbers.</b> Figs. 2, 4, 6, 11 and 15 are simplified, illustrative models built to show one idea each, not measurements of your voice. The Freddie Mercury figures are from one study of recordings. Details of the García, Inoue, Ella Fitzgerald and Lata Mangeshkar stories vary a little between sources; where they disagree, the text follows the most commonly reported version.</p>
+    <p><b>Health note.</b> This guide is general information, not medical advice. Persistent hoarseness, pain or sudden voice changes deserve a visit to an ENT doctor.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Studio_A,_In_Your_Ear_Studios.jpg">Studio A, In Your Ear Studios</a> · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Manuel_Garcia_Wellcome_M0010222.jpg">Portrait of Manuel Garcia Wellcome M0010222</a> · <a href="https://commons.wikimedia.org/wiki/File:Energetic_live_concert_performance_at_an_outdoor_music_festival_in_the_evening_with_vibrant_lights.jpg">Energetic live concert performance at an outdoor music festival in the evening with vibrant lights</a> · <a href="https://commons.wikimedia.org/wiki/File:Stage_-_Orchestra_Warming_Up_(17642059945).jpg">Stage - Orchestra Warming Up (17642059945)</a> · <a href="https://commons.wikimedia.org/wiki/File:Freddie_Mercury_performing_in_New_Haven,_CT,_November_1977_cropped.jpg">Freddie Mercury performing in New Haven, CT, November 1977 cropped</a> · <a href="https://commons.wikimedia.org/wiki/File:Music_band_performs_on_stage_during_a_live_concert.jpg">Music band performs on stage during a live concert</a> · <a href="https://commons.wikimedia.org/wiki/File:Lata_Mangeshkar_black-and-white.jpg">Lata Mangeshkar black-and-white</a> · <a href="https://commons.wikimedia.org/wiki/File:Vidushi_Nandini_Bedekar.jpg">Vidushi Nandini Bedekar</a> · <a href="https://commons.wikimedia.org/wiki/File:Ella_Fitzgerald_(Gottlieb_02871).jpg">Ella Fitzgerald (Gottlieb 02871)</a> · <a href="https://commons.wikimedia.org/wiki/File:Kishore_Kumar_2016_postcard_of_India.jpg">Kishore Kumar 2016 postcard of India</a> · <a href="https://commons.wikimedia.org/wiki/File:Karaoke_night_at_Cuna_de_Artistas,_Loja.jpg">Karaoke night at Cuna de Artistas, Loja</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>
