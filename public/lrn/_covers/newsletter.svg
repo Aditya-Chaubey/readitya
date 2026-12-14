@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><radialGradient id="b" cx="68%" cy="30%" r="85%"><stop offset="0" stop-color="#263063"/><stop offset=".55" stop-color="#151b33"/><stop offset="1" stop-color="#0c1022"/></radialGradient><pattern id="am" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="40" fill="#e8412c"/><rect x="20" width="12" height="40" fill="#2f5bd3"/></pattern><clipPath id="e1"><rect x="250" y="160" width="300" height="190"/></clipPath></defs>
+<rect width="800" height="500" fill="url(#b)"/>
+<rect width="800" height="12" fill="url(#am)"/>
+<g fill="#ffecbe" opacity=".5"><circle cx="80" cy="60" r="1.5"/><circle cx="160" cy="130" r="1.2"/><circle cx="700" cy="90" r="1.5"/><circle cx="620" cy="420" r="1.2"/><circle cx="90" cy="400" r="1.4"/><circle cx="730" cy="300" r="1.2"/><circle cx="420" cy="60" r="1.2"/></g>
+<g transform="rotate(-12 120 150)" opacity=".45"><rect x="60" y="110" width="120" height="76" fill="#f6efe0"/><rect x="60" y="110" width="120" height="76" fill="none" stroke="url(#am)" stroke-width="10"/><rect x="146" y="120" width="16" height="19" fill="#f6b93b"/></g>
+<g transform="rotate(10 680 380)" opacity=".45"><rect x="620" y="340" width="120" height="76" fill="#f6efe0"/><rect x="620" y="340" width="120" height="76" fill="none" stroke="url(#am)" stroke-width="10"/><rect x="706" y="350" width="16" height="19" fill="#1f8a63"/></g>
+<g transform="rotate(14 660 120)" opacity=".35"><rect x="610" y="90" width="100" height="62" fill="#f6efe0"/><rect x="682" y="98" width="13" height="16" fill="#ff7aa2"/></g>
+<g transform="rotate(-4 400 255)">
+<rect x="282" y="96" width="236" height="170" fill="#fffaf0"/>
+<text x="304" y="140" font-family="Segoe Print, Comic Sans MS, cursive" font-size="26" fill="#e8412c">Dear Reader,</text>
+<g fill="#1e1b26" opacity=".3"><rect x="304" y="160" width="190" height="4"/><rect x="304" y="176" width="170" height="4"/><rect x="304" y="192" width="182" height="4"/></g>
+<rect x="250" y="160" width="300" height="190" fill="#f6efe0"/>
+<g clip-path="url(#e1)"><rect x="250" y="160" width="300" height="190" fill="none" stroke="url(#am)" stroke-width="24"/></g>
+<path d="M250 160 L400 258 L550 160" fill="none" stroke="#1e1b26" stroke-opacity=".25" stroke-width="2"/>
+<path d="M250 350 L372 262 M550 350 L428 262" fill="none" stroke="#1e1b26" stroke-opacity=".15" stroke-width="2"/>
+<rect x="484" y="178" width="44" height="52" fill="#f6b93b" stroke="#fffaf0" stroke-width="3" stroke-dasharray="3 3"/>
+<text x="506" y="210" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="17" fill="#151b33">₹</text>
+<circle cx="300" cy="300" r="30" fill="none" stroke="#e8412c" stroke-width="3" opacity=".75"/>
+<text x="300" y="296" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="10" fill="#e8412c" opacity=".85">WEEKLY</text>
+<text x="300" y="310" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="10" fill="#e8412c" opacity=".85">SUNDAY</text>
+</g>
+<text x="400" y="440" text-anchor="middle" font-family="Rockwell, Georgia, serif" font-weight="900" font-size="46" fill="#ffcf5a" letter-spacing="1">START A NEWSLETTER</text>
+</svg>

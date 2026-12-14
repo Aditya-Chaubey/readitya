@@ -175,7 +175,7 @@ public/lrn/_covers/<slug>.svg   # 800×500 SVG cover in the story's palette
 - **Number:** the next `No.` after the highest in the registry (also in the memory note). It appears in the hero kicker (`lrn · No. 36 · Topic`).
 - **Listing:** add an entry at the **top** of `STORIES` in `src/data/lrn.ts`:
   `slug, title ('Main Title: Subtitle'), deck (one long sentence), topic, date ('YYYY-MM-DD', today), minutes, interactives, cover, bg (hero/dark colour), fg (light text colour), accent`.
-  Reuse an existing topic when it fits: AI, Body & mind, Character, Cities, Games, Hobbies, Life Skills, Machine learning, Mathematics, Mind, Money, Objects & design, Physics, Politics & History, Style & manners.
+  Reuse an existing topic when it fits: AI, Body & mind, Character, Cities, Games, Hobbies, Life Skills, Machine learning, Mathematics, Mind, Money, Computing, Objects & design, Physics, Politics & History, Style & manners.
 - **Cover:** a hand-written SVG echoing the hero (moonlit lake, neon sign, corkboard…), no web fonts (fall back to system fonts) and no external images.
 - **Byline:** "By Aditya Chaubey · Month YYYY · NN min · NN interactives".
 - **Memory:** append a one-paragraph note about the story to the lrn memory file (`lrn-section.md`) and update the "latest No." line in `MEMORY.md`, if this environment has that memory.
@@ -250,8 +250,10 @@ Use this to choose a new number, avoid topic overlap, and pick a palette and typ
 | 2026-12-12 | `systems-thinking` | Hidden Wiring: How to Think in Systems | Mind | `#15192b` / `#ff8a3d` | Epilogue, Vollkorn, Public Sans, Red Hat Mono, Architects Daughter |
 | 2026-12-12 | `calendar` | Blocked Out: How to Plan a Calendar You'll Actually Keep | Life Skills | `#221915` / `#ff6b4a` | Gabarito, Petrona, Figtree, Azeret Mono, Caveat Brush |
 | 2026-12-12 | `persuasion` | The Persuasion Machine: How Ads, Brands and Apps Get Inside Your Head | Mind | `#16131f` / `#ff2e88` | Anton, Brygada 1918, Sora, Fragment Mono, Shantell Sans |
+| 2026-12-12 | `computer` | Made of Switches: How a Computer Works, from One Switch to a Machine You Could Build | Computing | `#12110d` / `#ffb000` | Schibsted Grotesk, Roboto Serif, Hanken Grotesk, Spline Sans Mono, Indie Flower |
+| 2026-12-14 | `newsletter` | Dear Reader: How to Start a Newsletter People Read (and Pay For) | Money | `#151b33` / `#e8412c` | Roboto Slab, Libre Caslon Text, Mukta, Courier Prime, Kalam |
 
-Kicker numbers run to **No. 40** (persuasion) at the time of writing; the next story is No. 41.
+Kicker numbers run to **No. 42** (newsletter) at the time of writing; the next story is No. 43.
 
 ---
 

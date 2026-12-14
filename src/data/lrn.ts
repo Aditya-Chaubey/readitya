@@ -26,6 +26,32 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'newsletter',
+    title: 'Dear Reader: How to Start a Newsletter People Read (and Pay For)',
+    deck: 'How two friends with no audience can start a fun weekly newsletter and turn it into a real side income, from Hicky\'s Bengal Gazette to Substack\'s 5 million paid subscriptions: choosing an idea with an edge (a "how Bollywood works" explainer), designing the format, filling a year of topics, insiders and the law, Substack vs beehiiv vs Ghost, a two-person weekly routine, where AI helps and hurts, the first thousand readers, why open rates lie, the 3% paid conversion, sponsor rate cards and an honest first year in rupees.',
+    topic: 'Money',
+    date: '2026-12-14',
+    minutes: 60,
+    interactives: 16,
+    cover: '/lrn/_covers/newsletter.svg',
+    bg: '#151b33',
+    fg: '#f3efe6',
+    accent: '#e8412c',
+  },
+  {
+    slug: 'computer',
+    title: 'Made of Switches: How a Computer Works, from One Switch to a Machine You Could Build',
+    deck: 'How a computer really works, from first principles. Relays and transistors, counting in binary, how text and pictures become numbers, logic gates and why NAND alone is enough, adders made of gates, two\'s complement and the ALU, latches that remember, the clock, RAM and address decoders, the stored-program idea, fetch-decode-execute, machine code and compilers, chips and Moore\'s law, caches, the operating system, and a tiny 8-bit computer called Chhotu that you can program in the page and then build yourself on breadboards.',
+    topic: 'Computing',
+    date: '2026-12-12',
+    minutes: 70,
+    interactives: 20,
+    cover: '/lrn/_covers/computer.svg',
+    bg: '#12110d',
+    fg: '#f6f1e4',
+    accent: '#ffb000',
+  },
+  {
     slug: 'persuasion',
     title: 'The Persuasion Machine: How Ads, Brands and Apps Get Inside Your Head',
     deck: 'A research-led guide for anyone curious about marketing, or planning to build a brand. Why a logo changes how a drink tastes, why a price tag changes how much you enjoy wine, why repetition breeds liking, the subliminal-ad hoax, how brands really grow, the 60:40 budget rule, why stories stick, positioning, the psychology of names, colours and prices, why your phone feels like a slot machine, social proof, dark patterns and India\'s rules on them, and a step-by-step playbook for building a brand from zero.',

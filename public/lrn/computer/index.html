@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made of Switches: How a Computer Works, from One Switch to a Machine You Could Build — lrn</title>
+<meta name="description" content="How a computer really works, from first principles: switches, binary, transistors, logic gates, adders, memory, the clock, the CPU, machine code and the operating system, ending with a tiny 8-bit computer you can run and then build yourself.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12110d">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800;900&family=Roboto+Serif:opsz,wght@8..144,400;8..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600;700&family=Indie+Flower&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cw.css">
+<script src="cw.js" defer></script>
+<script src="cwfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Made of Switches</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- signature: Chhotu's build sheet -->
+<button type="button" class="build-btn" id="build-btn" aria-label="Open Chhotu's build sheet">
+  <span class="chip" id="build-chip" aria-hidden="true"></span>
+  <span class="bh">Build sheet<b>Chhotu</b><span id="build-count">0 of 12 parts</span></span>
+</button>
+<div class="build-toast" id="build-toast" role="status" aria-live="polite"><small>New part for Chhotu</small><span></span></div>
+<div class="build" id="build" hidden role="dialog" aria-modal="true" aria-labelledby="build-h">
+  <div class="build-in">
+    <button type="button" class="build-x" id="build-x" aria-label="Close">×</button>
+    <h3 id="build-h">Chhotu's build sheet</h3>
+    <p class="bsub">Every chapter bolts one more part onto our little computer. Lit blocks are the ones you've already learned.</p>
+    <div class="scrollx"><svg id="buildsvg" class="svgfig" viewBox="0 0 1000 560" role="img" aria-label="Block diagram of Chhotu with the parts learned so far lit up"></svg></div>
+    <ul class="build-list" id="build-list"></ul>
+  </div>
+</div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-bits" aria-hidden="true">
+    <span class="leds" id="hero-leds"></span>
+    <b id="hero-num">0</b>
+    <span class="hero-note">eight switches, counting. That's all a computer ever does, very fast.</span>
+  </div>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 41 · Computing</p>
+    <h1 id="title"><span class="t1">Made of</span> <span class="t2">Switches</span></h1>
+    <p class="sub">How a computer works, from one switch to a machine you could build</p>
+    <p class="deck">There is no magic inside your laptop. There are switches: billions of them, turning each other on and off. Start with one, and by the end you'll have built (and run) a whole working computer, and know how to make one with your own hands.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-12">December 2026</time> · 70 min · 20 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">Flip the first switch ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Nineteen billion switches">
+  <div class="prose">
+    <p class="dropcap">Pick up your phone. Somewhere under the glass is a slab of silicon about the size of a fingernail. Apple says the chip in an iPhone 15 Pro holds 19 billion transistors. A transistor is a switch: a tiny gate that lets electricity through, or doesn't. That's it. On or off. Nothing else is in there doing the "thinking".</p>
+    <p>So here is the puzzle this article solves. How do you get from <i>a switch</i>, the dumbest object in your house, to a machine that plays music, translates Tamil into Japanese, shows you a video call from your mother and beats grandmasters at chess? Where does the cleverness come from, if every part is stupid?</p>
+    <p>The answer is one of the most beautiful ideas people have ever had, and it fits in a sentence: <b>if you arrange enough simple switches in the right patterns, they can represent anything as numbers, and do arithmetic and logic on those numbers, following a list of instructions that is itself stored as numbers.</b> Everything else is detail. This article is that detail, in order, with nothing skipped.</p>
+    <p>We'll climb a ladder. Each rung is built only from the rung below it:</p>
+  </div>
+  <ol class="order">
+    <li><b>Switches</b> that can flip other switches, and why we count in ones and zeros.</li>
+    <li><b>Logic gates</b> made of switches, and circuits made of gates that can add.</li>
+    <li><b>Memory</b>: a loop of gates that remembers one bit, and a clock that keeps everything in step.</li>
+    <li><b>The machine</b>: a processor that fetches instructions from memory and obeys them, and the software that turns your words into those instructions.</li>
+    <li><b>The real world</b>: how this became the chip in your pocket, and how you can build one yourself.</li>
+  </ol>
+  <div class="prose">
+    <p>Along the way we're going to build a computer. Not a metaphor of one, a real design, small enough to hold in your head: an 8-bit machine with 16 bytes of memory and eleven instructions. Its design follows a classic teaching computer that engineers have built on breadboards for decades. We'll call it <b>Chhotu</b>, because it's little. Each chapter adds a part. Watch the build sheet in the bottom corner fill up. In Chapter 13, you'll switch it on and program it.</p>
+  </div>
+  <aside class="callout"><b>How to read this.</b> Every figure is something you can poke: flip the switches, press the buttons, drag the sliders. Each one makes exactly one point. Nothing needs maths beyond adding. If you've read our story on <a href="../electricity/">electricity</a>, you'll recognise some characters; you don't need to have read it.</aside>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/wafer.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One</span><h2>The Switch</h2><p>The one idea everything rests on: a switch that can be flipped by electricity instead of a finger, and a way of counting that needs only on and off.</p></div>
+</section>
+
+<section class="sheet" id="ch-switch" data-ch="A switch that flips a switch" data-part="0">
+  <div class="prose">
+    <p class="chap-n">Chapter 1</p>
+    <h2>A switch that flips a switch</h2>
+    <p class="dropcap">In 1936, a young German engineer named Konrad Zuse quit his job designing aircraft, pushed his parents' furniture aside in their Berlin flat, and started building a calculating machine on the living-room floor. He was tired of the endless hand calculations aircraft design required. His first machine, the Z1, was made of thousands of thin metal plates sliding against each other, and it jammed constantly. For the next ones he switched to a cheaper, more reliable part he could get secondhand: the telephone relay.</p>
+    <p>On 12 May 1941 he demonstrated the Z3, built from about 2,600 relays. It read its instructions from punched film, worked in binary, and could do a multiplication in about three seconds. Many historians call it the first working programmable, fully automatic digital computer. Allied bombs destroyed it in 1943; a replica now stands in the Deutsches Museum in Munich.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/z3.jpg" alt="The reconstructed Zuse Z3 computer: tall cabinets full of rows of relays, with a control desk in front" loading="lazy" width="1280" height="739"><figcaption>The rebuilt Z3. Each of those tall racks is full of telephone relays, switches that are flipped by electricity rather than by a finger. Two thousand six hundred of them, clicking, made a computer. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Why relays? Because a relay is the single most important idea in this whole article, in physical form.</p>
+    <p>An ordinary switch is flipped by a finger. A relay is a switch flipped by electricity. Inside is a coil of copper wire wrapped around an iron core. Send a current through the coil and it becomes a magnet, which pulls a little metal arm across, closing a second, completely separate circuit. Cut the current and a spring pulls the arm back. One circuit controls another.</p>
+    <p>That sounds modest. It isn't. The moment a switch can be flipped by the output of another switch, you can chain them. Switch A flips B, B flips C. You can wire two switches so that a light comes on only if <i>both</i> are on, or if <i>either</i> is. You can wire a switch so the light comes on when the switch is <i>off</i>. And because no human finger is involved, the chain can run on its own, as fast as the metal can move.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/relay.jpg" alt="A small relay with its case removed, showing a copper coil and the metal contacts beside it" loading="lazy" width="1100" height="1100"><figcaption><b>A relay, case off.</b> The copper coil is an electromagnet. When current flows through it, it pulls the springy contact over and closes a second circuit.</figcaption></figure>
+    <div class="prose">
+      <p>Relays were invented in the 1830s for the telegraph. A telegraph signal fades as it travels down a long wire; a relay at a station along the way could "hear" the weak signal and use it to switch on a fresh, strong battery, sending the message onwards. By the 20th century, telephone exchanges were cathedrals of relays, routing calls by clicking switches open and shut.</p>
+      <p>Hold on to this picture, because it never goes away. Every computer ever built, from Zuse's clattering living-room machine to the chip in your phone, is this: <b>switches whose inputs are the outputs of other switches.</b> The relay was replaced by the vacuum tube, and the vacuum tube by the transistor, each faster and smaller than the last. But the job never changed.</p>
+    </div>
+  </div>
+
+  <figure class="fig wide" id="fig-relay">
+    <figcaption class="fig-head"><span class="fig-n">1</span> One circuit flips another</figcaption>
+    <p class="fig-intro">Press the button to send current through the coil on the left. Watch the magnet pull the arm and close the right-hand circuit. Then try the chain: one relay flipping the next.</p>
+    <div class="scrollx"><svg id="relaysvg" class="svgfig" viewBox="0 0 960 340" role="img" aria-label="A relay circuit: a battery and push button drive a coil, which closes a second circuit lighting a bulb"></svg></div>
+    <div class="ctrl"><button type="button" class="btn pri" id="relay-tog">Press the switch</button><span class="seg" id="relay-mode"><button type="button" data-v="one" class="on">One relay</button><button type="button" data-v="chain">A chain of three</button><button type="button" data-v="not">An "upside-down" relay</button></span></div>
+    <p class="read" id="relay-read"></p>
+  </figure>
+
+  <dl class="terms">
+    <div><dt>Switch</dt><dd>Anything with two states, letting current through (on) or not (off).</dd></div>
+    <div><dt>Relay</dt><dd>A switch flipped by an electromagnet. Its input is a current; its output is a closed or open circuit.</dd></div>
+    <div><dt>Signal</dt><dd>In a computer, just a wire that's either at a high voltage ("on", 1) or near zero ("off", 0).</dd></div>
+    <div><dt>Digital</dt><dd>Using a small number of distinct states, almost always two, instead of a smooth range. A dimmer is analogue; a light switch is digital.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Why two states and not ten? Because "on or off" is incredibly forgiving. A wire that's supposed to be at 5 volts might really be at 4.3 because of a warm room or a long trace. If you only care whether it's "high" or "low", 4.3 is clearly high and nothing goes wrong. Try to squeeze ten distinct levels into the same 5 volts and a little noise turns a 7 into an 8. Two states make computers reliable enough to do a trillion things in a row without a mistake. That's the deal we take: very simple parts, used in staggering numbers.</p>
+    <p class="note">→ Chhotu's first part: switches. Ours will be transistors, but they're relays in spirit.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-binary" data-ch="Counting with two fingers" data-part="1">
+  <div class="prose">
+    <p class="chap-n">Chapter 2</p>
+    <h2>Counting with two fingers</h2>
+    <p class="dropcap">In 1703, the German philosopher Gottfried Wilhelm Leibniz presented a paper to the Royal Academy of Sciences in Paris with a dry title: <i>Explanation of Binary Arithmetic</i>. In it he showed that every number could be written using only 0 and 1. He was thrilled to have found that ancient Chinese hexagrams of the <i>I Ching</i>, made of broken and unbroken lines, could be read the same way. He thought it had deep religious meaning: everything from nothing (0) and one (God).</p>
+    <p>He wasn't the first. Around two thousand years earlier, the Indian scholar Pingala, writing about the rhythms of Sanskrit poetry in the <i>Chhandaḥśāstra</i>, listed every possible pattern of short and long syllables in an order that works exactly like binary counting. (Scholars date Pingala variously, roughly to the last few centuries BCE.) Nobody built a machine from it for a very long time. But the idea was ready and waiting for the relay.</p>
+  </div>
+  <div class="prose">
+    <h3>Place value, with fewer digits</h3>
+    <p>You already know how numbers work; you just learned them with ten digits. In the number 347, the 7 means seven ones, the 4 means four tens, the 3 means three hundreds. Each place is worth ten times the place to its right, because we have ten digits (0 to 9) to fill each place.</p>
+    <p>Binary is the same trick with two digits. Each place is worth <b>twice</b> the one to its right: 1, 2, 4, 8, 16, 32, 64, 128. To write a number, you say which places are "on". Thirteen is 8 + 4 + 1, so it's <code>1101</code>. That's all binary is. It isn't a code; it's ordinary counting for a creature with two fingers.</p>
+    <p>And it's perfect for switches. A row of eight switches, each on or off, is an eight-digit binary number. Eight switches can show 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 different patterns, so they can stand for any whole number from 0 to 255.</p>
+  </div>
+  <figure class="fig wide" id="fig-bits">
+    <figcaption class="fig-head"><span class="fig-n">2</span> Eight switches make a byte</figcaption>
+    <p class="fig-intro">Click switches to turn them on. Each one adds its place value to the total. Try to make 42, then 255, then press +1 at 255 and see what happens.</p>
+    <div class="bitrow" id="bits"></div>
+    <div class="ctrl"><button type="button" class="btn pri" id="b-inc">+1</button><button type="button" class="btn" id="b-dbl">×2 (shift left)</button><button type="button" class="btn" id="b-max">All on</button><button type="button" class="btn" id="b-clr">Clear</button></div>
+    <div class="bitvals">
+      <div><span class="lbl">Decimal</span><span class="big" id="b-dec">0</span></div>
+      <div><span class="lbl">The sum</span><span class="big" id="b-sum" style="font-size:20px;color:var(--cream)">0</span></div>
+      <div><span class="lbl">Hexadecimal</span><span class="big" id="b-hex">00</span></div>
+      <div><span class="lbl">As a letter</span><span class="big" id="b-chr">–</span></div>
+    </div>
+    <p class="read" id="bits-read"></p>
+  </figure>
+  <dl class="terms">
+    <div><dt>Bit</dt><dd>One binary digit: a single 0 or 1, a single switch. The name, short for "binary digit", was coined by John Tukey and popularised by Claude Shannon in 1948.</dd></div>
+    <div><dt>Byte</dt><dd>Eight bits. Enough for 256 values. Memory is measured in bytes: a gigabyte is about a billion of them.</dd></div>
+    <div><dt>Hexadecimal</dt><dd>Base 16 (digits 0–9 then A–F). Programmers use it as shorthand because one hex digit is exactly four bits: <code>1101 0110</code> is <code>D6</code>.</dd></div>
+    <div><dt>Overflow</dt><dd>What happens when a number gets too big for its bits: 255 + 1 in eight bits wraps around to 0, like a car's odometer rolling over.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Notice two things the figure shows. First, pressing ×2 just slides every bit one place to the left, exactly as multiplying by ten slides decimal digits left (34 → 340). Computers multiply by two almost for free. Second, 255 + 1 rolls over to 0, with a 1 falling off the left end. Remember that lost 1. In Chapter 8 it explains how a rocket blew up.</p>
+    <p>Everything a computer stores is ultimately a row of bits like this. The next question is how a row of numbers can be a song, or a photograph, or this sentence.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-encode" data-ch="Everything is a number">
+  <div class="prose">
+    <p class="chap-n">Chapter 3</p>
+    <h2>Everything is a number</h2>
+    <p class="dropcap">On 24 May 1844, Samuel Morse sat in the Supreme Court chamber of the US Capitol in Washington and tapped out a message to his assistant Alfred Vail, forty miles away in Baltimore: <i>What hath God wrought</i>. The words travelled as nothing but pulses of current, short and long. Morse and Vail had agreed beforehand which pattern meant which letter. A dot and a dash were <i>A</i>. Four dots were <i>H</i>.</p>
+    <p>That agreement is the whole secret of how computers handle text, pictures and sound. The wire doesn't know what a letter is. It only carries patterns. <b>Meaning lives in an agreement between the sender and the receiver about what each pattern stands for.</b> We call such an agreement an <i>encoding</i>.</p>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/telegraph.jpg" alt="A 19th-century telegraph sounder and key mounted on a wooden base" loading="lazy" width="1024" height="619"><figcaption>A telegraph key and sounder. The operator's hand made short and long pulses; the meaning was in a shared table of patterns. Computers do exactly the same with bits. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>Text</h3>
+    <p>In 1963 an American standards committee published ASCII, a table giving each letter, digit and punctuation mark a number from 0 to 127. Capital <i>A</i> is 65, <i>B</i> is 66, lowercase <i>a</i> is 97, a space is 32. When you press <kbd>A</kbd> on a keyboard, what's stored is the byte <code>01000001</code>. ASCII only had room for English, so today we use <b>Unicode</b>, a much larger table of nearly 160,000 characters covering nearly every script on Earth (plus emoji). Devanagari क is number 2325. Its common storage format, UTF-8, keeps the old ASCII numbers for English and uses two to four bytes for everything else.</p>
+    <h3>Pictures</h3>
+    <p>Look very closely at any screen and you'll see a grid of dots, <i>pixels</i>. Each pixel is three tiny lights, red, green and blue, and each light's brightness is a number from 0 to 255: one byte. So one pixel is three bytes, and a 12-megapixel photo is about 36 million numbers (before compression shrinks it). A picture is a long list of brightnesses, read row by row.</p>
+    <h3>Sound</h3>
+    <p>Sound is air pressure wobbling. A microphone turns the wobble into a wobbling voltage, and the computer measures that voltage tens of thousands of times a second and writes each measurement down as a number. CD audio takes 44,100 measurements a second, each a 16-bit number. Play the numbers back through a speaker at the same rate and the wobble returns.</p>
+  </div>
+  <figure class="fig wide" id="fig-encode">
+    <figcaption class="fig-head"><span class="fig-n">3</span> Words and pictures, as bits</figcaption>
+    <p class="fig-intro">Type anything (try your name, or "नमस्ते") to see the numbers and bits actually stored. Then switch to the picture tab and draw on an 8 × 8 grid: each row becomes one byte.</p>
+    <div class="ctrl" style="margin:0 0 12px"><span class="seg" id="enc-mode"><button type="button" data-v="text" class="on">Text</button><button type="button" data-v="pic">Picture</button></span></div>
+    <div id="enc-text"><input class="encin" id="enc-in" type="text" value="Hi Chhotu" maxlength="24" aria-label="Text to encode"><div class="enc-out" id="enc-out"></div></div>
+    <div id="enc-pic" hidden><div class="fig-grid even"><div class="pix" id="pix" aria-label="8 by 8 pixel grid"></div><div class="pixbytes" id="pixbytes"></div></div><div class="ctrl"><button type="button" class="btn" id="pix-clr">Clear</button><button type="button" class="btn" id="pix-inv">Invert (flip every bit)</button></div></div>
+    <p class="read" id="enc-read"></p>
+  </figure>
+  <div class="prose">
+    <p>This is why one machine can do everything. A computer never handles music or faces or rupees. It handles numbers, and we've agreed what the numbers mean. The same byte, <code>01000001</code>, is 65, or the letter <i>A</i>, or a dim pixel, or a quiet moment in a song, depending on which program reads it. Bits don't carry their meaning with them. The program decides.</p>
+    <p>That's also a surprisingly deep point about instructions, which we'll meet in Part Four: the commands a computer obeys are <i>also</i> just numbers, sitting in memory beside the data. But first, we need a faster, smaller switch than a clicking relay.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-transistor" data-ch="The transistor" data-part="2">
+  <div class="prose">
+    <p class="chap-n">Chapter 4</p>
+    <h2>The transistor: a switch with no moving parts</h2>
+    <p class="dropcap">On the afternoon of 23 December 1947, at Bell Telephone Laboratories in Murray Hill, New Jersey, John Bardeen and Walter Brattain showed their bosses a strange little object: a plastic wedge wrapped in gold foil, pressed onto a sliver of germanium crystal. A weak signal went in; a stronger copy came out. No vacuum, no glowing filament, no moving parts. Their group leader, William Shockley, was so annoyed not to have been part of the breakthrough that he went off and designed a better version himself within weeks. All three shared the 1956 Nobel Prize in Physics.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/transistor1.jpg" alt="A replica of the first point-contact transistor: a plastic wedge with gold contacts pressed onto a germanium block" loading="lazy" width="380" height="441"><figcaption><b>The first transistor (replica).</b> A wedge, gold foil and germanium. Today's transistors are thousands of times smaller than a red blood cell.</figcaption></figure>
+    <div class="prose">
+      <p>To see why this mattered, look at what came before. Relays were slow, a few hundred clicks a second at best, and they wore out. In the 1940s engineers swapped them for <b>vacuum tubes</b>: glass bulbs in which a hot filament boils off electrons and a wire mesh can let them through or block them. A tube can switch thousands of times faster than a relay. But tubes are big, hot, power-hungry and they burn out like light bulbs.</p>
+      <p>ENIAC, completed in Philadelphia in 1945, used about 17,500 of them. It weighed some 27 tonnes and filled a room. Tubes failed so often that keeping it running was a daily battle. A computer with a million tubes was unthinkable.</p>
+    </div>
+  </div>
+  <div class="duo">
+    <figure class="zoomable"><img src="img/tube.jpg" alt="A large glass vacuum tube with metal electrodes visible inside" loading="lazy" width="1100" height="1756"><figcaption>A vacuum tube. A hot filament boils off electrons; a grid of wire decides whether they reach the plate. It's a switch, but a fragile, hot one.</figcaption></figure>
+    <figure class="zoomable"><img src="img/bardeen.jpg" alt="Three men in a laboratory: John Bardeen and Walter Brattain stand behind William Shockley seated at a microscope" loading="lazy" width="1100" height="877"><figcaption>Bardeen, Shockley and Brattain at Bell Labs in 1948. (Shockley's seat at the microscope was staged for publicity, to Brattain's lasting irritation.)</figcaption></figure>
+  </div>
+  <div class="prose">
+    <h3>How a transistor switches</h3>
+    <p>The transistor in every modern chip is a slightly later design, the <b>MOSFET</b>, first made at Bell Labs in 1959 by Mohamed Atalla and Dawon Kahng. It's the most manufactured object in human history. Here's how it works, in plain terms.</p>
+    <p>It's built on <b>silicon</b>, the main ingredient of sand. Pure silicon is a poor conductor: its electrons are all locked into bonds. But sprinkle in a few atoms of another element, a process called <i>doping</i>, and you can create regions with spare electrons to carry current (called "n-type") or regions short of electrons ("p-type"). A MOSFET has two n-type islands, the <b>source</b> and the <b>drain</b>, sitting in a p-type sea that blocks current between them. Above the gap, separated by an extremely thin layer of glass (silicon dioxide), sits a third terminal: the <b>gate</b>.</p>
+    <p>Put a positive voltage on the gate and it attracts electrons up to the surface of the silicon just under the glass. Once the voltage passes a threshold, enough electrons gather to form a thin conducting <b>channel</b> joining source to drain. Current flows. Take the voltage away and the channel vanishes. Switch off.</p>
+    <p>So it's a relay with nothing moving: the gate is the coil, the channel is the contact. And because it's just a pattern of atoms in silicon, it can be shrunk almost absurdly. A modern transistor's features are a few dozen atoms across, and it can switch billions of times a second.</p>
+  </div>
+  <figure class="fig wide" id="fig-mos">
+    <figcaption class="fig-head"><span class="fig-n">4</span> Inside a transistor</figcaption>
+    <p class="fig-intro">This is a slice through a MOSFET. Raise the gate voltage with the slider. Watch electrons (yellow) gather under the gate until a channel forms and current flows from source to drain.</p>
+    <canvas id="moscv" class="cv" width="1000" height="400"></canvas>
+    <div class="ctrl"><label for="r-gate">Gate voltage</label><input type="range" id="r-gate" min="0" max="3.3" step="0.05" value="0"><output id="o-gate"></output></div>
+    <p class="read" id="mos-read"></p>
+  </figure>
+  <dl class="terms">
+    <div><dt>Semiconductor</dt><dd>A material like silicon whose ability to conduct can be controlled, by doping it and by applying voltages.</dd></div>
+    <div><dt>MOSFET</dt><dd>Metal–oxide–semiconductor field-effect transistor. The gate's electric field (no current needed) opens or closes a channel.</dd></div>
+    <div><dt>Threshold voltage</dt><dd>The gate voltage at which the channel forms and the switch turns on. Below it: off. Above it: on.</dd></div>
+    <div><dt>CMOS</dt><dd>"Complementary" MOS: pairing n-type transistors (on when the gate is high) with p-type ones (on when it's low). Almost every chip since the 1980s is CMOS, because a pair wastes almost no power when it isn't switching.</dd></div>
+  </dl>
+  <figure class="vid">
+    <div class="vid-in" data-yt="IcrBqCFLHIY"><button type="button" aria-label="Play video: How Does a Transistor Work? by Veritasium"><img src="https://i.ytimg.com/vi/IcrBqCFLHIY/hqdefault.jpg" alt="" loading="lazy"><span class="vt">How Does a Transistor Work?</span></button></div>
+    <figcaption><b>Watch:</b> Veritasium's Derek Muller on the physics of transistors, with lovely animation of doping and channels (about 6 minutes). The video loads from YouTube only when you press play.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>From here on, we can forget the physics. We have a perfect, tiny, fast switch: put a 1 on the gate and current flows; put a 0 and it stops. Everything above this point is just a matter of arranging switches. <span class="note">Chhotu's second part: transistors.</span></p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/board.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two</span><h2>Logic</h2><p>Arrange switches in series and they say AND. In parallel, they say OR. Put enough of those together and the circuit can add, subtract and compare. This is where switches start to "think".</p></div>
+</section>
+
+<section class="sheet" id="ch-gates" data-ch="Boole's algebra and logic gates" data-part="3">
+  <div class="prose">
+    <p class="chap-n">Chapter 5</p>
+    <h2>The algebra of yes and no</h2>
+    <p class="dropcap">In 1854, George Boole, a self-taught son of a shoemaker who had become professor of mathematics at Queen's College in Cork, Ireland, published a book with an enormous ambition: <i>An Investigation of the Laws of Thought</i>. He wanted to turn reasoning into algebra. Instead of numbers, his variables stood for statements that could be true or false. Instead of plus and times, he used AND, OR and NOT. "It's raining AND I have no umbrella" is true only if both parts are.</p>
+    <p>For eighty years it was a curiosity for logicians. Then in 1937, a 21-year-old MIT student named Claude Shannon, who had studied Boole as an undergraduate and spent a summer around telephone switching equipment, noticed something nobody else had: <b>relay circuits obey Boole's algebra exactly.</b> Two switches in a row (series) pass current only if the first AND the second are closed. Two switches side by side (parallel) pass current if the first OR the second is closed. His master's thesis, <i>A Symbolic Analysis of Relay and Switching Circuits</i>, showed you could design switching circuits with algebra on paper. It's often called the most important master's thesis of the century.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/boole.jpg" alt="Engraved portrait of George Boole, a Victorian man with side whiskers" loading="lazy" width="1100" height="1389"><figcaption><b>George Boole</b> 1815–1864 · Turned logic into algebra with just two values, true and false.</figcaption></figure>
+    <div class="prose">
+      <p>A circuit that takes one or more bits in and puts one bit out according to a fixed rule is called a <b>logic gate</b>. There are only a handful worth knowing:</p>
+      <ul class="ticks">
+        <li><b>NOT</b> flips its input. 1 becomes 0, 0 becomes 1.</li>
+        <li><b>AND</b> outputs 1 only if both inputs are 1.</li>
+        <li><b>OR</b> outputs 1 if either input (or both) is 1.</li>
+        <li><b>XOR</b> ("exclusive or") outputs 1 if the inputs are <i>different</i>.</li>
+        <li><b>NAND</b> and <b>NOR</b> are AND and OR with a NOT on the end.</li>
+      </ul>
+      <p>A gate's whole personality fits in a small table listing every possible input and the output it gives. That table is called a <b>truth table</b>.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-gates">
+    <figcaption class="fig-head"><span class="fig-n">5</span> Gate playground</figcaption>
+    <p class="fig-intro">Pick a gate and flip inputs A and B. On the left is the symbol engineers draw; on the right, the same gate built from plain switches and a lamp. The matching row of the truth table lights up.</p>
+    <div class="ctrl" style="margin:0 0 14px"><span class="seg" id="gate-pick"><button type="button" data-v="AND" class="on">AND</button><button type="button" data-v="OR">OR</button><button type="button" data-v="NOT">NOT</button><button type="button" data-v="NAND">NAND</button><button type="button" data-v="NOR">NOR</button><button type="button" data-v="XOR">XOR</button></span></div>
+    <div class="fig-grid">
+      <div><svg id="gatesvg" class="svgfig" viewBox="0 0 640 300" role="img" aria-label="Gate symbol and its switch circuit"></svg>
+      <div class="row" style="margin-top:8px"><button type="button" class="tog stack" id="g-a">0<small>A</small></button><button type="button" class="tog stack" id="g-b">0<small>B</small></button></div></div>
+      <div class="panel"><h4>Truth table</h4><table class="tt" id="gate-tt"></table></div>
+    </div>
+    <p class="read" id="gate-read"></p>
+  </figure>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/shannon.jpg" alt="Black and white portrait of Claude Shannon as a young man in a suit" loading="lazy" width="1100" height="1375"><figcaption><b>Claude Shannon</b> 1916–2001 · Saw that Boole's logic and telephone switches were the same thing. Later founded information theory.</figcaption></figure>
+    <div class="prose">
+      <p>In a modern chip, gates aren't built from relays but from a handful of transistors each. A NOT gate (an "inverter") needs just two: one that connects the output to the power supply when the input is low, and one that connects it to ground when the input is high. A NAND gate needs four.</p>
+      <p>Here's the leap Shannon made possible. Once you can write "the light should be on when A is on AND B is off, OR C is on" as algebra, you can simplify it on paper, then build exactly that circuit. Any rule you can write as a truth table, no matter how complicated, can be built from gates. "Thinking", at this level, is just a very large truth table.</p>
+    </div>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="sTu3LwpF6XI"><button type="button" aria-label="Play video: Making logic gates from transistors by Ben Eater"><img src="https://i.ytimg.com/vi/sTu3LwpF6XI/hqdefault.jpg" alt="" loading="lazy"><span class="vt">Making logic gates from transistors</span></button></div>
+    <figcaption><b>Watch:</b> Ben Eater builds NOT, AND and OR gates from individual transistors on a breadboard, with LEDs showing the output. You'll see Ben again; he is the patron saint of homemade computers.</figcaption>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-nand" data-ch="One gate to build them all">
+  <div class="prose">
+    <p class="chap-n">Chapter 6</p>
+    <h2>One gate to build them all</h2>
+    <p class="dropcap">In 1913 an American logician, Henry Sheffer, published a short paper with a startling result: you don't need AND, OR and NOT. A single operation, "not both", is enough to express every one of them. (The American philosopher Charles Sanders Peirce had noticed the same thing around 1880 but never published it.) In circuits, "not both" is the <b>NAND gate</b>: its output is 1 unless both inputs are 1.</p>
+    <p>This sounds like a party trick. It's actually why a project called <i>From NAND to Tetris</i> exists. In 2005 two computer scientists, Noam Nisan and Shimon Schocken, published a book showing students how to build an entire computer, then an operating system, then a game of Tetris to run on it, starting from nothing but a NAND gate in a simulator. If you've heard the name, now you know what it means: NAND really is enough for everything.</p>
+  </div>
+  <div class="prose">
+    <h3>How</h3>
+    <ul class="ticks">
+      <li><b>NOT from NAND:</b> join both inputs together. If the input is 1, it's "both 1" and NAND says 0. If the input is 0, NAND says 1. A flipper.</li>
+      <li><b>AND from NAND:</b> NAND, then flip the answer with a second NAND used as a NOT.</li>
+      <li><b>OR from NAND:</b> flip each input first, then NAND them. (A OR B is the same as "not (not A and not B)". Logicians call this <i>De Morgan's law</i>.)</li>
+      <li><b>XOR from NAND:</b> four NANDs in a clever diamond.</li>
+    </ul>
+  </div>
+  <figure class="fig wide" id="fig-nand">
+    <figcaption class="fig-head"><span class="fig-n">6</span> Everything from NAND</figcaption>
+    <p class="fig-intro">Every box here is a NAND gate. Pick what to build, flip the inputs, and follow the signals: amber wires carry a 1, grey wires a 0.</p>
+    <div class="ctrl" style="margin:0 0 12px"><span class="seg" id="nand-pick"><button type="button" data-v="NOT" class="on">NOT (1 NAND)</button><button type="button" data-v="AND">AND (2)</button><button type="button" data-v="OR">OR (3)</button><button type="button" data-v="XOR">XOR (4)</button></span></div>
+    <div class="scrollx"><svg id="nandsvg" class="svgfig" viewBox="0 0 960 330" role="img" aria-label="A circuit of NAND gates"></svg></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="tog stack" id="n-a">0<small>A</small></button><button type="button" class="tog stack" id="n-b">0<small>B</small></button></div>
+    <p class="read" id="nand-read"></p>
+  </figure>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/chip7400.jpg" alt="A black 14-pin integrated circuit labelled 9N00/7400" loading="lazy" width="1100" height="573"><figcaption><b>A 7400 chip.</b> Four NAND gates in one black package with 14 legs. Chips like this, sold since the 1960s, are what hobbyists build breadboard computers from.</figcaption></figure>
+    <div class="prose">
+      <p>You can buy NAND gates. The <b>7400</b> is a little black chip with 14 metal legs: two for power and ground, and three for each of the four NAND gates inside (two inputs, one output). It's been in production in one form or another since the 1960s, and it still costs less than a cup of chai. Under a microscope, you can see the gates themselves.</p>
+      <p>In practice, real chips use a mix of gate types because it saves transistors. But the lesson stands: <b>from a single kind of switch arrangement, you can build any logic at all.</b> The question is only how many you need, and how you wire them.</p>
+    </div>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/die7400.jpg" alt="Microscope photo of a 7400 chip's silicon die, showing four identical gate patterns and bond pads around the edge" loading="lazy" width="1100" height="943"><figcaption>Inside a 7400: the silicon die under a microscope. You can make out four repeated patterns, one per NAND gate, and the round bond pads where hair-thin wires connect to the legs. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet" id="ch-adder" data-ch="Teaching sand to add" data-part="4">
+  <div class="prose">
+    <p class="chap-n">Chapter 7</p>
+    <h2>Teaching sand to add</h2>
+    <p class="dropcap">One evening in November 1937, George Stibitz, a mathematician at Bell Labs, took a couple of discarded telephone relays home to New York and sat at his kitchen table. With some wire, two flashlight bulbs, a dry cell and strips of metal cut from a tobacco tin, he built a circuit that added two one-digit binary numbers and showed the answer by lighting the bulbs. His wife called it the "Model K", for kitchen. Bell Labs, after some persuading, let him build a full relay calculator, and in 1940 he demonstrated it by remote control from a conference in New Hampshire, over a telephone line. It was the first time anyone used a computer from a distance.</p>
+    <p>What did Stibitz realise at that table? That adding is just logic.</p>
+  </div>
+  <div class="prose">
+    <h3>Adding two bits</h3>
+    <p>Adding single bits has only four cases. 0 + 0 = 0. 0 + 1 = 1. 1 + 0 = 1. And 1 + 1 = 2, which in binary is <code>10</code>: write down 0, carry 1. So adding two bits gives two outputs, a <b>sum</b> bit and a <b>carry</b> bit. Look at them:</p>
+    <ul class="ticks">
+      <li>The sum is 1 when exactly one input is 1. That's <b>XOR</b>.</li>
+      <li>The carry is 1 when both inputs are 1. That's <b>AND</b>.</li>
+    </ul>
+    <p>One XOR and one AND: that's a circuit that adds, called a <b>half adder</b>. It's "half" because it can't accept a carry coming in from the column to its right. For that you need a <b>full adder</b>, which adds three bits (A, B and the incoming carry) and is built from two half adders and an OR gate.</p>
+  </div>
+  <figure class="fig wide" id="fig-fa">
+    <figcaption class="fig-head"><span class="fig-n">7</span> A full adder</figcaption>
+    <p class="fig-intro">Flip A, B and Carry-in. The circuit adds them: the Sum bit is the answer's ones place, Carry-out is its twos place. Follow the amber wires through the gates.</p>
+    <div class="scrollx"><svg id="fasvg" class="svgfig" viewBox="0 0 960 360" role="img" aria-label="Full adder circuit made of two XOR gates, two AND gates and an OR gate"></svg></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="tog stack" id="fa-a">0<small>A</small></button><button type="button" class="tog stack" id="fa-b">0<small>B</small></button><button type="button" class="tog stack" id="fa-c">0<small>Carry in</small></button></div>
+    <p class="read" id="fa-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>Adding whole numbers</h3>
+    <p>Now do what you did at school. To add two four-digit numbers, add the rightmost column, write the digit, carry into the next column, and repeat. In hardware: line up four full adders, one per bit, and wire each one's carry-out into the next one's carry-in. That's a <b>ripple-carry adder</b>, because the carry ripples from right to left like a falling row of dominoes.</p>
+  </div>
+  <figure class="fig wide" id="fig-ripple">
+    <figcaption class="fig-head"><span class="fig-n">8</span> Four adders in a row</figcaption>
+    <p class="fig-intro">Set two 4-bit numbers by clicking their bits, then press Add and watch the carry ripple through the adders one at a time. Try 7 + 1, then 15 + 1.</p>
+    <canvas id="rpcv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><button type="button" class="btn pri" id="rp-go">Add (slow motion)</button><button type="button" class="btn" id="rp-rand">Random numbers</button></div>
+    <p class="read" id="rp-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Pause on what just happened. You built a machine that <i>adds</i>, from nothing but gates, which are nothing but switches. No part of it knows what a number is. Each gate is following its tiny rule, and the arithmetic appears because of how they're connected. This is the central magic trick of computing, and you've now seen exactly how it's done.</p>
+    <p>The ripple has a cost: the leftmost adder must wait for every carry to its right. In a 64-bit adder that wait adds up, so real processors use cleverer "carry-lookahead" circuits that work out the carries in parallel, using more gates to save time. Trading gates for speed is a theme you'll see again and again.</p>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="QZwneRb-zqA"><button type="button" aria-label="Play video: Exploring How Computers Work by Sebastian Lague"><img src="https://i.ytimg.com/vi/QZwneRb-zqA/hqdefault.jpg" alt="" loading="lazy"><span class="vt">Exploring How Computers Work</span></button></div>
+    <figcaption><b>Watch:</b> Sebastian Lague builds gates and then an adder in his own logic simulator, step by step (about 18 minutes). It's a superb companion to Chapters 5–8.</figcaption>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-alu" data-ch="Negative numbers and the ALU" data-part="5">
+  <div class="prose">
+    <p class="chap-n">Chapter 8</p>
+    <h2>Minus signs, and the calculator at the heart</h2>
+    <p class="dropcap">On 4 June 1996, the first Ariane 5 rocket lifted off from Kourou in French Guiana. Thirty-seven seconds later it veered off course and broke apart. The inquiry found the cause in a piece of navigation software reused from the older Ariane 4. It converted a measurement of the rocket's sideways velocity from a 64-bit number into a 16-bit signed integer. Ariane 5 was faster than Ariane 4, the number was bigger than 16 bits can hold, and the conversion failed. The backup computer, running the same code, failed the same way a moment earlier. The rocket and its four scientific satellites were lost.</p>
+    <p>That was overflow: the lost 1 from Chapter 2. To understand it, and to finish Chhotu's calculator, we need negative numbers.</p>
+  </div>
+  <div class="prose">
+    <h3>The odometer trick</h3>
+    <p>A row of bits has no minus sign. So how does a computer store −3? The almost universal answer is called <b>two's complement</b>, and it's an odometer trick. Imagine a 4-bit counter. Count up from 0000 and you reach 1111 (15); one more and it rolls over to 0000. So going backwards one step from 0000 gives 1111. If we simply <i>agree</i> to read 1111 as −1, 1110 as −2, and so on down to 1000 as −8, then all our ordinary adding circuits keep working. −1 + 1: 1111 + 0001 = (1)0000, and the carry falls off the end, leaving 0. Correct!</p>
+    <p>Under this agreement, any number whose leftmost bit is 1 is negative. And there's a neat way to make the negative of a number: <b>flip every bit, then add 1</b>. That means subtraction needs no new circuit at all. To do 5 − 3, the computer works out 5 + (−3), using NOT gates and the adder it already has.</p>
+  </div>
+  <figure class="fig wide" id="fig-twos">
+    <figcaption class="fig-head"><span class="fig-n">9</span> The number wheel</figcaption>
+    <p class="fig-intro">A 4-bit number lives on a wheel of 16 patterns. Click any pattern, or use the slider, to see what it means unsigned (0 to 15) and signed (−8 to 7). Then press "Add 1" repeatedly and watch what happens at the top and bottom of the wheel.</p>
+    <canvas id="twcv" class="cv" width="1000" height="430"></canvas>
+    <div class="ctrl"><label for="r-tw">Pattern</label><input type="range" id="r-tw" min="0" max="15" step="1" value="5"><output id="o-tw"></output><button type="button" class="btn pri" id="tw-inc">Add 1</button><button type="button" class="btn" id="tw-neg">Negate (flip + 1)</button></div>
+    <p class="read" id="tw-read"></p>
+  </figure>
+  <div class="prose">
+    <p>The danger zone is the jump between 0111 (+7) and 1000 (−8). Add 1 to the biggest positive number and you get the most negative one. That's what happened to Ariane's 16-bit number, whose biggest value is 32,767. Processors raise a warning, the <b>overflow flag</b>, when this happens, but software has to check it.</p>
+    <h3>The ALU: one box, many sums</h3>
+    <p>Now put it all together into one block, the <b>arithmetic logic unit</b>, or ALU. Feed it two 8-bit numbers, A and B. Inside, several circuits work on them at the same time: an adder, a subtractor (adder plus NOTs), and banks of AND, OR and XOR gates that combine the numbers bit by bit. All of them compute their answer, every time. A few control wires, called the <b>operation code</b>, choose which answer reaches the output. The chooser is a circuit called a <b>multiplexer</b>, which is just more gates: a row of AND gates, only one of which is "enabled" by the control wires.</p>
+    <p>The ALU also reports facts about its result on a few extra wires called <b>flags</b>: was the result zero? Did it carry out of the top bit? Is it negative? These flags will turn out to be how a computer makes decisions.</p>
+  </div>
+  <figure class="fig wide" id="fig-alu">
+    <figcaption class="fig-head"><span class="fig-n">10</span> Chhotu's ALU</figcaption>
+    <p class="fig-intro">Choose two numbers and an operation. Every circuit in the ALU computes its answer at once; the selector lets just one through. Watch the flags: Zero (Z) and Carry (C) are what let a program make choices later.</p>
+    <canvas id="alucv" class="cv" width="1000" height="380"></canvas>
+    <div class="ctrl"><label for="alu-a">A</label><input type="range" id="alu-a" min="0" max="255" value="200"><output id="o-alu-a"></output><label for="alu-b">B</label><input type="range" id="alu-b" min="0" max="255" value="100"><output id="o-alu-b"></output></div>
+    <div class="ctrl"><span class="lbl">Operation code</span><span class="seg" id="alu-op"><button type="button" data-v="ADD" class="on">ADD</button><button type="button" data-v="SUB">SUB</button><button type="button" data-v="AND">AND</button><button type="button" data-v="OR">OR</button><button type="button" data-v="XOR">XOR</button></span></div>
+    <p class="read" id="alu-read"></p>
+  </figure>
+  <div class="prose">
+    <p>And multiplication? Chhotu's ALU can't multiply; many early processors couldn't either. They multiplied by repeated addition and shifting, in software, exactly the way you do long multiplication. In Chapter 13, you'll run a program that does just that. Modern chips have dedicated multiplier circuits, and even circuits for decimals ("floating point"), but they're all built from the same adders and gates.</p>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="1I5ZMmrOfnA"><button type="button" aria-label="Play video: How Computers Calculate - the ALU, Crash Course Computer Science"><img src="https://i.ytimg.com/vi/1I5ZMmrOfnA/hqdefault.jpg" alt="" loading="lazy"><span class="vt">How Computers Calculate: the ALU</span></button></div>
+    <figcaption><b>Watch:</b> Carrie Anne Philbin's Crash Course Computer Science episode on the ALU, a brisk 11-minute recap of this chapter. The whole 40-episode series is worth your time.</figcaption>
+  </figure>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/core.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three</span><h2>Memory and Time</h2><p>Everything so far forgets its answer the instant the inputs change. To compute anything interesting, the machine has to remember, and it needs a heartbeat to tell it when.</p></div>
+</section>
+
+<section class="sheet" id="ch-latch" data-ch="A circuit that remembers" data-part="6">
+  <div class="prose">
+    <p class="chap-n">Chapter 9</p>
+    <h2>A circuit that remembers</h2>
+    <p class="dropcap">On 21 June 1918, while the First World War was still raging, two British physicists, William Eccles and Frank Jordan, filed a patent with the dull title "Improvements in ionic relays". It described a circuit of two vacuum tubes, each one's output wired back into the other's input. Give it a nudge one way and it flips into one state and <i>stays there</i>. Nudge it the other way and it flips and stays. They called it a trigger relay. We call it a <b>flip-flop</b>, and it's the ancestor of every bit of fast memory in your computer. Britain's wartime Colossus codebreaking machines used thousands of them.</p>
+  </div>
+  <div class="prose">
+    <p>The gates in Part Two are forgetful. An adder's output depends only on its inputs <i>right now</i>; change an input and the old answer is gone. To remember, a circuit must feed its output back into itself, so that it keeps itself in whatever state it's in.</p>
+    <p>Here's the simplest version. Take two NOR gates. Wire the output of each to one input of the other. The two spare inputs are called <b>Set</b> and <b>Reset</b>. Press Set briefly and the loop flips so that the output Q is 1. Let go of Set and, because of the feedback, Q stays 1. Press Reset and it flips to 0, and stays 0. That's an <b>SR latch</b>: two gates holding one bit of memory between them, like two people each holding the other up.</p>
+  </div>
+  <figure class="fig wide" id="fig-latch">
+    <figcaption class="fig-head"><span class="fig-n">11</span> Two gates hold a bit</figcaption>
+    <p class="fig-intro">Press and release Set, then Reset. The output Q keeps its value after you let go: the loop is holding it. Watch the crossed wires: each gate's output keeps the other gate in its state.</p>
+    <div class="scrollx"><svg id="latchsvg" class="svgfig" viewBox="0 0 960 340" role="img" aria-label="SR latch made of two cross-coupled NOR gates"></svg></div>
+    <div class="ctrl"><button type="button" class="btn pri" id="l-set">Press Set</button><button type="button" class="btn" id="l-reset">Press Reset</button><span class="lbl">Hold it, then let go</span></div>
+    <p class="read" id="latch-read"></p>
+  </figure>
+  <div class="prose">
+    <p>An SR latch is a bit awkward to use: it has a forbidden case (pressing both at once) and it reacts the instant anything changes. So engineers add a couple of gates in front to make a <b>D latch</b> ("D" for data): one data input, and an <b>enable</b> input that says "copy the data now". While enable is off, the latch ignores the data and holds its bit. Put eight D latches side by side, share one enable wire, and you have a <b>register</b>: a place to hold one byte. Chhotu has a few: register A, register B, and some others we'll meet.</p>
+    <p>The kind of memory made this way, from gates in a loop, is called <b>static RAM</b> (SRAM). A modern SRAM cell uses six transistors per bit. It's very fast, and it's what your processor's caches are made of. It's also big and expensive per bit, which is why your laptop's main memory is made differently, as we'll see in Chapter 11.</p>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="I0-izyq6q5s"><button type="button" aria-label="Play video: How Do Computers Remember? by Sebastian Lague"><img src="https://i.ytimg.com/vi/I0-izyq6q5s/hqdefault.jpg" alt="" loading="lazy"><span class="vt">How Do Computers Remember?</span></button></div>
+    <figcaption><b>Watch:</b> Sebastian Lague's second episode builds latches, flip-flops and a register in his simulator. Watch it right after playing with the figure above.</figcaption>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-clock" data-ch="The heartbeat" data-part="7">
+  <div class="prose">
+    <p class="chap-n">Chapter 10</p>
+    <h2>The heartbeat</h2>
+    <p class="dropcap">Grace Hopper, a US Navy officer and one of the great early programmers, used to hand out pieces of wire about 30 centimetres long. Admirals and generals kept asking her why satellite messages took so long, and what a "nanosecond" was. Her answer was the wire: a nanosecond, a billionth of a second, is the time it takes electricity (at best, the speed of light) to travel that far. She'd tell them that's why computers have to be small. Later she brought along little packets of pepper grains and called them picoseconds.</p>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="9eyFDBPk4Yw"><button type="button" aria-label="Play video: Admiral Grace Hopper Explains the Nanosecond"><img src="https://i.ytimg.com/vi/9eyFDBPk4Yw/hqdefault.jpg" alt="" loading="lazy"><span class="vt">Grace Hopper explains the nanosecond</span></button></div>
+    <figcaption><b>Watch:</b> Hopper with her famous nanosecond wire (under 2 minutes). Every signal in a computer takes time to travel and to pass through each gate. That delay is why a computer needs a clock.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Signals aren't instant. Each gate takes a tiny time to respond, and a signal passing through a chain of gates, like the carry in our ripple adder, takes longer than one passing through a single gate. For a moment after the inputs change, an adder's output is garbage: some bits have updated and some haven't. If a register grabbed the result during that moment, it would store nonsense.</p>
+    <p>The solution is a <b>clock</b>: a single wire that flips between 0 and 1 at a steady rate, connected to every register in the machine. The registers only grab their new value at one precise instant, the moment the clock goes from 0 to 1 (the "rising edge"). Between ticks, the gates have time to settle. At the tick, every register snapshots its input simultaneously. Then the gates work on those new values until the next tick.</p>
+    <p>A register that only changes on the clock's edge is built from a <b>flip-flop</b> (two latches back to back, so it can't change twice in one tick). It's like a photographer taking one picture per second of a busy street: whatever's happening between clicks doesn't matter, only what's in front of the lens at the click.</p>
+  </div>
+  <figure class="fig wide" id="fig-clock">
+    <figcaption class="fig-head"><span class="fig-n">12</span> Snapshots on the tick</figcaption>
+    <p class="fig-intro">The top row is the clock. The middle row is the data wire D; click any slot to flip it. The bottom row, Q, is the flip-flop's output: it copies D only at each rising edge (the dashed lines) and ignores every wiggle in between.</p>
+    <canvas id="clkcv" class="cv" width="1000" height="320"></canvas>
+    <div class="ctrl"><button type="button" class="btn pri" id="clk-play">Play</button><button type="button" class="btn" id="clk-rand">Scribble on D</button></div>
+    <p class="read" id="clk-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Where does the tick come from? Usually from a tiny sliver of <b>quartz crystal</b>, which vibrates at a precise frequency when a voltage is applied (the same trick that keeps a quartz watch accurate). A circuit multiplies that frequency up. When a laptop's processor is described as "3.5 GHz", it means the clock ticks 3.5 billion times a second. In one tick, Grace Hopper's signal travels about 8.5 centimetres.</p>
+    <p>Chhotu's clock will be far slower. On a breadboard you'd use a little timer chip ticking a few times a second, so you can watch every step on LEDs, or a push button so you can tick it by hand. <span class="note">Chhotu now has a clock and two registers, A and B.</span></p>
+  </div>
+  <dl class="terms">
+    <div><dt>Clock</dt><dd>A wire that alternates 0, 1, 0, 1 at a fixed rate and tells every register when to update.</dd></div>
+    <div><dt>Hertz</dt><dd>Ticks per second. 1 GHz (gigahertz) is a billion ticks per second.</dd></div>
+    <div><dt>Flip-flop</dt><dd>A one-bit memory that changes only at the clock's edge. Eight make a register.</dd></div>
+    <div><dt>Propagation delay</dt><dd>How long a signal takes to get through a gate. The clock can't tick faster than the slowest path can settle.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="ch-ram" data-ch="A wall of mailboxes" data-part="8">
+  <div class="prose">
+    <p class="chap-n">Chapter 11</p>
+    <h2>A wall of mailboxes</h2>
+    <p class="dropcap">In the 1960s, at a Raytheon factory in Massachusetts, rows of women sat at looms threading copper wire through thousands of tiny iron rings. They were weaving the programs for the Apollo spacecraft's guidance computer. A wire that passed <i>through</i> a ring was a 1; a wire that went <i>around</i> it was a 0. The software that landed people on the Moon in 1969 was literally woven by hand, into a form called core rope memory, and once woven, it could never be changed.</p>
+    <p>That was memory you could only read. Computers also need memory they can write to, lots of it, and fast. This chapter is about how you find one byte among billions.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/core2.jpg" alt="Close-up of magnetic core memory: tiny ferrite rings threaded on a grid of fine copper wires" loading="lazy" width="1100" height="733"><figcaption>Magnetic-core memory, the main memory of most computers from the mid-1950s to the 1970s. Each little ferrite ring stores one bit as the direction of its magnetism, and keeps it even with the power off. India's first computer, TIFRAC, used core memory too. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <h3>Addresses</h3>
+    <p>Picture a post office wall of numbered mailboxes. Each box holds one byte. Each has a number, its <b>address</b>. To read, you call out an address and the box's contents come out. To write, you call out an address and hand over a new byte to put in. That's <b>RAM</b>, random-access memory: "random" because you can reach any box directly, in the same time, without going through the others.</p>
+    <p>The address is itself a binary number on a set of wires. Chhotu has 16 mailboxes, so it needs 4 address wires (2<sup>4</sup> = 16). A laptop with 16 GB of memory needs 34 address bits.</p>
+    <p>How does the address pick out one box? With a circuit called a <b>decoder</b>: one AND gate per box. Box 5 (<code>0101</code>) gets an AND gate wired to "NOT bit 3, bit 2, NOT bit 1, bit 0". Only when exactly that pattern arrives do all four inputs line up, and only that gate outputs a 1, enabling just that row of latches. Every other box stays quiet. That's all "finding" memory is: one gate per address, each listening for its own number.</p>
+  </div>
+  <figure class="fig wide" id="fig-ram">
+    <figcaption class="fig-head"><span class="fig-n">13</span> Chhotu's 16 bytes of RAM</figcaption>
+    <p class="fig-intro">Set the four address bits: the decoder lights up exactly one row. Set eight data bits and press Write to store them there, or Read to bring out what's stored. (Chhotu's whole memory is just this: 16 rows of 8 latches.)</p>
+    <canvas id="ramcv" class="cv" width="1000" height="440"></canvas>
+    <div class="fig-grid even" style="margin-top:12px">
+      <div><span class="lbl">Address</span><div class="row" id="ram-addr" style="margin-top:6px"></div></div>
+      <div><span class="lbl">Data in</span><div class="row" id="ram-data" style="margin-top:6px"></div></div>
+    </div>
+    <div class="ctrl"><button type="button" class="btn pri" id="ram-w">Write</button><button type="button" class="btn" id="ram-r">Read</button></div>
+    <p class="read" id="ram-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>The memory in your laptop</h3>
+    <p>Building every bit from six transistors would make memory huge and expensive. In 1966 Robert Dennard at IBM came up with a cheaper design: store each bit as a tiny electric charge in a <b>capacitor</b> (a microscopic bucket of electrons), with a single transistor as the tap that fills or reads it. One transistor, one capacitor, one bit. That's <b>DRAM</b>, dynamic RAM, and it's what the "RAM" sticks in your computer are made of. Intel's first DRAM chip, the 1103, went on sale in 1970 and soon pushed core memory aside.</p>
+    <p>The catch is in the word "dynamic". The buckets leak. Within a few hundredths of a second the charge would drain away and the bits would be lost, so the memory chip constantly reads every row and writes it back, refreshing all of it many times a second. That's also why RAM forgets everything when the power goes off.</p>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/dram.jpg" alt="A row of black Motorola memory chips on a circuit board" loading="lazy" width="1100" height="825"><figcaption>An array of 16-kilobit DRAM chips from around 1981. Each chip held 16,384 bits, about 2 kilobytes. A single modern memory chip holds well over a million times as much. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms">
+    <div><dt>RAM</dt><dd>Random-access memory: any address can be read or written directly. Usually forgets everything without power.</dd></div>
+    <div><dt>ROM</dt><dd>Read-only memory, fixed at manufacture (like Apollo's core rope). Today's flash memory is a rewritable cousin that keeps data without power.</dd></div>
+    <div><dt>Decoder</dt><dd>A circuit that turns a binary address into one active wire out of many.</dd></div>
+    <div><dt>SRAM vs DRAM</dt><dd>SRAM: six transistors, very fast, used for caches. DRAM: one transistor and a capacitor, dense and cheap, needs refreshing, used for main memory.</dd></div>
+  </dl>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/baby.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four</span><h2>The Machine</h2><p>We have a calculator, memory and a clock. One last idea turns them into a computer: put the instructions in the memory too, and build a circuit that reads them and obeys.</p></div>
+</section>
+
+<section class="sheet" id="ch-stored" data-ch="The stored program" data-part="9">
+  <div class="prose">
+    <p class="chap-n">Chapter 12</p>
+    <h2>The stored program</h2>
+    <p class="dropcap">ENIAC could do 5,000 additions a second, a miracle in 1945. But to give it a new problem, its operators had to rewire it by hand, plugging hundreds of cables into panels and setting thousands of switches. The six women who became its first programmers, Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas and Ruth Lichterman, worked out programs from the wiring diagrams themselves, because no manual existed yet. A new program could take days or weeks to set up, then ran in seconds.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/eniac.jpg" alt="ENIAC filling a room: rows of panels covered in cables and switches, with two operators at work" loading="lazy" width="1100" height="840"><figcaption>ENIAC in Philadelphia, with Glen Beck (background) and Betty Snyder (foreground) at work. Every one of those cables was part of "the program". <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="story-card">
+    <figure class="zoomable"><img src="img/babbage.jpg" alt="Charles Babbage's Difference Engine No. 2 as built by the Science Museum: a large frame of brass columns of gears" loading="lazy" width="1100" height="796"><figcaption>Babbage's Difference Engine No. 2, finally built to his drawings by London's Science Museum in 1991. It works.</figcaption></figure>
+    <div class="sc-in">
+      <span class="sc-k">The computer that came a century early</span>
+      <h3>Babbage's engine, Lovelace's program</h3>
+      <p>In the 1830s the English mathematician Charles Babbage designed the Analytical Engine: a steam-driven machine of brass gears with a "store" for numbers (memory) and a "mill" to do arithmetic (a processor), fed instructions on punched cards borrowed from Jacquard's weaving looms. It was never finished.</p>
+      <p>In 1843 Ada Lovelace published long notes on it, including a step-by-step method for the engine to calculate Bernoulli numbers, often called the first published computer program. She also saw further than Babbage: such a machine could work on any symbols, not just numbers, and might one day compose music. But its program lived on cards, outside the store.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The fix came out of conversations among ENIAC's designers, J. Presper Eckert and John Mauchly, and the mathematician John von Neumann. In June 1945 von Neumann wrote it up in a report on their next machine, the <i>First Draft of a Report on the EDVAC</i>. The draft circulated with only his name on it, which caused a lasting bitterness about credit. The idea in it was simple and enormous:</p>
+  </div>
+  <div class="formula"><div class="f-big">Store the instructions in the same memory as the data, as numbers.</div><div class="f-sm">Then changing the program means changing some bytes, not rewiring a room. And a program can even read, write and create other programs.</div></div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/vonneumann.jpg" alt="Identity badge photograph of John von Neumann in a suit" loading="lazy" width="1100" height="1458"><figcaption><b>John von Neumann</b> 1903–1957 · His Los Alamos ID badge photo. The "von Neumann architecture" still describes nearly every computer.</figcaption></figure>
+    <div class="prose">
+      <p>Alan Turing had imagined something like this in 1936, in a paper about the limits of mathematics: a "universal machine" that could imitate any other machine if you fed it a description of that machine. The stored-program computer is that idea made of metal. It's why your phone can be a camera, a map and a piano. It's the same hardware; only the numbers in memory change.</p>
+      <p>The first machine to actually run a program from its own electronic memory was the Manchester "Baby", built by Frederic Williams, Tom Kilburn and Geoff Tootill. On 21 June 1948 it ran a 17-instruction program, written by Kilburn, to find the largest factor of a number. Its memory held just 32 words, stored as dots of charge on the face of a cathode-ray tube.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>The loop that runs the world</h3>
+    <p>If instructions are numbers in memory, the processor needs a way to work through them. It does it with one more register, the <b>program counter</b> (PC), which holds the address of the next instruction. Then it repeats, forever, a three-step loop:</p>
+  </div>
+  <ol class="order">
+    <li><b>Fetch.</b> Send the program counter's address to memory; bring back the byte stored there and put it in the <b>instruction register</b>. Add 1 to the program counter.</li>
+    <li><b>Decode.</b> Look at the instruction's bits. The top four bits say what to do (the <b>opcode</b>: load, add, jump…); the bottom four say where (an address, the <b>operand</b>).</li>
+    <li><b>Execute.</b> Do it: switch on exactly the right control wires so data flows between memory, registers and the ALU. Then go back to step 1.</li>
+  </ol>
+  <div class="prose">
+    <p>All the parts talk over a shared set of eight wires called the <b>bus</b>. It's like a single road through a village: every part can drive a value onto it or read a value off it, but only one may drive at a time, or the signals clash. The <b>control unit</b> is the traffic police. Each clock tick, it switches on a few control lines: "program counter, put your value on the bus; memory address register, take it". Every instruction is a short sequence of these tiny steps, called <b>micro-steps</b>.</p>
+  </div>
+  <figure class="fig wide" id="fig-fetch">
+    <figcaption class="fig-head"><span class="fig-n">14</span> One instruction, tick by tick</figcaption>
+    <p class="fig-intro">This is Chhotu's whole layout. Pick an instruction and press Next tick. The bus lights up with the value moving, and the control lines that are switched on are named. Every instruction starts with the same two fetch ticks.</p>
+    <div class="ctrl" style="margin:0 0 12px"><span class="seg" id="fe-ins"><button type="button" data-v="LDA" class="on">LDA 14 (load)</button><button type="button" data-v="ADD">ADD 15</button><button type="button" data-v="OUT">OUT</button><button type="button" data-v="JMP">JMP 3</button></span></div>
+    <div class="scrollx"><svg id="fetchsvg" class="svgfig" viewBox="0 0 1000 560" role="img" aria-label="Chhotu's block diagram with the bus in the middle"></svg></div>
+    <div class="steps"><button type="button" class="btn pri" id="fe-step">Next tick</button><button type="button" class="btn" id="fe-reset">Start again</button><span class="dots" id="fe-dots"></span></div>
+    <p class="read" id="fe-cap"></p>
+  </figure>
+  <div class="prose">
+    <p>That is the beating heart of every computer: <b>fetch, decode, execute, repeat.</b> A modern processor does it billions of times a second, with tricks to overlap the steps (Chapter 16). But the loop is exactly this one.</p>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/baby.jpg" alt="The Manchester Baby replica: tall grey racks of electronics with a cathode-ray tube display" loading="lazy" width="1800" height="1189"><figcaption>The working replica of the Manchester Baby at the Science and Industry Museum in Manchester. Its memory, a few cathode-ray tubes, held 32 words. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-chhotu" data-ch="Meet Chhotu" data-part="10">
+  <div class="prose">
+    <p class="chap-n">Chapter 13</p>
+    <h2>Meet Chhotu: a whole computer you can run</h2>
+    <p class="dropcap">In the mid-2010s an American engineer named Ben Eater started posting videos of himself building a computer on a row of white plastic breadboards, the kind with holes you push wires into. No microprocessor, no shortcuts: just simple logic chips, LEDs and hundreds of hand-cut wires. Episode by episode he built a clock, registers, an ALU, RAM, a program counter and a control unit, then programmed it with tiny switches. Millions of people watched. Thousands built their own. The design is based on SAP-1 ("simple as possible"), a teaching computer from Albert Malvino's textbook <i>Digital Computer Electronics</i>.</p>
+    <p>Chhotu is the same kind of machine, and now you've met every part of it. Time to switch it on.</p>
+  </div>
+  <figure class="vid">
+    <div class="vid-in" data-yt="HyznrdDSSGM"><button type="button" aria-label="Play video: 8-bit computer update by Ben Eater"><img src="https://i.ytimg.com/vi/HyznrdDSSGM/hqdefault.jpg" alt="" loading="lazy"><span class="vt">Ben Eater's 8-bit breadboard computer</span></button></div>
+    <figcaption><b>Watch:</b> Ben Eater's tour of his finished 8-bit computer, which works almost exactly like Chhotu (about 7 minutes). It's the first video of the full build series, which runs to about 44 episodes.</figcaption>
+  </figure>
+  <div class="prose">
+    <h3>Chhotu's instruction set</h3>
+    <p>Each instruction is one byte. The top four bits are the opcode, so there's room for 16 kinds of instruction; Chhotu uses eleven. The bottom four bits are an address in memory (0 to 15) or, for LDI, a small number. This list, the complete vocabulary the hardware understands, is called the <b>instruction set</b>. Every processor has one; your laptop's has well over a thousand.</p>
+  </div>
+  <div class="fig" style="max-width:860px">
+    <table class="isa">
+      <thead><tr><th>Opcode</th><th>Instruction</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>0000</td><td>NOP</td><td>Do nothing.</td></tr>
+        <tr><td>0001</td><td>LDA addr</td><td>Load register A with the byte at address <i>addr</i>.</td></tr>
+        <tr><td>0010</td><td>ADD addr</td><td>Put the byte at <i>addr</i> into B, then A = A + B. Sets the Carry and Zero flags.</td></tr>
+        <tr><td>0011</td><td>SUB addr</td><td>Put the byte at <i>addr</i> into B, then A = A − B. Sets the flags.</td></tr>
+        <tr><td>0100</td><td>STA addr</td><td>Store A into memory at <i>addr</i>.</td></tr>
+        <tr><td>0101</td><td>LDI n</td><td>Load the number <i>n</i> (0–15) straight into A.</td></tr>
+        <tr><td>0110</td><td>JMP addr</td><td>Jump: set the program counter to <i>addr</i>, so the next instruction comes from there.</td></tr>
+        <tr><td>0111</td><td>JC addr</td><td>Jump only if the last ADD or SUB carried (Carry flag is 1).</td></tr>
+        <tr><td>1000</td><td>JZ addr</td><td>Jump only if the last result was zero (Zero flag is 1).</td></tr>
+        <tr><td>1110</td><td>OUT</td><td>Copy A to the output display.</td></tr>
+        <tr><td>1111</td><td>HLT</td><td>Halt: stop the clock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Look at the two conditional jumps, JC and JZ. They're the most important instructions in the list, because they let the machine <b>make decisions</b>: do this, or that, depending on a result. With them you can build loops ("keep going until the counter hits zero") and choices ("if the total overflowed, start again"). Every <code>if</code> and every loop in every app you've used comes down to a conditional jump on a flag. In fact, a machine with this little vocabulary, given enough memory and time, can compute anything any computer can compute. That's Turing's universality again.</p>
+  </div>
+  <figure class="fig wide" id="fig-chhotu">
+    <figcaption class="fig-head"><span class="fig-n">15</span> Chhotu, switched on</figcaption>
+    <p class="fig-intro">Pick a program and press Step to run one instruction at a time, or Run to let the clock go. The amber box is the program counter. You can edit any memory cell: type an instruction (like <code>LDA 14</code>) or a plain number. Try changing the 5 at address 15 in "Multiply" to another number.</p>
+    <div class="ctrl" style="margin:0 0 14px"><span class="seg" id="ch-prog"><button type="button" data-v="add" class="on">Add two numbers</button><button type="button" data-v="count">Count by 3</button><button type="button" data-v="mul">Multiply 3 × 5</button><button type="button" data-v="fib">Fibonacci</button></span></div>
+    <div class="fig-grid">
+      <div class="panel"><h4>Memory · 16 bytes</h4><div class="mem" id="ch-mem"></div></div>
+      <div>
+        <div class="seven" id="ch-out" aria-live="polite">0</div>
+        <div class="outlog" id="ch-log"></div>
+        <div class="regs" id="ch-regs" style="margin-top:12px"></div>
+        <div class="ctrl"><button type="button" class="btn pri" id="ch-step">Step</button><button type="button" class="btn" id="ch-run">Run</button><button type="button" class="btn" id="ch-reset">Reset</button></div>
+        <div class="ctrl"><label for="ch-speed">Clock</label><input type="range" id="ch-speed" min="1" max="30" value="6"><output id="o-ch-speed"></output></div>
+      </div>
+    </div>
+    <p class="read" id="ch-read"></p>
+  </figure>
+  <div class="prose">
+    <p>Take a moment with the Multiply program, because it's a perfect miniature of all software. Chhotu has no multiply circuit. So the program adds 3 to a running total, subtracts 1 from a counter, checks with JZ whether the counter has reached zero, and if not, jumps back and goes round again. Five trips round the loop later, 15 appears on the display. Every grand thing computers do, from rendering a film to training an AI model, is built out of loops of tiny steps like these, run unimaginably fast.</p>
+    <p>And look at the memory: instructions and numbers sit side by side, and Chhotu can't tell them apart. If the program counter wandered into the data at address 14, Chhotu would cheerfully try to execute it. That's the stored-program idea in its full, slightly alarming glory. (It's also, in modern machines, the root of a whole family of security bugs, where attackers trick a computer into running data they supplied.)</p>
+  </div>
+  <aside class="callout"><b>You now know how a CPU works.</b> A program counter points at memory. An instruction is fetched into the instruction register. The control unit decodes its opcode and, tick by tick, switches on control lines that move bytes over the bus between memory, registers and the ALU. Flags from the ALU let conditional jumps change the program counter. Repeat. That is the whole story; the rest is speed.</aside>
+</section>
+
+<section class="sheet" id="ch-software" data-ch="From words to wires" data-part="11">
+  <div class="prose">
+    <p class="chap-n">Chapter 14</p>
+    <h2>From words to wires: how software runs</h2>
+    <p class="dropcap">On 9 September 1947, operators of the Harvard Mark II, a relay computer, traced a fault to Relay 70 on Panel F. Wedged in its contacts was a moth. They removed it with tweezers and taped it into the logbook with a note: "First actual case of bug being found." Engineers had called glitches "bugs" since Edison's day; the joke was that this time it was a real one. Grace Hopper, who was on the team, loved telling the story, and the logbook page now belongs to the Smithsonian.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/bug.jpg" alt="A logbook page from 1947 with a moth taped to it and handwritten notes" loading="lazy" width="1100" height="870"><figcaption>The Harvard Mark II logbook, 9 September 1947, with its moth. Programming then meant thinking at the level of relays and numbers. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>Programming Chhotu by typing <code>0001 1110</code> into memory would get old fast. So almost immediately, people started building ladders of translation, each rung letting humans write something a little more human.</p>
+    <h3>Machine code and assembly</h3>
+    <p>The numbers the processor actually executes are called <b>machine code</b>. The first rung up is <b>assembly language</b>: the same instructions written as short words, <code>LDA 14</code> instead of <code>00011110</code>. A simple program called an <b>assembler</b> translates the words into the numbers, one for one. You've been reading Chhotu's assembly all along.</p>
+    <h3>Compilers</h3>
+    <p>The big leap came from Grace Hopper. In 1952, working on the UNIVAC, she built the A-0 system, an early <b>compiler</b>: a program that takes something closer to human language and writes the machine code for you. Colleagues told her computers could only do arithmetic, not write programs. She kept going, and her work led to COBOL in 1959, a language for business that, remarkably, still runs a lot of the world's banking. Today, when someone writes <code>total = price + tax</code> in Python or C, a compiler or interpreter turns that line into a few machine instructions much like Chhotu's: load, add, store.</p>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/hopper.jpg" alt="Official portrait of Grace Hopper in US Navy dress uniform in front of an American flag" loading="lazy" width="1100" height="1375"><figcaption><b>Grace Hopper</b> 1906–1992 · Mathematician, Navy rear admiral, compiler pioneer. Believed computers should speak our language, not the other way round.</figcaption></figure>
+    <div class="prose">
+      <p>Here's what's worth really understanding. When you write code, nothing in the computer "reads" it the way you do. The compiler is just another program, made of instructions, that reads bytes (your text, encoded as in Chapter 3) and writes other bytes (machine code). The processor then fetches and executes those bytes, which flips control lines, which moves charges through transistors.</p>
+      <p>There are no gaps in the chain. Every layer is a translation into the layer below, all the way down to electrons. That's why a programmer can write one line and have it mean something to sand.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-layers">
+    <figcaption class="fig-head"><span class="fig-n">16</span> One line, all the way down</figcaption>
+    <p class="fig-intro">Follow a single line of code, <code>total = price + tax</code>, from the language you'd write it in down to transistors. Click each layer.</p>
+    <div class="layers"><div class="lst" id="ly-list"></div><div class="lv" id="ly-view"></div></div>
+  </figure>
+  <div class="prose">
+    <p>Each layer hides the one below, which is called <b>abstraction</b>, and it's the reason any of this is manageable. A web developer doesn't think about gates. A chip designer doesn't think about web pages. Each can trust the layer beneath to do its job. But now you know that every layer exists, and what it's made of.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/dieshot.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five</span><h2>The Real World</h2><p>Chhotu has every idea in it. Your phone has the same ideas, plus seventy years of making them smaller, faster and cleverer. Then: how to build one yourself.</p></div>
+</section>
+
+<section class="sheet" id="ch-chips" data-ch="From rooms to chips">
+  <div class="prose">
+    <p class="chap-n">Chapter 15</p>
+    <h2>From rooms to fingernails</h2>
+    <p class="dropcap">On 12 September 1958, at Texas Instruments in Dallas, a newly hired engineer named Jack Kilby showed his managers a sliver of germanium about the size of a paperclip, with a few components carved into it and joined by tiny gold wires. It was the first <b>integrated circuit</b>: several parts made together from one piece of semiconductor, instead of built separately and soldered. A few months later, Robert Noyce at Fairchild Semiconductor in California worked out how to make the connections flat, printed onto silicon, so that whole circuits could be manufactured in one go. Kilby got a Nobel Prize for it in 2000; Noyce had died in 1990.</p>
+  </div>
+  <div class="prose">
+    <p>Before the integrated circuit, every transistor was a separate little part with three legs, soldered into place by hand or machine. A computer with a hundred thousand of them was a cabinet of circuit boards and miles of wire. Once circuits could be <i>printed</i>, the number of transistors on a chip could grow without anyone soldering anything.</p>
+    <h3>How a chip is made, in one paragraph</h3>
+    <p>Start with sand, purify it into silicon, melt it and slowly pull a single giant crystal, an <b>ingot</b>, out of the melt. Slice the ingot into thin, mirror-polished discs called <b>wafers</b>. Coat a wafer with a light-sensitive film and shine light through a stencil (a "mask") of one layer of the circuit, the way you'd expose a photograph. Wash away the exposed parts, etch or dope the silicon where it's bare, and repeat for dozens of layers: transistors at the bottom, then many layers of copper wiring above. Finally, cut the wafer into hundreds of identical chips. Each step happens in a cleanroom far cleaner than a hospital operating theatre, because one speck of dust can ruin a chip.</p>
+  </div>
+  <div class="duo">
+    <figure class="zoomable"><img src="img/ingot.jpg" alt="A tall cylindrical silicon ingot on display, next to small pieces of raw silicon" loading="lazy" width="1100" height="1483"><figcaption>A single-crystal silicon ingot. It's sliced into wafers less than a millimetre thick.</figcaption></figure>
+    <figure class="zoomable"><img src="img/die4004.jpg" alt="A large drawing of the Intel 4004 chip layout, showing its circuit patterns" loading="lazy" width="1100" height="819"><figcaption>The layout of the Intel 4004 from 1971, the first commercial microprocessor: a whole CPU, 2,300 transistors, on one chip.</figcaption></figure>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/noyce.jpg" alt="Gordon Moore and Robert Noyce standing together in suits" loading="lazy" width="1100" height="1083"><figcaption><b>Gordon Moore and Robert Noyce</b> · Founded Intel in 1968. Noyce co-invented the integrated circuit; Moore made the most famous prediction in technology.</figcaption></figure>
+    <div class="prose">
+      <figure class="photo zoomable" style="margin:0 0 1.2em"><img src="img/chip4004.jpg" alt="An opened Intel 4004 chip: a small silicon die in a white ceramic package with gold legs" loading="lazy" width="1100" height="510"><figcaption>An Intel 4004 with its lid off. The whole processor is the little square in the middle. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+      <p>In 1971 Intel, working for a Japanese calculator maker called Busicom, put an entire processor on one chip: the <b>4004</b>, designed by Federico Faggin, Ted Hoff, Stanley Mazor and Busicom's Masatoshi Shima. It had 2,300 transistors and ran at 740 kHz. It was a 4-bit machine, smaller in some ways than Chhotu. It was the first commercial <b>microprocessor</b>, and everything since descends from it.</p>
+      <p>In 1965 Gordon Moore, then at Fairchild, had noticed that the number of components that could be crammed onto a chip was doubling every year. In 1975 he revised it to every two years. That forecast, <b>Moore's law</b>, held astonishingly well for half a century and became a self-fulfilling target the industry planned around.</p>
+    </div>
+  </div>
+  <figure class="fig wide" id="fig-moore">
+    <figcaption class="fig-head"><span class="fig-n">17</span> Fifty years of doubling</figcaption>
+    <p class="fig-intro">Transistors per chip, on a logarithmic scale (each gridline is ten times the one below). Move across the chart to read the chips. The dashed line is "double every two years" starting from the 4004.</p>
+    <canvas id="mocv" class="cv" width="1000" height="430"></canvas>
+    <p class="read" id="mo-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>And India?</h3>
+    <p>India built its first computer surprisingly early. TIFRAC, designed and built at the Tata Institute of Fundamental Research in Bombay, was commissioned in 1960. It used about 2,700 vacuum tubes and ferrite-core memory of 2,048 words, and it was named by Jawaharlal Nehru. In 2018 IIT Madras's SHAKTI project produced RIMO, described as India's first RISC-V microprocessor designed and made entirely in India, fabricated at ISRO's Semi-Conductor Laboratory in Chandigarh. RISC-V is an open instruction set: a free, public "list of opcodes" anyone can build a processor for, a much larger cousin of Chhotu's eleven.</p>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/tifrac.jpg" alt="Black and white photo of a group of men including Jawaharlal Nehru gathered around the TIFRAC computer console" loading="lazy" width="1098" height="860"><figcaption>The TIFRAC naming ceremony, with Jawaharlal Nehru, as Professor M. S. Narasimhan demonstrates the machine. TIFRAC was the first digital computer designed and built in India. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <figure class="vid">
+    <div class="vid-in" data-yt="dX9CGRZwD-w"><button type="button" aria-label="Play video: How are Microchips Made? by Branch Education"><img src="https://i.ytimg.com/vi/dX9CGRZwD-w/hqdefault.jpg" alt="" loading="lazy"><span class="vt">How are microchips made?</span></button></div>
+    <figcaption><b>Watch:</b> Branch Education's beautifully animated tour of a chip factory, from wafer to finished processor (about 28 minutes). If you watch only one long video from this article, make it this one.</figcaption>
+  </figure>
+</section>
+
+<section class="sheet alt" id="ch-speed" data-ch="Why fast computers wait">
+  <div class="prose">
+    <p class="chap-n">Chapter 16</p>
+    <h2>Why fast computers spend their time waiting</h2>
+    <p class="dropcap">In May 2004 Intel quietly cancelled Tejas, the planned successor to its Pentium 4 processor. For thirty years chips had got faster largely by ticking their clocks faster, and Intel had been promising clock speeds heading towards 10 GHz. But faster clocks need more power, and power becomes heat. Tejas would have run too hot to cool sensibly. The industry turned a corner that year: instead of one ever-faster processor, chips would get several processors, called <b>cores</b>, side by side. Typical clock speeds have hovered around 3 to 5 GHz ever since.</p>
+  </div>
+  <div class="prose">
+    <p>Chhotu, scaled up, would be a perfectly real computer. But a modern processor uses a bag of tricks to go much faster than the simple fetch–decode–execute loop suggests. Three matter most.</p>
+    <h3>1. Pipelining: a factory line for instructions</h3>
+    <p>Chhotu does one instruction completely before starting the next. That wastes hardware: while it's executing, the fetching circuitry sits idle. A pipelined processor works like an assembly line: while one instruction executes, the next is being decoded and the one after is being fetched. Modern chips go further, running many instructions at once and even out of order, then putting the results back in order so the program never notices.</p>
+    <h3>2. Caches: keep the useful stuff close</h3>
+    <p>Here's the surprise: the processor is so fast that memory can't keep up. Fetching a byte from main memory (DRAM) takes something like 100 nanoseconds, during which a 3 GHz processor could have ticked 300 times. So chips keep small, fast SRAM memories called <b>caches</b> right next to the processor, holding copies of recently used data, on the bet that programs tend to use the same things again soon. A good cache answers most requests in a few ticks.</p>
+  </div>
+  <figure class="fig wide" id="fig-lat">
+    <figcaption class="fig-head"><span class="fig-n">18</span> If one tick took one second</figcaption>
+    <p class="fig-intro">How long a processor waits for data from different places. The numbers are rough, typical figures. Switch to "human time" to stretch a single 3 GHz clock tick to one second and feel the difference.</p>
+    <div class="ctrl" style="margin:0 0 12px"><span class="seg" id="lat-mode"><button type="button" data-v="real" class="on">Real time</button><button type="button" data-v="human">Human time (1 tick = 1 s)</button></span></div>
+    <canvas id="latcv" class="cv" width="1000" height="430"></canvas>
+    <p class="read" id="lat-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>3. Many cores, and specialists</h3>
+    <p>Since 2004, extra transistors have mostly gone into more cores, more cache, and specialist circuits. A phone's chip is really a city: several CPU cores (some big and fast, some small and frugal), a <b>GPU</b> with thousands of simple cores built to do the same sum on millions of pixels at once, a "neural engine" for AI maths, video encoders, and more. That's why it's called a <b>system on a chip</b>. But every one of those cores runs some version of the fetch–decode–execute loop, made of the same gates.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/dieshot.jpg" alt="Close-up photograph of a processor chip's die in its package, with colourful circuit regions and bond wires" loading="lazy" width="1800" height="1252"><figcaption>A processor die (a DEC Alpha from the 1990s) seen through its open package. The regular, grid-like areas are cache memory: SRAM, row after row of the same six-transistor cell. The irregular areas are logic. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet" id="ch-os" data-ch="The operating system and the rest">
+  <div class="prose">
+    <p class="chap-n">Chapter 17</p>
+    <h2>The operating system, the keyboard and the screen</h2>
+    <p class="dropcap">On 25 August 1991, a 21-year-old student at the University of Helsinki posted a message to an online newsgroup. He was writing a free operating system for his PC, he said, "just a hobby, won't be big and professional like gnu". His name was Linus Torvalds. Today Linux runs most of the world's servers, every one of the top 500 supercomputers, and, as the core of Android, billions of phones.</p>
+  </div>
+  <div class="prose">
+    <p>Chhotu runs one program, which you load by hand. A real computer runs hundreds at once, talks to a keyboard, a screen, a network and a disk, and never lets one program trample another. The software that makes that possible is the <b>operating system</b> (OS): Windows, macOS, Linux, Android, iOS. It's just a program too, made of instructions in memory, but it's the first one to run and it stays in charge.</p>
+    <h3>How a computer starts</h3>
+    <p>When you press the power button, the processor's program counter is set to a fixed address. At that address sits a small program stored in flash memory on the motherboard (the <b>firmware</b>, often called BIOS or UEFI on PCs). It checks the hardware, finds the disk, and loads the first part of the operating system into RAM. Then it jumps to it. That's called <b>booting</b>, from the old phrase "pulling yourself up by your bootstraps": a small program loading a bigger one loading a bigger one.</p>
+    <h3>Talking to the outside world</h3>
+    <p>How does a keypress get in? Devices like keyboards, disks and network cards appear to the processor as special addresses, a bit like extra mailboxes. And when something happens, a device can pull on a special wire called an <b>interrupt</b>. It's a tap on the processor's shoulder: the processor saves what it was doing, jumps to a small piece of OS code that handles the event, then jumps back. Interrupts from a timer, ticking perhaps a thousand times a second, let the OS switch between programs so quickly that they all seem to run at once.</p>
+    <h3>Pictures on the screen</h3>
+    <p>The screen is a region of memory. Each pixel's three colour bytes live at known addresses, called the <b>frame buffer</b>. To draw, software writes numbers into that memory; a circuit reads it out 60 or more times a second and sends the brightness values to the display. When you see a letter appear, some code looked up the letter's shape in a font and wrote pixel values into memory.</p>
+  </div>
+  <figure class="fig wide" id="fig-key">
+    <figcaption class="fig-head"><span class="fig-n">19</span> What happens when you press "a"</figcaption>
+    <p class="fig-intro">A single keypress, from your finger to a letter on the screen. Step through it.</p>
+    <div class="scrollx"><svg id="keysvg" class="svgfig" viewBox="0 0 1000 360" role="img" aria-label="Diagram of keyboard, processor, memory, operating system, app and screen"></svg></div>
+    <div class="steps"><button type="button" class="btn" id="ky-prev">Back</button><button type="button" class="btn pri" id="ky-next">Next</button><span class="dots" id="ky-dots"></span></div>
+    <p class="read" id="ky-cap"></p>
+  </figure>
+  <dl class="terms">
+    <div><dt>Operating system</dt><dd>The program that manages the hardware and every other program: memory, files, devices, and who gets the processor when.</dd></div>
+    <div><dt>Firmware</dt><dd>Software stored permanently on a chip in a device, which runs first at power-on.</dd></div>
+    <div><dt>Interrupt</dt><dd>A signal that makes the processor pause, run a handler, then resume. How hardware gets attention.</dd></div>
+    <div><dt>Driver</dt><dd>The part of the OS that knows how to talk to one specific device.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet alt" id="ch-build" data-ch="Build one yourself">
+  <div class="prose">
+    <p class="chap-n">Chapter 18</p>
+    <h2>Build one yourself</h2>
+    <p class="dropcap">You don't need a lab. Ben Eater's computer sits on a desk. Nand2Tetris runs in a web browser. People have built working computers out of relays in their garages, out of discrete transistors on giant circuit boards, out of redstone inside Minecraft, and even out of water pipes and marbles for fun. The ideas you've just learned are the whole of it; what's left is patience and wire.</p>
+    <p>There are three good routes, depending on how much time you have and how much you want to touch real hardware.</p>
+  </div>
+  <figure class="fig wide" id="fig-path">
+    <figcaption class="fig-head"><span class="fig-n">20</span> Choose your route, and a parts list</figcaption>
+    <p class="fig-intro">Pick a route to see the steps. Below is the breadboard shopping list for a Chhotu-style computer; tick things off as you get them (the list is saved on this device).</p>
+    <div class="paths" id="path-pick">
+      <button type="button" data-v="sim" class="on"><small>Weekends · free</small><b>In simulation</b>Build from NAND gates up in your browser.</button>
+      <button type="button" data-v="bread"><small>A few months · a few hundred dollars of parts</small><b>On breadboards</b>Chhotu in real chips, wires and LEDs.</button>
+      <button type="button" data-v="fpga"><small>After the others · a dev board</small><b>On an FPGA</b>Describe your CPU in code; a chip becomes it.</button>
+    </div>
+    <div class="pathbody" id="path-body"></div>
+    <h4 class="lbl" style="margin:22px 0 10px">Breadboard parts list</h4>
+    <ul class="check" id="parts"></ul>
+    <p class="read" id="parts-read"></p>
+  </figure>
+  <div class="prose">
+    <h3>Advice from people who've done it</h3>
+    <ul class="ticks">
+      <li><b>Build in modules and test each one.</b> Get the clock ticking on an LED before you build anything else. Then one register. Then the ALU. A computer that's tested only at the end will not work, and you won't know why.</li>
+      <li><b>Put an LED on everything.</b> Every register, the bus, the control lines. Seeing the bits is how you debug, and it's half the joy.</li>
+      <li><b>Use a slow clock and a manual step button.</b> You want to watch each micro-step happen.</li>
+      <li><b>Decouple your power.</b> Put a small capacitor across the power pins near every chip. Most "haunted" breadboard computers are really suffering from noisy power.</li>
+      <li><b>Use an EEPROM for the control logic.</b> Rather than wiring the control unit from gates, store a table of "which control lines are on for each instruction and micro-step" in a programmable memory chip. This is called <i>microcode</i>, and it's how many real processors do it.</li>
+      <li><b>In India,</b> 74-series logic chips (the 74LS or 74HC families), breadboards, LEDs and jumper wire are sold by most electronics hobby shops and online component stores. Ben Eater sells complete kits that ship internationally; check his site for current prices and shipping.</li>
+    </ul>
+  </div>
+  <figure class="photo narrow zoomable"><img src="img/chips.jpg" alt="Rows of black integrated circuit chips on a green circuit board" loading="lazy" width="1100" height="1473"><figcaption>Logic chips on a 1980s home computer's board. A breadboard computer uses the same kind of chips, just pushed into breadboards instead of soldered. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="How a computer works, on one card">
+  <div class="prose">
+    <p class="chap-n">Epilogue</p>
+    <h2>So, do you know how a computer works?</h2>
+    <p class="dropcap">Pick up your phone again. Nineteen billion switches. You know now that none of them is clever. Each is a patch of doped silicon where a voltage on a gate opens a channel. Wired in fours, they make gates that say NAND. Wired in dozens, gates make adders. Wired in loops, they remember. Lined up and driven by a crystal ticking billions of times a second, they fetch numbers from memory, decode them into a few control wires, and push other numbers through an adder. Some of those numbers mean letters, some mean pixels, some mean "jump back if zero". Every app you've ever loved is that loop, running.</p>
+    <p>If someone asks you how a computer works, here's the whole thing on one card.</p>
+  </div>
+  <ol class="plan">
+    <li><b>It's all switches.</b> Transistors are switches flipped by electricity, so one switch's output can flip the next.</li>
+    <li><b>Two states, because two is reliable.</b> On and off survive noise. Everything is stored as bits.</li>
+    <li><b>Numbers are bits in place value.</b> Eight bits make a byte, 0 to 255. Negative numbers use the odometer trick, two's complement.</li>
+    <li><b>Meaning is an agreement.</b> Text, pictures and sound are numbers under an encoding. The program decides what bits mean.</li>
+    <li><b>Gates are switch patterns.</b> AND, OR, NOT, and NAND alone can build any of them, and any rule you can write as a truth table.</li>
+    <li><b>Adding is logic.</b> XOR gives the sum, AND gives the carry; chain full adders to add whole numbers. An ALU does several such operations and a selector picks one.</li>
+    <li><b>Memory is a loop.</b> Gates feeding back into each other hold a bit. Eight make a register; rows of them, with a decoder, make RAM.</li>
+    <li><b>The clock keeps step.</b> Registers update only on the tick, so gates have time to settle in between.</li>
+    <li><b>Programs are numbers in memory.</b> The CPU fetches, decodes and executes them in a loop; conditional jumps on flags give it decisions.</li>
+    <li><b>Software is translation.</b> Code becomes machine code through compilers; the OS boots first, juggles programs and talks to devices through interrupts and memory.</li>
+  </ol>
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h">Test yourself</h3><div class="quiz" id="quiz"></div></div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>Charles Petzold, <em>Code: The Hidden Language of Computer Hardware and Software</em> (1999; 2nd edition 2022). The single best book on this subject, and an inspiration for this article's route.</li>
+      <li>Noam Nisan and Shimon Schocken, <em>The Elements of Computing Systems</em> (MIT Press, 2005; 2nd edition 2021) and the free course at <a href="https://www.nand2tetris.org/">nand2tetris.org</a>.</li>
+      <li>Ben Eater, "Build an 8-bit computer from scratch", <a href="https://eater.net/8bit/">eater.net/8bit</a>, and the accompanying YouTube series. Albert Paul Malvino, <em>Digital Computer Electronics</em> (SAP-1 design).</li>
+      <li>Claude E. Shannon, <em>A Symbolic Analysis of Relay and Switching Circuits</em>, MIT master's thesis (1937; published in <em>AIEE Transactions</em>, 1938).</li>
+      <li>George Boole, <em>An Investigation of the Laws of Thought</em> (1854). G. W. Leibniz, "Explication de l'arithmétique binaire" (1703).</li>
+      <li>H. M. Sheffer, "A set of five independent postulates for Boolean algebras", <em>Transactions of the American Mathematical Society</em> (1913).</li>
+      <li>W. H. Eccles and F. W. Jordan, British patent GB 148582 (filed 21 June 1918); IEEE Spectrum, "Re-creating the first flip-flop".</li>
+      <li>Computer History Museum, timelines on the transistor (1947), the integrated circuit (1958) and the Intel 4004 (1971); Nobel Prize citations for Bardeen, Brattain and Shockley (1956) and Kilby (2000).</li>
+      <li>J. von Neumann, <em>First Draft of a Report on the EDVAC</em> (1945). University of Manchester, history of the Manchester Baby (first program 21 June 1948).</li>
+      <li>Smithsonian National Museum of American History, "Log Book With Computer Bug" (object record).</li>
+      <li>Inquiry Board report, <em>Ariane 5 Flight 501 Failure</em> (ESA/CNES, July 1996).</li>
+      <li>G. E. Moore, "Cramming more components onto integrated circuits", <em>Electronics</em> (1965). Transistor counts from manufacturers' announcements as collected in Wikipedia's "Transistor count" table; figures rounded.</li>
+      <li>R. H. Dennard, US patent 3,387,286 (DRAM cell, 1968); Intel 1103 history.</li>
+      <li>TIFRAC: Tata Institute of Fundamental Research archives and Google Arts &amp; Culture exhibition; P. V. S. Rao, "TIFRAC", <em>Resonance</em> (2015). SHAKTI/RIMO: IIT Madras press releases.</li>
+      <li>Latency figures follow the widely shared "latency numbers every programmer should know" (after Peter Norvig and Jeff Dean), updated to rough present-day values; treat them as orders of magnitude.</li>
+      <li>Videos: Veritasium, Ben Eater, Sebastian Lague, Crash Course Computer Science, Branch Education, and the 1983 Grace Hopper nanosecond clip, embedded from YouTube.</li>
+    </ul>
+    <p><b>A note on simplifications.</b> Chhotu is deliberately tiny and its figures are simplified: real gates have analogue behaviour, real CPUs have far more registers and stages, and the transistor animation is a cartoon of the physics. The ideas, though, are exactly the real ones.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Hot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg">Hot off the press — the latest D-Wave wafer of quantum processors and TIME cover story</a> · <a href="https://commons.wikimedia.org/wiki/File:Finder_Relais_Zuse_Z3.jpg">Finder Relais Zuse Z3</a> · <a href="https://commons.wikimedia.org/wiki/File:Delta_Electronics_DPS-350FB_A_-_board_1_-_OEG_SDT-SS-112M_-_case_removed-3045.jpg">Delta Electronics DPS-350FB A - board 1 - OEG SDT-SS-112M - case removed-3045</a> · <a href="https://commons.wikimedia.org/wiki/File:Can_you_hear_us_now%3F_Dah_dah,_dit_dit._Dah_dah,_dit_dit._The_sound_of_this_J.H._Bunnell_%26_Co._telegraph_key_and_sounder_was_the_(6ed899b0-1dd8-b71b-0b94-6e32f79a79a1).jpg">Can you hear us now? Dah dah, dit dit. Dah dah, dit dit. The sound of this J.H. Bunnell &amp; Co. telegraph key and sounder was the (6ed899b0-1dd8-b71b-0b94-6e32f79a79a1)</a> · <a href="https://commons.wikimedia.org/wiki/File:Nachbau_des_ersten_Transistors.jpg">Nachbau des ersten Transistors</a> · <a href="https://commons.wikimedia.org/wiki/File:RCA_%E2%80%99808%E2%80%99_Power_Vacuum_Tube.jpg">RCA ’808’ Power Vacuum Tube</a> · <a href="https://commons.wikimedia.org/wiki/File:Bardeen_Shockley_Brattain_1948.JPG">Bardeen Shockley Brattain 1948</a> · <a href="https://commons.wikimedia.org/wiki/File:Close-up_view_of_a_red-lit_computer_motherboard_showcasing_intricate_circuitry_and_components.jpg">Close-up view of a red-lit computer motherboard showcasing intricate circuitry and components</a> · <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Boole.jpg">Portrait of Boole</a> · <a href="https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg">C.E. Shannon. Tekniska museet 43069</a> · <a href="https://commons.wikimedia.org/wiki/File:7400_9N00.jpg">7400 9N00</a> · <a href="https://commons.wikimedia.org/wiki/File:TI_HC00_Quad_2-Input_NAND_Gate.png">TI HC00 Quad 2-Input NAND Gate</a> · <a href="https://commons.wikimedia.org/wiki/File:Magnetic-core_memory_close-up.JPG">Magnetic-core memory close-up</a> · <a href="https://commons.wikimedia.org/wiki/File:Magnetic-core_Memory_(7098435771).jpg">Magnetic-core Memory (7098435771)</a> · <a href="https://commons.wikimedia.org/wiki/File:16K_DRAM_array.agr.jpg">16K DRAM array.agr</a> · <a href="https://commons.wikimedia.org/wiki/File:SSEM_Manchester_museum.jpg">SSEM Manchester museum</a> · <a href="https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg">Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory</a> · <a href="https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg">Babbage Difference Engine</a> · <a href="https://commons.wikimedia.org/wiki/File:John_von_Neumann_Los_Alamos_identity_badge_photo.jpg">John von Neumann Los Alamos identity badge photo</a> · <a href="https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg">First Computer Bug, 1947</a> · <a href="https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg">Commodore Grace M. Hopper, USN (covered)</a> · <a href="https://commons.wikimedia.org/wiki/File:DEC_Alpha_21066-AA_CPU_die_shot_-_27776409539.jpg">DEC Alpha 21066-AA CPU die shot - 27776409539</a> · <a href="https://commons.wikimedia.org/wiki/File:Monocrystalline_silicon_ingot.jpg">Monocrystalline silicon ingot</a> · <a href="https://commons.wikimedia.org/wiki/File:Chip_layout_from_the_development_phase_of_the_Intel_4004_from_1971,_the_first_microprocessor_of_the_world_(cropped_and_edited_image).jpg">Chip layout from the development phase of the Intel 4004 from 1971, the first microprocessor of the world (cropped and edited image)</a> · <a href="https://commons.wikimedia.org/wiki/File:Gordon_Moore_and_Robert_Noyce_at_Intel_in_1970.png">Gordon Moore and Robert Noyce at Intel in 1970</a> · <a href="https://commons.wikimedia.org/wiki/File:Intel_4004_open_2.jpg">Intel 4004 open 2</a> · <a href="https://commons.wikimedia.org/wiki/File:TIFRAC.jpg">TIFRAC</a> · <a href="https://commons.wikimedia.org/wiki/File:Amiga_2000_up_close_(5588481617).jpg">Amiga 2000 up close (5588481617)</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

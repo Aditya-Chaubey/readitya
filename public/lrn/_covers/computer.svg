@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffb000" stroke-opacity=".07"/></pattern>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#12110d"/><stop offset=".55" stop-color="#12110d" stop-opacity=".2"/><stop offset="1" stop-color="#12110d" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#12110d"/>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#d9773a" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 40H560V124H700"/><path d="M380 96H476V208H620V260"/><path d="M460 300H540V380H760"/><path d="M500 440V340H640V300"/><path d="M700 60V180H780"/><path d="M600 210H740V420"/><path d="M430 470H580V420"/>
+  </g>
+  <g fill="#d9773a" fill-opacity=".5"><circle cx="420" cy="40" r="4"/><circle cx="700" cy="124" r="4"/><circle cx="620" cy="260" r="4"/><circle cx="760" cy="380" r="4"/><circle cx="740" cy="420" r="4"/></g>
+  <!-- a chip -->
+  <g transform="translate(560 150)">
+    <g fill="#c8beaa" fill-opacity=".45"><rect x="12" y="-8" width="6" height="8"/><rect x="30" y="-8" width="6" height="8"/><rect x="48" y="-8" width="6" height="8"/><rect x="66" y="-8" width="6" height="8"/><rect x="84" y="-8" width="6" height="8"/><rect x="102" y="-8" width="6" height="8"/><rect x="12" y="84" width="6" height="8"/><rect x="30" y="84" width="6" height="8"/><rect x="48" y="84" width="6" height="8"/><rect x="66" y="84" width="6" height="8"/><rect x="84" y="84" width="6" height="8"/><rect x="102" y="84" width="6" height="8"/></g>
+    <rect width="120" height="84" rx="6" fill="#0b0a08" stroke="#f6f1e4" stroke-opacity=".15"/>
+    <text x="60" y="50" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#ffb000">NAND</text>
+  </g>
+  <!-- pulses -->
+  <circle cx="560" cy="124" r="16" fill="url(#glow)"/><circle cx="560" cy="124" r="4" fill="#ffcf5a"/>
+  <circle cx="540" cy="380" r="16" fill="url(#glow)"/><circle cx="540" cy="380" r="4" fill="#ffcf5a"/>
+  <rect width="800" height="500" fill="url(#fade)"/>
+  <!-- eight LEDs -->
+  <g transform="translate(56 320)">
+    <circle cx="0" cy="0" r="11" fill="#3a1612"/><circle cx="34" cy="0" r="11" fill="#3a1612"/><circle cx="68" cy="0" r="11" fill="#ff4a3d"/><circle cx="102" cy="0" r="11" fill="#3a1612"/><circle cx="136" cy="0" r="11" fill="#ff4a3d"/><circle cx="170" cy="0" r="11" fill="#3a1612"/><circle cx="204" cy="0" r="11" fill="#ff4a3d"/><circle cx="238" cy="0" r="11" fill="#3a1612"/>
+    <g fill="#ff4a3d" fill-opacity=".25"><circle cx="68" cy="0" r="20"/><circle cx="136" cy="0" r="20"/><circle cx="204" cy="0" r="20"/></g>
+    <text x="268" y="7" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#ffb000">= 42</text>
+  </g>
+  <text x="56" y="92" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#ffb000">LRN · NO. 41 · COMPUTING</text>
+  <text x="52" y="188" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="900" letter-spacing="-3" fill="#f6f1e4">Made of</text>
+  <text x="52" y="270" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="80" font-weight="900" letter-spacing="-3" fill="#ffb000">Switches</text>
+  <text x="56" y="400" font-family="Georgia, serif" font-size="20" fill="#f6f1e4" fill-opacity=".75">How a computer works, from one switch up</text>
+</svg>
