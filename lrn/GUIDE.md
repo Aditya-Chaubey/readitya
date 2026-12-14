@@ -253,8 +253,9 @@ Use this to choose a new number, avoid topic overlap, and pick a palette and typ
 | 2026-12-12 | `computer` | Made of Switches: How a Computer Works, from One Switch to a Machine You Could Build | Computing | `#12110d` / `#ffb000` | Schibsted Grotesk, Roboto Serif, Hanken Grotesk, Spline Sans Mono, Indie Flower |
 | 2026-12-14 | `newsletter` | Dear Reader: How to Start a Newsletter People Read (and Pay For) | Money | `#151b33` / `#e8412c` | Roboto Slab, Libre Caslon Text, Mukta, Courier Prime, Kalam |
 | 2026-12-14 | `korean` | From Hangeul to Hoesik: How to Learn Korean from Zero (for Free) | Languages | `#0e1f1d` / `#ff7a45` | Black Han Sans, Gowun Batang, IBM Plex Sans KR, Nanum Gothic Coding, Gaegu |
+| 2026-12-14 | `mandarin` | Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free) | Languages | `#1e0d0b` / `#f0b43c` | Dela Gothic One, Noto Serif SC, Noto Sans SC, Source Code Pro, Ma Shan Zheng |
 
-Kicker numbers run to **No. 43** (korean) at the time of writing; the next story is No. 44.
+Kicker numbers run to **No. 44** (mandarin) at the time of writing; the next story is No. 45.
 
 ---
 

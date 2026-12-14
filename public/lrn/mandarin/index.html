@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free) — lrn</title>
+<meta name="description" content="A fun, free, research-led road map for learning Mandarin from zero: tones, pinyin, characters, listening, speaking, travel and business Chinese, with every Chinese word glossed in pinyin and English.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e0d0b">
+<link rel="icon" href="../_shared/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500;700&family=Source+Code+Pro:wght@400;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="zh.css">
+<script src="zh.js" defer></script>
+<script src="zhfigs.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to the article</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="mast" id="mast">
+  <a class="brand" href="/lrn/" aria-label="lrn home"><img src="../_shared/mark.svg" alt="" width="24" height="24">lrn<span>.</span></a>
+  <span class="mast-title">Ni Hao, Mandarin</span>
+  <button type="button" class="toc-btn" id="toc-btn" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents" hidden></nav>
+<div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""><p></p></div>
+
+<!-- signature: Neel's red envelope of words -->
+<aside class="hb" id="hb" hidden aria-label="Your red envelope of words">
+  <button type="button" class="hb-open" id="hb-open" aria-expanded="false">
+    <span class="hb-seal" aria-hidden="true">字</span>
+    <span class="hb-k">红包 · hóngbāo · your red envelope</span>
+    <span class="hb-row"><b id="hb-n">0</b><small>of <span id="hb-of">0</span> words<br>collected</small><i class="hb-day" id="hb-day">Neel · Day 1</i></span>
+    <span class="hb-last" id="hb-last">Tap any <u>Chinese word</u> to hear it and keep it.</span>
+  </button>
+  <div class="hb-list" id="hb-list" hidden></div>
+</aside>
+<div class="pop" id="pop" hidden role="status"><b></b><span class="pr"></span><span class="pe"></span></div>
+
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="hero" aria-labelledby="title">
+  <canvas id="herocanvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker"><span class="lc">lrn</span> · No. 44 · Languages</p>
+    <h1 id="title"><span class="t1">你好 <small>(nǐ hǎo: hello)</small></span> <span class="t2">Ni Hao,<br><em>Mandarin</em></span></h1>
+    <p class="sub">How to learn Chinese from zero, for free</p>
+    <p class="deck">Enough Mandarin to chat with a stranger on a Chengdu bus, laugh at a Chinese film without subtitles, and haggle at a wholesale market in Yiwu. A fun road map for absolute beginners, built from free tools that learners actually swear by, with every Chinese word on the page spelled out in pinyin and English.</p>
+    <p class="byline">By Aditya Chaubey · <time datetime="2026-12-14">December 2026</time> · 64 min · 18 interactives</p>
+  </div>
+  <a class="hero-cue" href="#story">开始! Begin ↓</a>
+</section>
+
+<main id="story">
+
+<!-- ═════════ PROLOGUE ═════════ -->
+<section class="sheet" id="ch-open" data-ch="Neel and the voice note" data-day="1">
+  <div class="prose">
+    <p class="dropcap">The voice note arrives at 6:12 in the morning. Neel is half asleep in Surat, and his phone buzzes with a message from a supplier in Zhejiang: eleven seconds of fast, cheerful Mandarin, ending in a laugh. Neel's family shop sells kitchenware, and half of what's on its shelves was made in China. For three years he has run every supplier message through a translation app. He presses play anyway. He catches exactly one word: <span class="zw" lang="zh-CN" data-p="nǐ hǎo" data-e="hello">你好</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t3">hǎo</i></span>: hello)</span>. Then the supplier sends a sticker of a panda waving.</p>
+    <p>Neel is 27. He watched <i>Ne Zha 2</i> twice in a cinema in Ahmedabad, once dubbed and once, on purpose, in Mandarin with English subtitles. He has a saved Instagram folder of Chongqing night streets and Chengdu hotpot. He has a plan: in a year's time, a two-week trip to China. Beijing first, then Chengdu for the pandas, then a day at the giant wholesale market in Yiwu "just to look", which everyone in his family knows means "to buy".</p>
+    <p>What he doesn't want is to spend those two weeks pointing at a phone. He wants to order dinner, ask a stranger for directions, and understand the joke when a taxi driver makes one. Maybe, one day, he'll do business in Chinese. But that's a bonus. The real goal is simpler: to talk to people.</p>
+    <p class="callout">Neel is fictional. His study plan, the resources he uses and every number in this article are real, and each Chinese word comes with its pinyin (how to say it) and its meaning in brackets, like this: <span class="zw" lang="zh-CN" data-p="Zhōngwén" data-e="Chinese (the language)">中文</span><span class="gl"> (<span class="py"><i class="t1">Zhōngwén</i></span>: Chinese (the language))</span>. Tap any of them to hear it and drop it into your red envelope.</p>
+    <p>This article is Neel's road map, and yours. It goes in the order that works: first the sounds, then the characters, then the grammar, then the long, enjoyable middle where you listen to a lot of Chinese, and finally the real world of trains, taxis and wholesale markets. Everything on the list is free. Where a paid service is genuinely worth it, you'll be told, once.</p>
+    <p>You'll also learn some Mandarin on the way. By the last page you'll have met more than fifty words and phrases, and you'll know why a Chinese friend might wince if you give them a clock. Let's start with the most useful word in the language: <span class="zw" lang="zh-CN" data-p="jiāyóu" data-e="come on! you can do it! (literally &quot;add oil&quot;)">加油</span><span class="gl"> (<span class="py"><i class="t1">jiāyóu</i></span>: come on! you can do it! (literally "add oil"))</span>.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART ONE ═════════ -->
+<section class="part" id="part-1">
+  <div class="part-bg" style="background-image:url(img/shanghai.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part One · 起点 qǐdiǎn · starting point</span><h2>Before You Start</h2><p>Which Chinese, how long it takes, and what's easier than you think</p></div>
+</section>
+
+<section class="sheet" id="ch-which" data-ch="Which Chinese?" data-day="1">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>1</i></p>
+    <h2>Which Chinese? And how long will it take?</h2>
+    <p class="dropcap">In February 1956, the government of the People's Republic issued a directive that changed what "Chinese" means. China had dozens of spoken varieties, many as different from each other as Hindi is from Bengali. A merchant from Guangzhou and one from Shanghai could read the same newspaper and still not understand each other's speech. The directive promoted one standard for the whole country: <span class="zw" lang="zh-CN" data-p="pǔtōnghuà" data-e="Mandarin, literally &quot;the common speech&quot;">普通话</span><span class="gl"> (<span class="py"><i class="t1">pǔtōnghuà</i></span>: Mandarin, literally "the common speech")</span>, based on the pronunciation of Beijing and the grammar of northern speech and modern written Chinese.</p>
+    <p>Seventy years later that standard is what you hear on national TV, in schools, in films and on high-speed trains from Harbin to Hainan. It's also the official language in Taiwan, where it is called <span class="zw" lang="zh-CN" data-p="guóyǔ" data-e="the national language">国语</span><span class="gl"> (<span class="py"><i class="t2">guóyǔ</i></span>: the national language)</span>, and one of the four official languages of Singapore. Counting native and second-language speakers, roughly 1.1 to 1.2 billion people speak Mandarin, more than any language except English.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>Mandarin</dt><dd>The standard spoken language of mainland China and Taiwan. When people say "learn Chinese", this is almost always what they mean, and it's what this article teaches.</dd></div>
+    <div><dt>Cantonese, Shanghainese, Hokkien…</dt><dd>Other Chinese languages, spoken by tens of millions each, mainly in the south and among the diaspora. Lovely, but not where to start: almost everyone who speaks them also speaks Mandarin.</dd></div>
+    <div><dt>Simplified characters</dt><dd>The way of writing used in mainland China (and Singapore), introduced from 1956. Learn these if your trips and business are on the mainland.</dd></div>
+    <div><dt>Traditional characters</dt><dd>The older forms, still used in Taiwan, Hong Kong and Macau. Same language, many characters with more strokes. Once you know one set, the other is a few months of adjustment, not a new language.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>So Neel's first decision is made for him: Mandarin, simplified characters. Before his second question, a small surprise: he already speaks a word of it.</p>
+  </div>
+  <div class="story-card">
+    <figure class="pcard zoomable"><img src="img/tea.jpg" alt="A Chinese tea set on a wooden tray: a lidded gaiwan, a glass pitcher and small cups of tea" loading="lazy" width="1100" height="598"><figcaption><b><span class="zw" lang="zh-CN" data-p="chá" data-e="tea">茶</span><span class="gl"> (<span class="py"><i class="t2">chá</i></span>: tea)</span></b> · A gongfu tea tray: the lidded bowl is a gaiwan, poured into a glass "fairness cup" so everyone's tea is equally strong. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <h3>You already speak Chinese: chai</h3>
+      <p>Almost every language in the world calls tea either "te" or "cha", and both come from Chinese. "Te" is the word in the Min dialect of Fujian, carried west by Dutch ships, which is why English says "tea". "Cha" is the Mandarin and Cantonese word, <span class="zw" lang="zh-CN" data-p="chá" data-e="tea">茶</span><span class="gl"> (<span class="py"><i class="t2">chá</i></span>: tea)</span>, which travelled overland through Central Asia, became Persian <i>chay</i>, and reached India as <i>chai</i>. So every time you order a cutting chai, you're saying a Mandarin word with a slightly wrong tone.</p>
+      <p>There may be a second one in your kitchen. The Hindi word for sugar, <i>cheeni</i>, is often traced to <i>Cheen</i>, China. Scholars disagree on whether it originally meant "Chinese" or "white as porcelain" (which was also called <i>cheeni</i>), but either way, the word points east.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Neel's second question is the one everyone asks. How long?</p>
+    <p>The most quoted answer comes from the US Foreign Service Institute, which trains American diplomats. It puts Mandarin in its hardest group, alongside Arabic, Cantonese, Japanese and Korean: about 88 weeks, or 2,200 classroom hours, for a native English speaker to reach "professional working proficiency". That's full-time study, with homework, for diplomats who need to negotiate in the language.</p>
+    <p>Neel doesn't need to negotiate a treaty. He needs to order <span class="zw" lang="zh-CN" data-p="huǒguō" data-e="hotpot">火锅</span><span class="gl"> (<span class="py"><i class="t1">huǒguō</i></span>: hotpot)</span>, chat on a train and follow a film. Those come much earlier. The useful question is: how many hours until each thing you care about?</p>
+  </div>
+
+  <figure class="fig wide" id="fig-hours">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 1</span> When will I get there?</figcaption>
+    <p class="fig-intro">Set how much you'll study. Listening on the commute counts at half value, because half your attention is on the road. Each station on the line is a real-world milestone. Notice what one extra podcast a day does over a year.</p>
+    <canvas id="hourscv" class="cv" width="1000" height="300"></canvas>
+    <div class="ctrl3">
+      <div class="ctrl"><label for="r-min">Focused study, minutes / day</label><input type="range" id="r-min" min="10" max="150" step="5" value="45"><output id="o-min"></output></div>
+      <div class="ctrl"><label for="r-dw">Days / week</label><input type="range" id="r-dw" min="3" max="7" step="1" value="6"><output id="o-dw"></output></div>
+      <div class="ctrl"><label for="r-pod">Commute listening, min / day</label><input type="range" id="r-pod" min="0" max="90" step="10" value="30"><output id="o-pod"></output></div>
+    </div>
+    <p class="read" id="hours-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The hour counts on those stations are rough guides, built from the FSI figure and the class hours that Chinese universities plan for each HSK level, the official proficiency test (Chapter 15). Your own speed will vary. But the shape is the useful part: <b>the trip-ready milestone is months away, not years</b>, and the far end is a long, steady walk rather than a cliff.</p>
+    <p>Neel sets the sliders: 45 minutes of focused study before work, six days a week, and the 30-minute ride to the shop with a Chinese podcast. That puts "survive a trip" at about five months and "chat about your life" a little after his trip date. He decides to book the tickets for month eleven. Deadlines help.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-easy" data-ch="The easy parts nobody tells you" data-day="3">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>2</i></p>
+    <h2>The easy parts nobody tells you about</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/zuck.jpg" alt="Mark Zuckerberg speaking on stage in a blue sweater" loading="lazy" width="1100" height="1466"><figcaption><b>Mark Zuckerberg</b> · Learned Mandarin part-time from 2010, and took questions in it in 2014. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+    <p class="dropcap">On 22 October 2014, Mark Zuckerberg walked onto a stage at Tsinghua University in Beijing and did something no American tech boss had done. He took questions from students for half an hour, in Mandarin. He opened by saying his Chinese was terrible. The hall erupted in applause, and the clip went round the world. He had been learning since 2010, partly so he could talk to his wife's grandmother, who spoke only Chinese.</p>
+    <p>Linguists who reviewed the video were kinder than the internet. His tones wobbled. Several reports said that at one point he told the students Facebook had eleven mobile users rather than a billion, because <span class="zw" lang="zh-CN" data-p="shíyī" data-e="eleven">十一</span><span class="gl"> (<span class="py"><i class="t1">shíyī</i></span>: eleven)</span> and <span class="zw" lang="zh-CN" data-p="yì" data-e="a hundred million">亿</span><span class="gl"> (<span class="py"><i class="t4">yì</i></span>: a hundred million)</span> turn on a single syllable and its tone. But his sentences made sense, the students understood him, and he answered real questions. Four years of part-time study with tutors, while running a company, had worked.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>That's the first thing to know about Mandarin. It has a reputation for being impossible, but much of that reputation comes from the writing system and the tones. Other parts of the language are surprisingly friendly. Try sorting them yourself.</p>
+  </div>
+
+  <figure class="fig" id="fig-sort">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 2</span> Easy or hard? Guess before you look</figcaption>
+    <p class="fig-intro">Each card is a feature of Mandarin. Decide whether it makes the language easier or harder for an English or Hindi speaker. The card flips to tell you.</p>
+    <div class="sorter" id="sorter"></div>
+    <p class="read" id="sort-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Here is the good news in one line: <b>Mandarin grammar is light.</b> Verbs never change. <span class="zw" lang="zh-CN" data-p="wǒ qù" data-e="I go">我去</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t4">qù</i></span>: I go)</span>, <span class="zw" lang="zh-CN" data-p="nǐ qù" data-e="you go">你去</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t4">qù</i></span>: you go)</span>, <span class="zw" lang="zh-CN" data-p="tā qù" data-e="he goes">他去</span><span class="gl"> (<span class="py"><i class="t1">tā</i> <i class="t4">qù</i></span>: he goes)</span>: same <span class="zw" lang="zh-CN" data-p="qù" data-e="go">去</span><span class="gl"> (<span class="py"><i class="t4">qù</i></span>: go)</span> every time. No "go, goes, went, gone". No masculine and feminine nouns to memorise, unlike Hindi's <i>ladka</i> and <i>ladki</i> verbs. No plural endings. You say "yesterday I go" and the word "yesterday" does the work of the past tense.</p>
+    <p>The hard parts are real, and they come in three. <b>Tones</b> (Chapter 4): every syllable has a pitch shape that changes its meaning. <b>Characters</b> (Part Three): you'll learn thousands of them, a few at a time. <b>Listening</b> (Chapter 10): with only about 400 basic syllables, many words sound alike, so you need a lot of listening before your ear can tell them apart in fast speech.</p>
+    <p>The order of this article follows from that. Spend your first weeks on sounds and tones, because they are the foundation and they're hardest to fix later. Learn characters steadily, as a side habit. Don't worry about grammar; it will come along with everything else.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART TWO ═════════ -->
+<section class="part" id="part-2">
+  <div class="part-bg" style="background-image:url(img/hutong.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Two · 声音 shēngyīn · sound</span><h2>Sounds First</h2><p>Pinyin, the four tones, and why your Hindi is a secret weapon</p></div>
+</section>
+
+<section class="sheet" id="ch-pinyin" data-ch="Pinyin: Chinese in letters" data-day="5">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>3</i></p>
+    <h2>Pinyin: Chinese in the alphabet you already know</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/zhou.jpg" alt="Portrait of Zhou Youguang, an elderly Chinese man with white hair and glasses" loading="lazy" width="1100" height="1467"><figcaption><b>Zhou Youguang</b> 1906–2017 · A banker who became "the father of pinyin", and lived to 111. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1955, a 49-year-old economist named Zhou Youguang was summoned back to Beijing from his job in Shanghai and handed an odd assignment. He had worked on Wall Street, spoke several languages and had dabbled in linguistics as a hobby. Now the new government wanted him on a committee to design a way of writing Chinese sounds in the Latin alphabet. "I'm an amateur," he reportedly protested. "So is everyone else," came the reply.</p>
+      <p>Three years later, in 1958, the committee's system was adopted: <span class="zw" lang="zh-CN" data-p="pīnyīn" data-e="&quot;spelled sounds&quot;, the Chinese romanisation">拼音</span><span class="gl"> (<span class="py"><i class="t1">pīnyīn</i></span>: "spelled sounds", the Chinese romanisation)</span>. It became the standard way to teach children to read, the international standard for spelling Chinese names, and, decades later, the main way a billion people type Chinese on phones. Zhou lived to see all of it. He died in Beijing in January 2017, the day after his 111th birthday.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>For you, pinyin is the training wheels and the map. Every Chinese word has a pinyin spelling, with little marks over the vowels for the tone: <span class="zw" lang="zh-CN" data-p="mā" data-e="mum">妈</span><span class="gl"> (<span class="py"><i class="t1">mā</i></span>: mum)</span>, <span class="zw" lang="zh-CN" data-p="mǎ" data-e="horse">马</span><span class="gl"> (<span class="py"><i class="t3">mǎ</i></span>: horse)</span>. You'll use it for your first months to read words you don't yet recognise as characters, and you'll use it for the rest of your life to type.</p>
+    <p>The trap is that pinyin uses English letters for sounds that aren't English. A few of them trip up every beginner. "Xi" is not "zai"; it's close to "shee". "Q" is not "k"; it's a "ch" made with a smile. "C" is a "ts", as in "cats". And "zh", "ch", "sh" and "r" are said with the tongue curled back.</p>
+    <p>Here's where an Indian learner has a head start that most English speakers would kill for. Mandarin's <b>b</b> and <b>p</b> aren't voiced and voiceless like English "b" and "p". They're the difference between प (<i>pa</i>) and फ (<i>pha</i>): plain and with a puff of air. Same for <b>d / t</b> (त / थ) and <b>g / k</b> (क / ख). English speakers have to train themselves to hear this. If you grew up with Hindi, you already can. And the curled-back zh, ch and sh? Your tongue already does that for ट and ड.</p>
+  </div>
+
+  <figure class="photo zoomable"><img src="img/hutongsign.jpg" alt="A white Beijing street sign reading Datianshuijing Hutong in Chinese characters with the pinyin below" loading="lazy" width="1100" height="733"><figcaption>Pinyin in the wild: a Beijing lane sign with the characters on top and the pinyin underneath. Street signs, station names and maps all over China use it, which makes it your first reading skill. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <figure class="fig" id="fig-py">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 3</span> The pinyin decoder</figcaption>
+    <p class="fig-intro">Tap a sound. You'll see the closest English or Hindi sound, a tip for your mouth, and a real word that starts with it. Tap the word to hear it. The red ones are the traps.</p>
+    <div class="pygrid" id="pygrid"></div>
+    <div class="pycard" id="pycard"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Spend a week here, no more. Find a free pinyin chart with audio (Yoyo Chinese and several others offer one; search "pinyin chart audio") and click through every row while copying the speaker out loud. The YouTube channel Grace Mandarin Chinese has short, clear videos on exactly the sounds above. Then move on to the part of Mandarin that matters more than any consonant: the tones.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-tones" data-ch="Four tones (and a fifth)" data-day="9">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>4</i></p>
+    <h2>Four tones (and a fifth that barely counts)</h2>
+    <p class="dropcap">There's a sentence every Chinese teacher eventually writes on the board: <span class="zw" lang="zh-CN" data-p="māma mà mǎ ma" data-e="is mum scolding the horse?">妈妈骂马吗</span><span class="gl"> (<span class="py"><i class="t1">māma</i> <i class="t4">mà</i> <i class="t3">mǎ</i> <i class="t5">ma</i></span>: is mum scolding the horse?)</span> It's five syllables, all of them "ma". Only the pitch tells them apart. Say them all flat and you've said nothing at all.</p>
+    <p>Mandarin syllables are short and few. Strip off the tones and there are only about 400 different ones, against several thousand in English. Tones multiply that to around 1,300. That's why they matter so much: they are how the language keeps its words apart. <span class="zw" lang="zh-CN" data-p="mǎi" data-e="buy">买</span><span class="gl"> (<span class="py"><i class="t3">mǎi</i></span>: buy)</span> and <span class="zw" lang="zh-CN" data-p="mài" data-e="sell">卖</span><span class="gl"> (<span class="py"><i class="t4">mài</i></span>: sell)</span> differ only in tone, which is worth knowing before you walk into a wholesale market.</p>
+  </div>
+  <dl class="terms t4">
+    <div class="tn1"><dt>1st tone · ā</dt><dd>High and flat, like holding a note: the "aaah" when the doctor looks at your throat. <span class="zw" lang="zh-CN" data-p="mā" data-e="mum">妈</span><span class="gl"> (<span class="py"><i class="t1">mā</i></span>: mum)</span></dd></div>
+    <div class="tn2"><dt>2nd tone · á</dt><dd>Rising, like a surprised "huh?" or "what?!" <span class="zw" lang="zh-CN" data-p="má" data-e="numb, hemp">麻</span><span class="gl"> (<span class="py"><i class="t2">má</i></span>: numb, hemp)</span></dd></div>
+    <div class="tn3"><dt>3rd tone · ǎ</dt><dd>Low and dipping, like a doubtful "hmmm". In fast speech it mostly stays low and creaky. <span class="zw" lang="zh-CN" data-p="mǎ" data-e="horse">马</span><span class="gl"> (<span class="py"><i class="t3">mǎ</i></span>: horse)</span></dd></div>
+    <div class="tn4"><dt>4th tone · à</dt><dd>Sharp and falling, like a firm "No!" or "Stop!" <span class="zw" lang="zh-CN" data-p="mà" data-e="to scold">骂</span><span class="gl"> (<span class="py"><i class="t4">mà</i></span>: to scold)</span></dd></div>
+  </dl>
+  <div class="prose">
+    <p>There's also a light, quick <b>neutral tone</b> on little words like the question marker <span class="zw" lang="zh-CN" data-p="ma" data-e="turns a sentence into a yes/no question">吗</span><span class="gl"> (<span class="py"><i class="t5">ma</i></span>: turns a sentence into a yes/no question)</span>. It has no mark and takes no effort. The figure below draws each tone as a line on a five-step pitch scale, the way linguists describe them.</p>
+  </div>
+
+  <figure class="fig" id="fig-tones">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 4</span> Seeing the tones</figcaption>
+    <p class="fig-intro">Pick a syllable and a tone. The line shows the pitch your voice should trace, from 1 (low) to 5 (high). Press play to hear it and watch the dot ride the curve. Try all four tones of "ma" in a row.</p>
+    <div class="seg" id="tone-syl"><button type="button" class="on" data-v="ma">ma</button><button type="button" data-v="shi">shi</button><button type="button" data-v="mai">mai</button><button type="button" data-v="yi">yi</button></div>
+    <canvas id="tonecv" class="cv" width="900" height="300"></canvas>
+    <div class="seg tones4" id="tone-t"><button type="button" class="on" data-v="1">1 ‾</button><button type="button" data-v="2">2 ╱</button><button type="button" data-v="3">3 ∨</button><button type="button" data-v="4">4 ╲</button></div>
+    <p class="read" id="tone-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>If tones still sound alien, here's a surprise from closer to home. <b>Punjabi is a tonal language.</b> Linguists describe it as having three tones, which grew out of old consonant sounds that disappeared. Words like <i>kar</i> (do) and <i>kaṛ</i> or <i>ghar</i> (house, said with a low tone) are told apart partly by pitch. If you speak Punjabi, you've been using tones all your life. If you speak Hindi, you use pitch constantly to show feeling: compare "<i>achha</i>." (fine) with "<i>achha?</i>" (really?). Mandarin just fixes the pitch to the word instead of the mood.</p>
+    <p>The way to learn tones is to <b>hear them in pairs</b>, because that's how they appear in real words: <span class="zw" lang="zh-CN" data-p="nǐ hǎo" data-e="hello">你好</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t3">hǎo</i></span>: hello)</span>, <span class="zw" lang="zh-CN" data-p="xièxie" data-e="thank you">谢谢</span><span class="gl"> (<span class="py"><i class="t4">xièxie</i></span>: thank you)</span>, <span class="zw" lang="zh-CN" data-p="Zhōngguó" data-e="China">中国</span><span class="gl"> (<span class="py"><i class="t1">Zhōngguó</i></span>: China)</span>. Twenty tone-pair combinations cover almost every two-syllable word. Yoyo Chinese and Grace Mandarin Chinese both have free YouTube videos drilling them. Then test your ears.</p>
+  </div>
+
+  <figure class="fig" id="fig-ear">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 5</span> Tone ear test</figcaption>
+    <p class="fig-intro">Press play, listen, and pick the tone. Ten rounds. Most beginners score about 50% on day one and 80% after two weeks of five minutes a day. (This uses your device's Chinese voice. If you hear nothing, the figure shows you the pitch curve instead.)</p>
+    <div class="ear" id="ear"></div>
+    <p class="read" id="ear-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>One more thing, and then you're done with tone theory. Some tones change when they meet each other. Two third tones in a row are hard to say, so the first one rises: <span class="zw" lang="zh-CN" data-p="nǐ hǎo" data-e="hello">你好</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t3">hǎo</i></span>: hello)</span> is actually said "ní hǎo". The word <span class="zw" lang="zh-CN" data-p="bù" data-e="not">不</span><span class="gl"> (<span class="py"><i class="t4">bù</i></span>: not)</span> becomes "bú" before a fourth tone, as in <span class="zw" lang="zh-CN" data-p="bú shì" data-e="is not">不是</span><span class="gl"> (<span class="py"><i class="t2">bú</i> <i class="t4">shì</i></span>: is not)</span>. And <span class="zw" lang="zh-CN" data-p="yī" data-e="one">一</span><span class="gl"> (<span class="py"><i class="t1">yī</i></span>: one)</span> shifts depending on what follows. Textbooks call this <i>tone sandhi</i>. You'll pick it up by ear; the figure shows it once so it doesn't surprise you.</p>
+  </div>
+
+  <figure class="fig" id="fig-sandhi">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 6</span> When tones bump into each other</figcaption>
+    <p class="fig-intro">Pick a phrase. The top row is the dictionary spelling; the bottom row is how people actually say it. Changed syllables light up.</p>
+    <div class="seg" id="sandhi-seg"></div>
+    <div class="sandhi" id="sandhi"></div>
+    <p class="read" id="sandhi-read"></p>
+  </figure>
+</section>
+
+<!-- ═════════ PART THREE ═════════ -->
+<section class="part" id="part-3">
+  <div class="part-bg" style="background-image:url(img/calligraphy.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Three · 汉字 hànzì · characters</span><h2>Characters Without Fear</h2><p>Pictures, building blocks and the 1,000 that do most of the work</p></div>
+</section>
+
+<section class="sheet" id="ch-chars" data-ch="How characters actually work" data-day="16">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>5</i></p>
+    <h2>How characters actually work</h2>
+    <p class="dropcap">The story goes that in 1899, a Beijing scholar named Wang Yirong fell ill with malaria and was prescribed a traditional remedy: ground-up "dragon bones". Looking at the bones before they were crushed, he noticed scratches on them that looked like writing. They were. Farmers near Anyang had been digging up 3,000-year-old ox shoulder blades and turtle shells, used by the kings of the Shang dynasty to ask questions of their ancestors, and selling them to apothecaries.</p>
+    <p>Historians argue about how much of that tale is true. The bones themselves are real, and they are the oldest substantial Chinese writing we have, from around 1250 BCE. Many of their characters are still recognisable today. That's the first thing to know about <span class="zw" lang="zh-CN" data-p="hànzì" data-e="Chinese characters">汉字</span><span class="gl"> (<span class="py"><i class="t4">hànzì</i></span>: Chinese characters)</span>: they are not random squiggles. They are pictures that have been simplified for three thousand years, and, much more often, Lego built from a few hundred pieces.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/oracle.jpg" alt="An ancient Shang dynasty oracle bone with carved Chinese characters" loading="lazy" width="1100" height="1151"><figcaption>An oracle bone from the Shang dynasty, carved more than 3,000 years ago. The questions were about harvests, weather, wars and toothaches. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms">
+    <div><dt>Pictures (a small minority)</dt><dd><span class="zw" lang="zh-CN" data-p="rén" data-e="person">人</span><span class="gl"> (<span class="py"><i class="t2">rén</i></span>: person)</span> is a walking figure, <span class="zw" lang="zh-CN" data-p="shān" data-e="mountain">山</span><span class="gl"> (<span class="py"><i class="t1">shān</i></span>: mountain)</span> has three peaks, <span class="zw" lang="zh-CN" data-p="rì" data-e="sun, day">日</span><span class="gl"> (<span class="py"><i class="t4">rì</i></span>: sun, day)</span> was once a circle with a dot, <span class="zw" lang="zh-CN" data-p="mù" data-e="tree, wood">木</span><span class="gl"> (<span class="py"><i class="t4">mù</i></span>: tree, wood)</span> has branches and roots. Fun, memorable, but only a few hundred characters work this way.</dd></div>
+    <div><dt>Ideas from parts</dt><dd><span class="zw" lang="zh-CN" data-p="hǎo" data-e="good">好</span><span class="gl"> (<span class="py"><i class="t3">hǎo</i></span>: good)</span> is a woman <span class="zw" lang="zh-CN" data-p="nǚ" data-e="woman">女</span><span class="gl"> (<span class="py"><i class="t3">nǚ</i></span>: woman)</span> with a child <span class="zw" lang="zh-CN" data-p="zǐ" data-e="child">子</span><span class="gl"> (<span class="py"><i class="t3">zǐ</i></span>: child)</span>. <span class="zw" lang="zh-CN" data-p="xiū" data-e="to rest">休</span><span class="gl"> (<span class="py"><i class="t1">xiū</i></span>: to rest)</span> is a person leaning on a tree. <span class="zw" lang="zh-CN" data-p="míng" data-e="bright">明</span><span class="gl"> (<span class="py"><i class="t2">míng</i></span>: bright)</span> is sun plus moon <span class="zw" lang="zh-CN" data-p="yuè" data-e="moon, month">月</span><span class="gl"> (<span class="py"><i class="t4">yuè</i></span>: moon, month)</span>.</dd></div>
+    <div><dt>Meaning + sound (the big one)</dt><dd>Most characters pair a part that hints at the meaning with a part that hints at the sound. <span class="zw" lang="zh-CN" data-p="mā" data-e="mum">妈</span><span class="gl"> (<span class="py"><i class="t1">mā</i></span>: mum)</span> is woman + <span class="zw" lang="zh-CN" data-p="mǎ" data-e="horse">马</span><span class="gl"> (<span class="py"><i class="t3">mǎ</i></span>: horse)</span>: "the female word that sounds like ma". <span class="zw" lang="zh-CN" data-p="ma" data-e="question word">吗</span><span class="gl"> (<span class="py"><i class="t5">ma</i></span>: question word)</span> is mouth <span class="zw" lang="zh-CN" data-p="kǒu" data-e="mouth">口</span><span class="gl"> (<span class="py"><i class="t3">kǒu</i></span>: mouth)</span> + ma: "the spoken word that sounds like ma".</dd></div>
+    <div><dt>Radicals</dt><dd>The meaning parts are called radicals. Dictionaries have sorted characters by them since the <span class="zw" lang="zh-CN" data-p="Kāngxī zìdiǎn" data-e="Kangxi Dictionary">康熙字典</span><span class="gl"> (<span class="py"><i class="t1">Kāngxī</i> <i class="t3">zìdiǎn</i></span>: Kangxi Dictionary)</span> of 1716, which used 214. Learn the 50 most common and you'll recognise a piece of nearly every new character.</dd></div>
+  </dl>
+  <div class="prose">
+    <p>Estimates of how many characters are "meaning + sound" compounds run from about 60% of the commonly used ones to about 90% of all characters ever written. Either way, they are the majority. This changes how you learn. You don't memorise <span class="zw" lang="zh-CN" data-p="mā" data-e="mum">妈</span><span class="gl"> (<span class="py"><i class="t1">mā</i></span>: mum)</span> as twelve random strokes. You memorise it as "woman + horse", two pieces you already know. Your hundredth character is far easier than your tenth.</p>
+  </div>
+
+  <figure class="fig" id="fig-build">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 7</span> The character workshop</figcaption>
+    <p class="fig-intro">Pick two pieces to see what they build. Some pairs make a real character, with the story of why. Try woman + child, sun + moon, and tree + tree (then add another tree).</p>
+    <div class="bench" id="bench"></div>
+    <div class="buildout" id="buildout"></div>
+    <p class="read" id="build-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The best free help here is a short series by Outlier Linguistics on YouTube called <i>How Chinese Characters Actually Work</i>, and Peking University's free Coursera course <i>Chinese Characters</i>, which you can take with your Coursera Plus account. Both teach characters as systems, not as lists.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-many" data-ch="How many characters do you need?" data-day="24">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>6</i></p>
+    <h2>How many characters do you really need?</h2>
+    <p class="dropcap">The Kangxi Dictionary, finished in 1716 for the emperor whose name it carries, lists 47,035 characters. That number has frightened learners for three centuries. It shouldn't. Most of those characters are archaic variants, obscure place names and words last used in a Tang-dynasty poem. In 2013 the Chinese government published its official table of characters in general use. It has 8,105, and an educated Chinese adult actively uses perhaps half of that.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/kangxi.jpg" alt="A printed page of the Kangxi Dictionary, dense columns of Chinese characters" loading="lazy" width="1000" height="1480"><figcaption>A page of the Kangxi Dictionary explaining the character <span class="zw" lang="zh-CN" data-p="hàn" data-e="Han, Chinese">汉</span><span class="gl"> (<span class="py"><i class="t4">hàn</i></span>: Han, Chinese)</span>. Three centuries on, its 214 radicals still organise Chinese dictionaries and even the Unicode standard. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>More importantly, characters follow the same rule as words in every language: a small number do most of the work. <span class="zw" lang="zh-CN" data-p="de" data-e="the most common character; links &quot;my&quot; to &quot;book&quot; and much more">的</span><span class="gl"> (<span class="py"><i class="t5">de</i></span>: the most common character; links "my" to "book" and much more)</span> alone is about 4% of all written Chinese. Studies of large text collections find that around 960 characters cover 90% of what you'll read, and about 2,400 cover 99%.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-cover">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 8</span> The coverage curve</figcaption>
+    <p class="fig-intro">Drag the slider to choose how many of the most common characters you know. The curve shows how much of an average text you can read. The sign below is a real kind of notice you'll see in China; characters you don't know yet turn into boxes.</p>
+    <canvas id="covercv" class="cv" width="1000" height="280"></canvas>
+    <div class="ctrl"><label for="r-cov">Characters known</label><input type="range" id="r-cov" min="0" max="3000" step="50" value="300"><output id="o-cov"></output></div>
+    <div class="notice" id="notice"></div>
+    <p class="read" id="cover-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Look at what happens to the sign. At 300 characters it's full of holes. At 1,000 you can read most of it and guess the rest. Past 2,500 the curve flattens: each new character adds very little. That flattening is the reason a sensible plan front-loads the common characters and leaves the rare ones to pile up naturally while you read.</p>
+    <p>One caution about the curve. Knowing 90% of the <i>characters</i> on a page isn't the same as understanding 90% of the <i>meaning</i>. Words are often two characters, and a word can mean more than its parts: <span class="zw" lang="zh-CN" data-p="dōngxi" data-e="thing, stuff">东西</span><span class="gl"> (<span class="py"><i class="t1">dōngxi</i></span>: thing, stuff)</span> is literally "east-west". So learn characters inside words, and words inside sentences. A flashcard that says <span class="zw" lang="zh-CN" data-p="dōngxi" data-e="thing, stuff">东西</span><span class="gl"> (<span class="py"><i class="t1">dōngxi</i></span>: thing, stuff)</span> with an example sentence beats two cards for "east" and "west".</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-write" data-ch="Do you need to write by hand?" data-day="33">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>7</i></p>
+    <h2>Do you need to write by hand?</h2>
+    <p class="dropcap">In April 2010, the newspaper China Youth Daily asked 2,072 people a simple question: have you ever forgotten how to write a character you know? Eighty-three per cent said yes. The phenomenon even has a name, <span class="zw" lang="zh-CN" data-p="tí bǐ wàng zì" data-e="pick up the pen, forget the character">提笔忘字</span><span class="gl"> (<span class="py"><i class="t2">tí</i> <i class="t3">bǐ</i> <i class="t4">wàng</i> <i class="t4">zì</i></span>: pick up the pen, forget the character)</span>, and newspapers have blamed it on phones ever since. Linguists are more cautious: a 2019 study in <i>The China Quarterly</i> argued that much of the evidence is weak, and people have always forgotten rare characters. But the basic point stands. Even native speakers now mostly <i>type</i> Chinese, and they type it in pinyin.</p>
+    <p>Here's how it works. You type the pinyin on an ordinary keyboard, the phone shows a row of matching characters, and you tap the right one. Since many words sound alike, you need to <b>recognise</b> the correct character, but you never have to <b>produce</b> it stroke by stroke. Try it.</p>
+  </div>
+
+  <figure class="fig" id="fig-ime">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 9</span> Type Chinese like a Chinese person</figcaption>
+    <p class="fig-intro">Type the pinyin (no tone marks needed) for one of the target messages, then pick the right characters from the candidate bar. Watch how often the first guess is wrong for short words, and right for long ones.</p>
+    <div class="ime" id="ime"></div>
+    <p class="read" id="ime-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>For a learner whose goal is talking, travelling and media, this settles a big question. <b>Learn to recognise and type characters. Hand-writing is optional.</b> Writing a few hundred common characters by hand does help memory, and it's satisfying, so many people do it for the first few months. Learn the basic stroke order rules (top to bottom, left to right, horizontal before vertical) and write your first 100 characters a few times each. After that, spend your time reading and typing.</p>
+    <p>Simplified or traditional? You decided in Chapter 1: simplified, for the mainland. Taiwanese and Hong Kong friends will still understand your typed messages if you switch sets; most phones convert with one tap. And a final reassurance: China's phone keyboards are so good at guessing that, after a few months, Neel finds typing Chinese to his supplier faster than typing Gujarati.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FOUR ═════════ -->
+<section class="part" id="part-4">
+  <div class="part-bg" style="background-image:url(img/chengdu.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Four · 听说 tīng shuō · listen and speak</span><h2>Ears, Mouth, Memory</h2><p>Grammar in a weekend, numbers, a mountain of listening, and real conversations</p></div>
+</section>
+
+<section class="sheet" id="ch-grammar" data-ch="Grammar in a weekend" data-day="41">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>8</i></p>
+    <h2>Grammar in a weekend (almost)</h2>
+    <p class="dropcap">In 629, a Chinese monk named Xuanzang slipped out of the Tang capital against the emperor's orders and walked west. He crossed deserts and the Hindu Kush, and spent most of the next decade and more in India, studying Sanskrit and Buddhist philosophy at the great monastery of Nalanda in Bihar. When he finally returned home in 645, carrying hundreds of texts, he spent the rest of his life translating them into Chinese. His travel record is still one of the best sources historians have on 7th-century India.</p>
+    <p>Xuanzang had to wrestle Sanskrit, with its eight cases and endless verb forms, into Chinese, which had almost none. You'll have the opposite experience. Mandarin grammar is mostly about <b>word order</b>, and once you have the order, you can build sentences on day one.</p>
+  </div>
+  <div class="split rev">
+    <figure class="pcard zoomable"><img src="img/xuanzang.jpg" alt="A traditional painting of the monk Xuanzang carrying a frame of scrolls on his back" loading="lazy" width="1100" height="858"><figcaption><b>Xuanzang</b> 602–664 · Pilgrim, translator and Nalanda's most famous Chinese student. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <dl class="terms">
+      <div><dt>Subject, verb, object</dt><dd>Like English: <span class="zw" lang="zh-CN" data-p="wǒ ài nǐ" data-e="I love you">我爱你</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t4">ài</i> <i class="t3">nǐ</i></span>: I love you)</span>. Not like Hindi, which puts the verb last.</dd></div>
+      <div><dt>When comes early</dt><dd>Time goes near the front: <span class="zw" lang="zh-CN" data-p="wǒ míngtiān qù" data-e="I tomorrow go = I'll go tomorrow">我明天去</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t1">míngtiān</i> <i class="t4">qù</i></span>: I tomorrow go = I'll go tomorrow)</span>.</dd></div>
+      <div><dt>Where comes before the verb</dt><dd><span class="zw" lang="zh-CN" data-p="zài" data-e="at, in">在</span><span class="gl"> (<span class="py"><i class="t4">zài</i></span>: at, in)</span> + place goes before the action: "I at Beijing eat roast duck".</dd></div>
+      <div><dt>Questions just add 吗</dt><dd><span class="zw" lang="zh-CN" data-p="nǐ shì Yìndù rén ma" data-e="are you Indian?">你是印度人吗</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t4">shì</i> <i class="t4">Yìndù</i> <i class="t2">rén</i> <i class="t5">ma</i></span>: are you Indian?)</span> Statement plus 吗. No word-swapping.</dd></div>
+    </dl>
+  </div>
+
+  <figure class="fig" id="fig-order">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 10</span> Build a Chinese sentence</figcaption>
+    <p class="fig-intro">Tap the chips in the order you think Mandarin wants. Then check. The pattern is: who · when · where · do what. Once it clicks, you can make thousands of sentences.</p>
+    <div class="orderg" id="orderg"></div>
+    <p class="read" id="order-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>A few more patterns carry you a long way. <span class="zw" lang="zh-CN" data-p="le" data-e="marks that something has happened or changed">了</span><span class="gl"> (<span class="py"><i class="t5">le</i></span>: marks that something has happened or changed)</span> after a verb or at the end of a sentence shows completion or change: <span class="zw" lang="zh-CN" data-p="wǒ chī le" data-e="I've eaten">我吃了</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t1">chī</i> <i class="t5">le</i></span>: I've eaten)</span>. <span class="zw" lang="zh-CN" data-p="bù" data-e="not">不</span><span class="gl"> (<span class="py"><i class="t4">bù</i></span>: not)</span> makes things negative, except for "have", which uses <span class="zw" lang="zh-CN" data-p="méi" data-e="not (have)">没</span><span class="gl"> (<span class="py"><i class="t2">méi</i></span>: not (have))</span>: <span class="zw" lang="zh-CN" data-p="wǒ méiyǒu shíjiān" data-e="I don't have time">我没有时间</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t2">méiyǒu</i> <i class="t1">shíjiān</i></span>: I don't have time)</span>. And between a number and a noun you need a little "measure word", most often <span class="zw" lang="zh-CN" data-p="gè" data-e="general measure word">个</span><span class="gl"> (<span class="py"><i class="t4">gè</i></span>: general measure word)</span>: <span class="zw" lang="zh-CN" data-p="sān gè rén" data-e="three people">三个人</span><span class="gl"> (<span class="py"><i class="t1">sān</i> <i class="t4">gè</i> <i class="t2">rén</i></span>: three people)</span>, never just "three person".</p>
+    <p>That's genuinely most of what a beginner needs. The free <b>Chinese Grammar Wiki</b> (by AllSet Learning) lists every pattern by level, with dozens of example sentences each. It's the single most recommended grammar reference among learners online. The <i>HSK 1 course</i> playlist on the Chinese Zero to Hero YouTube channel walks you through the patterns in order.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-numbers" data-ch="Numbers, money and lucky eights" data-day="50">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>9</i></p>
+    <h2>Numbers, money and lucky eights</h2>
+    <p class="dropcap">The Beijing Olympics opened at 8 pm on 8 August 2008: the eighth day of the eighth month of '08. It wasn't a coincidence. <span class="zw" lang="zh-CN" data-p="bā" data-e="eight">八</span><span class="gl"> (<span class="py"><i class="t1">bā</i></span>: eight)</span> sounds a little like <span class="zw" lang="zh-CN" data-p="fā" data-e="to prosper, get rich">发</span><span class="gl"> (<span class="py"><i class="t1">fā</i></span>: to prosper, get rich)</span>, so eight is the luckiest number in China. Phone numbers and car plates full of eights sell for real money. Four, on the other hand, <span class="zw" lang="zh-CN" data-p="sì" data-e="four">四</span><span class="gl"> (<span class="py"><i class="t4">sì</i></span>: four)</span>, sounds close to <span class="zw" lang="zh-CN" data-p="sǐ" data-e="death">死</span><span class="gl"> (<span class="py"><i class="t3">sǐ</i></span>: death)</span>. Some buildings skip the fourth floor, and nobody gifts anything in fours.</p>
+    <p>The good news: Chinese numbers are the most logical in the world. Learn one to ten and you're nearly done. Eleven is "ten-one", <span class="zw" lang="zh-CN" data-p="shíyī" data-e="eleven">十一</span><span class="gl"> (<span class="py"><i class="t1">shíyī</i></span>: eleven)</span>. Twenty is "two-ten", <span class="zw" lang="zh-CN" data-p="èrshí" data-e="twenty">二十</span><span class="gl"> (<span class="py"><i class="t2">èrshí</i></span>: twenty)</span>. Ninety-nine is "nine-ten-nine". There is no "eleven" or "twenty" to memorise. Compare that to Hindi, where every number from one to a hundred has its own word.</p>
+  </div>
+  <dl class="terms">
+    <div><dt>1–5</dt><dd><span class="zw" lang="zh-CN" data-p="yī" data-e="one">一</span><span class="gl"> (<span class="py"><i class="t1">yī</i></span>: one)</span> · <span class="zw" lang="zh-CN" data-p="èr" data-e="two">二</span><span class="gl"> (<span class="py"><i class="t4">èr</i></span>: two)</span> · <span class="zw" lang="zh-CN" data-p="sān" data-e="three">三</span><span class="gl"> (<span class="py"><i class="t1">sān</i></span>: three)</span> · <span class="zw" lang="zh-CN" data-p="sì" data-e="four">四</span><span class="gl"> (<span class="py"><i class="t4">sì</i></span>: four)</span> · <span class="zw" lang="zh-CN" data-p="wǔ" data-e="five">五</span><span class="gl"> (<span class="py"><i class="t3">wǔ</i></span>: five)</span></dd></div>
+    <div><dt>6–10</dt><dd><span class="zw" lang="zh-CN" data-p="liù" data-e="six">六</span><span class="gl"> (<span class="py"><i class="t4">liù</i></span>: six)</span> · <span class="zw" lang="zh-CN" data-p="qī" data-e="seven">七</span><span class="gl"> (<span class="py"><i class="t1">qī</i></span>: seven)</span> · <span class="zw" lang="zh-CN" data-p="bā" data-e="eight">八</span><span class="gl"> (<span class="py"><i class="t1">bā</i></span>: eight)</span> · <span class="zw" lang="zh-CN" data-p="jiǔ" data-e="nine">九</span><span class="gl"> (<span class="py"><i class="t3">jiǔ</i></span>: nine)</span> · <span class="zw" lang="zh-CN" data-p="shí" data-e="ten">十</span><span class="gl"> (<span class="py"><i class="t2">shí</i></span>: ten)</span></dd></div>
+    <div><dt>Big numbers</dt><dd><span class="zw" lang="zh-CN" data-p="bǎi" data-e="hundred">百</span><span class="gl"> (<span class="py"><i class="t3">bǎi</i></span>: hundred)</span> · <span class="zw" lang="zh-CN" data-p="qiān" data-e="thousand">千</span><span class="gl"> (<span class="py"><i class="t1">qiān</i></span>: thousand)</span> · <span class="zw" lang="zh-CN" data-p="wàn" data-e="ten thousand">万</span><span class="gl"> (<span class="py"><i class="t4">wàn</i></span>: ten thousand)</span>. Chinese counts big numbers in ten-thousands, like Indians count in lakhs: 1,00,000 is ten <span class="zw" lang="zh-CN" data-p="wàn" data-e="ten thousand">万</span><span class="gl"> (<span class="py"><i class="t4">wàn</i></span>: ten thousand)</span>.</dd></div>
+    <div><dt>Money</dt><dd>The currency is the <span class="zw" lang="zh-CN" data-p="rénmínbì" data-e="&quot;people's money&quot;, the yuan">人民币</span><span class="gl"> (<span class="py"><i class="t2">rénmínbì</i></span>: "people's money", the yuan)</span>. In speech, one yuan is <span class="zw" lang="zh-CN" data-p="kuài" data-e="yuan (spoken)">块</span><span class="gl"> (<span class="py"><i class="t4">kuài</i></span>: yuan (spoken))</span>: <span class="zw" lang="zh-CN" data-p="wǔshí kuài" data-e="fifty yuan">五十块</span><span class="gl"> (<span class="py"><i class="t2">wǔshí</i> <i class="t4">kuài</i></span>: fifty yuan)</span>.</dd></div>
+  </dl>
+
+  <figure class="photo zoomable"><img src="img/mahjong.jpg" alt="Hands arranging mahjong tiles on a green table" loading="lazy" width="1100" height="730"><figcaption>A game of mahjong, played in parks and living rooms all over China. One whole suit of tiles is printed with the numbers one to nine above the character <span class="zw" lang="zh-CN" data-p="wàn" data-e="ten thousand">万</span><span class="gl"> (<span class="py"><i class="t4">wàn</i></span>: ten thousand)</span>, so a mahjong set is a quiet number lesson. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+
+  <figure class="fig" id="fig-num">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 11</span> Prices and fingers</figcaption>
+    <p class="fig-intro">Set a price with the slider and read it the Chinese way. Then look at the hand: Chinese people show 6 to 10 on <b>one</b> hand, which is very useful at a noisy market stall. (The exact shapes for 7 to 10 vary by region.)</p>
+    <canvas id="numcv" class="cv" width="900" height="260"></canvas>
+    <div class="ctrl"><label for="r-num">Price in yuan</label><input type="range" id="r-num" min="1" max="9999" step="1" value="358"><output id="o-num"></output></div>
+    <div class="seg" id="hand-seg"><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" class="on" data-v="8">8</button><button type="button" data-v="9">9</button><button type="button" data-v="10">10</button></div>
+    <p class="read" id="num-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Two practical tips for Neel's trip. First, prices are often said without the last unit: <span class="zw" lang="zh-CN" data-p="sānbǎi wǔ" data-e="three hundred and fifty (lit. &quot;three hundred five&quot;)">三百五</span><span class="gl"> (<span class="py"><i class="t1">sānbǎi</i> <i class="t3">wǔ</i></span>: three hundred and fifty (lit. "three hundred five"))</span> means 350, not 305. Second, the phone number habit: "one" is often read <span class="zw" lang="zh-CN" data-p="yāo" data-e="one (in phone and room numbers)">幺</span><span class="gl"> (<span class="py"><i class="t1">yāo</i></span>: one (in phone and room numbers))</span> so it isn't confused with seven, <span class="zw" lang="zh-CN" data-p="qī" data-e="seven">七</span><span class="gl"> (<span class="py"><i class="t1">qī</i></span>: seven)</span>. Hotel room 117 is "yāo yāo qī".</p>
+    <p>And the clock warning promised in the prologue? "To give a clock", <span class="zw" lang="zh-CN" data-p="sòng zhōng" data-e="to give a clock">送钟</span><span class="gl"> (<span class="py"><i class="t4">sòng</i> <i class="t1">zhōng</i></span>: to give a clock)</span>, sounds exactly like <span class="zw" lang="zh-CN" data-p="sòng zhōng" data-e="to attend someone's deathbed">送终</span><span class="gl"> (<span class="py"><i class="t4">sòng</i> <i class="t1">zhōng</i></span>: to attend someone's deathbed)</span>. Don't bring one as a gift.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-listen" data-ch="A mountain of listening" data-day="70">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>10</i></p>
+    <h2>A mountain of listening (the fun part)</h2>
+    <p class="dropcap">In January 2025, an animated film about a rebellious demon-boy with smoky eyeliner opened in Chinese cinemas for the Lunar New Year holiday. Within a month <i>Ne Zha 2</i> had become the highest-grossing animated film in history, beating <i>Inside Out 2</i>, and went on to earn around two billion US dollars. More than 99% of that came from inside mainland China. Half a year earlier, the video game <i>Black Myth: Wukong</i>, based on the Monkey King of <i>Journey to the West</i>, sold ten million copies in three days.</p>
+    <p>Chinese pop culture is having a moment, and that's excellent news for you. Your single biggest job as a Mandarin learner is to listen to a very large amount of Chinese that you <i>mostly</i> understand. Linguists call that <b>comprehensible input</b>. The idea comes from Stephen Krashen, who argued in the early 1980s that we acquire languages by understanding messages, not by drilling rules. Researchers still argue about the details, but nobody disputes the core: learners who listen and read a lot get better faster.</p>
+    <p>"Mostly understand" matters. Studies of reading in a second language (Hu and Nation, 2000) found that comfortable understanding needs about 98% of words known. At 90% the text is a struggle. For a beginner, a C-drama at full speed is about 10% understood: entertaining, but not much learning. You need a ladder.</p>
+  </div>
+
+  <figure class="fig" id="fig-ladder">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 12</span> Your listening ladder</figcaption>
+    <p class="fig-intro">Pick your level and what you enjoy. You'll get the free channels and shows that learners recommend most for that rung, and what to do with them. All are free on YouTube or as podcasts.</p>
+    <div class="seg" id="lad-lvl"><button type="button" class="on" data-v="0">Day one</button><button type="button" data-v="1">A few months</button><button type="button" data-v="2">Can chat a bit</button><button type="button" data-v="3">Intermediate</button></div>
+    <div class="seg" id="lad-taste"><button type="button" class="on" data-v="story">Stories</button><button type="button" data-v="teach">Explanations</button><button type="button" data-v="life">Real life</button></div>
+    <div class="ladder" id="ladder"></div>
+  </figure>
+
+  <div class="prose">
+    <p>The surprise for most beginners is the <b>"comprehensible input" channels</b>, where a teacher speaks slowly, in Chinese only, with drawings, gestures and props. It sounds impossible on day one. It isn't. The teacher points at a picture of a cat, says <span class="zw" lang="zh-CN" data-p="māo" data-e="cat">猫</span><span class="gl"> (<span class="py"><i class="t1">māo</i></span>: cat)</span> five times, draws it eating fish, and by minute three you've understood a story. The 2026 guide to Chinese YouTube by Hacking Chinese, one of the most respected learner blogs, singles out <b>Mandarin Click</b>, <b>Lazy Chinese</b> and <b>Slow &amp; Clear Chinese</b> as ones a complete beginner can use from the start.</p>
+    <p>As you climb, switch to channels with real conversations at natural speed, like <b>Mandarin Corner</b> (interviews and street talk with Chinese and English subtitles) and <b>Dashu Mandarin</b>. Then to TV. The family sitcom <i>Home with Kids</i>, <span class="zw" lang="zh-CN" data-p="Jiā yǒu érnǚ" data-e="Home with Kids">家有儿女</span><span class="gl"> (<span class="py"><i class="t1">Jiā</i> <i class="t3">yǒu</i> <i class="t2">érnǚ</i></span>: Home with Kids)</span>, is a favourite among learners because it's everyday Beijing family talk; expect to need Chinese subtitles at first. Chinese platforms like Youku, iQIYI and Tencent Video upload full episodes of many dramas to their official YouTube channels for free. A free browser extension called Language Reactor shows Chinese and English subtitles together on YouTube.</p>
+    <p>Neel's rule: <b>one easy hour for every fun hour</b>. An episode of a C-drama he loves (subtitles on, no guilt), and an hour of something he understands 80% of. The fun keeps him going; the easy hour does the teaching.</p>
+  </div>
+</section>
+
+<section class="sheet alt" id="ch-speak" data-ch="Opening your mouth" data-day="90">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>11</i></p>
+    <h2>Opening your mouth</h2>
+  </div>
+  <div class="split">
+    <figure class="pcard zoomable"><img src="img/dashan.jpg" alt="Mark Rowswell, known in China as Dashan, a Canadian comedian, smiling" loading="lazy" width="440" height="587"><figcaption><b>Dashan (Mark Rowswell)</b> b. 1965 · A Canadian student who became one of the best-known foreigners in China by performing comedy in Mandarin. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <p class="dropcap">In 1988 a Canadian student called Mark Rowswell arrived at Peking University to study Chinese. A few months later he appeared on national TV in a comic sketch, playing a character named Dashan, "Big Mountain". The audience was enormous, and overnight he was famous. He went on to train under the master comedian Jiang Kun in <span class="zw" lang="zh-CN" data-p="xiàngsheng" data-e="crosstalk, a fast-talking comedy double act">相声</span><span class="gl"> (<span class="py"><i class="t4">xiàngsheng</i></span>: crosstalk, a fast-talking comedy double act)</span>, a form that depends on perfect timing, puns and tones. For decades he has been the foreigner every Chinese person over forty seems to know.</p>
+      <p>Dashan's secret wasn't talent. It was that he performed, in public, in front of millions, before his Chinese was perfect. You don't need the millions. You do need to talk, early and often, to real people.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Start with <b>shadowing</b>: play a short clip, pause, and copy it out loud, matching the rhythm and tones as closely as you can, like an actor learning lines. Ten minutes a day with a dialogue from your course is enough. Record yourself once a week and compare. It's free, private, and the fastest way to fix tones.</p>
+    <p>Then find humans. <b>HelloTalk</b> and <b>Tandem</b> are free apps where Chinese speakers learning English or Hindi swap practice with you: you help them for half the chat, they help you for the other half. Start with text and voice notes, which give you time to think, then try short calls. If you can afford one paid thing in this whole plan, make it this: <b>a tutor on italki</b>, once or twice a week from about month three. Community tutors there are inexpensive, and 30 minutes with someone who corrects your tones is worth hours alone. It's the only paid tip in this article.</p>
+    <p>Below is a taste of what your first real conversation feels like. You're in a small restaurant in Chengdu. Pick your replies.</p>
+  </div>
+
+  <figure class="fig" id="fig-chat">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 13</span> Dinner in Chengdu</figcaption>
+    <p class="fig-intro">The owner speaks to you. Choose what to say back. Every line shows pinyin and English; tap a Chinese line to hear it. There's more than one good route, and one way to accidentally order the spiciest thing on the menu.</p>
+    <div class="chat" id="chat"></div>
+  </figure>
+
+  <div class="prose">
+    <p>Three sentences will save you in every early conversation. Learn them before your first chat: <span class="zw" lang="zh-CN" data-p="qǐng zài shuō yí biàn" data-e="please say it again">请再说一遍</span><span class="gl"> (<span class="py"><i class="t3">qǐng</i> <i class="t4">zài</i> <i class="t1">shuō</i> <i class="t2">yí</i> <i class="t4">biàn</i></span>: please say it again)</span>, <span class="zw" lang="zh-CN" data-p="màn yìdiǎn" data-e="a bit slower">慢一点</span><span class="gl"> (<span class="py"><i class="t4">màn</i> <i class="t3">yìdiǎn</i></span>: a bit slower)</span> and <span class="zw" lang="zh-CN" data-p="zhège yòng Zhōngwén zěnme shuō" data-e="how do you say this in Chinese?">这个用中文怎么说</span><span class="gl"> (<span class="py"><i class="t4">zhège</i> <i class="t4">yòng</i> <i class="t1">Zhōngwén</i> <i class="t3">zěnme</i> <i class="t1">shuō</i></span>: how do you say this in Chinese?)</span>. People are kind to learners. In China, even a clumsy <span class="zw" lang="zh-CN" data-p="xièxie" data-e="thank you">谢谢</span><span class="gl"> (<span class="py"><i class="t4">xièxie</i></span>: thank you)</span> usually earns you a delighted <span class="zw" lang="zh-CN" data-p="nǐ de Zhōngwén hěn hǎo" data-e="your Chinese is very good!">你的中文很好</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t5">de</i> <i class="t1">Zhōngwén</i> <i class="t3">hěn</i> <i class="t3">hǎo</i></span>: your Chinese is very good!)</span>. Don't believe it. Smile and say <span class="zw" lang="zh-CN" data-p="nǎlǐ nǎlǐ" data-e="oh, not at all (modest reply to praise)">哪里哪里</span><span class="gl"> (<span class="py"><i class="t3">nǎlǐ</i> <i class="t3">nǎlǐ</i></span>: oh, not at all (modest reply to praise))</span>.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-memory" data-ch="Remembering it all" data-day="120">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>12</i></p>
+    <h2>Remembering it all</h2>
+    <p class="dropcap">In 1885, the German psychologist Hermann Ebbinghaus published the results of a strange, lonely experiment. For years he had memorised lists of nonsense syllables, "dax", "bok", "yat", and tested how fast he forgot them. He forgot most of a list within a day. But each time he reviewed it, the forgetting slowed down. Spaced-out reviews beat cramming, by a lot. A century of later research has confirmed it; it's one of the most reliable findings in psychology.</p>
+    <p>For a Chinese learner this isn't academic. You're going to meet thousands of words and characters. Without a system, you'll forget most of them. With one, a few minutes a day keeps them all.</p>
+  </div>
+
+  <figure class="fig wide" id="fig-forget">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 14</span> Cramming vs spacing</figcaption>
+    <p class="fig-intro">Two learners meet the same 20 new words on day 1. One crams them five times that evening. The other reviews them on days 1, 2, 4, 8 and 16. Drag across the chart to see how much each remembers on any day. (An illustrative model, based on the shape of real forgetting curves.)</p>
+    <canvas id="forgetcv" class="cv" width="1000" height="300"></canvas>
+    <p class="read" id="forget-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>The tool everyone recommends is <b>Anki</b>, a free flashcard program that schedules each card for review just before you'd forget it. It's free on Windows, Mac, Linux, Android and the web; the official iPhone app costs about US$25, a one-time purchase that funds the project. If you're on an iPhone and don't want to pay, use the free web version, or the free flashcards inside <b>Pleco</b>.</p>
+    <p>Pleco itself is the second essential app. It's a free Chinese–English dictionary that almost every learner uses: look up words by pinyin, English, or by drawing a character with your finger, with audio and example sentences. Between Pleco (to look things up) and Anki (to keep them), you're covered.</p>
+    <p>Two rules make flashcards work. <b>Make cards from what you meet</b>, not from giant pre-made lists: a word from a video you enjoyed sticks far better. And <b>put a sentence on every card</b>, because Chinese words change meaning with their neighbours. Fifteen to twenty minutes a day, every day, beats an hour on Sunday.</p>
+  </div>
+</section>
+
+<!-- ═════════ PART FIVE ═════════ -->
+<section class="part" id="part-5">
+  <div class="part-bg" style="background-image:url(img/chongqing.jpg)" aria-hidden="true"></div>
+  <div class="part-in"><span>Part Five · 出发 chūfā · set off</span><h2>China, for Real</h2><p>Trains, taxis, hotpot, and a day at the world's biggest market</p></div>
+</section>
+
+<section class="sheet" id="ch-travel" data-ch="Survival Mandarin for the trip" data-day="300">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>13</i></p>
+    <h2>Survival Mandarin for the trip</h2>
+    <p class="dropcap">In April 1924, Rabindranath Tagore stepped off a ship in Shanghai for a six-week lecture tour of China. He spoke in English. At his side, translating him into Chinese for crowds of students, was a young poet named Xu Zhimo, who became a lifelong friend. The tour was controversial; some young radicals heckled the old poet as a dreamer. But it's remembered in both countries a century later, partly because of that friendship across a language barrier.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/tagore.jpg" alt="Rabindranath Tagore with long white beard and robes, standing with Chinese and Western companions in a Beijing courtyard in 1924" loading="lazy" width="1100" height="827"><figcaption>Tagore in Beijing, 1924. Beside him on the left is the architect and poet Lin Huiyin, who translated his work into Chinese; on the right, Isabel Ingram, the young emperor's English tutor. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="story-card">
+    <figure class="pcard zoomable"><img src="img/kotnis.jpg" alt="Black and white portrait of Dr Dwarkanath Kotnis as a young man in a suit and tie" loading="lazy" width="600" height="712"><figcaption><b>Dr Dwarkanath Kotnis</b> 1910–1942 · Honoured in both countries; India issued a stamp for him in 1993. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+    <div class="prose">
+      <h3>The doctor who stayed</h3>
+      <p>In September 1938, five Indian doctors sailed to China to treat the wounded in the war against Japan, a medical mission organised with help from the Indian National Congress. Four came home. The fifth, Dwarkanath Kotnis from Solapur, stayed. He worked in field hospitals in the north, learned Chinese, married a Chinese nurse and died there in 1942, aged 32. Many people in China still know his name, <span class="zw" lang="zh-CN" data-p="Kē Dìhuá" data-e="Kotnis's Chinese name">柯棣华</span><span class="gl"> (<span class="py"><i class="t1">Kē</i> <i class="t2">Dìhuá</i></span>: Kotnis's Chinese name)</span>, and a memorial to him stands in Shijiazhuang.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Neel's trip is less dramatic, but he'd like to manage it without a translator at his side. Modern China is easy to travel in if you prepare for two things: the apps, and a handful of phrases.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/hsr.jpg" alt="A white Chinese high-speed train at a station platform" loading="lazy" width="1800" height="1012"><figcaption>China's high-speed trains connect most big cities. Station announcements and screens are in Mandarin and English, but ticket staff and taxi drivers usually speak Mandarin only. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms">
+    <div><dt>Pay with your phone</dt><dd>Since July 2023, foreign visitors can link Visa or Mastercard cards to <span class="zw" lang="zh-CN" data-p="Zhīfùbǎo" data-e="Alipay">支付宝</span><span class="gl"> (<span class="py"><i class="t1">Zhīfùbǎo</i></span>: Alipay)</span> and <span class="zw" lang="zh-CN" data-p="Wēixìn" data-e="WeChat">微信</span><span class="gl"> (<span class="py"><i class="t1">Wēixìn</i></span>: WeChat)</span>. Almost every shop, stall and taxi takes them; some don't take foreign cards directly.</dd></div>
+    <div><dt>Expect some apps not to work</dt><dd>Google services and many Western apps are blocked on the mainland. Download a Chinese map app and Pleco (it works offline) before you fly, and check the current visa rules for Indian passport holders on the Chinese embassy's website; they've changed several times since 2020.</dd></div>
+    <div><dt>WeChat is everything</dt><dd>Messaging, payments, tickets, menus. When someone says <span class="zw" lang="zh-CN" data-p="jiā ge Wēixìn" data-e="let's add each other on WeChat">加个微信</span><span class="gl"> (<span class="py"><i class="t1">jiā</i> <i class="t5">ge</i> <i class="t1">Wēixìn</i></span>: let's add each other on WeChat)</span>, that's how you swap numbers.</dd></div>
+    <div><dt>Say where you're from</dt><dd><span class="zw" lang="zh-CN" data-p="wǒ shì Yìndù rén" data-e="I'm Indian">我是印度人</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t4">shì</i> <i class="t4">Yìndù</i> <i class="t2">rén</i></span>: I'm Indian)</span>. Expect delighted questions about Bollywood, yoga and cricket (mostly Bollywood).</dd></div>
+  </dl>
+
+  <figure class="fig" id="fig-phrase">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 15</span> The trip phrasebook</figcaption>
+    <p class="fig-intro">Pick a situation. Tap any phrase to hear it slowly, or press "Drill" to hear the English first and try saying the Chinese before it plays. Words you hear here go into your red envelope too.</p>
+    <div class="seg" id="ph-seg"></div>
+    <div class="phr" id="phr"></div>
+    <button type="button" class="btn" id="ph-drill">Drill this list</button>
+    <p class="read" id="ph-read"></p>
+  </figure>
+
+  <div class="prose">
+    <p>Two habits make a trip work. <b>Learn to read ten signs</b> before you go: entrance <span class="zw" lang="zh-CN" data-p="rùkǒu" data-e="entrance">入口</span><span class="gl"> (<span class="py"><i class="t3">rùkǒu</i></span>: entrance)</span>, exit <span class="zw" lang="zh-CN" data-p="chūkǒu" data-e="exit">出口</span><span class="gl"> (<span class="py"><i class="t1">chūkǒu</i></span>: exit)</span>, toilet <span class="zw" lang="zh-CN" data-p="cèsuǒ" data-e="toilet">厕所</span><span class="gl"> (<span class="py"><i class="t3">cèsuǒ</i></span>: toilet)</span>, men <span class="zw" lang="zh-CN" data-p="nán" data-e="male">男</span><span class="gl"> (<span class="py"><i class="t2">nán</i></span>: male)</span>, women <span class="zw" lang="zh-CN" data-p="nǚ" data-e="female">女</span><span class="gl"> (<span class="py"><i class="t3">nǚ</i></span>: female)</span>, and so on; they're everywhere and they're easy. And <b>say the first sentence in Chinese</b>, every time, even if the conversation switches to pointing and translation apps afterwards. People open up when you try. That's the whole point of the trip.</p>
+  </div>
+  <figure class="photo zoomable"><img src="img/subway.jpg" alt="A Beijing Subway platform sign for Dongwuyuan (Beijing Zoo) station, in Chinese characters, pinyin and English" loading="lazy" width="1100" height="733"><figcaption>A Beijing Subway sign: <span class="zw" lang="zh-CN" data-p="dòngwùyuán" data-e="zoo">动物园</span><span class="gl"> (<span class="py"><i class="t2">dòngwùyuán</i></span>: zoo)</span>, literally "moving-thing garden". The small text at the bottom tells you the next station, <span class="zw" lang="zh-CN" data-p="xià yí zhàn" data-e="next stop">下一站</span><span class="gl"> (<span class="py"><i class="t4">xià</i> <i class="t2">yí</i> <i class="t4">zhàn</i></span>: next stop)</span>. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+</section>
+
+<section class="sheet alt" id="ch-business" data-ch="Business Chinese at the market" data-day="320">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>14</i></p>
+    <h2>Business Chinese at the world's biggest market</h2>
+    <p class="dropcap">In 2005, the World Bank described the Yiwu market, in Zhejiang province, as the world's largest market for small commodities. It has only grown since. Today Yiwu International Trade City has around 75,000 booths across several enormous buildings, selling toys, stationery, kitchenware, jewellery, Christmas decorations and Diwali lights to buyers from around the world. Spend three minutes at each booth and you'd need more than a year to see them all. Further south, in Guangzhou, the Canton Fair has gathered exporters and foreign buyers every spring and autumn since 1957.</p>
+    <p>Neel's day in Yiwu is a reconnaissance, not a deal. But it's where his Mandarin will earn its keep. Many booth owners speak a little English and use translation apps, but the ones you can talk to directly, even badly, give you better attention, better stories and sometimes better prices.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/yiwu.jpg" alt="The entrance of District 3 of Yiwu International Trade Market, a large modern building" loading="lazy" width="1800" height="1350"><figcaption>Gate 59 of District 3, one of the giant halls of Yiwu International Trade City. Inside, booths mostly sell wholesale, by the carton, and many have minimum orders. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <dl class="terms">
+    <div><dt><span class="zw" lang="zh-CN" data-p="pīfā" data-e="wholesale">批发</span><span class="gl"> (<span class="py"><i class="t1">pīfā</i></span>: wholesale)</span></dt><dd>The word on every sign in Yiwu. Ask <span class="zw" lang="zh-CN" data-p="pīfā jià duōshao" data-e="what's the wholesale price?">批发价多少</span><span class="gl"> (<span class="py"><i class="t1">pīfā</i> <i class="t4">jià</i> <i class="t1">duōshao</i></span>: what's the wholesale price?)</span></dd></div>
+    <div><dt><span class="zw" lang="zh-CN" data-p="qǐdìngliàng" data-e="minimum order quantity">起订量</span><span class="gl"> (<span class="py"><i class="t3">qǐdìngliàng</i></span>: minimum order quantity)</span></dt><dd>The MOQ. The first question that matters for a small buyer: <span class="zw" lang="zh-CN" data-p="qǐdìngliàng shì duōshao" data-e="what's the minimum order?">起订量是多少</span><span class="gl"> (<span class="py"><i class="t3">qǐdìngliàng</i> <i class="t4">shì</i> <i class="t1">duōshao</i></span>: what's the minimum order?)</span></dd></div>
+    <div><dt><span class="zw" lang="zh-CN" data-p="yàngpǐn" data-e="sample">样品</span><span class="gl"> (<span class="py"><i class="t3">yàngpǐn</i></span>: sample)</span></dt><dd>Always ask for one before a real order. <span class="zw" lang="zh-CN" data-p="kěyǐ gěi wǒ yàngpǐn ma" data-e="can you give me a sample?">可以给我样品吗</span><span class="gl"> (<span class="py"><i class="t3">kěyǐ</i> <i class="t3">gěi</i> <i class="t3">wǒ</i> <i class="t3">yàngpǐn</i> <i class="t5">ma</i></span>: can you give me a sample?)</span></dd></div>
+    <div><dt><span class="zw" lang="zh-CN" data-p="guānxi" data-e="relationships, connections">关系</span><span class="gl"> (<span class="py"><i class="t1">guānxi</i></span>: relationships, connections)</span></dt><dd>Long-term trust built through repeated dealings, meals and favours. Chinese business runs on it more visibly than Indian business does, which is saying something.</dd></div>
+    <div><dt><span class="zw" lang="zh-CN" data-p="miànzi" data-e="face, reputation">面子</span><span class="gl"> (<span class="py"><i class="t4">miànzi</i></span>: face, reputation)</span></dt><dd>Don't embarrass people in public, including over a bad price. Push back politely and with a smile.</dd></div>
+  </dl>
+
+  <figure class="fig" id="fig-haggle">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 16</span> Haggle at a Yiwu stall</figcaption>
+    <p class="fig-intro">You want 500 stainless-steel tiffin boxes. The seller opens high. Choose your lines, in Chinese, and watch the price per piece. Be too pushy and the seller loses face; too soft and you overpay. The seller's lines show pinyin and English.</p>
+    <div class="haggle" id="haggle"></div>
+    <p class="read" id="haggle-read"></p>
+  </figure>
+
+  <div class="prose">
+  </div>
+  <figure class="photo wide zoomable"><img src="img/canton.jpg" alt="Aerial view of the huge Canton Fair exhibition complex beside the Pearl River in Guangzhou" loading="lazy" width="1800" height="1200"><figcaption>The Canton Fair complex on Pazhou Island in Guangzhou. The fair, formally the China Import and Export Fair, has run every spring and autumn since 1957. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <div class="prose">
+    <p>For serious sourcing later on, the platform Chinese buyers themselves use is <span class="zw" lang="zh-CN" data-p="Ālǐbābā" data-e="Alibaba">阿里巴巴</span><span class="gl"> (<span class="py"><i class="t1">Ālǐbābā</i></span>: Alibaba)</span>'s domestic wholesale site, 1688.com. It's entirely in Chinese, and its prices are often lower than on the international Alibaba site. That's a very concrete reason to keep going past the tourist level.</p>
+    <p>A word of caution, too. Business Chinese has its own vocabulary of invoices <span class="zw" lang="zh-CN" data-p="fāpiào" data-e="official invoice/receipt">发票</span><span class="gl"> (<span class="py"><i class="t1">fāpiào</i></span>: official invoice/receipt)</span>, contracts <span class="zw" lang="zh-CN" data-p="hétong" data-e="contract">合同</span><span class="gl"> (<span class="py"><i class="t2">hétong</i></span>: contract)</span> and shipping terms, and real negotiations happen with an interpreter or a sourcing agent until you're very good. Learn enough to build relationships and understand the room. Let professionals handle the fine print.</p>
+  </div>
+</section>
+
+<section class="sheet" id="ch-toolkit" data-ch="The free toolkit and the plan" data-day="365">
+  <div class="prose">
+    <p class="chap-n">Chapter<i>15</i></p>
+    <h2>The free toolkit, and the plan</h2>
+    <p class="dropcap">Peking University's <i>Chinese for Beginners</i> on Coursera has quietly become one of the biggest language courses in history: close to one and a half million people have enrolled. It's short, friendly, and taught in English by a PKU teacher. With a Coursera Plus account, you also get PKU's whole HSK series, the specialization <i>Learn Chinese: HSK Test Preparation</i>, which takes you from zero through HSK 3 with graded lessons and quizzes.</p>
+    <p><span class="zw latin" data-p="HSK" data-e="Hànyǔ Shuǐpíng Kǎoshì, the official Chinese proficiency test">HSK</span><span class="gl"> (Hànyǔ Shuǐpíng Kǎoshì, the official Chinese proficiency test)</span> is the test that universities, scholarship schemes and many employers ask for. It's being overhauled. The new "HSK 3.0" has nine levels instead of six, with the first regular exams under the new syllabus scheduled from December 2026. Under the new syllabus, HSK 1 expects about 300 words, HSK 6 about 5,400, and the advanced levels 7 to 9 about 11,000. You don't need to take the test. But its word lists are a useful spine, and a test date is a powerful deadline.</p>
+    <p>Here is the whole toolkit. Every item is free, unless marked.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Job</th><th>Free tool</th><th>Why it's on the list</th></tr></thead>
+      <tbody>
+        <tr><th>Pinyin &amp; tones</th><td>Grace Mandarin Chinese and Yoyo Chinese (YouTube) · any free pinyin chart with audio</td><td>Clear, short videos on each sound and the 20 tone pairs. Weeks 1–3.</td></tr>
+        <tr><th>A structured course</th><td>Peking University on Coursera: <i>Chinese for Beginners</i>, then <i>Learn Chinese: HSK Test Preparation</i> (Coursera Plus)</td><td>A proper university sequence with quizzes. You already pay for Plus; use it.</td></tr>
+        <tr><th>Grammar spine</th><td>Chinese Zero to Hero, <i>HSK 1 course</i> (YouTube) · Chinese Grammar Wiki</td><td>Step-by-step lessons, and the reference learners rely on for every pattern.</td></tr>
+        <tr><th>Characters</th><td>Outlier Linguistics, <i>How Chinese Characters Actually Work</i> (YouTube) · PKU <i>Chinese Characters</i> (Coursera)</td><td>Learn characters as parts and systems, not as pictures to memorise.</td></tr>
+        <tr><th>Beginner listening</th><td>Mandarin Click · Lazy Chinese · Slow &amp; Clear Chinese · Blabla Chinese (YouTube)</td><td>Slow, Chinese-only stories with pictures; usable from the first weeks.</td></tr>
+        <tr><th>Real conversations</th><td>Mandarin Corner · Dashu Mandarin (YouTube)</td><td>Natural speech with subtitles, once you've got a few months behind you.</td></tr>
+        <tr><th>Dictionary</th><td>Pleco (free)</td><td>The app every learner uses: handwriting lookup, audio, example sentences, offline.</td></tr>
+        <tr><th>Memory</th><td>Anki (free; iPhone app paid) or Pleco's flashcards</td><td>Spaced repetition: 15–20 minutes a day keeps everything you've learned.</td></tr>
+        <tr><th>Daily habit</th><td>HelloChinese or Duolingo (free tiers)</td><td>Fine for streaks and early words; weak on real listening. A supplement, not a spine.</td></tr>
+        <tr><th>Speaking</th><td>HelloTalk · Tandem (free tiers) · shadowing</td><td>Swap practice with Chinese speakers learning English or Hindi.</td></tr>
+        <tr><th>Watching</th><td>Official Youku / iQIYI / Tencent channels on YouTube · Language Reactor (free tier)</td><td>Dramas and films with dual subtitles.</td></tr>
+        <tr><th>Paid, if anything</th><td>An italki community tutor</td><td>30–60 minutes a week with a human who corrects your tones. The one thing worth paying for.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>The biggest risk isn't picking the wrong tool. It's tool-hopping: three apps this week, three different ones next week, and no progress on any. Pick <b>one course</b> (PKU on Coursera, or Chinese Zero to Hero), <b>one dictionary</b> (Pleco), <b>one flashcard habit</b> (Anki), and <b>lots of listening</b>. Then just keep going. Here's the year, as a checklist you can tick off.</p>
+  </div>
+
+  <figure class="fig" id="fig-road">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 17</span> Your first year, month by month</figcaption>
+    <p class="fig-intro">Set your daily minutes. The plan stretches or squeezes to fit, and ticks are saved on this device. Print it and stick it next to your desk.</p>
+    <div class="ctrl"><label for="r-road">Minutes a day</label><input type="range" id="r-road" min="20" max="120" step="10" value="60"><output id="o-road"></output></div>
+    <div class="road" id="road"></div>
+    <button type="button" class="btn" id="road-print">Print my plan</button>
+    <p class="read" id="road-read"></p>
+  </figure>
+</section>
+
+<!-- ═════════ EPILOGUE ═════════ -->
+<section class="sheet night" id="ch-end" data-ch="Neel in Beijing" data-day="365">
+  <div class="prose">
+    <h2 class="end-h"><span class="zw" lang="zh-CN" data-p="yí lù píng'ān" data-e="have a safe journey">一路平安</span><span class="gl"> (<span class="py"><i class="t2">yí</i> <i class="t4">lù</i> <i class="t2">píng</i>'<i class="t1">ān</i></span>: have a safe journey)</span></h2>
+    <p class="dropcap">Eleven months later, Neel is standing at a noodle stall near a <span class="zw" lang="zh-CN" data-p="hútòng" data-e="old Beijing lane">胡同</span><span class="gl"> (<span class="py"><i class="t2">hútòng</i></span>: old Beijing lane)</span> at seven in the evening. He has a little over 300 hours behind him, maybe 700 words and 500 characters. It's not fluency. But when the owner asks him something fast, he catches <span class="zw" lang="zh-CN" data-p="là" data-e="spicy">辣</span><span class="gl"> (<span class="py"><i class="t4">là</i></span>: spicy)</span> and answers <span class="zw" lang="zh-CN" data-p="wēi là" data-e="a little spicy">微辣</span><span class="gl"> (<span class="py"><i class="t1">wēi</i> <i class="t4">là</i></span>: a little spicy)</span> without thinking. The owner grins and asks where he's from. <span class="zw" lang="zh-CN" data-p="wǒ shì Yìndù rén" data-e="I'm Indian">我是印度人</span><span class="gl"> (<span class="py"><i class="t3">wǒ</i> <i class="t4">shì</i> <i class="t4">Yìndù</i> <i class="t2">rén</i></span>: I'm Indian)</span>. She shouts something to her husband in the back. Neel catches the word for Bollywood and laughs.</p>
+    <p>On the train to Chengdu he talks with a student for forty minutes, with two apps, a lot of pointing and one long silence while they both try to explain cricket. In Yiwu, a booth owner sees the <span class="zw" lang="zh-CN" data-p="nǐ hǎo" data-e="hello">你好</span><span class="gl"> (<span class="py"><i class="t3">nǐ</i> <i class="t3">hǎo</i></span>: hello)</span> and the effort behind it, and spends an hour showing him around. It's the best hour of the trip.</p>
+    <p>Here's the whole road on one card.</p>
+  </div>
+  <figure class="photo wide zoomable"><img src="img/greatwall.jpg" alt="The Great Wall at Mutianyu winding over green mountains" loading="lazy" width="1800" height="1202"><figcaption>The Great Wall at Mutianyu, north of Beijing. Neel climbs it on his last day and spends the whole walk eavesdropping on families, understanding about a third. <span class="zoom-hint">Tap to enlarge</span></figcaption></figure>
+  <ol class="plan">
+    <li><b>Mandarin, simplified characters.</b> The standard spoken by over a billion people, written the way the mainland writes it.</li>
+    <li><b>Sounds first.</b> Spend the first three weeks on pinyin and tones. They're the foundation, and the hardest thing to fix later.</li>
+    <li><b>Use your Hindi ears.</b> b/p, d/t and g/k are प/फ, त/थ and क/ख. You already hear the difference.</li>
+    <li><b>Learn tones in pairs.</b> Twenty two-syllable combinations cover almost every word.</li>
+    <li><b>Characters are Lego.</b> Learn the common parts and radicals; most characters are a meaning part plus a sound part.</li>
+    <li><b>About 1,000 characters read 90% of a page.</b> Learn them inside words and sentences, not alone.</li>
+    <li><b>Recognise and type; hand-writing is optional.</b> That's how Chinese people write now too.</li>
+    <li><b>Listen to a mountain of Chinese you mostly understand.</b> Start with slow story channels, climb towards dramas.</li>
+    <li><b>Talk early.</b> Shadow daily, swap with partners on HelloTalk or Tandem, and if you pay for one thing, make it a tutor.</li>
+    <li><b>Anki or Pleco every day, 15 minutes.</b> One course, one dictionary, one flashcard habit. Then keep going.</li>
+  </ol>
+
+  <figure class="fig" id="fig-cards">
+    <figcaption class="fig-head"><span class="fig-n">Fig. 18</span> Your red envelope, as flashcards</figcaption>
+    <p class="fig-intro">Every word you tapped in this article is in your red envelope. Here they are as flashcards. Try to remember the meaning, tap the card to flip it, then mark it. Didn't collect many? Press "Add all words" and review the whole deck. Your envelope is saved on this device.</p>
+    <div class="cards" id="cards"></div>
+    <p class="read" id="cards-read"></p>
+  </figure>
+
+  <div class="quiz-wrap" id="fig-quiz"><h3 class="qz-h">Test yourself · <span class="zw" lang="zh-CN" data-p="xiǎo cèyàn" data-e="quiz">小测验</span><span class="gl"> (<span class="py"><i class="t3">xiǎo</i> <i class="t4">cèyàn</i></span>: quiz)</span></h3><div class="quiz" id="quiz"></div></div>
+  <div class="prose"><p class="signoff"><span class="zw" lang="zh-CN" data-p="jiāyóu" data-e="you can do it!">加油</span><span class="gl"> (<span class="py"><i class="t1">jiāyóu</i></span>: you can do it!)</span></p></div>
+</section>
+
+<section class="sheet sources" aria-labelledby="src-h">
+  <div class="prose small">
+    <h2 id="src-h">Sources and further reading</h2>
+    <ul>
+      <li>US Foreign Service Institute, language learning timelines (Mandarin: category IV, about 88 weeks / 2,200 class hours); summarised on <a href="https://en.wikibooks.org/wiki/Language_Learning_Difficulty_for_English_Speakers">Wikibooks</a>.</li>
+      <li>Speaker numbers: Ethnologue 2025 as reported by <a href="https://news.cgtn.com/news/2026-10-20/Who-s-learning-Mandarin-200-million-learners-celebrity-kids-and-more-1RoQsZO3Hgc/p.html">CGTN</a>; <a href="https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers">Wikipedia</a>. Standard Chinese and the 1956 directive: <a href="https://en.wikipedia.org/wiki/Standard_Chinese">Wikipedia</a>.</li>
+      <li>Zuckerberg at Tsinghua, 22 October 2014: <a href="https://www.npr.org/sections/alltechconsidered/2014/10/23/358300880/mark-zuckerberg-shows-off-his-mandarin-chinese-skills">NPR</a>; <a href="https://money.cnn.com/2014/10/23/technology/social/zuckerberg-chinese/index.html">CNN Money</a>; <a href="https://languagelog.ldc.upenn.edu/nll/?p=15383">Language Log</a>.</li>
+      <li>Zhou Youguang and pinyin: <a href="https://www.npr.org/sections/thetwo-way/2017/01/14/509820277/zhou-youguang-architect-of-a-bridge-between-languages-dies-at-111">NPR</a>; <a href="https://en.wikipedia.org/wiki/Zhou_Youguang">Wikipedia</a>.</li>
+      <li>Syllable counts: <a href="https://en.wikipedia.org/wiki/Standard_Chinese_phonology">Standard Chinese phonology (Wikipedia)</a>. Tone sandhi: <a href="https://en.wikipedia.org/wiki/Tone_sandhi">Wikipedia</a>; <a href="https://www.yellowbridge.com/chinese/mandarin-tone-sandhi.php">YellowBridge</a>. Punjabi tones: <a href="https://openbooks.lib.msu.edu/basicpunjabi/chapter/chapter-1-4-tones/">Basic Punjabi, Michigan State University</a>.</li>
+      <li>Oracle bones and the Wang Yirong story: <a href="https://en.wikipedia.org/wiki/Oracle_bone_script">Oracle bone script (Wikipedia)</a>. Kangxi Dictionary: <a href="https://en.wikipedia.org/wiki/Kangxi_Dictionary">Wikipedia</a>. 2013 table of 8,105 characters: <a href="https://en.wikipedia.org/wiki/Table_of_General_Standard_Chinese_Characters">Wikipedia</a>.</li>
+      <li>Character classification and phono-semantic compounds: <a href="https://en.wikipedia.org/wiki/Chinese_character_classification">Wikipedia</a>. Frequency and coverage: <a href="https://en.wikipedia.org/wiki/Chinese_character_frequency">Chinese character frequency (Wikipedia)</a>; <a href="https://lingua.mtsu.edu/chinese-computing/">Jun Da's character frequency lists</a>.</li>
+      <li>Character amnesia: <a href="https://en.wikipedia.org/wiki/Character_amnesia">Wikipedia</a>; S. Lan, "Reassessing the evidence of Chinese character amnesia", <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5360E49FA140042B2881B988699BCEEA/S0305741018001418a.pdf/reassessing_the_evidence_of_chinese_character_amnesia.pdf"><i>The China Quarterly</i> (2019)</a>.</li>
+      <li>Xuanzang: <a href="https://en.wikipedia.org/wiki/Xuanzang">Wikipedia</a>; <a href="https://sogdians.si.edu/sidebars/xuanzang/">Smithsonian</a>. Tagore in China: <a href="https://www.theindiaforum.in/tiffin/remembering-tagores-1924-trip-china">The India Forum</a>. Kotnis: <a href="https://en.wikipedia.org/wiki/Dwarkanath_Kotnis">Wikipedia</a>.</li>
+      <li>Beijing Olympics opening and the number eight: <a href="https://en.wikipedia.org/wiki/2008_Summer_Olympics_opening_ceremony">Wikipedia</a>. Number gestures: <a href="https://en.wikipedia.org/wiki/Chinese_number_gestures">Wikipedia</a>. Tea and <i>chai</i>: <a href="https://en.wikipedia.org/wiki/Etymology_of_tea">Etymology of tea</a>.</li>
+      <li><i>Ne Zha 2</i>: <a href="https://www.nbcnews.com/news/world/chinese-film-nezha-2-becomes-worlds-highest-grossing-animated-movie-rcna192753">NBC News</a>; <a href="https://www.guinnessworldrecords.com/world-records/85621-highest-box-office-film-gross-for-a-foreign-language-animation">Guinness World Records</a>. <i>Black Myth: Wukong</i>: <a href="https://www.bloomberg.com/news/articles/2024-08-24/china-s-wukong-hit-sells-10-million-copies-in-three-days">Bloomberg</a>.</li>
+      <li>S. D. Krashen, <i>Principles and Practice in Second Language Acquisition</i> (1982). M. Hu &amp; I. S. P. Nation, "Unknown vocabulary density and reading comprehension", <i>Reading in a Foreign Language</i> (2000). H. Ebbinghaus, <i>Über das Gedächtnis</i> (1885).</li>
+      <li>Dashan: <a href="https://en.wikipedia.org/wiki/Dashan">Wikipedia</a>; <a href="https://magazine.utoronto.ca/people/alumni-donors/mark-dashan-rowswell-china-television-star/">U of T Magazine</a>. <i>Home with Kids</i>: <a href="https://en.wikipedia.org/wiki/Home_with_Kids">Wikipedia</a>.</li>
+      <li>Alipay and WeChat Pay for foreign cards (July 2023): <a href="https://techcrunch.com/2023/07/21/foreign-visitors-to-china-can-finally-go-cashless-like-locals/">TechCrunch</a>; <a href="https://english.beijing.gov.cn/consuminginbeijing/howtobuy/202307/t20230725_3206931.html">Beijing government</a>.</li>
+      <li>Yiwu market: <a href="https://en.wikipedia.org/wiki/Yiwu_International_Trade_City">Wikipedia</a>; <a href="https://regional.chinadaily.com.cn/ezhejiang/eyiwu/2022-09/06/c_810395_2.htm">China Daily</a>. Canton Fair: <a href="https://en.wikipedia.org/wiki/Canton_Fair">Wikipedia</a>.</li>
+      <li>HSK 3.0: <a href="https://english.beijing.gov.cn/studyinginbeijing/news/202512/t20251222_4355931.html">Beijing government notice</a>; <a href="https://en.wikipedia.org/wiki/Hanyu_Shuiping_Kaoshi">Wikipedia</a>; official site chinesetest.cn.</li>
+      <li>Resources: <a href="https://www.hackingchinese.com/the-best-youtube-channels-for-learning-chinese/">Hacking Chinese, the best YouTube channels for learning Chinese (2026)</a>; <a href="https://www.reddit.com/r/ChineseLanguage/wiki/resources">r/ChineseLanguage resource wiki</a>; <a href="https://www.coursera.org/learn/learn-chinese">Chinese for Beginners (Coursera, PKU)</a>; <a href="https://www.coursera.org/specializations/hsk-learn-chinese">Learn Chinese: HSK Test Preparation</a>; <a href="https://www.coursera.org/learn/hanzi">Chinese Characters (PKU)</a>; <a href="https://resources.allsetlearning.com/chinese/grammar/">Chinese Grammar Wiki</a>; <a href="https://www.pleco.com/">Pleco</a>; <a href="https://apps.ankiweb.net/">Anki</a>; <a href="https://www.languagereactor.com/">Language Reactor</a>.</li>
+    </ul>
+    <p><b>A note on the numbers.</b> Study-hour milestones in Figs. 1 and 17 are rough guides, based on the FSI figure and typical university class hours per HSK level; your speed will vary. The coverage curve in Fig. 8 follows published coverage figures, and the forgetting model in Fig. 14 is illustrative. Pronunciation on this page uses your device's text-to-speech voice, which isn't a native speaker; check important words in Pleco or with a person.</p>
+    <h3>Image credits</h3>
+    <p id="credits">All images from Wikimedia Commons unless noted (public domain or Creative Commons; see each file page for author and licence): <a href="https://commons.wikimedia.org/wiki/File:Pudong_at_Night_(10274142876).jpg">Pudong at Night (10274142876)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chinese_Tea_Ceremony.jpg">Chinese Tea Ceremony</a> · <a href="https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_F8_2019_Keynote_(32830578717)_(cropped).jpg">Mark Zuckerberg F8 2019 Keynote (32830578717) (cropped)</a> · <a href="https://commons.wikimedia.org/wiki/File:Some_Hutong_in_Beijing_in_2026_-_1.jpg">Some Hutong in Beijing in 2026 - 1</a> · <a href="https://commons.wikimedia.org/wiki/File:Zhouyouguang2012_(portrait_crop).JPG">Zhouyouguang2012 (portrait crop)</a> · <a href="https://commons.wikimedia.org/wiki/File:Sign_of_Datianshuijing_Hutong_(20210529190647).jpg">Sign of Datianshuijing Hutong (20210529190647)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chinesecalligraphywater1.jpg">Chinesecalligraphywater1</a> · <a href="https://commons.wikimedia.org/wiki/File:Shang_Inscribed_Ox_Scapula_(for_divination).jpg">Shang Inscribed Ox Scapula (for divination)</a> · <a href="https://commons.wikimedia.org/wiki/File:Han_explanations.jpg">Han explanations</a> · <a href="https://commons.wikimedia.org/wiki/File:Teahouse_in_Peoples_Park_-_Chengdu,_China_-_DSC05371.jpg">Teahouse in Peoples Park - Chengdu, China - DSC05371</a> · <a href="https://commons.wikimedia.org/wiki/File:%E7%8E%84%E5%A5%98%E4%B8%89%E8%94%B5%E5%83%8F-Portrait_of_Xuanzang_(Genj%C5%8D)_with_Attendant_MET_29_160_29_d2_sf.jpg">玄奘三蔵像-Portrait of Xuanzang (Genjō) with Attendant MET 29 160 29 d2 sf</a> · <a href="https://commons.wikimedia.org/wiki/File:Mahjong_game.jpg">Mahjong game</a> · <a href="https://commons.wikimedia.org/wiki/File:Dashan_in_2024.jpg">Dashan in 2024</a> · <a href="https://commons.wikimedia.org/wiki/File:Chongqing_Skyline_At_Night.png">Chongqing Skyline At Night</a> · <a href="https://commons.wikimedia.org/wiki/File:Tagore_visiting_the_Forbidden_City_in_Beijing_in_May_1924.jpg">Tagore visiting the Forbidden City in Beijing in May 1924</a> · <a href="https://commons.wikimedia.org/wiki/File:Dr._Kotnis.jpg">Dr. Kotnis</a> · <a href="https://commons.wikimedia.org/wiki/File:G7232_Bullet_Train_leaving_Zhenjiang_Station_on_the_Shanghai-Nanjing_Intercity_High-Speed_Railway.JPG">G7232 Bullet Train leaving Zhenjiang Station on the Shanghai-Nanjing Intercity High-Speed Railway</a> · <a href="https://commons.wikimedia.org/wiki/File:Southbound_platform_sign_of_Beijing_Zoo_Station_(20211208144055).jpg">Southbound platform sign of Beijing Zoo Station (20211208144055)</a> · <a href="https://commons.wikimedia.org/wiki/File:Yiwu_International_Trade_Market_-_District_3,_Gate_67.jpg">Yiwu International Trade Market - District 3, Gate 67</a> · <a href="https://commons.wikimedia.org/wiki/File:Aerial_View,_Canton_Fair_Complex_20230701-C.jpg">Aerial View, Canton Fair Complex 20230701-C</a> · <a href="https://commons.wikimedia.org/wiki/File:67016-The-Great-Wall,_Mutianyu.jpg">67016-The-Great-Wall, Mutianyu</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><a href="/lrn/">← All lrn stories</a><a href="#top">Back to the top ↑</a></footer>
+</body>
+</html>

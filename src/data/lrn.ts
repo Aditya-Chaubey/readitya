@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'mandarin',
+    title: 'Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free)',
+    deck: 'A fun, free road from zero to chatting in China: why the FSI rates it 88 weeks yet the grammar is easy, pinyin traps for Hindi speakers, the four tones and tone sandhi, characters as Lego, why 1,000 characters read 90% of a page, typing by sound, numbers and finger signs, a listening ladder of free YouTube channels and podcasts, ordering dinner in Chengdu, haggling in Yiwu, spaced repetition, the PKU courses on Coursera, and a month-by-month first-year plan, with every Chinese word glossed and collected in a red envelope.',
+    topic: 'Languages',
+    date: '2026-12-14',
+    minutes: 64,
+    interactives: 18,
+    cover: '/lrn/_covers/mandarin.svg',
+    bg: '#1e0d0b',
+    fg: '#f8f1e3',
+    accent: '#f0b43c',
+  },
+  {
     slug: 'korean',
     title: 'From Hangeul to Hoesik: How to Learn Korean from Zero (for Free)',
     deck: 'A fun, free road from K-drama fan to working in Korean: why the FSI rates it 88 weeks, reading Hangeul in a weekend, Konglish as a head start, verb-last grammar, the politeness dial, numbers and the 2023 age law, learning from dramas without fooling yourself, spaced repetition, finding language partners, office Korean and hoesik, and a dated plan with only free YouTube channels, Coursera courses and apps, with 52 words to collect on the way.',
