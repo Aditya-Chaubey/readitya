@@ -26,6 +26,19 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'korean',
+    title: 'From Hangeul to Hoesik: How to Learn Korean from Zero (for Free)',
+    deck: 'A fun, free road from K-drama fan to working in Korean: why the FSI rates it 88 weeks, reading Hangeul in a weekend, Konglish as a head start, verb-last grammar, the politeness dial, numbers and the 2023 age law, learning from dramas without fooling yourself, spaced repetition, finding language partners, office Korean and hoesik, and a dated plan with only free YouTube channels, Coursera courses and apps, with 52 words to collect on the way.',
+    topic: 'Languages',
+    date: '2026-12-14',
+    minutes: 62,
+    interactives: 18,
+    cover: '/lrn/_covers/korean.svg',
+    bg: '#0e1f1d',
+    fg: '#f6f1e3',
+    accent: '#ff7a45',
+  },
+  {
     slug: 'newsletter',
     title: 'Dear Reader: How to Start a Newsletter People Read (and Pay For)',
     deck: 'How two friends with no audience can start a fun weekly newsletter and turn it into a real side income, from Hicky\'s Bengal Gazette to Substack\'s 5 million paid subscriptions: choosing an idea with an edge (a "how Bollywood works" explainer), designing the format, filling a year of topics, insiders and the law, Substack vs beehiiv vs Ghost, a two-person weekly routine, where AI helps and hurts, the first thousand readers, why open rates lie, the 3% paid conversion, sponsor rate cards and an honest first year in rupees.',

@@ -168,7 +168,7 @@ function onScroll() {
 function nearEnd() { const b = $('#fig-pos'), d = $('#fig-dark'); return [b, d].some(el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; }); }
 $$('.prose > p, .prose > h3, .photo, .pcard, .fig, .callout, .story-card, .formula, .plan').forEach(el => el.classList.add('rv'));
 $$('.terms, .order').forEach(el => { el.classList.add('stag'); $$(':scope > div, :scope > li', el).forEach((k, i) => k.style.transitionDelay = (i * 70) + 'ms'); });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .04 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .04 });
 $$('.rv, .stag, .chap-n').forEach(el => io.observe(el));
 const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); pio.unobserve(e.target); } }), { threshold: .35 });
 parts.forEach(p => pio.observe(p));
