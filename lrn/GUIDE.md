@@ -256,8 +256,10 @@ Use this to choose a new number, avoid topic overlap, and pick a palette and typ
 | 2026-12-14 | `mandarin` | Ni Hao, Mandarin: How to Learn Chinese from Zero (for Free) | Languages | `#1e0d0b` / `#f0b43c` | Dela Gothic One, Noto Serif SC, Noto Sans SC, Source Code Pro, Ma Shan Zheng |
 | 2026-12-14 | `sing` | Find Your Voice: How to Sing Better (Yes, Even You) | Hobbies | `#240a1e` / `#3fe0b5` | Bagel Fat One, Andada Pro, DM Sans, Sono, Gloria Hallelujah |
 | 2026-12-14 | `import` | Made in China, Sold in India: How to Build an Import Business | Money | `#121d26` / `#ff7a2f` | Saira Stencil One, Saira, Noticia Text, Spline Sans Mono, Coming Soon |
+| 2026-12-17 | `agent-engineer` | The Agent Engineer: Building AI Agents from First Principles to the Enterprise | AI | `#07040f` / `#ff2bd6` (eight per-part themes) | Rubik Mono One, Ultra, Chakra Petch, Oxanium, Bitter, Kalam, Archivo Black, Inter Tight, Source Serif 4, JetBrains Mono |
+| 2026-12-17 | `green-flag` | Green Forest: How to Be Like Sang Yan, Duan Jiaxu, Fu Shize and Gwan-sik | Character | `#0f2219` / `#9be15d` (five per-part themes) | Fraunces, Besley, Onest, Victor Mono, Nothing You Could Do, ZCOOL XiaoWei, Gowun Batang |
 
-Kicker numbers run to **No. 46** (import) at the time of writing; the next story is No. 47.
+Kicker numbers run to **No. 48** (green-flag) at the time of writing; the next story is No. 49.
 
 ---
 

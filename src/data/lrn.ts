@@ -26,6 +26,32 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
+    slug: 'green-flag',
+    title: 'Green Forest: How to Be Like Sang Yan, Duan Jiaxu, Fu Shize and Gwan-sik',
+    deck: 'A field guide to becoming the man drama fans call a "green forest", kind to everyone around him and quietly winning at his own life, built from four fictional idols (The First Frost, Hidden Love, When I Meet the Moon, When Life Gives You Tangerines): how they joke, wait, work, love, dress and carry weight, the psychology of borrowing a character until he becomes you, and a 30-day practice that grows your own forest.',
+    topic: 'Character',
+    date: '2026-12-17',
+    minutes: 75,
+    interactives: 18,
+    cover: '/lrn/_covers/green-flag.svg',
+    bg: '#0f2219',
+    fg: '#eef7e8',
+    accent: '#9be15d',
+  },
+  {
+    slug: 'agent-engineer',
+    title: 'The Agent Engineer: Building AI Agents from First Principles to the Enterprise',
+    deck: 'A complete course in seven parts, from next-token prediction and the agent loop to enterprise rollout: workflows vs agents, Lusser\'s law and pass^k, prompts and context engineering, hybrid retrieval and memory, tool design, the stateless 2026 MCP, code execution, judges and multi-agent teams, long-running harnesses, evals and traces, prompt injection and the Rule of Two, permissions, the EU AI Act and DPDP, caching and cost, and a boardroom-ready design doc, built around one Pune insurer\'s claims agent.',
+    topic: 'AI',
+    date: '2026-12-17',
+    minutes: 150,
+    interactives: 32,
+    cover: '/lrn/_covers/agent-engineer.svg',
+    bg: '#07040f',
+    fg: '#ece6ff',
+    accent: '#ff2bd6',
+  },
+  {
     slug: 'import',
     title: 'Made in China, Sold in India: How to Build an Import Business',
     deck: 'A step-by-step guide to buying in China and selling in India: IEC, BIS and the toy rules, the customs duty stack, Yiwu, the Canton Fair and Shenzhen, spotting a real factory, inspections, paying without falling for the bank-switch scam, Incoterms and containers, clearing customs, landed cost and the cash gap, wholesale vs Amazon vs D2C, boAt\'s playbook, and which niches are still open, following one Jaipur importer\'s pickleball paddles from factory to profit.',
